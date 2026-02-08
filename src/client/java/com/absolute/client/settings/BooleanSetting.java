@@ -7,5 +7,6 @@ public class BooleanSetting extends Setting<Boolean> {
 
     public void toggle() {
         this.value = !this.value;
+        onChange.run();
     }
 }

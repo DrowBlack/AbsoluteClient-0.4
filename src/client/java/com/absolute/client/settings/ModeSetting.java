@@ -16,7 +16,10 @@ public class ModeSetting extends Setting<String> {
     public void cycle() {
         if (index < modes.size() - 1) index++; else index = 0;
         this.value = modes.get(index);
+        onChange.run();
     }
 
-    public List<String> getModes() { return modes; }
+    public List<String> getModes() { 
+        return modes; 
+    }
 }
