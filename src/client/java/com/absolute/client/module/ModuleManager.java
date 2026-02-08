@@ -19,10 +19,19 @@ public class ModuleManager {
                 }
             }
         });
+
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            for (Module module : modules) {
+                if (module.isEnabled()) {
+                    module.onTick();
+                }
+            }
+        });
     }
 
     private void init() {
         modules.add(new ClickGuiModule());
+        modules.add(new com.absolute.client.module.impl.KillAura());
         modules.add(new com.absolute.client.module.impl.ESP());
         modules.add(new StorageESP());
         modules.add(new com.absolute.client.module.impl.Fullbright());

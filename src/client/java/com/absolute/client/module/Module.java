@@ -22,8 +22,10 @@ public abstract class Module {
     }
 
     public void toggle() {
-        if (enabled) disable();
-        else enable();
+        if (enabled)
+            disable();
+        else
+            enable();
     }
 
     public void enable() {
@@ -36,16 +38,41 @@ public abstract class Module {
         onDisable();
     }
 
-    public void onEnable() {}
-    public void onDisable() {}
-    public void onRender3D(net.minecraft.client.util.math.MatrixStack matrices) {}
+    public void onEnable() {
+    }
 
-    public String getName() { return name; }
-    public String getDescription() { return description; }
-    public Category getCategory() { return category; }
-    public int getKey() { return key; }
-    public void setKey(int key) { this.key = key; }
-    public boolean isEnabled() { return enabled; }
+    public void onDisable() {
+    }
+
+    public void onTick() {
+    }
+
+    public void onRender3D(net.minecraft.client.util.math.MatrixStack matrices) {
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public int getKey() {
+        return key;
+    }
+
+    public void setKey(int key) {
+        this.key = key;
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
 
     protected void addSetting(Setting<?> setting) {
         settings.add(setting);
