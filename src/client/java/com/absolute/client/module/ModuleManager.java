@@ -1,7 +1,6 @@
 package com.absolute.client.module;
 
 import com.absolute.client.module.impl.ClickGuiModule;
-import com.absolute.client.module.impl.StorageESP;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -54,7 +53,6 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.Speed());
         modules.add(new com.absolute.client.module.impl.NoRotate());
         modules.add(new com.absolute.client.module.impl.ESP());
-        modules.add(new StorageESP());
         modules.add(new com.absolute.client.module.impl.Fullbright());
         modules.add(new com.absolute.client.module.impl.Xray());
         modules.add(new com.absolute.client.module.impl.Chams());

@@ -11,6 +11,9 @@
     "AbstractBlockStateMixin",
     "XrayMixin"
   ],
+  "client": [
+    "LightmapTextureManagerMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
