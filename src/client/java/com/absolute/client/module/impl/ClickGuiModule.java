@@ -6,13 +6,11 @@ import com.absolute.client.ui.ClickGUI;
 import com.absolute.client.ui.Theme;
 import com.absolute.client.ui.ThemeManager;
 import com.absolute.client.settings.BooleanSetting;
-import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import org.lwjgl.glfw.GLFW;
 
 public class ClickGuiModule extends Module {
     public static ModeSetting theme;
-    public static ColorSetting activeColor;
     public static BooleanSetting snow;
     public static BooleanSetting particles;
     private static ClickGUI currentClickGUI;
@@ -31,14 +29,13 @@ public class ClickGuiModule extends Module {
         ThemeManager.registerTheme(new Theme("Orange", 0xFFFF8800));    // Orange
         ThemeManager.registerTheme(new Theme("Pink", 0xFFFF1493));      // Pink
         ThemeManager.registerTheme(new Theme("Lime", 0xFF00FF7F));      // Lime
+        ThemeManager.registerTheme(new Theme("Custom", 0xFF800080));    // Custom (editable)
         
         theme = new ModeSetting("Theme", "Dark", ThemeManager.getThemeNames().toArray(new String[0]));
-        activeColor = new ColorSetting("Active Color", 0xFF800080); // Purple default
         snow = new BooleanSetting("Snow", false);
         particles = new BooleanSetting("Particles", false);
         
         addSetting(theme);
-        addSetting(activeColor);
         addSetting(snow);
         addSetting(particles);
         
@@ -47,7 +44,9 @@ public class ClickGuiModule extends Module {
             String selectedTheme = theme.getValue();
             ThemeManager.applyTheme(selectedTheme);
             Theme t = ThemeManager.getCurrentTheme();
-            activeColor.setColor(t.getPrimaryColor());
+            if (currentClickGUI != null) {
+                currentClickGUI.setThemeColor(t.getPrimaryColor());
+            }
         });
         
         // Listen for snow changes
@@ -72,10 +71,10 @@ public class ClickGuiModule extends Module {
             String selectedTheme = theme.getValue();
             ThemeManager.applyTheme(selectedTheme);
             Theme t = ThemeManager.getCurrentTheme();
-            activeColor.setColor(t.getPrimaryColor());
             
             ClickGUI gui = new ClickGUI();
             currentClickGUI = gui;
+            gui.setThemeColor(t.getPrimaryColor());
             gui.setSnowEnabled(snow.getValue());
             gui.setParticlesEnabled(particles.getValue());
             mc.setScreen(gui);

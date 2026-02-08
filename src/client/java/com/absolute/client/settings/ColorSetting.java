@@ -11,5 +11,6 @@ public class ColorSetting extends Setting<Integer> {
     
     public void setColor(int color) {
         this.value = color;
+        onChange.run();
     }
 }

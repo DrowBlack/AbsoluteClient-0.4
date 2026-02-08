@@ -20,6 +20,10 @@ public class ClickGUI extends Screen {
     private boolean snowEnabled = false;
     private boolean particlesEnabled = false;
     private long lastParticleSpawn = 0;
+    private long lastSnowSpawn = 0;
+    private float openAnimation = 0f;
+    private long animationStartTime = 0;
+    private int backgroundColor = 0xFF800080;
 
     public ClickGUI() {
         super(Text.of(getThemeTitle()));
@@ -29,10 +33,17 @@ public class ClickGUI extends Screen {
             x += 110;
         }
         
-        // Initialize snow particles
-        for (int i = 0; i < 50; i++) {
+        // Initialize with just a few snow particles
+        for (int i = 0; i < 5; i++) {
             snowParticles.add(new SnowParticle(this.width, this.height));
         }
+        
+        // Enable snow by default
+        this.snowEnabled = true;
+        this.lastSnowSpawn = System.currentTimeMillis();
+        
+        // Start animation
+        this.animationStartTime = System.currentTimeMillis();
     }
 
     private static String getThemeTitle() {
@@ -51,23 +62,48 @@ public class ClickGUI extends Screen {
         }
     }
 
+    public void setThemeColor(int color) {
+        // Update all frames' theme color
+        for (Frame frame : frames) {
+            frame.setThemeColor(color);
+        }
+    }
+
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        // renderBackground might not be available or requires parameters in 1.21
-        // Default to a simple fill if renderBackground fails or use standard super call
-        // super.renderBackground(context, mouseX, mouseY, delta);
+        // Update animation
+        long currentTime = System.currentTimeMillis();
+        long elapsed = currentTime - animationStartTime;
+        openAnimation = Math.min(1.0f, elapsed / 300.0f); // 300ms animation
         
-        // Gradient background
-        context.fillGradient(0, 0, this.width, this.height, 0x88000000, 0xAA000000);
+        // Gradient background with fade-in animation
+        int bgAlpha = (int)(0x88 * openAnimation);
+        context.fillGradient(0, 0, this.width, this.height, (bgAlpha << 24) | 0x000000, (bgAlpha << 24) | 0x000000);
 
         // Update and render snow particles
         if (snowEnabled) {
+            // Ölü parçacıkları kaldır
+            snowParticles.removeIf(p -> !p.isAlive());
+            
+            // Kademeli olarak yeni kar taneleri ekle (her 300ms'de 1-2 tane)
+            if (currentTime - lastSnowSpawn > 300 && snowParticles.size() < 50) {
+                int toAdd = Math.min(2, 50 - snowParticles.size());
+                for (int i = 0; i < toAdd; i++) {
+                    snowParticles.add(new SnowParticle(this.width, this.height));
+                }
+                lastSnowSpawn = currentTime;
+            }
+            
             for (SnowParticle particle : snowParticles) {
                 particle.update(this.height);
-                int color = (int)(particle.getAlpha() * 255) << 24 | 0xFFFFFF;
+                int baseColor = particle.getColor();
+                int alpha = (int)(particle.getAlpha() * 255);
+                int color = (alpha << 24) | (baseColor & 0xFFFFFF);
+                
+                float size = particle.getSize();
                 context.fill((int)particle.getX(), (int)particle.getY(), 
-                           (int)particle.getX() + (int)particle.getSize(), 
-                           (int)particle.getY() + (int)particle.getSize(), color);
+                           (int)(particle.getX() + size), 
+                           (int)(particle.getY() + size), color);
             }
         }
 
@@ -84,7 +120,7 @@ public class ClickGUI extends Screen {
             for (ParticleEffect particle : particles) {
                 particle.update();
                 int baseColor = particle.getColor();
-                int alpha = (int)(particle.getAlpha() * 255);
+                int alpha = (int)(particle.getAlpha() * openAnimation * 255);
                 int color = (alpha << 24) | (baseColor & 0xFFFFFF);
                 
                 float size = particle.getSize();
@@ -94,17 +130,14 @@ public class ClickGUI extends Screen {
             }
         }
 
+        // Render frames on top
         for (Frame frame : frames) {
             frame.render(context, mouseX, mouseY, delta);
             frame.updatePosition(mouseX, mouseY);
         }
         
-        // Render theme menu
+        // Render theme menu on top
         themeMenu.render(context, mouseX, mouseY);
-        
-        // Ensure tooltips or other super rendering happens on top
-        // super.render(context, mouseX, mouseY, delta); // Removed to avoid double rendering if we handle it manually, but usually safe to keep.
-        // Actually, let's keep it but ensure we don't double render background if super does it.
     }
 
     @Override
@@ -160,6 +193,7 @@ public class ClickGUI extends Screen {
         private int dragX, dragY;
         private boolean dragging, open;
         private final List<ModuleButton> buttons = new ArrayList<>();
+        private int themeColor = 0xFF800080;
 
         public Frame(Category category, int x, int y) {
             this.category = category;
@@ -177,8 +211,12 @@ public class ClickGUI extends Screen {
             }
         }
 
+        public void setThemeColor(int color) {
+            this.themeColor = color;
+        }
+
         public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-            int color = ThemeManager.getCurrentThemeColor();
+            int color = themeColor;
             // Header
             context.fill(x, y, x + width, y + height, 0xFF000000);
             drawBorder(context, x, y, width, height, color);
@@ -273,8 +311,6 @@ public class ClickGUI extends Screen {
             for (Setting<?> setting : module.getSettings()) {
                 if (setting instanceof BooleanSetting) {
                     components.add(new BooleanComponent((BooleanSetting) setting, this, settingOffset));
-                } else if (setting instanceof NumberSetting) {
-                    components.add(new NumberComponent((NumberSetting) setting, this, settingOffset));
                 } else if (setting instanceof ModeSetting) {
                     components.add(new ModeComponent((ModeSetting) setting, this, settingOffset));
                 } else if (setting instanceof ColorSetting) {
@@ -315,7 +351,7 @@ public class ClickGUI extends Screen {
             if (open) animationProgress = Math.min(1.0f, animationProgress + speed);
             else animationProgress = Math.max(0.0f, animationProgress - speed);
 
-            int activeColor = ThemeManager.getCurrentThemeColor();
+            int activeColor = parent.themeColor;
             context.fill(x, y, x + width, y + 16, module.isEnabled() ? (activeColor & 0x00FFFFFF) | 0x99000000 : 0x99000000);
             context.drawText(textRenderer, module.getName(), x + 4, y + 4, module.isEnabled() ? 0xFFFFFFFF : 0xFFAAAAAA, false);
 
@@ -419,10 +455,22 @@ public class ClickGUI extends Screen {
             int x = parent.parent.x;
             int y = parent.parent.y + parent.offset + offset;
             int width = parent.parent.width;
+            int themeColor = parent.parent.themeColor;
             
             context.fill(x, y, x + width, y + 16, 0x99111111);
             context.drawText(textRenderer, colorSetting.getName(), x + 4, y + 4, 0xFFAAAAAA, false);
-            context.fill(x + width - 14, y + 2, x + width - 2, y + 14, colorSetting.getRGB());
+            
+            // Draw color preview box with theme color border
+            int boxX = x + width - 14;
+            int boxY = y + 2;
+            int boxW = 12;
+            int boxH = 12;
+            context.fill(boxX, boxY, boxX + boxW, boxY + boxH, colorSetting.getRGB());
+            // Draw border with theme color
+            context.fill(boxX, boxY, boxX + boxW, boxY + 1, themeColor);
+            context.fill(boxX, boxY + boxH - 1, boxX + boxW, boxY + boxH, themeColor);
+            context.fill(boxX, boxY, boxX + 1, boxY + boxH, themeColor);
+            context.fill(boxX + boxW - 1, boxY, boxX + boxW, boxY + boxH, themeColor);
 
             if (expanded) {
                 int rgb = colorSetting.getRGB();
@@ -452,12 +500,13 @@ public class ClickGUI extends Screen {
         }
         
         private void drawSlider(DrawContext context, int x, int y, int width, int value, int color, String label) {
+            int themeColor = parent.parent.themeColor;
             context.fill(x, y, x + width, y + 16, 0x99000000);
             context.drawText(textRenderer, label + ": " + value, x + 4, y + 4, 0xFFCCCCCC, false);
             double percent = value / 255.0;
             int barWidth = width - 40;
             context.fill(x + 36, y + 6, x + 36 + barWidth, y + 10, 0x55555555);
-            context.fill(x + 36, y + 6, x + 36 + (int)(barWidth * percent), y + 10, color);
+            context.fill(x + 36, y + 6, x + 36 + (int)(barWidth * percent), y + 10, themeColor);
         }
 
         @Override
@@ -519,7 +568,7 @@ public class ClickGUI extends Screen {
             int by = y + 2;
             int bw = 12;
             int bh = 12;
-            int borderColor = ThemeManager.getCurrentThemeColor();
+            int borderColor = parent.parent.themeColor;
             
             context.fill(bx, by, bx + bw, by + 1, borderColor);
             context.fill(bx, by + bh - 1, bx + bw, by + bh, borderColor);
@@ -548,6 +597,8 @@ public class ClickGUI extends Screen {
         private boolean open = false;
         private float animationProgress = 0f;
         private long lastTime = 0;
+        private boolean customColorExpanded = false;
+        private boolean draggingR, draggingG, draggingB;
 
         public ModeComponent(ModeSetting setting, ModuleButton parent, int offset) {
             super(setting, parent, offset);
@@ -576,8 +627,6 @@ public class ClickGUI extends Screen {
             // Render expanded options if Theme setting
             if (modeSetting.getName().equals("Theme") && animationProgress > 0) {
                 List<String> modes = modeSetting.getModes();
-                int totalHeight = modes.size() * 16;
-                int expandedHeight = (int)(totalHeight * animationProgress);
                 
                 for (int i = 0; i < modes.size(); i++) {
                     String mode = modes.get(i);
@@ -604,8 +653,52 @@ public class ClickGUI extends Screen {
                     
                     // Mode name
                     context.drawText(textRenderer, mode, x + 12, displayY + 4, 0xFFFFFFFF, false);
+                    
+                    // If this is Custom and it's expanded, render sliders below it
+                    if (mode.equals("Custom") && customColorExpanded) {
+                        Theme customTheme = ThemeManager.getTheme("Custom");
+                        if (customTheme != null) {
+                            int rgb = customTheme.getPrimaryColor();
+                            int r = (rgb >> 16) & 0xFF;
+                            int g = (rgb >> 8) & 0xFF;
+                            int b = rgb & 0xFF;
+
+                            if (draggingR) r = getColorValue(mouseX, x, width);
+                            if (draggingG) g = getColorValue(mouseX, x, width);
+                            if (draggingB) b = getColorValue(mouseX, x, width);
+                            
+                            if (draggingR || draggingG || draggingB) {
+                                customTheme.setPrimaryColor((0xFF << 24) | (r << 16) | (g << 8) | b);
+                                if (modeSetting.getValue().equals("Custom")) {
+                                    parent.parent.setThemeColor((0xFF << 24) | (r << 16) | (g << 8) | b);
+                                }
+                            }
+
+                            int sliderY = displayY + 16;
+                            drawColorSlider(context, x, sliderY, width, r, 0xFFFF0000, "R");
+                            drawColorSlider(context, x, sliderY + 16, width, g, 0xFF00FF00, "G");
+                            drawColorSlider(context, x, sliderY + 32, width, b, 0xFF0000FF, "B");
+                        }
+                    }
                 }
             }
+        }
+        
+        private int getColorValue(double mouseX, int x, int width) {
+            double percent = (mouseX - (x + 4)) / (width - 8);
+            if (percent < 0) percent = 0;
+            if (percent > 1) percent = 1;
+            return (int)(255 * percent);
+        }
+        
+        private void drawColorSlider(DrawContext context, int x, int y, int width, int value, int color, String label) {
+            int themeColor = parent.parent.themeColor;
+            context.fill(x, y, x + width, y + 16, 0x99000000);
+            context.drawText(textRenderer, label + ": " + value, x + 4, y + 4, 0xFFCCCCCC, false);
+            double percent = value / 255.0;
+            int barWidth = width - 40;
+            context.fill(x + 36, y + 6, x + 36 + barWidth, y + 10, 0x55555555);
+            context.fill(x + 36, y + 6, x + 36 + (int)(barWidth * percent), y + 10, themeColor);
         }
 
         @Override
@@ -613,7 +706,14 @@ public class ClickGUI extends Screen {
             if (modeSetting.getName().equals("Theme")) {
                 List<String> modes = modeSetting.getModes();
                 int totalHeight = modes.size() * 16;
-                return 16 + (int)(totalHeight * animationProgress);
+                int baseHeight = 16 + (int)(totalHeight * animationProgress);
+                
+                // Add extra height for custom color picker if Custom is expanded
+                if (customColorExpanded) {
+                    baseHeight += 48; // R, G, B sliders
+                }
+                
+                return baseHeight;
             }
             return 16;
         }
@@ -630,6 +730,7 @@ public class ClickGUI extends Screen {
                     if (button == 0) {
                         // Left click - cycle theme
                         modeSetting.cycle();
+                        customColorExpanded = false;
                         return true;
                     } else if (button == 1) {
                         // Right click - expand/collapse
@@ -649,6 +750,7 @@ public class ClickGUI extends Screen {
             // Check if clicked on expanded items
             if (modeSetting.getName().equals("Theme") && open) {
                 List<String> modes = modeSetting.getModes();
+                
                 for (int i = 0; i < modes.size(); i++) {
                     String mode = modes.get(i);
                     int itemY = y + 16 + (i * 16);
@@ -658,22 +760,48 @@ public class ClickGUI extends Screen {
                     
                     int displayY = (int)(itemY - (16 * (1 - itemProgress)));
                     
-                    if (mouseX >= x && mouseX <= x + width && mouseY >= displayY && mouseY <= displayY + 16 && button == 0) {
-                        modeSetting.setValue(mode);
-                        open = false;
-                        lastTime = 0;
-                        return true;
+                    if (mouseX >= x && mouseX <= x + width && mouseY >= displayY && mouseY <= displayY + 16) {
+                        if (button == 0) {
+                            // Left click - select theme
+                            modeSetting.setValue(mode);
+                            customColorExpanded = false;
+                            open = false;
+                            lastTime = 0;
+                            return true;
+                        } else if (button == 1 && mode.equals("Custom")) {
+                            // Right click on Custom - expand color picker
+                            customColorExpanded = !customColorExpanded;
+                            return true;
+                        }
+                    }
+                    
+                    // Check if clicked on custom color sliders
+                    if (mode.equals("Custom") && customColorExpanded) {
+                        int sliderY = displayY + 16;
+                        if (isHoveredColorSlider(mouseX, mouseY, x, sliderY, width)) { draggingR = true; return true; }
+                        if (isHoveredColorSlider(mouseX, mouseY, x, sliderY + 16, width)) { draggingG = true; return true; }
+                        if (isHoveredColorSlider(mouseX, mouseY, x, sliderY + 32, width)) { draggingB = true; return true; }
                     }
                 }
             }
             
             return false;
         }
+        
+        private boolean isHoveredColorSlider(double mouseX, double mouseY, int x, int y, int width) {
+            return mouseX >= x + 36 && mouseX <= x + width - 4 && mouseY >= y && mouseY <= y + 16;
+        }
+        
+        @Override
+        public void mouseReleased(double mouseX, double mouseY, int button) {
+            draggingR = draggingG = draggingB = false;
+        }
     }
 
     private class NumberComponent extends Component {
         private final NumberSetting numSetting;
         private boolean dragging;
+        private boolean collapsed = true;
 
         public NumberComponent(NumberSetting setting, ModuleButton parent, int offset) {
             super(setting, parent, offset);
@@ -693,11 +821,14 @@ public class ClickGUI extends Screen {
             context.fill(x, y, x + width, y + 16, 0x99111111);
             context.drawText(textRenderer, numSetting.getName() + ": " + String.format("%.2f", numSetting.getValue()), x + 4, y + 4, 0xFFAAAAAA, false);
 
-            double sliderWidth = width - 8;
-            double percent = (numSetting.getValue() - numSetting.getMin()) / (numSetting.getMax() - numSetting.getMin());
-            int activeColor = ThemeManager.getCurrentThemeColor();
-            context.fill(x + 4, y + 14, x + width - 4, y + 15, (activeColor & 0x00FFFFFF) | 0x55000000);
-            context.fill(x + 4, y + 14, x + 4 + (int)(sliderWidth * percent), y + 15, activeColor);
+            // Show slider if not collapsed
+            if (!collapsed) {
+                double sliderWidth = width - 8;
+                double percent = (numSetting.getValue() - numSetting.getMin()) / (numSetting.getMax() - numSetting.getMin());
+                int activeColor = parent.parent.themeColor;
+                context.fill(x + 4, y + 14, x + width - 4, y + 15, (activeColor & 0x00FFFFFF) | 0x55000000);
+                context.fill(x + 4, y + 14, x + 4 + (int)(sliderWidth * percent), y + 15, activeColor);
+            }
         }
 
         private void setValue(double mouseX, int x, int width) {
@@ -709,9 +840,23 @@ public class ClickGUI extends Screen {
         }
 
         @Override
+        public int getHeight() {
+            if (collapsed) {
+                return 0;
+            }
+            return 16;
+        }
+
+        @Override
         public boolean mouseClicked(double mouseX, double mouseY, int button) {
-             int x = parent.parent.x;
+            int x = parent.parent.x;
             int y = parent.parent.y + parent.offset + offset;
+            
+            if (button == 1) {
+                collapsed = !collapsed;
+                return true;
+            }
+            
             if (mouseX >= x && mouseX <= x + parent.parent.width && mouseY >= y && mouseY <= y + 16 && button == 0) {
                 dragging = true;
                 return true;

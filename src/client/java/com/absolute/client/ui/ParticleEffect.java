@@ -13,19 +13,18 @@ public class ParticleEffect {
     private static final Random random = new Random();
     private static int screenWidth = 1024;
     private static int screenHeight = 768;
+    private static double speedMultiplier = 1.0;
 
     public ParticleEffect(int screenWidth, int screenHeight) {
         ParticleEffect.screenWidth = screenWidth;
         ParticleEffect.screenHeight = screenHeight;
         
         this.x = random.nextDouble() * screenWidth;
-        this.y = random.nextDouble() * screenHeight;
+        this.y = -10; // Start from top
         
-        // Random velocity in all directions
-        double angle = random.nextDouble() * Math.PI * 2;
-        double speed = random.nextDouble() * 2 + 1;
-        this.vx = Math.cos(angle) * speed;
-        this.vy = Math.sin(angle) * speed;
+        // Straight down movement
+        this.vx = 0;
+        this.vy = (random.nextDouble() * 1.0 + 0.5) * speedMultiplier;
         
         this.size = (float)(random.nextDouble() * 3 + 1);
         this.maxLifetime = random.nextFloat() * 2 + 1;
@@ -50,9 +49,6 @@ public class ParticleEffect {
         x += vx;
         y += vy;
         
-        // Gravity effect
-        vy += 0.1;
-        
         // Fade out
         lifetime -= 0.016f; // ~60 FPS
         alpha = lifetime / maxLifetime;
@@ -60,8 +56,9 @@ public class ParticleEffect {
         // Wrap around screen
         if (x < -10) x = screenWidth + 10;
         if (x > screenWidth + 10) x = -10;
-        if (y < -10) y = screenHeight + 10;
-        if (y > screenHeight + 10) y = -10;
+        if (y > screenHeight + 10) {
+            y = -10;
+        }
     }
 
     public boolean isAlive() {
@@ -73,4 +70,8 @@ public class ParticleEffect {
     public float getSize() { return size; }
     public float getAlpha() { return alpha; }
     public int getColor() { return color; }
+    
+    public static void setSpeedMultiplier(double multiplier) {
+        speedMultiplier = multiplier;
+    }
 }

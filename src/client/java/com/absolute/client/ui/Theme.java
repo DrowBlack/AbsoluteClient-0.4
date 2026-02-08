@@ -2,7 +2,7 @@ package com.absolute.client.ui;
 
 public class Theme {
     private final String name;
-    private final int primaryColor;
+    private int primaryColor;
     private final boolean isAnimated;
 
     public Theme(String name, int primaryColor) {
@@ -21,6 +21,10 @@ public class Theme {
 
     public int getPrimaryColor() {
         return primaryColor;
+    }
+
+    public void setPrimaryColor(int color) {
+        this.primaryColor = color;
     }
 
     public boolean isAnimated() {
