@@ -8,8 +8,7 @@ import com.absolute.client.settings.NumberSetting;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.entity.mob.MobEntity;
+
 import net.minecraft.item.Item;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
@@ -81,8 +80,7 @@ public class KillAura extends Module {
             timer = 0;
             if (rotate.getValue()) {
                 float[] rotations = getRotations(target);
-                mc.player.setYaw(rotations[0]);
-                mc.player.setPitch(rotations[1]);
+                com.absolute.client.util.RotationUtils.setRotation(rotations[0], rotations[1]);
             }
             mc.interactionManager.attackEntity(mc.player, target);
             mc.player.swingHand(Hand.MAIN_HAND);

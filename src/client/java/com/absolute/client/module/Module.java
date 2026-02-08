@@ -47,6 +47,12 @@ public abstract class Module {
     public void onTick() {
     }
 
+    public void onPacketReceive(com.absolute.client.event.PacketEvent event) {
+    }
+
+    public void onPacketSend(com.absolute.client.event.PacketEvent event) {
+    }
+
     public void onRender3D(net.minecraft.client.util.math.MatrixStack matrices) {
     }
 

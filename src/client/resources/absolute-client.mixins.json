@@ -5,7 +5,11 @@
   "mixins": [
     "KeyboardMixin",
     "ClientPlayerEntityMixin",
-    "ClientWorldAccessor"
+    "ClientWorldAccessor",
+    "ClientConnectionMixin",
+    "ClientPlayerInteractionManagerMixin",
+    "AbstractBlockStateMixin",
+    "XrayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -29,15 +29,37 @@ public class ModuleManager {
         });
     }
 
+    public void onPacketReceive(com.absolute.client.event.PacketEvent event) {
+        for (Module module : modules) {
+            if (module.isEnabled()) {
+                module.onPacketReceive(event);
+            }
+        }
+    }
+
+    public void onPacketSend(com.absolute.client.event.PacketEvent event) {
+        for (Module module : modules) {
+            if (module.isEnabled()) {
+                module.onPacketSend(event);
+            }
+        }
+    }
+
     private void init() {
         modules.add(new ClickGuiModule());
         modules.add(new com.absolute.client.module.impl.KillAura());
+        modules.add(new com.absolute.client.module.impl.CrystalAura());
+        modules.add(new com.absolute.client.module.impl.Sprint());
+        modules.add(new com.absolute.client.module.impl.Velocity());
+        modules.add(new com.absolute.client.module.impl.Speed());
+        modules.add(new com.absolute.client.module.impl.NoRotate());
         modules.add(new com.absolute.client.module.impl.ESP());
         modules.add(new StorageESP());
         modules.add(new com.absolute.client.module.impl.Fullbright());
         modules.add(new com.absolute.client.module.impl.Xray());
         modules.add(new com.absolute.client.module.impl.Chams());
         modules.add(new com.absolute.client.module.impl.BlockESP());
+        modules.add(new com.absolute.client.module.impl.Criticals());
     }
 
     public List<Module> getModules() {
@@ -58,5 +80,10 @@ public class ModuleManager {
 
     public boolean isEnabled(Class<? extends Module> clazz) {
         return modules.stream().filter(m -> m.getClass().equals(clazz)).anyMatch(Module::isEnabled);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends Module> T getModule(Class<T> clazz) {
+        return (T) modules.stream().filter(m -> m.getClass().equals(clazz)).findFirst().orElse(null);
     }
 }

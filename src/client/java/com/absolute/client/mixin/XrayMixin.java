@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(targets = "net.minecraft.block.AbstractBlock$AbstractBlockState")
+@Mixin(AbstractBlock.AbstractBlockState.class)
 public abstract class XrayMixin {
 
     @Inject(method = "isSideInvisible", at = @At("HEAD"), cancellable = true)
