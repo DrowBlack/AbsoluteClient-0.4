@@ -1,0 +1,609 @@
+package com.absolute.client.ui;
+
+import com.absolute.client.module.Category;
+import com.absolute.client.module.Module;
+import com.absolute.client.module.ModuleManager;
+import com.absolute.client.settings.*;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.text.Text;
+import org.lwjgl.glfw.GLFW;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ClickGUI extends Screen {
+    private final List<Frame> frames = new ArrayList<>();
+
+    public ClickGUI() {
+        super(Text.of("ClickGUI"));
+        int x = 20;
+        for (Category category : Category.values()) {
+            frames.add(new Frame(category, x, 20));
+            x += 110;
+        }
+    }
+
+    @Override
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        // renderBackground might not be available or requires parameters in 1.21
+        // Default to a simple fill if renderBackground fails or use standard super call
+        // super.renderBackground(context, mouseX, mouseY, delta);
+        
+        // Gradient background
+        context.fillGradient(0, 0, this.width, this.height, 0x88000000, 0xAA000000);
+
+        for (Frame frame : frames) {
+            frame.render(context, mouseX, mouseY, delta);
+            frame.updatePosition(mouseX, mouseY);
+        }
+        
+        // Ensure tooltips or other super rendering happens on top
+        // super.render(context, mouseX, mouseY, delta); // Removed to avoid double rendering if we handle it manually, but usually safe to keep.
+        // Actually, let's keep it but ensure we don't double render background if super does it.
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        for (Frame frame : frames) {
+            if (frame.mouseClicked(mouseX, mouseY, button)) return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        for (Frame frame : frames) {
+            frame.mouseReleased(mouseX, mouseY, button);
+        }
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        for (Frame frame : frames) {
+            if (frame.keyPressed(keyCode, scanCode, modifiers)) return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
+    }
+
+    @Override
+    public void close() {
+        super.close();
+        com.absolute.client.module.impl.ClickGuiModule clickGui = (com.absolute.client.module.impl.ClickGuiModule) ModuleManager.INSTANCE.getModules().stream().filter(m -> m instanceof com.absolute.client.module.impl.ClickGuiModule).findFirst().orElse(null);
+        if (clickGui != null) clickGui.disable();
+    }
+
+    private class Frame {
+        // ... (Frame logic is fine, but we need to verify ModuleButton uses dynamic height in render loop if we change it)
+        // Actually, ModuleButton.render iterates components. We need to check ModuleButton.getHeight and render loop.
+        
+        // Wait, I can't easily replace just 'ModuleButton' logic without Context.
+        // I will replace ModuleButton and Component classes entirely.
+        
+        private final Category category;
+        private int x, y, width, height;
+        private int dragX, dragY;
+        private boolean dragging, open;
+        private final List<ModuleButton> buttons = new ArrayList<>();
+
+        public Frame(Category category, int x, int y) {
+            this.category = category;
+            this.x = x;
+            this.y = y;
+            this.width = 100;
+            this.height = 16;
+            this.open = true;
+            this.dragging = false;
+
+            int offset = height;
+            for (Module module : ModuleManager.INSTANCE.getModulesByCategory(category)) {
+                buttons.add(new ModuleButton(module, this, offset));
+                offset += 16;
+            }
+        }
+
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int color = com.absolute.client.module.impl.ClickGuiModule.activeColor.getRGB();
+            // Header
+            context.fill(x, y, x + width, y + height, 0xFF000000);
+            drawBorder(context, x, y, width, height, color);
+            context.drawText(textRenderer, category.name, x + 4, y + 4, color, false);
+            context.drawText(textRenderer, open ? "-" : "+", x + width - 12, y + 4, color, false);
+
+            if (open) {
+                int offset = height;
+                for (ModuleButton button : buttons) {
+                    button.offset = offset;
+                    button.render(context, mouseX, mouseY, delta);
+                    offset += button.getHeight();
+                }
+                drawBorder(context, x, y + height, width, offset - height, color);
+            }
+        }
+        
+        private void drawBorder(DrawContext context, int x, int y, int width, int height, int color) {
+            context.fill(x, y, x + width, y + 1, color);
+            context.fill(x, y + height - 1, x + width, y + height, color);
+            context.fill(x, y, x + 1, y + height, color);
+            context.fill(x + width - 1, y, x + width, y + height, color);
+        }
+
+        public void updatePosition(int mouseX, int mouseY) {
+            if (dragging) {
+                x = mouseX - dragX;
+                y = mouseY - dragY;
+            }
+        }
+
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            if (isHovered(mouseX, mouseY)) {
+                if (button == 0) {
+                    dragging = true;
+                    dragX = (int) mouseX - x;
+                    dragY = (int) mouseY - y;
+                    return true;
+                } else if (button == 1) {
+                    open = !open;
+                    return true;
+                }
+            }
+            if (open) {
+                for (ModuleButton moduleButton : buttons) {
+                    if (moduleButton.mouseClicked(mouseX, mouseY, button)) return true;
+                }
+            }
+            return false;
+        }
+        
+        public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+            if (open) {
+                for (ModuleButton moduleButton : buttons) {
+                    if (moduleButton.keyPressed(keyCode, scanCode, modifiers)) return true;
+                }
+            }
+            return false;
+        }
+
+        public void mouseReleased(double mouseX, double mouseY, int button) {
+            dragging = false;
+            if (open) {
+                for (ModuleButton moduleButton : buttons) {
+                    moduleButton.mouseReleased(mouseX, mouseY, button);
+                }
+            }
+        }
+
+        public boolean isHovered(double mouseX, double mouseY) {
+            return mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height;
+        }
+    }
+
+    private class ModuleButton {
+        private final Module module;
+        private final Frame parent;
+        private int offset;
+        private boolean open;
+        private final List<Component> components = new ArrayList<>();
+        private float animationProgress = 0f;
+        private long lastTime = 0;
+
+        public ModuleButton(Module module, Frame parent, int offset) {
+            this.module = module;
+            this.parent = parent;
+            this.offset = offset;
+            this.open = false;
+
+            components.add(new BindComponent(module, this, 16));
+            int settingOffset = 32;
+            for (Setting<?> setting : module.getSettings()) {
+                if (setting instanceof BooleanSetting) {
+                    components.add(new BooleanComponent((BooleanSetting) setting, this, settingOffset));
+                } else if (setting instanceof NumberSetting) {
+                    components.add(new NumberComponent((NumberSetting) setting, this, settingOffset));
+                } else if (setting instanceof ModeSetting) {
+                    components.add(new ModeComponent((ModeSetting) setting, this, settingOffset));
+                } else if (setting instanceof ColorSetting) {
+                    components.add(new ColorComponent((ColorSetting) setting, this, settingOffset));
+                }
+                // We won't increment settingOffset here because we calculate it dynamically now
+                // Wait, logic check: in render() we recalculate offset based on heights.
+                // In constructor we pass an initial offset.
+                // The BindComponent has 16.
+                // The next has 32.
+                // If we rely on render() to layout, the 'offset' passed to constructor is less critical, 
+                // BUT ModuleButton.render loop logic:
+                /*
+                for (Component comp : components) {
+                    comp.offset = compOffset;
+                    ...
+                    compOffset += comp.getHeight();
+                }
+                */
+                // So constructor offsets are overridden.
+                // But we must ensure 'settingOffset' increment logic is correct if used elsewhere? 
+                // It seems unused inside the loop except for passing to constructor.
+                // So adding it is fine.
+            }
+        }
+
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int x = parent.x;
+            int y = parent.y + offset;
+            int width = parent.width;
+            
+            long time = System.currentTimeMillis();
+            if (lastTime == 0) lastTime = time;
+            long diff = time - lastTime;
+            lastTime = time;
+            
+            float speed = 0.01f * diff;
+            if (open) animationProgress = Math.min(1.0f, animationProgress + speed);
+            else animationProgress = Math.max(0.0f, animationProgress - speed);
+
+            int activeColor = com.absolute.client.module.impl.ClickGuiModule.activeColor.getRGB();
+            context.fill(x, y, x + width, y + 16, module.isEnabled() ? (activeColor & 0x00FFFFFF) | 0x99000000 : 0x99000000);
+            context.drawText(textRenderer, module.getName(), x + 4, y + 4, module.isEnabled() ? 0xFFFFFFFF : 0xFFAAAAAA, false);
+
+            if (animationProgress > 0) {
+                int compOffset = 16;
+                double totalCompHeight = 0;
+                for (Component comp : components) totalCompHeight += comp.getHeight();
+                
+                double expandedHeight = totalCompHeight * animationProgress;
+                
+                for (Component comp : components) {
+                    comp.offset = compOffset;
+                    if (compOffset < 16 + expandedHeight) {
+                        comp.render(context, mouseX, mouseY, delta);
+                    }
+                    compOffset += comp.getHeight();
+                }
+            }
+        }
+
+        public int getHeight() {
+            double totalCompHeight = 0;
+            for (Component comp : components) totalCompHeight += comp.getHeight();
+            return 16 + (int)(totalCompHeight * animationProgress);
+        }
+
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            int x = parent.x;
+            int y = parent.y + offset;
+            if (mouseX >= x && mouseX <= x + parent.width && mouseY >= y && mouseY <= y + 16) {
+                if (button == 0) {
+                    module.toggle();
+                    return true;
+                } else if (button == 1) {
+                    if (module instanceof com.absolute.client.module.impl.Xray || module instanceof com.absolute.client.module.impl.BlockESP) {
+                        net.minecraft.client.MinecraftClient.getInstance().setScreen(new BlockSelectionScreen(module, ClickGUI.this));
+                        return true;
+                    }
+                    if (!components.isEmpty()) {
+                        open = !open;
+                        return true;
+                    }
+                }
+            }
+            if (open) {
+                for (Component comp : components) {
+                    if (comp.mouseClicked(mouseX, mouseY, button)) return true;
+                }
+            }
+            return false;
+        }
+        
+        public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+            if (open) {
+                for (Component comp : components) {
+                    if (comp.keyPressed(keyCode, scanCode, modifiers)) return true;
+                }
+            }
+            return false;
+        }
+
+        public void mouseReleased(double mouseX, double mouseY, int button) {
+            if (open) {
+                for (Component comp : components) {
+                    comp.mouseReleased(mouseX, mouseY, button);
+                }
+            }
+        }
+    }
+
+    private abstract class Component {
+        protected final Setting<?> setting;
+        protected final ModuleButton parent;
+        protected int offset;
+
+        public Component(Setting<?> setting, ModuleButton parent, int offset) {
+            this.setting = setting;
+            this.parent = parent;
+            this.offset = offset;
+        }
+
+        public abstract void render(DrawContext context, int mouseX, int mouseY, float delta);
+        public abstract boolean mouseClicked(double mouseX, double mouseY, int button);
+        public void mouseReleased(double mouseX, double mouseY, int button) {}
+        public boolean keyPressed(int keyCode, int scanCode, int modifiers) { return false; }
+        public int getHeight() { return 16; }
+    }
+
+    private class ColorComponent extends Component {
+        private final ColorSetting colorSetting;
+        private boolean expanded;
+        private boolean draggingR, draggingG, draggingB;
+
+        public ColorComponent(ColorSetting setting, ModuleButton parent, int offset) {
+            super(setting, parent, offset);
+            this.colorSetting = setting;
+        }
+
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int width = parent.parent.width;
+            
+            context.fill(x, y, x + width, y + 16, 0x99111111);
+            context.drawText(textRenderer, colorSetting.getName(), x + 4, y + 4, 0xFFAAAAAA, false);
+            context.fill(x + width - 14, y + 2, x + width - 2, y + 14, colorSetting.getRGB());
+
+            if (expanded) {
+                int rgb = colorSetting.getRGB();
+                int r = (rgb >> 16) & 0xFF;
+                int g = (rgb >> 8) & 0xFF;
+                int b = rgb & 0xFF;
+
+                if (draggingR) r = getValue(mouseX, x, width);
+                if (draggingG) g = getValue(mouseX, x, width);
+                if (draggingB) b = getValue(mouseX, x, width);
+                
+                if (draggingR || draggingG || draggingB) {
+                    colorSetting.setColor((0xFF << 24) | (r << 16) | (g << 8) | b);
+                }
+
+                drawSlider(context, x, y + 16, width, r, 0xFFFF0000, "R");
+                drawSlider(context, x, y + 32, width, g, 0xFF00FF00, "G");
+                drawSlider(context, x, y + 48, width, b, 0xFF0000FF, "B");
+            }
+        }
+        
+        private int getValue(double mouseX, int x, int width) {
+            double percent = (mouseX - (x + 4)) / (width - 8);
+            if (percent < 0) percent = 0;
+            if (percent > 1) percent = 1;
+            return (int)(255 * percent);
+        }
+        
+        private void drawSlider(DrawContext context, int x, int y, int width, int value, int color, String label) {
+            context.fill(x, y, x + width, y + 16, 0x99000000);
+            context.drawText(textRenderer, label + ": " + value, x + 4, y + 4, 0xFFCCCCCC, false);
+            double percent = value / 255.0;
+            int barWidth = width - 40;
+            context.fill(x + 36, y + 6, x + 36 + barWidth, y + 10, 0x55555555);
+            context.fill(x + 36, y + 6, x + 36 + (int)(barWidth * percent), y + 10, color);
+        }
+
+        @Override
+        public int getHeight() {
+            return expanded ? 64 : 16;
+        }
+
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int width = parent.parent.width;
+            
+            if (mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + 16) {
+                if (button == 1) { // Right click to expand
+                    expanded = !expanded;
+                    return true;
+                }
+            }
+            
+            if (expanded) {
+                // Check sliders
+                if (isHoveredSlider(mouseX, mouseY, x, y + 16, width)) { draggingR = true; return true; }
+                if (isHoveredSlider(mouseX, mouseY, x, y + 32, width)) { draggingG = true; return true; }
+                if (isHoveredSlider(mouseX, mouseY, x, y + 48, width)) { draggingB = true; return true; }
+            }
+            return false;
+        }
+        
+        private boolean isHoveredSlider(double mouseX, double mouseY, int x, int y, int width) {
+            return mouseX >= x + 36 && mouseX <= x + width - 4 && mouseY >= y && mouseY <= y + 16;
+        }
+
+        @Override
+        public void mouseReleased(double mouseX, double mouseY, int button) {
+            draggingR = draggingG = draggingB = false;
+        }
+    }
+
+    private class BooleanComponent extends Component {
+        private final BooleanSetting boolSetting;
+
+        public BooleanComponent(BooleanSetting setting, ModuleButton parent, int offset) {
+            super(setting, parent, offset);
+            this.boolSetting = setting;
+        }
+
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int width = parent.parent.width;
+            
+            context.fill(x, y, x + width, y + 16, 0x99111111);
+            context.drawText(textRenderer, boolSetting.getName(), x + 4, y + 4, 0xFFAAAAAA, false);
+            
+            // Draw border manual
+            int bx = x + width - 14;
+            int by = y + 2;
+            int bw = 12;
+            int bh = 12;
+            int borderColor = com.absolute.client.module.impl.ClickGuiModule.activeColor.getRGB();
+            
+            context.fill(bx, by, bx + bw, by + 1, borderColor);
+            context.fill(bx, by + bh - 1, bx + bw, by + bh, borderColor);
+            context.fill(bx, by, bx + 1, by + bh, borderColor);
+            context.fill(bx + bw - 1, by, bx + bw, by + bh, borderColor);
+            
+            if (boolSetting.getValue()) {
+                 context.fill(x + width - 12, y + 4, x + width - 4, y + 12, borderColor);
+            }
+        }
+
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            if (mouseX >= x && mouseX <= x + parent.parent.width && mouseY >= y && mouseY <= y + 16 && button == 0) {
+                boolSetting.toggle();
+                return true;
+            }
+            return false;
+        }
+    }
+
+    private class ModeComponent extends Component {
+        private final ModeSetting modeSetting;
+
+        public ModeComponent(ModeSetting setting, ModuleButton parent, int offset) {
+            super(setting, parent, offset);
+            this.modeSetting = setting;
+        }
+
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            
+            context.fill(x, y, x + parent.parent.width, y + 16, 0x99111111);
+            context.drawText(textRenderer, modeSetting.getName() + ": " + modeSetting.getValue(), x + 4, y + 4, 0xFFAAAAAA, false);
+        }
+
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            if (mouseX >= x && mouseX <= x + parent.parent.width && mouseY >= y && mouseY <= y + 16 && button == 0) {
+                modeSetting.cycle();
+                return true;
+            }
+            return false;
+        }
+    }
+
+    private class NumberComponent extends Component {
+        private final NumberSetting numSetting;
+        private boolean dragging;
+
+        public NumberComponent(NumberSetting setting, ModuleButton parent, int offset) {
+            super(setting, parent, offset);
+            this.numSetting = setting;
+        }
+
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int width = parent.parent.width;
+
+            if (dragging) {
+                setValue(mouseX, x, width);
+            }
+
+            context.fill(x, y, x + width, y + 16, 0x99111111);
+            context.drawText(textRenderer, numSetting.getName() + ": " + String.format("%.2f", numSetting.getValue()), x + 4, y + 4, 0xFFAAAAAA, false);
+
+            double sliderWidth = width - 8;
+            double percent = (numSetting.getValue() - numSetting.getMin()) / (numSetting.getMax() - numSetting.getMin());
+            int activeColor = com.absolute.client.module.impl.ClickGuiModule.activeColor.getRGB();
+            context.fill(x + 4, y + 14, x + width - 4, y + 15, (activeColor & 0x00FFFFFF) | 0x55000000);
+            context.fill(x + 4, y + 14, x + 4 + (int)(sliderWidth * percent), y + 15, activeColor);
+        }
+
+        private void setValue(double mouseX, int x, int width) {
+            double percent = (mouseX - (x + 4)) / (width - 8);
+            if (percent < 0) percent = 0;
+            if (percent > 1) percent = 1;
+            double val = numSetting.getMin() + (numSetting.getMax() - numSetting.getMin()) * percent;
+            numSetting.setValue(val);
+        }
+
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+             int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            if (mouseX >= x && mouseX <= x + parent.parent.width && mouseY >= y && mouseY <= y + 16 && button == 0) {
+                dragging = true;
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public void mouseReleased(double mouseX, double mouseY, int button) {
+            dragging = false;
+        }
+    }
+
+    private class BindComponent extends Component {
+        private final Module module;
+        private boolean binding;
+
+        public BindComponent(Module module, ModuleButton parent, int offset) {
+            super(null, parent, offset);
+            this.module = module;
+        }
+
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int width = parent.parent.width;
+            
+            context.fill(x, y, x + width, y + 16, 0x99111111);
+            
+            String keyName = binding ? "..." : (module.getKey() == GLFW.GLFW_KEY_UNKNOWN ? "None" : GLFW.glfwGetKeyName(module.getKey(), 0));
+            if (keyName == null) keyName = "Key " + module.getKey();
+            if (binding) keyName = "Listening...";
+            
+            context.drawText(textRenderer, "Bind: " + keyName, x + 4, y + 4, 0xFFAAAAAA, false);
+        }
+
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            if (mouseX >= x && mouseX <= x + parent.parent.width && mouseY >= y && mouseY <= y + 16 && button == 0) {
+                binding = !binding;
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+            if (binding) {
+                if (keyCode == GLFW.GLFW_KEY_DELETE || keyCode == GLFW.GLFW_KEY_BACKSPACE) {
+                    module.setKey(GLFW.GLFW_KEY_UNKNOWN);
+                } else {
+                    module.setKey(keyCode);
+                }
+                binding = false;
+                return true;
+            }
+            return false;
+        }
+    }
+}

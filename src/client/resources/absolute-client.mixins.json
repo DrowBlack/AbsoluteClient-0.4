@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.absolute.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "KeyboardMixin",
+    "ClientPlayerEntityMixin",
+    "ClientWorldAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
