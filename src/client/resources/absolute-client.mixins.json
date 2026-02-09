@@ -9,7 +9,8 @@
     "ClientConnectionMixin",
     "ClientPlayerInteractionManagerMixin",
     "AbstractBlockStateMixin",
-    "XrayMixin"
+    "XrayMixin",
+    "MouseMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"

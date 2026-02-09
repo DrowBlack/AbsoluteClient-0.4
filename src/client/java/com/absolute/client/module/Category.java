@@ -5,7 +5,8 @@ public enum Category {
     RENDER("Render"),
     MOVEMENT("Movement"),
     MISC("Misc"),
-    CLIENT("Client");
+    CLIENT("Client"),
+    HUD("HUD");
 
     public final String name;
 

@@ -24,13 +24,17 @@ public class ClickGUI extends Screen {
     private float openAnimation = 0f;
     private long animationStartTime = 0;
     private int backgroundColor = 0xFF800080;
+    private HudEditorButton hudEditorButton;
 
     public ClickGUI() {
         super(Text.of(getThemeTitle()));
         int x = 20;
         for (Category category : Category.values()) {
-            frames.add(new Frame(category, x, 20));
-            x += 110;
+            // Skip HUD category - only show in HUD Editor
+            if (category != Category.HUD) {
+                frames.add(new Frame(category, x, 20));
+                x += 110;
+            }
         }
         
         // Initialize with just a few snow particles
@@ -44,11 +48,21 @@ public class ClickGUI extends Screen {
         
         // Start animation
         this.animationStartTime = System.currentTimeMillis();
+        
+        // Initialize HUD Editor button
+        this.hudEditorButton = new HudEditorButton(10, this.height - 30, 100, 20);
     }
 
     private static String getThemeTitle() {
         Theme currentTheme = ThemeManager.getCurrentTheme();
         return currentTheme.getName() + " ClickGUI";
+    }
+    
+    @Override
+    protected void init() {
+        super.init();
+        // Update HUD Editor button position with correct screen dimensions
+        this.hudEditorButton = new HudEditorButton(10, this.height - 30, 100, 20);
     }
 
     public void setSnowEnabled(boolean enabled) {
@@ -138,10 +152,21 @@ public class ClickGUI extends Screen {
         
         // Render theme menu on top
         themeMenu.render(context, mouseX, mouseY);
+        
+        // Render HUD Editor button
+        if (hudEditorButton != null) {
+            hudEditorButton.render(context, mouseX, mouseY, delta);
+        }
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        // HUD Editor button click
+        if (hudEditorButton != null && hudEditorButton.mouseClicked(mouseX, mouseY, button)) {
+            client.setScreen(new com.absolute.client.hud.core.HudEditorScreen());
+            return true;
+        }
+        
         // Theme menu click
         if (themeMenu.isVisible()) {
             return themeMenu.mouseClicked(mouseX, mouseY, button);
@@ -917,6 +942,43 @@ public class ClickGUI extends Screen {
                 return true;
             }
             return false;
+        }
+    }
+    
+    private class HudEditorButton {
+        private final int x, y, width, height;
+        
+        public HudEditorButton(int x, int y, int width, int height) {
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
+        }
+        
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            boolean hovered = isHovered(mouseX, mouseY);
+            int bgColor = hovered ? 0xBB111111 : 0x99111111;
+            int themeColor = ThemeManager.getCurrentThemeColor();
+            
+            context.fill(x, y, x + width, y + height, bgColor);
+            drawBorder(context, x, y, width, height, themeColor);
+            context.drawText(textRenderer, "HUD Editor", x + 5, y + 6, themeColor, true);
+        }
+        
+        private void drawBorder(DrawContext context, int x, int y, int width, int height, int color) {
+            context.fill(x, y, x + width, y + 1, color);
+            context.fill(x, y + height - 1, x + width, y + height, color);
+            context.fill(x, y, x + 1, y + height, color);
+            context.fill(x + width - 1, y, x + width, y + height, color);
+        }
+        
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            return button == 0 && isHovered(mouseX, mouseY);
+        }
+        
+        private boolean isHovered(double mouseX, double mouseY) {
+            return mouseX >= x && mouseX <= x + width && 
+                   mouseY >= y && mouseY <= y + height;
         }
     }
 }

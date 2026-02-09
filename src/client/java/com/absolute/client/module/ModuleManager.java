@@ -58,6 +58,16 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.Chams());
         modules.add(new com.absolute.client.module.impl.BlockESP());
         modules.add(new com.absolute.client.module.impl.Criticals());
+        
+        // HUD Modules
+        modules.add(new com.absolute.client.module.impl.PositionHudModule());
+        modules.add(new com.absolute.client.module.impl.FpsHudModule());
+        modules.add(new com.absolute.client.module.impl.WatermarkHudModule());
+        modules.add(new com.absolute.client.module.impl.ArrayListHudModule());
+        modules.add(new com.absolute.client.module.impl.InventoryViewerHudModule());
+        modules.add(new com.absolute.client.module.impl.KeyStrokesHudModule());
+        modules.add(new com.absolute.client.module.impl.CpsCounterHudModule());
+        modules.add(new com.absolute.client.module.impl.LagNotifierHudModule());
     }
 
     public List<Module> getModules() {
