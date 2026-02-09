@@ -10,6 +10,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class WatermarkHudModule extends Module {
     private final ColorSetting color;
+    private final BooleanSetting useThemeColor;
     private final BooleanSetting showVersion;
     private final ModeSetting style;
     private int x = 5;
@@ -19,9 +20,11 @@ public class WatermarkHudModule extends Module {
         super("Watermark", "Shows client watermark", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
         
         this.color = new ColorSetting("Color", 0xFFFFFFFF);
+        this.useThemeColor = new BooleanSetting("Use Theme Color", false);
         this.showVersion = new BooleanSetting("Show Version", true);
         this.style = new ModeSetting("Style", "Simple", "Simple", "Fancy", "Minimal");
         
+        addSetting(useThemeColor);
         addSetting(color);
         addSetting(showVersion);
         addSetting(style);
@@ -41,7 +44,8 @@ public class WatermarkHudModule extends Module {
             text = "AC" + (showVersion.getValue() ? " 1.0" : "");
         }
         
-        context.drawText(mc.textRenderer, text, x, y, color.getRGB(), true);
+        int renderColor = useThemeColor.getValue() ? com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : color.getRGB();
+        context.drawText(mc.textRenderer, text, x, y, renderColor, true);
     }
     
     public int getWidth() {

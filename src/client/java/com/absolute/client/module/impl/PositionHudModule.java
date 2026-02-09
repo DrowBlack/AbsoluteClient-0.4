@@ -8,6 +8,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class PositionHudModule extends Module {
     private final ColorSetting color;
+    private final com.absolute.client.settings.BooleanSetting useThemeColor;
     private int x = 10;
     private int y = 10;
     
@@ -15,6 +16,8 @@ public class PositionHudModule extends Module {
         super("Position", "Shows your coordinates", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
         
         this.color = new ColorSetting("Color", 0xFFFFFFFF);
+        this.useThemeColor = new com.absolute.client.settings.BooleanSetting("Use Theme Color", false);
+        addSetting(useThemeColor);
         addSetting(color);
     }
     
@@ -26,7 +29,8 @@ public class PositionHudModule extends Module {
         double pz = mc.player.getZ();
         
         String text = String.format("X: %.1f Y: %.1f Z: %.1f", px, py, pz);
-        context.drawText(mc.textRenderer, text, x, y, color.getRGB(), true);
+        int renderColor = useThemeColor.getValue() ? com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : color.getRGB();
+        context.drawText(mc.textRenderer, text, x, y, renderColor, true);
     }
     
     public int getWidth() {

@@ -6,7 +6,8 @@ public enum Category {
     MOVEMENT("Movement"),
     MISC("Misc"),
     CLIENT("Client"),
-    HUD("HUD");
+    HUD("HUD"),
+    GAMES("Games");
 
     public final String name;
 

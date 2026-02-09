@@ -8,6 +8,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class FpsHudModule extends Module {
     private final ColorSetting color;
+    private final com.absolute.client.settings.BooleanSetting useThemeColor;
     private int x = 10;
     private int y = 30;
     
@@ -15,6 +16,8 @@ public class FpsHudModule extends Module {
         super("FPS", "Shows your FPS", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
         
         this.color = new ColorSetting("Color", 0xFFFFFFFF);
+        this.useThemeColor = new com.absolute.client.settings.BooleanSetting("Use Theme Color", false);
+        addSetting(useThemeColor);
         addSetting(color);
     }
     
@@ -23,7 +26,8 @@ public class FpsHudModule extends Module {
         
         int fps = mc.getCurrentFps();
         String text = "FPS: " + fps;
-        context.drawText(mc.textRenderer, text, x, y, color.getRGB(), true);
+        int renderColor = useThemeColor.getValue() ? com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : color.getRGB();
+        context.drawText(mc.textRenderer, text, x, y, renderColor, true);
     }
     
     public int getWidth() {

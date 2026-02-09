@@ -68,6 +68,15 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.KeyStrokesHudModule());
         modules.add(new com.absolute.client.module.impl.CpsCounterHudModule());
         modules.add(new com.absolute.client.module.impl.LagNotifierHudModule());
+        modules.add(new com.absolute.client.module.impl.ArmorHudModule());
+        modules.add(new com.absolute.client.module.impl.PingHudModule());
+        modules.add(new com.absolute.client.module.impl.EntityListHudModule());
+        modules.add(new com.absolute.client.module.impl.ServerBrandHudModule());
+        modules.add(new com.absolute.client.module.impl.TotemCounterHudModule());
+        modules.add(new com.absolute.client.module.impl.SessionInfoHudModule());
+        
+        // Games Modules
+        modules.add(new com.absolute.client.module.impl.TetrisModule());
     }
 
     public List<Module> getModules() {

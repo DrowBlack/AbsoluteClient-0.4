@@ -53,6 +53,18 @@ public class HudEditorScreen extends Screen {
                     ((com.absolute.client.module.impl.CpsCounterHudModule) module).render(context, this.width, this.height);
                 } else if (module instanceof com.absolute.client.module.impl.LagNotifierHudModule) {
                     ((com.absolute.client.module.impl.LagNotifierHudModule) module).render(context, this.width, this.height);
+                } else if (module instanceof com.absolute.client.module.impl.ArmorHudModule) {
+                    ((com.absolute.client.module.impl.ArmorHudModule) module).render(context, this.width, this.height);
+                } else if (module instanceof com.absolute.client.module.impl.PingHudModule) {
+                    ((com.absolute.client.module.impl.PingHudModule) module).render(context, this.width, this.height);
+                } else if (module instanceof com.absolute.client.module.impl.EntityListHudModule) {
+                    ((com.absolute.client.module.impl.EntityListHudModule) module).render(context, this.width, this.height);
+                } else if (module instanceof com.absolute.client.module.impl.ServerBrandHudModule) {
+                    ((com.absolute.client.module.impl.ServerBrandHudModule) module).render(context, this.width, this.height);
+                } else if (module instanceof com.absolute.client.module.impl.TotemCounterHudModule) {
+                    ((com.absolute.client.module.impl.TotemCounterHudModule) module).render(context, this.width, this.height);
+                } else if (module instanceof com.absolute.client.module.impl.SessionInfoHudModule) {
+                    ((com.absolute.client.module.impl.SessionInfoHudModule) module).render(context, this.width, this.height);
                 }
             }
         }
@@ -109,6 +121,42 @@ public class HudEditorScreen extends Screen {
                 eh = mod.getHeight();
             } else if (draggingModule instanceof com.absolute.client.module.impl.LagNotifierHudModule) {
                 com.absolute.client.module.impl.LagNotifierHudModule mod = (com.absolute.client.module.impl.LagNotifierHudModule) draggingModule;
+                ex = mod.getX();
+                ey = mod.getY();
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.ArmorHudModule) {
+                com.absolute.client.module.impl.ArmorHudModule mod = (com.absolute.client.module.impl.ArmorHudModule) draggingModule;
+                ex = mod.getX();
+                ey = mod.getY();
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.PingHudModule) {
+                com.absolute.client.module.impl.PingHudModule mod = (com.absolute.client.module.impl.PingHudModule) draggingModule;
+                ex = mod.getX();
+                ey = mod.getY();
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.EntityListHudModule) {
+                com.absolute.client.module.impl.EntityListHudModule mod = (com.absolute.client.module.impl.EntityListHudModule) draggingModule;
+                ex = mod.getX();
+                ey = mod.getY();
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.ServerBrandHudModule) {
+                com.absolute.client.module.impl.ServerBrandHudModule mod = (com.absolute.client.module.impl.ServerBrandHudModule) draggingModule;
+                ex = mod.getX();
+                ey = mod.getY();
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.TotemCounterHudModule) {
+                com.absolute.client.module.impl.TotemCounterHudModule mod = (com.absolute.client.module.impl.TotemCounterHudModule) draggingModule;
+                ex = mod.getX();
+                ey = mod.getY();
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.SessionInfoHudModule) {
+                com.absolute.client.module.impl.SessionInfoHudModule mod = (com.absolute.client.module.impl.SessionInfoHudModule) draggingModule;
                 ex = mod.getX();
                 ey = mod.getY();
                 ew = mod.getWidth();
@@ -204,6 +252,42 @@ public class HudEditorScreen extends Screen {
                         ey = mod.getY();
                         ew = mod.getWidth();
                         eh = mod.getHeight();
+                    } else if (module instanceof com.absolute.client.module.impl.ArmorHudModule) {
+                        com.absolute.client.module.impl.ArmorHudModule mod = (com.absolute.client.module.impl.ArmorHudModule) module;
+                        ex = mod.getX();
+                        ey = mod.getY();
+                        ew = mod.getWidth();
+                        eh = mod.getHeight();
+                    } else if (module instanceof com.absolute.client.module.impl.PingHudModule) {
+                        com.absolute.client.module.impl.PingHudModule mod = (com.absolute.client.module.impl.PingHudModule) module;
+                        ex = mod.getX();
+                        ey = mod.getY();
+                        ew = mod.getWidth();
+                        eh = mod.getHeight();
+                    } else if (module instanceof com.absolute.client.module.impl.EntityListHudModule) {
+                        com.absolute.client.module.impl.EntityListHudModule mod = (com.absolute.client.module.impl.EntityListHudModule) module;
+                        ex = mod.getX();
+                        ey = mod.getY();
+                        ew = mod.getWidth();
+                        eh = mod.getHeight();
+                    } else if (module instanceof com.absolute.client.module.impl.ServerBrandHudModule) {
+                        com.absolute.client.module.impl.ServerBrandHudModule mod = (com.absolute.client.module.impl.ServerBrandHudModule) module;
+                        ex = mod.getX();
+                        ey = mod.getY();
+                        ew = mod.getWidth();
+                        eh = mod.getHeight();
+                    } else if (module instanceof com.absolute.client.module.impl.TotemCounterHudModule) {
+                        com.absolute.client.module.impl.TotemCounterHudModule mod = (com.absolute.client.module.impl.TotemCounterHudModule) module;
+                        ex = mod.getX();
+                        ey = mod.getY();
+                        ew = mod.getWidth();
+                        eh = mod.getHeight();
+                    } else if (module instanceof com.absolute.client.module.impl.SessionInfoHudModule) {
+                        com.absolute.client.module.impl.SessionInfoHudModule mod = (com.absolute.client.module.impl.SessionInfoHudModule) module;
+                        ex = mod.getX();
+                        ey = mod.getY();
+                        ew = mod.getWidth();
+                        eh = mod.getHeight();
                     }
                     
                     if (mouseX >= ex && mouseX <= ex + ew && 
@@ -259,6 +343,30 @@ public class HudEditorScreen extends Screen {
                 com.absolute.client.module.impl.LagNotifierHudModule mod = (com.absolute.client.module.impl.LagNotifierHudModule) draggingModule;
                 ew = mod.getWidth();
                 eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.ArmorHudModule) {
+                com.absolute.client.module.impl.ArmorHudModule mod = (com.absolute.client.module.impl.ArmorHudModule) draggingModule;
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.PingHudModule) {
+                com.absolute.client.module.impl.PingHudModule mod = (com.absolute.client.module.impl.PingHudModule) draggingModule;
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.EntityListHudModule) {
+                com.absolute.client.module.impl.EntityListHudModule mod = (com.absolute.client.module.impl.EntityListHudModule) draggingModule;
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.ServerBrandHudModule) {
+                com.absolute.client.module.impl.ServerBrandHudModule mod = (com.absolute.client.module.impl.ServerBrandHudModule) draggingModule;
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.TotemCounterHudModule) {
+                com.absolute.client.module.impl.TotemCounterHudModule mod = (com.absolute.client.module.impl.TotemCounterHudModule) draggingModule;
+                ew = mod.getWidth();
+                eh = mod.getHeight();
+            } else if (draggingModule instanceof com.absolute.client.module.impl.SessionInfoHudModule) {
+                com.absolute.client.module.impl.SessionInfoHudModule mod = (com.absolute.client.module.impl.SessionInfoHudModule) draggingModule;
+                ew = mod.getWidth();
+                eh = mod.getHeight();
             }
             
             newX = Math.max(0, Math.min(newX, this.width - ew));
@@ -280,6 +388,18 @@ public class HudEditorScreen extends Screen {
                 ((com.absolute.client.module.impl.CpsCounterHudModule) draggingModule).setPosition(newX, newY);
             } else if (draggingModule instanceof com.absolute.client.module.impl.LagNotifierHudModule) {
                 ((com.absolute.client.module.impl.LagNotifierHudModule) draggingModule).setPosition(newX, newY);
+            } else if (draggingModule instanceof com.absolute.client.module.impl.ArmorHudModule) {
+                ((com.absolute.client.module.impl.ArmorHudModule) draggingModule).setPosition(newX, newY);
+            } else if (draggingModule instanceof com.absolute.client.module.impl.PingHudModule) {
+                ((com.absolute.client.module.impl.PingHudModule) draggingModule).setPosition(newX, newY);
+            } else if (draggingModule instanceof com.absolute.client.module.impl.EntityListHudModule) {
+                ((com.absolute.client.module.impl.EntityListHudModule) draggingModule).setPosition(newX, newY);
+            } else if (draggingModule instanceof com.absolute.client.module.impl.ServerBrandHudModule) {
+                ((com.absolute.client.module.impl.ServerBrandHudModule) draggingModule).setPosition(newX, newY);
+            } else if (draggingModule instanceof com.absolute.client.module.impl.TotemCounterHudModule) {
+                ((com.absolute.client.module.impl.TotemCounterHudModule) draggingModule).setPosition(newX, newY);
+            } else if (draggingModule instanceof com.absolute.client.module.impl.SessionInfoHudModule) {
+                ((com.absolute.client.module.impl.SessionInfoHudModule) draggingModule).setPosition(newX, newY);
             }
             
             return true;

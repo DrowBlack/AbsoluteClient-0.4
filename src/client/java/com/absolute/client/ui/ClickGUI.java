@@ -25,6 +25,7 @@ public class ClickGUI extends Screen {
     private long animationStartTime = 0;
     private int backgroundColor = 0xFF800080;
     private HudEditorButton hudEditorButton;
+    private TetrisPanel tetrisPanel;
 
     public ClickGUI() {
         super(Text.of(getThemeTitle()));
@@ -51,6 +52,9 @@ public class ClickGUI extends Screen {
         
         // Initialize HUD Editor button
         this.hudEditorButton = new HudEditorButton(10, this.height - 30, 100, 20);
+        
+        // Initialize Tetris panel (even smaller size)
+        this.tetrisPanel = new TetrisPanel(this.width - 140, 20, 130, 280);
     }
 
     private static String getThemeTitle() {
@@ -63,6 +67,9 @@ public class ClickGUI extends Screen {
         super.init();
         // Update HUD Editor button position with correct screen dimensions
         this.hudEditorButton = new HudEditorButton(10, this.height - 30, 100, 20);
+        
+        // Update Tetris panel position (even smaller size)
+        this.tetrisPanel = new TetrisPanel(this.width - 140, 20, 130, 280);
     }
 
     public void setSnowEnabled(boolean enabled) {
@@ -157,6 +164,11 @@ public class ClickGUI extends Screen {
         if (hudEditorButton != null) {
             hudEditorButton.render(context, mouseX, mouseY, delta);
         }
+        
+        // Render Tetris panel
+        if (tetrisPanel != null) {
+            tetrisPanel.render(context, mouseX, mouseY, delta);
+        }
     }
 
     @Override
@@ -164,6 +176,11 @@ public class ClickGUI extends Screen {
         // HUD Editor button click
         if (hudEditorButton != null && hudEditorButton.mouseClicked(mouseX, mouseY, button)) {
             client.setScreen(new com.absolute.client.hud.core.HudEditorScreen());
+            return true;
+        }
+        
+        // Tetris panel click
+        if (tetrisPanel != null && tetrisPanel.mouseClicked(mouseX, mouseY, button)) {
             return true;
         }
         
@@ -188,6 +205,11 @@ public class ClickGUI extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        // Tetris panel key input
+        if (tetrisPanel != null && tetrisPanel.keyPressed(keyCode, scanCode, modifiers)) {
+            return true;
+        }
+        
         for (Frame frame : frames) {
             if (frame.keyPressed(keyCode, scanCode, modifiers)) return true;
         }
@@ -241,7 +263,10 @@ public class ClickGUI extends Screen {
         }
 
         public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-            int color = themeColor;
+            // Get current theme color dynamically (supports animated themes like Rainbow)
+            int color = ThemeManager.getCurrentThemeColor();
+            this.themeColor = color; // Update stored color
+            
             // Header
             context.fill(x, y, x + width, y + height, 0xFF000000);
             drawBorder(context, x, y, width, height, color);
@@ -979,6 +1004,158 @@ public class ClickGUI extends Screen {
         private boolean isHovered(double mouseX, double mouseY) {
             return mouseX >= x && mouseX <= x + width && 
                    mouseY >= y && mouseY <= y + height;
+        }
+    }
+    
+    private class TetrisPanel {
+        private final int x, y, width, height;
+        private com.absolute.client.module.impl.TetrisModule tetrisModule;
+        private com.absolute.client.game.tetris.TetrisInputHandler inputHandler;
+        
+        public TetrisPanel(int x, int y, int width, int height) {
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
+        }
+        
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            // Get Tetris module
+            if (tetrisModule == null) {
+                tetrisModule = (com.absolute.client.module.impl.TetrisModule) ModuleManager.INSTANCE.getModule(com.absolute.client.module.impl.TetrisModule.class);
+            }
+            
+            // Only render panel if Tetris module is enabled
+            if (tetrisModule == null || !tetrisModule.isEnabled()) {
+                return;
+            }
+            
+            int themeColor = ThemeManager.getCurrentThemeColor();
+            
+            // Draw panel background
+            context.fill(x, y, x + width, y + height, 0xDD000000);
+            drawBorder(context, x, y, width, height, themeColor);
+            
+            // Draw title
+            context.drawText(textRenderer, "Tetris", x + 5, y + 5, themeColor, true);
+            
+            com.absolute.client.game.tetris.TetrisGame game = tetrisModule.getGame();
+            com.absolute.client.game.tetris.TetrisRenderer renderer = tetrisModule.getRenderer();
+            
+            if (game != null && renderer != null) {
+                // Initialize input handler if needed
+                if (inputHandler == null) {
+                    inputHandler = new com.absolute.client.game.tetris.TetrisInputHandler(game);
+                }
+                
+                // Update game
+                game.update();
+                
+                // Render game in panel
+                renderGameInPanel(context, game, x + 5, y + 20);
+            } else {
+                // Show "Starting..." message
+                context.drawText(textRenderer, "Starting...", x + width / 2 - 25, y + height / 2, 0xFFFFFFFF, false);
+            }
+        }
+        
+        private void renderGameInPanel(DrawContext context, com.absolute.client.game.tetris.TetrisGame game, int offsetX, int offsetY) {
+            final int CELL_SIZE = 12;  // Even smaller cells for compact panel
+            final int[] COLORS = {
+                0xFF000000,  // Empty (black)
+                0xFF00FFFF,  // I - Cyan
+                0xFFFFFF00,  // O - Yellow
+                0xFFFF00FF,  // T - Magenta
+                0xFF00FF00,  // S - Green
+                0xFFFF0000,  // Z - Red
+                0xFF0000FF,  // J - Blue
+                0xFFFF8800   // L - Orange
+            };
+            
+            // Render board
+            int[][] board = game.getBoard();
+            for (int row = 0; row < board.length; row++) {
+                for (int col = 0; col < board[row].length; col++) {
+                    int cellX = offsetX + col * CELL_SIZE;
+                    int cellY = offsetY + row * CELL_SIZE;
+                    int colorId = board[row][col];
+                    
+                    context.fill(cellX, cellY, cellX + CELL_SIZE, cellY + CELL_SIZE, COLORS[colorId]);
+                    context.fill(cellX, cellY, cellX + CELL_SIZE, cellY + 1, 0xFF333333);
+                    context.fill(cellX, cellY, cellX + 1, cellY + CELL_SIZE, 0xFF333333);
+                }
+            }
+            
+            // Render current piece
+            com.absolute.client.game.tetris.Tetromino piece = game.getCurrentPiece();
+            if (piece != null) {
+                int[][] shape = piece.getShape();
+                int colorId = piece.getColorId();
+                
+                for (int row = 0; row < shape.length; row++) {
+                    for (int col = 0; col < shape[row].length; col++) {
+                        if (shape[row][col] != 0) {
+                            int cellX = offsetX + (piece.getX() + col) * CELL_SIZE;
+                            int cellY = offsetY + (piece.getY() + row) * CELL_SIZE;
+                            context.fill(cellX, cellY, cellX + CELL_SIZE, cellY + CELL_SIZE, COLORS[colorId]);
+                        }
+                    }
+                }
+            }
+            
+            // Draw board border
+            int boardWidth = 10 * CELL_SIZE;
+            int boardHeight = 20 * CELL_SIZE;
+            int themeColor = ThemeManager.getCurrentThemeColor();
+            drawBorder(context, offsetX, offsetY, boardWidth, boardHeight, themeColor);
+            
+            // Draw score and level below board
+            int infoY = offsetY + boardHeight + 5;
+            context.drawText(textRenderer, "Score: " + game.getScore(), offsetX, infoY, 0xFFFFFFFF, false);
+            context.drawText(textRenderer, "Level: " + game.getLevel(), offsetX, infoY + 12, 0xFFFFFFFF, false);
+            
+            // Draw game state overlay
+            if (game.getState() == com.absolute.client.game.tetris.TetrisGame.GameState.PAUSED) {
+                context.fill(offsetX, offsetY, offsetX + boardWidth, offsetY + boardHeight, 0x88000000);
+                String pausedText = "PAUSED";
+                int textWidth = textRenderer.getWidth(pausedText);
+                context.drawText(textRenderer, pausedText, 
+                    offsetX + (boardWidth - textWidth) / 2, offsetY + boardHeight / 2, 
+                    0xFFFFFFFF, true);
+            } else if (game.getState() == com.absolute.client.game.tetris.TetrisGame.GameState.GAME_OVER) {
+                context.fill(offsetX, offsetY, offsetX + boardWidth, offsetY + boardHeight, 0x88000000);
+                String gameOverText = "GAME OVER";
+                int textWidth = textRenderer.getWidth(gameOverText);
+                context.drawText(textRenderer, gameOverText, 
+                    offsetX + (boardWidth - textWidth) / 2, offsetY + boardHeight / 2 - 10, 
+                    0xFFFF0000, true);
+                
+                String restartText = "Press R";
+                int restartWidth = textRenderer.getWidth(restartText);
+                context.drawText(textRenderer, restartText, 
+                    offsetX + (boardWidth - restartWidth) / 2, offsetY + boardHeight / 2 + 10, 
+                    0xFFAAAAAA, false);
+            }
+        }
+        
+        private void drawBorder(DrawContext context, int x, int y, int width, int height, int color) {
+            context.fill(x, y, x + width, y + 1, color);
+            context.fill(x, y + height - 1, x + width, y + height, color);
+            context.fill(x, y, x + 1, y + height, color);
+            context.fill(x + width - 1, y, x + width, y + height, color);
+        }
+        
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            // Panel doesn't handle clicks - use module toggle in Games category
+            return false;
+        }
+        
+        public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+            // Only handle input if Tetris is enabled and panel is active
+            if (tetrisModule != null && tetrisModule.isEnabled() && inputHandler != null) {
+                return inputHandler.handleKeyPress(keyCode);
+            }
+            return false;
         }
     }
 }

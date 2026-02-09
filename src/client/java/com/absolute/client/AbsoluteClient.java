@@ -61,6 +61,30 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.LagNotifierHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
+                        } else if (module instanceof com.absolute.client.module.impl.ArmorHudModule) {
+                            ((com.absolute.client.module.impl.ArmorHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.PingHudModule) {
+                            ((com.absolute.client.module.impl.PingHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.EntityListHudModule) {
+                            ((com.absolute.client.module.impl.EntityListHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.ServerBrandHudModule) {
+                            ((com.absolute.client.module.impl.ServerBrandHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.TotemCounterHudModule) {
+                            ((com.absolute.client.module.impl.TotemCounterHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.SessionInfoHudModule) {
+                            ((com.absolute.client.module.impl.SessionInfoHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
                         }
                     }
                 }
