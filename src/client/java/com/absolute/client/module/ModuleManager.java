@@ -20,6 +20,7 @@ public class ModuleManager {
         });
 
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            com.absolute.client.util.RotationUtils.reset();
             for (Module module : modules) {
                 if (module.isEnabled()) {
                     module.onTick();
@@ -58,7 +59,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.Chams());
         modules.add(new com.absolute.client.module.impl.BlockESP());
         modules.add(new com.absolute.client.module.impl.Criticals());
-        
+
         // HUD Modules
         modules.add(new com.absolute.client.module.impl.PositionHudModule());
         modules.add(new com.absolute.client.module.impl.FpsHudModule());
