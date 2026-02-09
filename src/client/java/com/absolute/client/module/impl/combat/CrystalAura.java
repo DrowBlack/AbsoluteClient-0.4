@@ -1,4 +1,4 @@
-package com.absolute.client.module.impl;
+package com.absolute.client.module.impl.combat;
 
 import com.absolute.client.event.Event;
 import com.absolute.client.event.PacketEvent;

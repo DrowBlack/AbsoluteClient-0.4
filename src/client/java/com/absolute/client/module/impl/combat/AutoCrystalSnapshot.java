@@ -1,4 +1,4 @@
-package com.absolute.client.module.impl;
+package com.absolute.client.module.impl.combat;
 
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;

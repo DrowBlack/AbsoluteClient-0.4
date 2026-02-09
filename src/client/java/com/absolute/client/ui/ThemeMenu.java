@@ -114,7 +114,7 @@ public class ThemeMenu {
             
             if (mouseX >= x && mouseX <= x + width && mouseY >= displayY && mouseY <= displayY + itemHeight) {
                 ThemeManager.applyTheme(themeName);
-                com.absolute.client.module.impl.ClickGuiModule.theme.setValue(themeName);
+                com.absolute.client.module.impl.client.ClickGuiModule.theme.setValue(themeName);
                 close();
                 return true;
             }
@@ -123,3 +123,4 @@ public class ThemeMenu {
         return false;
     }
 }
+

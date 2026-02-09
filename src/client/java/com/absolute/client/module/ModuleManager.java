@@ -1,6 +1,12 @@
 package com.absolute.client.module;
 
-import com.absolute.client.module.impl.ClickGuiModule;
+import com.absolute.client.module.impl.client.ClickGuiModule;
+import com.absolute.client.module.impl.combat.*;
+import com.absolute.client.module.impl.render.*;
+import com.absolute.client.module.impl.movement.*;
+import com.absolute.client.module.impl.hud.*;
+import com.absolute.client.module.impl.misc.*;
+import com.absolute.client.module.impl.games.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -47,28 +53,37 @@ public class ModuleManager {
 
     private void init() {
         modules.add(new ClickGuiModule());
-        modules.add(new com.absolute.client.module.impl.KillAura());
-        modules.add(new com.absolute.client.module.impl.CrystalAura());
-        modules.add(new com.absolute.client.module.impl.Sprint());
-        modules.add(new com.absolute.client.module.impl.Velocity());
-        modules.add(new com.absolute.client.module.impl.Speed());
-        modules.add(new com.absolute.client.module.impl.NoRotate());
-        modules.add(new com.absolute.client.module.impl.ESP());
-        modules.add(new com.absolute.client.module.impl.Fullbright());
-        modules.add(new com.absolute.client.module.impl.Xray());
-        modules.add(new com.absolute.client.module.impl.Chams());
-        modules.add(new com.absolute.client.module.impl.BlockESP());
-        modules.add(new com.absolute.client.module.impl.Criticals());
+        modules.add(new KillAura());
+        modules.add(new CrystalAura());
+        modules.add(new Sprint());
+        modules.add(new Velocity());
+        modules.add(new Speed());
+        modules.add(new NoRotate());
+        modules.add(new ESP());
+        modules.add(new Fullbright());
+        modules.add(new Xray());
+        modules.add(new Chams());
+        modules.add(new BlockESP());
+        modules.add(new Criticals());
 
         // HUD Modules
-        modules.add(new com.absolute.client.module.impl.PositionHudModule());
-        modules.add(new com.absolute.client.module.impl.FpsHudModule());
-        modules.add(new com.absolute.client.module.impl.WatermarkHudModule());
-        modules.add(new com.absolute.client.module.impl.ArrayListHudModule());
-        modules.add(new com.absolute.client.module.impl.InventoryViewerHudModule());
-        modules.add(new com.absolute.client.module.impl.KeyStrokesHudModule());
-        modules.add(new com.absolute.client.module.impl.CpsCounterHudModule());
-        modules.add(new com.absolute.client.module.impl.LagNotifierHudModule());
+        modules.add(new PositionHudModule());
+        modules.add(new FpsHudModule());
+        modules.add(new WatermarkHudModule());
+        modules.add(new ArrayListHudModule());
+        modules.add(new InventoryViewerHudModule());
+        modules.add(new KeyStrokesHudModule());
+        modules.add(new CpsCounterHudModule());
+        modules.add(new LagNotifierHudModule());
+        modules.add(new ArmorHudModule());
+        modules.add(new PingHudModule());
+        modules.add(new EntityListHudModule());
+        modules.add(new ServerBrandHudModule());
+        modules.add(new TotemCounterHudModule());
+        modules.add(new SessionInfoHudModule());
+
+        // Games Modules
+        modules.add(new TetrisModule());
     }
 
     public List<Module> getModules() {

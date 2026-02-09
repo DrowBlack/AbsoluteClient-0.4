@@ -1,7 +1,7 @@
 package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.module.impl.ESP;
+import com.absolute.client.module.impl.render.ESP;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -33,3 +33,4 @@ public abstract class EntityMixin {
         }
     }
 }
+

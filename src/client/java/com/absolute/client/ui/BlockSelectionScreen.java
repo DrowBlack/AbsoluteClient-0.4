@@ -1,8 +1,8 @@
 package com.absolute.client.ui;
 
 import com.absolute.client.module.Module;
-import com.absolute.client.module.impl.BlockESP;
-import com.absolute.client.module.impl.Xray;
+import com.absolute.client.module.impl.render.BlockESP;
+import com.absolute.client.module.impl.render.Xray;
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
@@ -124,3 +124,4 @@ public class BlockSelectionScreen extends Screen {
         return true;
     }
 }
+

@@ -5,8 +5,8 @@ import com.absolute.client.module.Module;
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.settings.*;
 
-import com.absolute.client.module.impl.BlockESP;
-import com.absolute.client.module.impl.Xray;
+import com.absolute.client.module.impl.render.BlockESP;
+import com.absolute.client.module.impl.render.Xray;
 
 public class ModuleCommand extends Command {
     public ModuleCommand() {
@@ -82,3 +82,4 @@ public class ModuleCommand extends Command {
         // ... (rest of logic)
     }
 }
+

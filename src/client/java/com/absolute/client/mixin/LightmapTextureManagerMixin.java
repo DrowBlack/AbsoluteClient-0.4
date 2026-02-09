@@ -1,7 +1,7 @@
 package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.module.impl.Fullbright;
+import com.absolute.client.module.impl.render.Fullbright;
 import net.minecraft.client.render.LightmapTextureManager;
 import net.minecraft.client.texture.NativeImage;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,3 +38,4 @@ public class LightmapTextureManagerMixin {
         }
     }
 }
+

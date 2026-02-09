@@ -1,8 +1,8 @@
 package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.module.impl.Fullbright;
-import com.absolute.client.module.impl.Xray;
+import com.absolute.client.module.impl.render.Fullbright;
+import com.absolute.client.module.impl.render.Xray;
 import net.minecraft.block.AbstractBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,3 +26,4 @@ public abstract class AbstractBlockStateMixin {
         }
     }
 }
+

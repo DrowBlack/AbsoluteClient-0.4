@@ -1,7 +1,7 @@
 package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.module.impl.Chams;
+import com.absolute.client.module.impl.render.Chams;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.LivingEntityRenderer;
@@ -31,3 +31,4 @@ public class ChamsMixin {
         }
     }
 }
+

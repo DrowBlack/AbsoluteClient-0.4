@@ -1,7 +1,7 @@
 package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.module.impl.Criticals;
+import com.absolute.client.module.impl.combat.Criticals;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.entity.Entity;
@@ -24,3 +24,4 @@ public class ClientPlayerInteractionManagerMixin {
         }
     }
 }
+

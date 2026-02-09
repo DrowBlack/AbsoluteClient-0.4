@@ -1,6 +1,6 @@
 package com.absolute.client.mixin;
 
-import com.absolute.client.module.impl.Xray;
+import com.absolute.client.module.impl.render.Xray;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
