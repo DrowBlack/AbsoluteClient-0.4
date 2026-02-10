@@ -31,11 +31,27 @@ public abstract class Module {
     public void enable() {
         enabled = true;
         onEnable();
+        
+        // Notify
+        try {
+            com.absolute.client.module.impl.NotificationsModule notif = com.absolute.client.module.impl.NotificationsModule.getInstance();
+            if (notif != null) {
+                notif.onModuleToggle(this, true);
+            }
+        } catch (Exception ignored) {}
     }
 
     public void disable() {
         enabled = false;
         onDisable();
+        
+        // Notify
+        try {
+            com.absolute.client.module.impl.NotificationsModule notif = com.absolute.client.module.impl.NotificationsModule.getInstance();
+            if (notif != null) {
+                notif.onModuleToggle(this, false);
+            }
+        } catch (Exception ignored) {}
     }
 
     public void onEnable() {

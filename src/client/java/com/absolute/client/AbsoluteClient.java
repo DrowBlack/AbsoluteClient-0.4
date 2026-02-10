@@ -88,6 +88,13 @@ public class AbsoluteClient implements ClientModInitializer {
                         }
                     }
                 }
+                
+                // Render notifications
+                com.absolute.client.module.impl.NotificationsModule notifModule = 
+                    (com.absolute.client.module.impl.NotificationsModule) ModuleManager.INSTANCE.getModule(com.absolute.client.module.impl.NotificationsModule.class);
+                if (notifModule != null) {
+                    notifModule.render(drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight(), 0.016f);
+                }
             }
         });
         

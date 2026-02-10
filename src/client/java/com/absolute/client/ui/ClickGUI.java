@@ -776,7 +776,11 @@ public class ClickGUI extends Screen {
             else animationProgress = Math.max(0.0f, animationProgress - speed);
             
             context.fill(x, y, x + width, y + 16, 0x99111111);
-            context.drawText(textRenderer, modeSetting.getName() + ": " + modeSetting.getValue(), x + 4, y + 4, 0xFFAAAAAA, false);
+            
+            // Trim text to fit within panel width
+            String fullText = modeSetting.getName() + ": " + modeSetting.getValue();
+            String displayText = textRenderer.trimToWidth(fullText, width - 8);
+            context.drawText(textRenderer, displayText, x + 4, y + 4, 0xFFAAAAAA, false);
             
             // Render expanded options if Theme setting
             if (modeSetting.getName().equals("Theme") && animationProgress > 0) {
