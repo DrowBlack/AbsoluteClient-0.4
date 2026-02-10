@@ -77,6 +77,7 @@ public class ModuleManager {
         
         // Games Modules
         modules.add(new com.absolute.client.module.impl.TetrisModule());
+        modules.add(new com.absolute.client.module.impl.SnakeModule());
     }
 
     public List<Module> getModules() {
