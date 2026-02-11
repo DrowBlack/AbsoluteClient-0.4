@@ -4,6 +4,7 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.settings.*;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -126,7 +127,7 @@ public class ClickGUI extends Screen {
 
         // Update and render snow particles
         if (snowEnabled) {
-            // Ölü parçacıkları kaldır
+            // Ã–lÃ¼ parÃ§acÄ±klarÄ± kaldÄ±r
             snowParticles.removeIf(p -> !p.isAlive());
             
             // Kademeli olarak yeni kar taneleri ekle (her 300ms'de 1-2 tane)
@@ -469,6 +470,10 @@ public class ClickGUI extends Screen {
                     components.add(new ModeComponent((ModeSetting) setting, this, settingOffset));
                 } else if (setting instanceof ColorSetting) {
                     components.add(new ColorComponent((ColorSetting) setting, this, settingOffset));
+                } else if (setting instanceof StringSetting) {
+                    components.add(new StringComponent((StringSetting) setting, this, settingOffset));
+                } else if (setting instanceof ButtonSetting) {
+                    components.add(new ButtonComponent((ButtonSetting) setting, this, settingOffset));
                 }
                 // We won't increment settingOffset here because we calculate it dynamically now
                 // Wait, logic check: in render() we recalculate offset based on heights.
@@ -540,6 +545,17 @@ public class ClickGUI extends Screen {
                     module.toggle();
                     return true;
                 } else if (button == 1) {
+                    // Right-click: Show volume menu for MusicPlayer
+                    if (module instanceof com.absolute.client.module.impl.MusicPlayerModule) {
+                        com.absolute.client.module.impl.MusicPlayerModule musicModule = 
+                            (com.absolute.client.module.impl.MusicPlayerModule) module;
+                        
+                        // Create a simple volume selection screen
+                        net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();
+                        mc.setScreen(new VolumeScreen(musicModule, ClickGUI.this));
+                        return true;
+                    }
+                    
                     if (module instanceof com.absolute.client.module.impl.Xray || module instanceof com.absolute.client.module.impl.BlockESP) {
                         net.minecraft.client.MinecraftClient.getInstance().setScreen(new BlockSelectionScreen(module, ClickGUI.this));
                         return true;
@@ -591,6 +607,7 @@ public class ClickGUI extends Screen {
         public abstract boolean mouseClicked(double mouseX, double mouseY, int button);
         public void mouseReleased(double mouseX, double mouseY, int button) {}
         public boolean keyPressed(int keyCode, int scanCode, int modifiers) { return false; }
+        public boolean charTyped(char chr, int modifiers) { return false; }
         public int getHeight() { return 16; }
     }
 
@@ -1075,6 +1092,261 @@ public class ClickGUI extends Screen {
                 return true;
             }
             return false;
+        }
+    }
+    
+    private class StringComponent extends Component {
+        private final StringSetting stringSetting;
+        private boolean editing = false;
+        private String tempValue = "";
+        private long cursorBlinkTime = 0;
+        private int cursorPosition = 0;
+
+        public StringComponent(StringSetting setting, ModuleButton parent, int offset) {
+            super(setting, parent, offset);
+            this.stringSetting = setting;
+            this.tempValue = setting.getValue();
+            this.cursorPosition = tempValue.length();
+        }
+
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int width = parent.parent.width;
+            
+            context.fill(x, y, x + width, y + 32, 0x99111111);
+            context.drawText(textRenderer, stringSetting.getName() + ":", x + 4, y + 4, 0xFFAAAAAA, false);
+            
+            // Input box
+            int boxX = x + 4;
+            int boxY = y + 16;
+            int boxW = width - 8;
+            int boxH = 12;
+            
+            int borderColor = editing ? 0xFF00FF00 : parent.parent.themeColor;
+            context.fill(boxX, boxY, boxX + boxW, boxY + 1, borderColor);
+            context.fill(boxX, boxY + boxH - 1, boxX + boxW, boxY + boxH, borderColor);
+            context.fill(boxX, boxY, boxX + 1, boxY + boxH, borderColor);
+            context.fill(boxX + boxW - 1, boxY, boxX + boxW, boxY + boxH, borderColor);
+            
+            context.fill(boxX + 1, boxY + 1, boxX + boxW - 1, boxY + boxH - 1, 0xFF000000);
+            
+            String displayText = editing ? tempValue : stringSetting.getValue();
+            if (displayText.isEmpty() && !editing) {
+                displayText = "Click to edit...";
+            }
+            
+            // Calculate visible portion of text (scroll if needed)
+            int maxWidth = boxW - 10;
+            String visibleText = displayText;
+            int textWidth = textRenderer.getWidth(visibleText);
+            int scrollOffset = 0;
+            
+            if (editing && textWidth > maxWidth) {
+                // Calculate cursor position in pixels
+                String textBeforeCursor = tempValue.substring(0, Math.min(cursorPosition, tempValue.length()));
+                int cursorX = textRenderer.getWidth(textBeforeCursor);
+                
+                // Scroll to keep cursor visible
+                if (cursorX > maxWidth) {
+                    scrollOffset = cursorX - maxWidth + 20;
+                }
+                
+                // Find visible portion
+                int startIndex = 0;
+                int currentWidth = 0;
+                for (int i = 0; i < visibleText.length(); i++) {
+                    int charWidth = textRenderer.getWidth(String.valueOf(visibleText.charAt(i)));
+                    if (currentWidth + charWidth > scrollOffset) {
+                        startIndex = i;
+                        break;
+                    }
+                    currentWidth += charWidth;
+                }
+                
+                visibleText = visibleText.substring(startIndex);
+                while (textRenderer.getWidth(visibleText) > maxWidth && visibleText.length() > 0) {
+                    visibleText = visibleText.substring(0, visibleText.length() - 1);
+                }
+            } else if (!editing) {
+                // Truncate if too long when not editing
+                while (textRenderer.getWidth(visibleText) > maxWidth && visibleText.length() > 0) {
+                    visibleText = visibleText.substring(0, visibleText.length() - 1);
+                }
+            }
+            
+            context.drawText(textRenderer, visibleText, boxX + 3, boxY + 2, editing ? 0xFFFFFFFF : 0xFFAAAAAA, false);
+            
+            // Blinking cursor
+            if (editing && System.currentTimeMillis() - cursorBlinkTime < 500) {
+                String textBeforeCursor = tempValue.substring(0, Math.min(cursorPosition, tempValue.length()));
+                int cursorX = boxX + 3 + textRenderer.getWidth(textBeforeCursor) - scrollOffset;
+                if (cursorX >= boxX + 3 && cursorX <= boxX + boxW - 3) {
+                    context.fill(cursorX, boxY + 2, cursorX + 1, boxY + 10, 0xFFFFFFFF);
+                }
+            }
+            if (System.currentTimeMillis() - cursorBlinkTime > 1000) {
+                cursorBlinkTime = System.currentTimeMillis();
+            }
+        }
+
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int boxX = x + 4;
+            int boxY = y + 16;
+            int boxW = parent.parent.width - 8;
+            int boxH = 12;
+            
+            if (mouseX >= boxX && mouseX <= boxX + boxW && mouseY >= boxY && mouseY <= boxY + boxH && button == 0) {
+                editing = !editing;
+                if (editing) {
+                    tempValue = stringSetting.getValue();
+                    cursorPosition = tempValue.length();
+                    cursorBlinkTime = System.currentTimeMillis();
+                } else {
+                    stringSetting.setValue(tempValue);
+                }
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+            if (editing) {
+                if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                    if (keyCode == GLFW.GLFW_KEY_ENTER) {
+                        stringSetting.setValue(tempValue);
+                    } else {
+                        tempValue = stringSetting.getValue();
+                    }
+                    editing = false;
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
+                    if (cursorPosition > 0 && !tempValue.isEmpty()) {
+                        tempValue = tempValue.substring(0, cursorPosition - 1) + 
+                                   tempValue.substring(cursorPosition);
+                        cursorPosition--;
+                    }
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_DELETE) {
+                    if (cursorPosition < tempValue.length()) {
+                        tempValue = tempValue.substring(0, cursorPosition) + 
+                                   tempValue.substring(cursorPosition + 1);
+                    }
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_LEFT) {
+                    if (cursorPosition > 0) {
+                        cursorPosition--;
+                    }
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_RIGHT) {
+                    if (cursorPosition < tempValue.length()) {
+                        cursorPosition++;
+                    }
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_HOME) {
+                    cursorPosition = 0;
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_END) {
+                    cursorPosition = tempValue.length();
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_A && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                    // Select all (clear for simplicity)
+                    tempValue = "";
+                    cursorPosition = 0;
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_V && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                    // Paste from clipboard
+                    String clipboard = GLFW.glfwGetClipboardString(MinecraftClient.getInstance().getWindow().getHandle());
+                    if (clipboard != null) {
+                        tempValue = tempValue.substring(0, cursorPosition) + clipboard + 
+                                   tempValue.substring(cursorPosition);
+                        cursorPosition += clipboard.length();
+                    }
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_C && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                    // Copy to clipboard
+                    GLFW.glfwSetClipboardString(MinecraftClient.getInstance().getWindow().getHandle(), tempValue);
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_X && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                    // Cut to clipboard
+                    GLFW.glfwSetClipboardString(MinecraftClient.getInstance().getWindow().getHandle(), tempValue);
+                    tempValue = "";
+                    cursorPosition = 0;
+                    return true;
+                }
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean charTyped(char chr, int modifiers) {
+            if (editing) {
+                if (chr >= 32 && chr < 127) { // Printable ASCII
+                    tempValue = tempValue.substring(0, cursorPosition) + chr + 
+                               tempValue.substring(cursorPosition);
+                    cursorPosition++;
+                }
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public int getHeight() {
+            return 32; // Taller to accommodate input box
+        }
+    }
+    
+    private class ButtonComponent extends Component {
+        private final ButtonSetting buttonSetting;
+        
+        public ButtonComponent(ButtonSetting setting, ModuleButton parent, int offset) {
+            super(setting, parent, offset);
+            this.buttonSetting = setting;
+        }
+        
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int width = parent.parent.width;
+            
+            boolean hovered = mouseX >= x + 4 && mouseX <= x + width - 4 && 
+                            mouseY >= y + 2 && mouseY <= y + 18;
+            
+            int buttonColor = hovered ? parent.parent.themeColor : 0xFF444444;
+            context.fill(x + 4, y + 2, x + width - 4, y + 18, buttonColor);
+            
+            // Button text centered
+            String text = buttonSetting.getName();
+            int textWidth = textRenderer.getWidth(text);
+            int textX = x + (width - textWidth) / 2;
+            context.drawText(textRenderer, text, textX, y + 6, 0xFFFFFFFF, false);
+        }
+        
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            int x = parent.parent.x;
+            int y = parent.parent.y + parent.offset + offset;
+            int width = parent.parent.width;
+            
+            if (mouseX >= x + 4 && mouseX <= x + width - 4 && 
+                mouseY >= y + 2 && mouseY <= y + 18 && button == 0) {
+                buttonSetting.click();
+                return true;
+            }
+            return false;
+        }
+        
+        @Override
+        public int getHeight() {
+            return 20;
         }
     }
     
@@ -1899,18 +2171,18 @@ public class ClickGUI extends Screen {
                     addOutput("  bind <mod> <key>  - Bind module to key");
                     addOutput("  say <message>     - Send chat message");
                     addOutput("");
-                    addOutput("Savaş ve Oyuncu:");
+                    addOutput("SavaÅŸ ve Oyuncu:");
                     addOutput("  friend add <name> - Add friend");
                     addOutput("  friend del <name> - Remove friend");
                     addOutput("  kill              - Kill yourself");
                     addOutput("");
-                    addOutput("Hareket ve Dünya:");
+                    addOutput("Hareket ve DÃ¼nya:");
                     addOutput("  clear             - Clear terminal");
                     addOutput("  panic             - Disable all modules");
                     addOutput("  desktop           - Show desktop view");
                     addOutput("  waypoint / wp     - Manage waypoints");
                     addOutput("");
-                    addOutput("Sistem Komutları:");
+                    addOutput("Sistem KomutlarÄ±:");
                     addOutput("  ps                - Show processes");
                     addOutput("  whoami            - Show current user");
                     addOutput("  uname [-a]        - Show system info");
@@ -1919,7 +2191,7 @@ public class ClickGUI extends Screen {
                     addOutput("  free              - Show memory usage");
                     addOutput("  ping <host>       - Ping a host");
                     addOutput("");
-                    addOutput("Eğlence:");
+                    addOutput("EÄŸlence:");
                     addOutput("  cowsay <msg>      - Cow says message");
                     addOutput("  banner            - Show client banner");
                     addOutput("  games             - Show mini games");
@@ -1927,7 +2199,7 @@ public class ClickGUI extends Screen {
                     addOutput("  matrix            - Enter the Matrix");
                     addOutput("  hack              - Hacker simulator");
                     addOutput("");
-                    addOutput("Diğer:");
+                    addOutput("DiÄŸer:");
                     addOutput("  echo <text>       - Echo text back");
                     addOutput("  neofetch          - Display system info");
                     addOutput("  neofetch logo <n> - Change logo (1-21 or 'absolute')");
@@ -1940,7 +2212,7 @@ public class ClickGUI extends Screen {
                     addOutput("  theme <1-5>       - Change GUI theme");
                     addOutput("  ai / chat <msg>   - Chat with AI (Ollama)");
                     addOutput("");
-                    addOutput("💡 AI kullanmak için Ollama'yı yükleyin:");
+                    addOutput("ğŸ’¡ AI kullanmak iÃ§in Ollama'yÄ± yÃ¼kleyin:");
                     addOutput("   1. https://ollama.com adresinden indirin");
                     addOutput("   2. Terminal: ollama pull llama3.2");
                     addOutput("   3. Terminal: ollama serve");
@@ -2123,55 +2395,55 @@ public class ClickGUI extends Screen {
                 case "desktop":
                     // Show modern KDE Plasma-style desktop view
                     addOutput("");
-                    addOutput("┌─────────────────────────────────────────────────────────────────┐");
-                    addOutput("│ ◉ ◉ ◉  Absolute Desktop - KDE Plasma                    🔋 📶 🔊 │");
-                    addOutput("└─────────────────────────────────────────────────────────────────┘");
+                    addOutput("â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”");
+                    addOutput("â”‚ â—‰ â—‰ â—‰  Absolute Desktop - KDE Plasma                    ğŸ”‹ ğŸ“¶ ğŸ”Š â”‚");
+                    addOutput("â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜");
                     addOutput("");
                     addOutput("  Desktop Icons:");
-                    addOutput("  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐");
-                    addOutput("  │ 📁       │  │ 🖥️       │  │ 🌐       │  │ 📧       │");
-                    addOutput("  │ Home     │  │ Computer │  │ Firefox  │  │ Mail     │");
-                    addOutput("  └──────────┘  └──────────┘  └──────────┘  └──────────┘");
+                    addOutput("  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”");
+                    addOutput("  â”‚ ğŸ“       â”‚  â”‚ ğŸ–¥ï¸       â”‚  â”‚ ğŸŒ       â”‚  â”‚ ğŸ“§       â”‚");
+                    addOutput("  â”‚ Home     â”‚  â”‚ Computer â”‚  â”‚ Firefox  â”‚  â”‚ Mail     â”‚");
+                    addOutput("  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜");
                     addOutput("");
-                    addOutput("  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐");
-                    addOutput("  │ 💻       │  │ 📝       │  │ 🎵       │  │ 🎮       │");
-                    addOutput("  │ Terminal │  │ Editor   │  │ Music    │  │ Games    │");
-                    addOutput("  └──────────┘  └──────────┘  └──────────┘  └──────────┘");
+                    addOutput("  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”");
+                    addOutput("  â”‚ ğŸ’»       â”‚  â”‚ ğŸ“       â”‚  â”‚ ğŸµ       â”‚  â”‚ ğŸ®       â”‚");
+                    addOutput("  â”‚ Terminal â”‚  â”‚ Editor   â”‚  â”‚ Music    â”‚  â”‚ Games    â”‚");
+                    addOutput("  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜");
                     addOutput("");
-                    addOutput("  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐");
-                    addOutput("  │ 🗂️       │  │ ⚙️       │  │ 📊       │  │ 🗑️       │");
-                    addOutput("  │ Files    │  │ Settings │  │ Monitor  │  │ Trash    │");
-                    addOutput("  └──────────┘  └──────────┘  └──────────┘  └──────────┘");
+                    addOutput("  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”");
+                    addOutput("  â”‚ ğŸ—‚ï¸       â”‚  â”‚ âš™ï¸       â”‚  â”‚ ğŸ“Š       â”‚  â”‚ ğŸ—‘ï¸       â”‚");
+                    addOutput("  â”‚ Files    â”‚  â”‚ Settings â”‚  â”‚ Monitor  â”‚  â”‚ Trash    â”‚");
+                    addOutput("  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜");
                     addOutput("");
-                    addOutput("┌─────────────────────────────────────────────────────────────────┐");
-                    addOutput("│ [≡] Applications  [📁] Files  [🌐] Web  [⚙️] System  [?] Help   │");
-                    addOutput("│                                                                 │");
-                    addOutput("│ Running: Terminal, Firefox, Dolphin          " + new java.text.SimpleDateFormat("HH:mm").format(new java.util.Date()) + " │");
-                    addOutput("└─────────────────────────────────────────────────────────────────┘");
+                    addOutput("â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”");
+                    addOutput("â”‚ [â‰¡] Applications  [ğŸ“] Files  [ğŸŒ] Web  [âš™ï¸] System  [?] Help   â”‚");
+                    addOutput("â”‚                                                                 â”‚");
+                    addOutput("â”‚ Running: Terminal, Firefox, Dolphin          " + new java.text.SimpleDateFormat("HH:mm").format(new java.util.Date()) + " â”‚");
+                    addOutput("â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜");
                     addOutput("");
-                    addOutput("  System Tray: [🔊 Volume] [📶 Network] [🔋 Battery 87%] [🌙 Night]");
+                    addOutput("  System Tray: [ğŸ”Š Volume] [ğŸ“¶ Network] [ğŸ”‹ Battery 87%] [ğŸŒ™ Night]");
                     addOutput("");
                     break;
                 
                 case "games":
                     // Show available mini games
                     addOutput("");
-                    addOutput("╔═══════════════════════════════════════════════════════════╗");
-                    addOutput("║              🎮 TERMINAL MINI GAMES 🎮                    ║");
-                    addOutput("╚═══════════════════════════════════════════════════════════╝");
+                    addOutput("â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—");
+                    addOutput("â•‘              ğŸ® TERMINAL MINI GAMES ğŸ®                    â•‘");
+                    addOutput("â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•");
                     addOutput("");
                     addOutput("  Available Games:");
                     addOutput("");
-                    addOutput("  1. 🎲 dice       - Roll the dice (1-6)");
-                    addOutput("  2. 🪙 coinflip   - Flip a coin (Heads/Tails)");
-                    addOutput("  3. 🎰 slots      - Slot machine (777)");
-                    addOutput("  4. 🔢 guess      - Guess the number (1-100)");
-                    addOutput("  5. 🎯 rps        - Rock Paper Scissors");
-                    addOutput("  6. 🃏 card       - Draw a random card");
-                    addOutput("  7. 🎱 8ball      - Magic 8-Ball fortune");
-                    addOutput("  8. 🎲 roll       - Roll custom dice (e.g., roll 2d6)");
-                    addOutput("  9. 🔮 fortune    - Get your fortune");
-                    addOutput("  10. 🎪 roulette  - Roulette wheel (0-36)");
+                    addOutput("  1. ğŸ² dice       - Roll the dice (1-6)");
+                    addOutput("  2. ğŸª™ coinflip   - Flip a coin (Heads/Tails)");
+                    addOutput("  3. ğŸ° slots      - Slot machine (777)");
+                    addOutput("  4. ğŸ”¢ guess      - Guess the number (1-100)");
+                    addOutput("  5. ğŸ¯ rps        - Rock Paper Scissors");
+                    addOutput("  6. ğŸƒ card       - Draw a random card");
+                    addOutput("  7. ğŸ± 8ball      - Magic 8-Ball fortune");
+                    addOutput("  8. ğŸ² roll       - Roll custom dice (e.g., roll 2d6)");
+                    addOutput("  9. ğŸ”® fortune    - Get your fortune");
+                    addOutput("  10. ğŸª roulette  - Roulette wheel (0-36)");
                     addOutput("");
                     addOutput("  Usage: Type the game name to play!");
                     addOutput("");
@@ -2179,40 +2451,40 @@ public class ClickGUI extends Screen {
                 
                 case "dice":
                     int diceRoll = new java.util.Random().nextInt(6) + 1;
-                    addOutput("🎲 Rolling the dice...");
+                    addOutput("ğŸ² Rolling the dice...");
                     addOutput("You rolled: " + diceRoll);
-                    String[] diceFaces = {"⚀", "⚁", "⚂", "⚃", "⚄", "⚅"};
+                    String[] diceFaces = {"âš€", "âš", "âš‚", "âšƒ", "âš„", "âš…"};
                     addOutput("   " + diceFaces[diceRoll - 1]);
                     break;
                 
                 case "coinflip":
                     boolean heads = new java.util.Random().nextBoolean();
-                    addOutput("🪙 Flipping coin...");
+                    addOutput("ğŸª™ Flipping coin...");
                     addOutput("Result: " + (heads ? "HEADS" : "TAILS"));
                     addOutput(heads ? "   (H)" : "   (T)");
                     break;
                 
                 case "slots":
-                    String[] symbols = {"🍒", "🍋", "🍊", "🔔", "⭐", "7️⃣"};
+                    String[] symbols = {"ğŸ’", "ğŸ‹", "ğŸŠ", "ğŸ””", "â­", "7ï¸âƒ£"};
                     java.util.Random slotRand = new java.util.Random();
                     String s1 = symbols[slotRand.nextInt(symbols.length)];
                     String s2 = symbols[slotRand.nextInt(symbols.length)];
                     String s3 = symbols[slotRand.nextInt(symbols.length)];
-                    addOutput("🎰 Spinning slots...");
-                    addOutput("┌─────────────┐");
-                    addOutput("│ " + s1 + " │ " + s2 + " │ " + s3 + " │");
-                    addOutput("└─────────────┘");
+                    addOutput("ğŸ° Spinning slots...");
+                    addOutput("â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”");
+                    addOutput("â”‚ " + s1 + " â”‚ " + s2 + " â”‚ " + s3 + " â”‚");
+                    addOutput("â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜");
                     if (s1.equals(s2) && s2.equals(s3)) {
-                        addOutput("🎉 JACKPOT! Three matching symbols!");
+                        addOutput("ğŸ‰ JACKPOT! Three matching symbols!");
                     } else if (s1.equals(s2) || s2.equals(s3) || s1.equals(s3)) {
-                        addOutput("✨ Two matching! Small win!");
+                        addOutput("âœ¨ Two matching! Small win!");
                     } else {
                         addOutput("Try again!");
                     }
                     break;
                 
                 case "guess":
-                    addOutput("🔢 Number Guessing Game!");
+                    addOutput("ğŸ”¢ Number Guessing Game!");
                     addOutput("I'm thinking of a number between 1-100");
                     addOutput("(This is a demo - the number is: " + (new java.util.Random().nextInt(100) + 1) + ")");
                     break;
@@ -2222,7 +2494,7 @@ public class ClickGUI extends Screen {
                         String[] choices = {"rock", "paper", "scissors"};
                         String playerChoice = parts[1].toLowerCase();
                         String cpuChoice = choices[new java.util.Random().nextInt(3)];
-                        addOutput("🎯 Rock Paper Scissors!");
+                        addOutput("ğŸ¯ Rock Paper Scissors!");
                         addOutput("You chose: " + playerChoice);
                         addOutput("CPU chose: " + cpuChoice);
                         if (playerChoice.equals(cpuChoice)) {
@@ -2230,9 +2502,9 @@ public class ClickGUI extends Screen {
                         } else if ((playerChoice.equals("rock") && cpuChoice.equals("scissors")) ||
                                    (playerChoice.equals("paper") && cpuChoice.equals("rock")) ||
                                    (playerChoice.equals("scissors") && cpuChoice.equals("paper"))) {
-                            addOutput("🎉 YOU WIN!");
+                            addOutput("ğŸ‰ YOU WIN!");
                         } else {
-                            addOutput("😢 YOU LOSE!");
+                            addOutput("ğŸ˜¢ YOU LOSE!");
                         }
                     } else {
                         addOutput("Usage: rps <rock|paper|scissors>");
@@ -2240,17 +2512,17 @@ public class ClickGUI extends Screen {
                     break;
                 
                 case "card":
-                    String[] suits = {"♠", "♥", "♦", "♣"};
+                    String[] suits = {"â™ ", "â™¥", "â™¦", "â™£"};
                     String[] ranks = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
                     java.util.Random cardRand = new java.util.Random();
                     String suit = suits[cardRand.nextInt(suits.length)];
                     String rank = ranks[cardRand.nextInt(ranks.length)];
-                    addOutput("🃏 Drawing a card...");
-                    addOutput("┌─────────┐");
-                    addOutput("│ " + rank + "       │");
-                    addOutput("│    " + suit + "    │");
-                    addOutput("│       " + rank + " │");
-                    addOutput("└─────────┘");
+                    addOutput("ğŸƒ Drawing a card...");
+                    addOutput("â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”");
+                    addOutput("â”‚ " + rank + "       â”‚");
+                    addOutput("â”‚    " + suit + "    â”‚");
+                    addOutput("â”‚       " + rank + " â”‚");
+                    addOutput("â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜");
                     break;
                 
                 case "8ball":
@@ -2259,7 +2531,7 @@ public class ClickGUI extends Screen {
                         "Reply hazy, try again", "Ask again later", "Cannot predict now",
                         "Don't count on it", "My sources say no", "Outlook not so good"
                     };
-                    addOutput("🎱 Magic 8-Ball says:");
+                    addOutput("ğŸ± Magic 8-Ball says:");
                     addOutput("   " + answers[new java.util.Random().nextInt(answers.length)]);
                     break;
                 
@@ -2269,7 +2541,7 @@ public class ClickGUI extends Screen {
                             String[] dice = parts[1].split("d");
                             int count = Integer.parseInt(dice[0]);
                             int sides = Integer.parseInt(dice[1]);
-                            addOutput("🎲 Rolling " + count + "d" + sides + "...");
+                            addOutput("ğŸ² Rolling " + count + "d" + sides + "...");
                             int total = 0;
                             StringBuilder rolls = new StringBuilder("Rolls: ");
                             for (int i = 0; i < count; i++) {
@@ -2298,13 +2570,13 @@ public class ClickGUI extends Screen {
                         "A smile is your passport into hearts.",
                         "The best is yet to come."
                     };
-                    addOutput("🔮 Your Fortune:");
+                    addOutput("ğŸ”® Your Fortune:");
                     addOutput("   " + fortunes[new java.util.Random().nextInt(fortunes.length)]);
                     break;
                 
                 case "roulette":
                     int number = new java.util.Random().nextInt(37);
-                    addOutput("🎪 Spinning the roulette wheel...");
+                    addOutput("ğŸª Spinning the roulette wheel...");
                     addOutput("The ball lands on: " + number);
                     String color = (number == 0) ? "GREEN" : 
                                   ((number % 2 == 0) ? "BLACK" : "RED");
@@ -2314,7 +2586,7 @@ public class ClickGUI extends Screen {
                 // Client utility commands
                 case "modules":
                 case "mods":
-                    addOutput("📦 Loaded Modules:");
+                    addOutput("ğŸ“¦ Loaded Modules:");
                     addOutput("");
                     int enabledCount = 0;
                     for (Module m : ModuleManager.INSTANCE.getModules()) {
@@ -2327,7 +2599,7 @@ public class ClickGUI extends Screen {
                         if (!catMods.isEmpty()) {
                             addOutput("  " + cat.name + " (" + catMods.size() + "):");
                             for (Module m : catMods) {
-                                String status = m.isEnabled() ? "[✓]" : "[ ]";
+                                String status = m.isEnabled() ? "[âœ“]" : "[ ]";
                                 addOutput("    " + status + " " + m.getName());
                             }
                         }
@@ -2335,7 +2607,7 @@ public class ClickGUI extends Screen {
                     break;
                 
                 case "info":
-                    addOutput("ℹ️  Client Information:");
+                    addOutput("â„¹ï¸  Client Information:");
                     addOutput("");
                     addOutput("  Name: Absolute Client");
                     addOutput("  Version: 1.0.0");
@@ -2396,19 +2668,19 @@ public class ClickGUI extends Screen {
                             if (expr.contains("+")) {
                                 String[] nums = expr.split("\\+");
                                 double result = Double.parseDouble(nums[0].trim()) + Double.parseDouble(nums[1].trim());
-                                addOutput("🔢 " + expr + " = " + result);
+                                addOutput("ğŸ”¢ " + expr + " = " + result);
                             } else if (expr.contains("-")) {
                                 String[] nums = expr.split("-");
                                 double result = Double.parseDouble(nums[0].trim()) - Double.parseDouble(nums[1].trim());
-                                addOutput("🔢 " + expr + " = " + result);
+                                addOutput("ğŸ”¢ " + expr + " = " + result);
                             } else if (expr.contains("*")) {
                                 String[] nums = expr.split("\\*");
                                 double result = Double.parseDouble(nums[0].trim()) * Double.parseDouble(nums[1].trim());
-                                addOutput("🔢 " + expr + " = " + result);
+                                addOutput("ğŸ”¢ " + expr + " = " + result);
                             } else if (expr.contains("/")) {
                                 String[] nums = expr.split("/");
                                 double result = Double.parseDouble(nums[0].trim()) / Double.parseDouble(nums[1].trim());
-                                addOutput("🔢 " + expr + " = " + result);
+                                addOutput("ğŸ”¢ " + expr + " = " + result);
                             } else {
                                 addOutput("Usage: calc <num> <+|-|*|/> <num>");
                             }
@@ -2423,15 +2695,15 @@ public class ClickGUI extends Screen {
                 case "time":
                     java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("HH:mm:ss");
                     java.text.SimpleDateFormat dateFormat = new java.text.SimpleDateFormat("EEEE, MMMM dd, yyyy");
-                    addOutput("🕐 Current Time: " + sdf.format(new java.util.Date()));
-                    addOutput("📅 Date: " + dateFormat.format(new java.util.Date()));
+                    addOutput("ğŸ• Current Time: " + sdf.format(new java.util.Date()));
+                    addOutput("ğŸ“… Date: " + dateFormat.format(new java.util.Date()));
                     break;
                 
                 case "weather":
-                    String[] weathers = {"☀️ Sunny", "⛅ Partly Cloudy", "☁️ Cloudy", "🌧️ Rainy", "⛈️ Stormy", "🌨️ Snowy"};
-                    String[] temps = {"25°C", "18°C", "12°C", "8°C", "15°C", "-2°C"};
+                    String[] weathers = {"â˜€ï¸ Sunny", "â›… Partly Cloudy", "â˜ï¸ Cloudy", "ğŸŒ§ï¸ Rainy", "â›ˆï¸ Stormy", "ğŸŒ¨ï¸ Snowy"};
+                    String[] temps = {"25Â°C", "18Â°C", "12Â°C", "8Â°C", "15Â°C", "-2Â°C"};
                     int idx = new java.util.Random().nextInt(weathers.length);
-                    addOutput("🌤️  Weather Forecast:");
+                    addOutput("ğŸŒ¤ï¸  Weather Forecast:");
                     addOutput("  Condition: " + weathers[idx]);
                     addOutput("  Temperature: " + temps[idx]);
                     addOutput("  Humidity: " + (new java.util.Random().nextInt(40) + 40) + "%");
@@ -2448,7 +2720,7 @@ public class ClickGUI extends Screen {
                         "What do you call a programmer from Finland? Nerdic!",
                         "Why do programmers always mix up Halloween and Christmas? Because Oct 31 == Dec 25!"
                     };
-                    addOutput("😄 " + jokes[new java.util.Random().nextInt(jokes.length)]);
+                    addOutput("ğŸ˜„ " + jokes[new java.util.Random().nextInt(jokes.length)]);
                     break;
                 
                 case "matrix":
@@ -2460,12 +2732,12 @@ public class ClickGUI extends Screen {
                     break;
                 
                 case "hack":
-                    addOutput("🔓 Initiating hack sequence...");
-                    addOutput("[████████████████████] 100%");
-                    addOutput("✓ Firewall bypassed");
-                    addOutput("✓ Encryption cracked");
-                    addOutput("✓ Access granted");
-                    addOutput("⚠️  Just kidding! This is a simulation 😄");
+                    addOutput("ğŸ”“ Initiating hack sequence...");
+                    addOutput("[â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆ] 100%");
+                    addOutput("âœ“ Firewall bypassed");
+                    addOutput("âœ“ Encryption cracked");
+                    addOutput("âœ“ Access granted");
+                    addOutput("âš ï¸  Just kidding! This is a simulation ğŸ˜„");
                     break;
                 
                 // Waypoint management
@@ -2481,29 +2753,29 @@ public class ClickGUI extends Screen {
                                 int wpZ = (int) client.player.getZ();
                                 String coords = wpX + ", " + wpY + ", " + wpZ;
                                 waypoints.put(name, coords);
-                                addOutput("📍 Waypoint '" + name + "' added at " + coords);
+                                addOutput("ğŸ“ Waypoint '" + name + "' added at " + coords);
                             } else {
-                                addOutput("⚠️  Not in game!");
+                                addOutput("âš ï¸  Not in game!");
                             }
                         } else if (action.equals("remove") || action.equals("del")) {
                             if (parts.length > 2) {
                                 String name = parts[2];
                                 if (waypoints.containsKey(name)) {
                                     waypoints.remove(name);
-                                    addOutput("📍 Waypoint '" + name + "' removed");
+                                    addOutput("ğŸ“ Waypoint '" + name + "' removed");
                                 } else {
-                                    addOutput("⚠️  Waypoint '" + name + "' not found");
+                                    addOutput("âš ï¸  Waypoint '" + name + "' not found");
                                 }
                             } else {
                                 addOutput("Usage: waypoint remove <name>");
                             }
                         } else if (action.equals("list")) {
                             if (waypoints.isEmpty()) {
-                                addOutput("📍 No waypoints saved");
+                                addOutput("ğŸ“ No waypoints saved");
                             } else {
-                                addOutput("📍 Saved Waypoints:");
+                                addOutput("ğŸ“ Saved Waypoints:");
                                 for (java.util.Map.Entry<String, String> entry : waypoints.entrySet()) {
-                                    addOutput("  • " + entry.getKey() + " (" + entry.getValue() + ")");
+                                    addOutput("  â€¢ " + entry.getKey() + " (" + entry.getValue() + ")");
                                 }
                             }
                         } else {
@@ -2630,7 +2902,7 @@ public class ClickGUI extends Screen {
                             if (themeNum >= 1 && themeNum <= 5) {
                                 selectedTheme = themeOptions[themeNum - 1];
                             } else {
-                                addOutput("❌ Geçersiz numara! 1-5 arası seç.");
+                                addOutput("âŒ GeÃ§ersiz numara! 1-5 arasÄ± seÃ§.");
                                 break;
                             }
                         } catch (NumberFormatException e) {
@@ -2641,7 +2913,7 @@ public class ClickGUI extends Screen {
                         // Apply theme
                         if (selectedTheme != null) {
                             ThemeManager.applyTheme(selectedTheme);
-                            addOutput("✓ Theme değiştirildi: " + selectedTheme);
+                            addOutput("âœ“ Theme deÄŸiÅŸtirildi: " + selectedTheme);
                             addOutput("");
                             
                             // Show preview with colored box
@@ -2650,18 +2922,18 @@ public class ClickGUI extends Screen {
                             addOutput("Renk: " + colorHex);
                         }
                     } else {
-                        addOutput("🎨 Mevcut Theme'ler:");
+                        addOutput("ğŸ¨ Mevcut Theme'ler:");
                         addOutput("");
-                        addOutput("  1. Dark     - Mor/Purple (Varsayılan)");
+                        addOutput("  1. Dark     - Mor/Purple (VarsayÄ±lan)");
                         addOutput("  2. Cyan     - Turkuaz/Cyan");
-                        addOutput("  3. Red      - Kırmızı/Red");
-                        addOutput("  4. Rainbow  - Gökkuşağı (Animasyonlu)");
+                        addOutput("  3. Red      - KÄ±rmÄ±zÄ±/Red");
+                        addOutput("  4. Rainbow  - GÃ¶kkuÅŸaÄŸÄ± (Animasyonlu)");
                         addOutput("  5. Orange   - Turuncu/Orange");
                         addOutput("");
-                        addOutput("Kullanım: theme <1-5>");
-                        addOutput("Örnek: theme 4");
+                        addOutput("KullanÄ±m: theme <1-5>");
+                        addOutput("Ã–rnek: theme 4");
                         addOutput("");
-                        addOutput("Şu anki theme: " + ThemeManager.getCurrentThemeName());
+                        addOutput("Åu anki theme: " + ThemeManager.getCurrentThemeName());
                     }
                     break;
                 
@@ -2677,7 +2949,7 @@ public class ClickGUI extends Screen {
                         addOutput("AI: " + response);
                     } else {
                         addOutput("Usage: ai <message> or chat <message>");
-                        addOutput("Example: ai Merhaba, nasılsın?");
+                        addOutput("Example: ai Merhaba, nasÄ±lsÄ±n?");
                     }
                     break;
                     
@@ -2705,8 +2977,8 @@ public class ClickGUI extends Screen {
                 }
             } catch (Exception e) {
                 // Ollama not available, fall back to keyword-based responses
-                addOutput("⚠ Ollama bağlantısı kurulamadı. Simüle edilmiş yanıt kullanılıyor.");
-                addOutput("  Ollama'yı başlatmak için: ollama serve");
+                addOutput("âš  Ollama baÄŸlantÄ±sÄ± kurulamadÄ±. SimÃ¼le edilmiÅŸ yanÄ±t kullanÄ±lÄ±yor.");
+                addOutput("  Ollama'yÄ± baÅŸlatmak iÃ§in: ollama serve");
             }
             
             // Fallback to keyword-based responses
@@ -2715,32 +2987,32 @@ public class ClickGUI extends Screen {
             // Greeting responses
             if (lower.contains("merhaba") || lower.contains("selam") || lower.contains("hello") || lower.contains("hi")) {
                 String[] greetings = {
-                    "Merhaba! Sana nasıl yardımcı olabilirim?",
-                    "Selam! Hoş geldin. Ne yapabilirim?",
-                    "Hey! Bugün nasılsın?",
-                    "Merhaba dostum! 👋"
+                    "Merhaba! Sana nasÄ±l yardÄ±mcÄ± olabilirim?",
+                    "Selam! HoÅŸ geldin. Ne yapabilirim?",
+                    "Hey! BugÃ¼n nasÄ±lsÄ±n?",
+                    "Merhaba dostum! ğŸ‘‹"
                 };
                 return greetings[(int)(Math.random() * greetings.length)];
             }
             
             // How are you responses
-            if (lower.contains("nasılsın") || lower.contains("how are you") || lower.contains("nasıl gidiyor")) {
+            if (lower.contains("nasÄ±lsÄ±n") || lower.contains("how are you") || lower.contains("nasÄ±l gidiyor")) {
                 String[] responses = {
-                    "İyiyim, teşekkür ederim! Sen nasılsın?",
-                    "Harika! Sende nasılsın?",
-                    "Çok iyi, sana yardımcı olmaktan mutluyum!",
-                    "Mükemmel! Sende nasıl gidiyor?"
+                    "Ä°yiyim, teÅŸekkÃ¼r ederim! Sen nasÄ±lsÄ±n?",
+                    "Harika! Sende nasÄ±lsÄ±n?",
+                    "Ã‡ok iyi, sana yardÄ±mcÄ± olmaktan mutluyum!",
+                    "MÃ¼kemmel! Sende nasÄ±l gidiyor?"
                 };
                 return responses[(int)(Math.random() * responses.length)];
             }
             
             // Help/assistance responses
-            if (lower.contains("yardım") || lower.contains("help") || lower.contains("ne yapabilirim")) {
+            if (lower.contains("yardÄ±m") || lower.contains("help") || lower.contains("ne yapabilirim")) {
                 String[] helps = {
-                    "Komutlar hakkında bilgi almak için 'help' yazabilirsin.",
-                    "Modüller hakkında bilgi için 'modules' komutunu dene.",
-                    "Waypoint eklemek için 'waypoint add <name>' komutunu kullan.",
-                    "Terminal komutları: ps, whoami, uname, date, uptime, free, ping, cowsay, banner"
+                    "Komutlar hakkÄ±nda bilgi almak iÃ§in 'help' yazabilirsin.",
+                    "ModÃ¼ller hakkÄ±nda bilgi iÃ§in 'modules' komutunu dene.",
+                    "Waypoint eklemek iÃ§in 'waypoint add <name>' komutunu kullan.",
+                    "Terminal komutlarÄ±: ps, whoami, uname, date, uptime, free, ping, cowsay, banner"
                 };
                 return helps[(int)(Math.random() * helps.length)];
             }
@@ -2748,10 +3020,10 @@ public class ClickGUI extends Screen {
             // Minecraft related
             if (lower.contains("minecraft") || lower.contains("oyun") || lower.contains("game")) {
                 String[] minecraft = {
-                    "Minecraft harika bir oyun! Şu anda hangi sürümü oynuyorsun?",
-                    "Minecraft'ta ne yapıyorsun? Survival mi Creative mi?",
-                    "Absolute Client ile Minecraft daha eğlenceli! 🎮",
-                    "Minecraft'ta başarılar dilerim!"
+                    "Minecraft harika bir oyun! Åu anda hangi sÃ¼rÃ¼mÃ¼ oynuyorsun?",
+                    "Minecraft'ta ne yapÄ±yorsun? Survival mi Creative mi?",
+                    "Absolute Client ile Minecraft daha eÄŸlenceli! ğŸ®",
+                    "Minecraft'ta baÅŸarÄ±lar dilerim!"
                 };
                 return minecraft[(int)(Math.random() * minecraft.length)];
             }
@@ -2759,21 +3031,21 @@ public class ClickGUI extends Screen {
             // Client related
             if (lower.contains("client") || lower.contains("absolute")) {
                 String[] client = {
-                    "Absolute Client harika bir hacked client! Tüm özellikleri keşfettin mi?",
-                    "Bu client çok güçlü! Hangi modülü en çok kullanıyorsun?",
-                    "Absolute Client ile oyun daha eğlenceli hale geliyor!",
-                    "Client hakkında sorularınız varsa sorabilirsiniz!"
+                    "Absolute Client harika bir hacked client! TÃ¼m Ã¶zellikleri keÅŸfettin mi?",
+                    "Bu client Ã§ok gÃ¼Ã§lÃ¼! Hangi modÃ¼lÃ¼ en Ã§ok kullanÄ±yorsun?",
+                    "Absolute Client ile oyun daha eÄŸlenceli hale geliyor!",
+                    "Client hakkÄ±nda sorularÄ±nÄ±z varsa sorabilirsiniz!"
                 };
                 return client[(int)(Math.random() * client.length)];
             }
             
             // Joke/Fun responses
-            if (lower.contains("şaka") || lower.contains("joke") || lower.contains("komik")) {
+            if (lower.contains("ÅŸaka") || lower.contains("joke") || lower.contains("komik")) {
                 String[] jokes = {
-                    "Neden programcı kahve içer? Çünkü Java'sı soğumuş! ☕",
-                    "Bir programcı evden çıkıyor, eşine 'Gidiyorum' diyor. Eşi 'Dön' diyor. Programcı hala dışarıda! 😄",
-                    "Neden programcılar ışığı sevmez? Çünkü bugs'lar karanlıkta yaşar! 🐛",
-                    "Bir programcı ölüyor ve cennete gidiyor. Melek soruyor: 'Cehennemi mi yoksa cenneti mi seçersin?' Programcı: 'Hangisinde daha iyi internet var?' 🌐"
+                    "Neden programcÄ± kahve iÃ§er? Ã‡Ã¼nkÃ¼ Java'sÄ± soÄŸumuÅŸ! â˜•",
+                    "Bir programcÄ± evden Ã§Ä±kÄ±yor, eÅŸine 'Gidiyorum' diyor. EÅŸi 'DÃ¶n' diyor. ProgramcÄ± hala dÄ±ÅŸarÄ±da! ğŸ˜„",
+                    "Neden programcÄ±lar Ä±ÅŸÄ±ÄŸÄ± sevmez? Ã‡Ã¼nkÃ¼ bugs'lar karanlÄ±kta yaÅŸar! ğŸ›",
+                    "Bir programcÄ± Ã¶lÃ¼yor ve cennete gidiyor. Melek soruyor: 'Cehennemi mi yoksa cenneti mi seÃ§ersin?' ProgramcÄ±: 'Hangisinde daha iyi internet var?' ğŸŒ"
                 };
                 return jokes[(int)(Math.random() * jokes.length)];
             }
@@ -2781,23 +3053,23 @@ public class ClickGUI extends Screen {
             // Time related
             if (lower.contains("saat") || lower.contains("zaman") || lower.contains("time")) {
                 String[] time = {
-                    "Zaman hızlı geçiyor! Şu anda " + new java.text.SimpleDateFormat("HH:mm").format(new java.util.Date()),
-                    "Saatin kaç olduğunu merak mı ediyorsun? 'date' komutunu dene!",
-                    "Zaman göreceli bir kavram... ama saat 'date' komutuyla görebilirsin!"
+                    "Zaman hÄ±zlÄ± geÃ§iyor! Åu anda " + new java.text.SimpleDateFormat("HH:mm").format(new java.util.Date()),
+                    "Saatin kaÃ§ olduÄŸunu merak mÄ± ediyorsun? 'date' komutunu dene!",
+                    "Zaman gÃ¶receli bir kavram... ama saat 'date' komutuyla gÃ¶rebilirsin!"
                 };
                 return time[(int)(Math.random() * time.length)];
             }
             
             // Default responses
             String[] defaults = {
-                "İlginç bir soru! Daha fazla bilgi verebilir misin?",
-                "Hmm, bunu düşünmeliyim... 🤔",
-                "Harika bir konu! Sende ne düşünüyorsun?",
-                "Evet, katılıyorum! Başka bir şey soruyor musun?",
-                "Bunu bilmiyorum ama öğrenebilirim! 📚",
-                "Çok iyi bir soru! Devam et! 💡",
-                "Anladım! Başka bir şey var mı?",
-                "Evet, tamamen haklısın! 👍"
+                "Ä°lginÃ§ bir soru! Daha fazla bilgi verebilir misin?",
+                "Hmm, bunu dÃ¼ÅŸÃ¼nmeliyim... ğŸ¤”",
+                "Harika bir konu! Sende ne dÃ¼ÅŸÃ¼nÃ¼yorsun?",
+                "Evet, katÄ±lÄ±yorum! BaÅŸka bir ÅŸey soruyor musun?",
+                "Bunu bilmiyorum ama Ã¶ÄŸrenebilirim! ğŸ“š",
+                "Ã‡ok iyi bir soru! Devam et! ğŸ’¡",
+                "AnladÄ±m! BaÅŸka bir ÅŸey var mÄ±?",
+                "Evet, tamamen haklÄ±sÄ±n! ğŸ‘"
             };
             return defaults[(int)(Math.random() * defaults.length)];
         }
@@ -3227,4 +3499,726 @@ public class ClickGUI extends Screen {
             return false;
         }
     }
+    
+
+    private static class VolumeScreen extends Screen {
+        private final com.absolute.client.module.impl.MusicPlayerModule musicModule;
+        private final Screen parent;
+        private int volume;
+        private boolean editingUrl = false;
+        private String tempUrl = "";
+        private int cursorPosition = 0;
+        private long cursorBlinkTime = 0;
+        private boolean draggingSlider = false;
+        private boolean draggingSeek = false;
+        private int seekSeconds = 0;
+        private int playlistScroll = 0;
+        
+        public VolumeScreen(com.absolute.client.module.impl.MusicPlayerModule musicModule, Screen parent) {
+            super(Text.of("Music Player Control"));
+            this.musicModule = musicModule;
+            this.parent = parent;
+            this.volume = (int)(musicModule.getVolume() * 100);
+            this.tempUrl = musicModule.getSettings().stream()
+                .filter(s -> s.getName().equals("URL"))
+                .findFirst()
+                .map(s -> ((com.absolute.client.settings.StringSetting)s).getValue())
+                .orElse("");
+            this.cursorPosition = tempUrl.length();
+            
+            com.sedmelluq.discord.lavaplayer.track.AudioTrack track = 
+                com.absolute.client.audio.AudioPlayerManager.getInstance().getCurrentTrack();
+            if (track != null) {
+                this.seekSeconds = (int)(track.getPosition() / 1000);
+            }
+        }
+
+        
+        @Override
+        public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+            context.fill(0, 0, this.width, this.height, 0x80000000);
+            
+            int centerX = this.width / 2;
+            int centerY = this.height / 2;
+            int panelWidth = 700;
+            int panelHeight = 400;
+            
+            int leftPanelWidth = 400;
+            int rightPanelWidth = 280;
+            
+            // Get theme color
+            int themeColor = ThemeManager.getCurrentThemeColor();
+            // Darker version for hover effects
+            int themeColorDark = darkenColor(themeColor, 0.7f);
+            
+            // Main panel
+            context.fill(centerX - panelWidth / 2, centerY - panelHeight / 2, 
+                        centerX + panelWidth / 2, centerY + panelHeight / 2, 0xFF1A1A1A);
+            context.fill(centerX - panelWidth / 2, centerY - panelHeight / 2, 
+                        centerX + panelWidth / 2, centerY - panelHeight / 2 + 1, themeColor);
+            
+            // Title
+            String title = "Music Player Control";
+            int titleWidth = textRenderer.getWidth(title);
+            context.drawText(textRenderer, title, centerX - titleWidth / 2, centerY - 185, 0xFFFFFFFF, false);
+            
+            // LEFT PANEL: Controls
+            int leftX = centerX - panelWidth / 2 + 10;
+            int startY = centerY - 160;
+            
+            // Volume
+            context.drawText(textRenderer, "Volume: " + volume + "%", leftX, startY, 0xFFAAAAAA, false);
+            int volSliderX = leftX;
+            int volSliderY = startY + 15;
+            int sliderWidth = leftPanelWidth - 20;
+            int sliderHeight = 4;
+            
+            context.fill(volSliderX, volSliderY, volSliderX + sliderWidth, volSliderY + sliderHeight, 0xFF444444);
+            int volFillWidth = (int)(sliderWidth * (volume / 100.0f));
+            context.fill(volSliderX, volSliderY, volSliderX + volFillWidth, volSliderY + sliderHeight, themeColor);
+            context.fill(volSliderX + volFillWidth - 3, volSliderY - 4, volSliderX + volFillWidth + 3, volSliderY + sliderHeight + 4, 0xFFFFFFFF);
+
+            
+            // Seek
+            com.absolute.client.audio.AudioPlayerManager audioManager = 
+                com.absolute.client.audio.AudioPlayerManager.getInstance();
+            com.sedmelluq.discord.lavaplayer.track.AudioTrack track = audioManager.getCurrentTrack();
+            
+            int seekY = startY + 35;
+            if (track != null) {
+                if (!draggingSeek) {
+                    seekSeconds = (int)(track.getPosition() / 1000);
+                }
+                
+                long duration = track.getDuration() / 1000;
+                String seekLabel = String.format("Seek: %d:%02d / %d:%02d", 
+                    seekSeconds / 60, seekSeconds % 60, duration / 60, duration % 60);
+                context.drawText(textRenderer, seekLabel, leftX, seekY, 0xFFAAAAAA, false);
+                
+                int seekSliderX = leftX;
+                int seekSliderY = seekY + 15;
+                context.fill(seekSliderX, seekSliderY, seekSliderX + sliderWidth, seekSliderY + sliderHeight, 0xFF444444);
+                
+                if (duration > 0) {
+                    int seekFillWidth = (int)(sliderWidth * (seekSeconds / (float)duration));
+                    context.fill(seekSliderX, seekSliderY, seekSliderX + seekFillWidth, seekSliderY + sliderHeight, 0xFFFFAA00);
+                    context.fill(seekSliderX + seekFillWidth - 3, seekSliderY - 4, seekSliderX + seekFillWidth + 3, seekSliderY + sliderHeight + 4, 0xFFFFFFFF);
+                }
+            } else {
+                context.drawText(textRenderer, "Seek: No track", leftX, seekY, 0xFF888888, false);
+            }
+            
+            // URL
+            int urlY = seekY + 35;
+            context.drawText(textRenderer, "URL:", leftX, urlY, 0xFFAAAAAA, false);
+            
+            int urlBoxX = leftX;
+            int urlBoxY = urlY + 15;
+            int urlBoxW = leftPanelWidth - 20;
+            int urlBoxH = 20;
+            
+            int borderColor = editingUrl ? themeColor : 0xFF444444;
+            context.fill(urlBoxX, urlBoxY, urlBoxX + urlBoxW, urlBoxY + 1, borderColor);
+            context.fill(urlBoxX, urlBoxY + urlBoxH - 1, urlBoxX + urlBoxW, urlBoxY + urlBoxH, borderColor);
+            context.fill(urlBoxX, urlBoxY, urlBoxX + 1, urlBoxY + urlBoxH, borderColor);
+            context.fill(urlBoxX + urlBoxW - 1, urlBoxY, urlBoxX + urlBoxW, urlBoxY + urlBoxH, borderColor);
+            context.fill(urlBoxX + 1, urlBoxY + 1, urlBoxX + urlBoxW - 1, urlBoxY + urlBoxH - 1, 0xFF000000);
+            
+            String displayUrl = tempUrl.isEmpty() && !editingUrl ? "Click to paste URL..." : tempUrl;
+            int maxWidth = urlBoxW - 10;
+            String visibleUrl = displayUrl;
+            int scrollOffset = 0;
+            
+            if (editingUrl && textRenderer.getWidth(visibleUrl) > maxWidth) {
+                String textBeforeCursor = tempUrl.substring(0, Math.min(cursorPosition, tempUrl.length()));
+                int cursorX = textRenderer.getWidth(textBeforeCursor);
+                if (cursorX > maxWidth) scrollOffset = cursorX - maxWidth + 20;
+                
+                int startIndex = 0;
+                int currentWidth = 0;
+                for (int i = 0; i < visibleUrl.length(); i++) {
+                    int charWidth = textRenderer.getWidth(String.valueOf(visibleUrl.charAt(i)));
+                    if (currentWidth + charWidth > scrollOffset) {
+                        startIndex = i;
+                        break;
+                    }
+                    currentWidth += charWidth;
+                }
+                visibleUrl = visibleUrl.substring(startIndex);
+                while (textRenderer.getWidth(visibleUrl) > maxWidth && visibleUrl.length() > 0) {
+                    visibleUrl = visibleUrl.substring(0, visibleUrl.length() - 1);
+                }
+            } else if (!editingUrl) {
+                while (textRenderer.getWidth(visibleUrl) > maxWidth && visibleUrl.length() > 0) {
+                    visibleUrl = visibleUrl.substring(0, visibleUrl.length() - 1);
+                }
+            }
+            
+            context.drawText(textRenderer, visibleUrl, urlBoxX + 5, urlBoxY + 6, 
+                           editingUrl ? 0xFFFFFFFF : 0xFFAAAAAA, false);
+            
+            if (editingUrl && System.currentTimeMillis() - cursorBlinkTime < 500) {
+                String textBeforeCursor = tempUrl.substring(0, Math.min(cursorPosition, tempUrl.length()));
+                int cursorX = urlBoxX + 5 + textRenderer.getWidth(textBeforeCursor) - scrollOffset;
+                if (cursorX >= urlBoxX + 5 && cursorX <= urlBoxX + urlBoxW - 5) {
+                    context.fill(cursorX, urlBoxY + 4, cursorX + 1, urlBoxY + 16, 0xFFFFFFFF);
+                }
+            }
+            if (System.currentTimeMillis() - cursorBlinkTime > 1000) {
+                cursorBlinkTime = System.currentTimeMillis();
+            }
+
+            
+            // Control Buttons
+            int buttonY = urlBoxY + 35;
+            int buttonWidth = 90;
+            int buttonHeight = 20;
+            int buttonSpacing = 5;
+            
+            // Row 1: Pause, Play, Stop
+            int btn1X = leftX;
+            boolean pauseHovered = mouseX >= btn1X && mouseX <= btn1X + buttonWidth && 
+                                  mouseY >= buttonY && mouseY <= buttonY + buttonHeight;
+            context.fill(btn1X, buttonY, btn1X + buttonWidth, buttonY + buttonHeight, 
+                        pauseHovered ? themeColorDark : 0xFF444444);
+            String pauseText = "Pause";
+            context.drawText(textRenderer, pauseText, 
+                           btn1X + buttonWidth / 2 - textRenderer.getWidth(pauseText) / 2, 
+                           buttonY + 6, 0xFFFFFFFF, false);
+            
+            int btn2X = btn1X + buttonWidth + buttonSpacing;
+            boolean playHovered = mouseX >= btn2X && mouseX <= btn2X + buttonWidth && 
+                                 mouseY >= buttonY && mouseY <= buttonY + buttonHeight;
+            context.fill(btn2X, buttonY, btn2X + buttonWidth, buttonY + buttonHeight, 
+                        playHovered ? themeColorDark : 0xFF444444);
+            String playText = "Play";
+            context.drawText(textRenderer, playText, 
+                           btn2X + buttonWidth / 2 - textRenderer.getWidth(playText) / 2, 
+                           buttonY + 6, 0xFFFFFFFF, false);
+            
+            int btn3X = btn2X + buttonWidth + buttonSpacing;
+            boolean stopHovered = mouseX >= btn3X && mouseX <= btn3X + buttonWidth && 
+                                 mouseY >= buttonY && mouseY <= buttonY + buttonHeight;
+            context.fill(btn3X, buttonY, btn3X + buttonWidth, buttonY + buttonHeight, 
+                        stopHovered ? 0xFFAA0000 : 0xFF444444);
+            String stopText = "Stop";
+            context.drawText(textRenderer, stopText, 
+                           btn3X + buttonWidth / 2 - textRenderer.getWidth(stopText) / 2, 
+                           buttonY + 6, 0xFFFFFFFF, false);
+            
+            // Row 2: Previous, Next, Auto-Play
+            int button2Y = buttonY + buttonHeight + buttonSpacing;
+            boolean prevHovered = mouseX >= btn1X && mouseX <= btn1X + buttonWidth && 
+                                 mouseY >= button2Y && mouseY <= button2Y + buttonHeight;
+            context.fill(btn1X, button2Y, btn1X + buttonWidth, button2Y + buttonHeight, 
+                        prevHovered ? 0xFF0088FF : 0xFF444444);
+            String prevText = "Previous";
+            context.drawText(textRenderer, prevText, 
+                           btn1X + buttonWidth / 2 - textRenderer.getWidth(prevText) / 2, 
+                           button2Y + 6, 0xFFFFFFFF, false);
+            
+            boolean nextHovered = mouseX >= btn2X && mouseX <= btn2X + buttonWidth && 
+                                 mouseY >= button2Y && mouseY <= button2Y + buttonHeight;
+            context.fill(btn2X, button2Y, btn2X + buttonWidth, button2Y + buttonHeight, 
+                        nextHovered ? 0xFF0088FF : 0xFF444444);
+            String nextText = "Next";
+            context.drawText(textRenderer, nextText, 
+                           btn2X + buttonWidth / 2 - textRenderer.getWidth(nextText) / 2, 
+                           button2Y + 6, 0xFFFFFFFF, false);
+            
+            boolean autoPlayEnabled = audioManager.isAutoPlay();
+            boolean autoPlayHovered = mouseX >= btn3X && mouseX <= btn3X + buttonWidth && 
+                                     mouseY >= button2Y && mouseY <= button2Y + buttonHeight;
+            context.fill(btn3X, button2Y, btn3X + buttonWidth, button2Y + buttonHeight, 
+                        autoPlayEnabled ? themeColorDark : (autoPlayHovered ? 0xFF666666 : 0xFF444444));
+            String autoPlayText = "Auto-Play";
+            context.drawText(textRenderer, autoPlayText, 
+                           btn3X + buttonWidth / 2 - textRenderer.getWidth(autoPlayText) / 2, 
+                           button2Y + 6, autoPlayEnabled ? 0xFFFFFFFF : 0xFFAAAAAA, false);
+
+            
+            // RIGHT PANEL: Playlist
+            int rightX = centerX - panelWidth / 2 + leftPanelWidth + 20;
+            int rightY = centerY - 160;
+            
+            // Playlist panel background
+            context.fill(rightX, rightY, rightX + rightPanelWidth, rightY + 340, 0xFF0A0A0A);
+            context.fill(rightX, rightY, rightX + rightPanelWidth, rightY + 1, themeColor);
+            
+            // Playlist title
+            String playlistTitle = "Playlist (" + audioManager.getPlaylistSize() + ")";
+            context.drawText(textRenderer, playlistTitle, rightX + 5, rightY + 5, 0xFFFFFFFF, false);
+            
+            // Playlist items
+            java.util.List<String> playlist = audioManager.getPlaylist();
+            int itemHeight = 30;
+            int visibleItems = 9;
+            int listY = rightY + 20;
+            int listHeight = visibleItems * itemHeight;
+            
+            // Scrollbar
+            if (playlist.size() > visibleItems) {
+                int scrollbarX = rightX + rightPanelWidth - 8;
+                int scrollbarHeight = listHeight;
+                context.fill(scrollbarX, listY, scrollbarX + 6, listY + scrollbarHeight, 0xFF222222);
+                
+                int scrollbarThumbHeight = Math.max(20, scrollbarHeight * visibleItems / playlist.size());
+                int maxScroll = Math.max(0, playlist.size() - visibleItems);
+                int scrollbarY = listY + (scrollbarHeight - scrollbarThumbHeight) * playlistScroll / Math.max(1, maxScroll);
+                context.fill(scrollbarX, scrollbarY, scrollbarX + 6, scrollbarY + scrollbarThumbHeight, themeColor);
+            }
+            
+            // Render playlist items
+            for (int i = playlistScroll; i < Math.min(playlist.size(), playlistScroll + visibleItems); i++) {
+                int itemY = listY + (i - playlistScroll) * itemHeight;
+                String url = playlist.get(i);
+                
+                boolean isCurrentTrack = (i == audioManager.getCurrentTrackIndex());
+                boolean isHovered = mouseX >= rightX && mouseX <= rightX + rightPanelWidth - 10 && 
+                                   mouseY >= itemY && mouseY <= itemY + itemHeight;
+                
+                // Item background
+                int bgColor = isCurrentTrack ? 0xFF003300 : (isHovered ? 0xFF222222 : 0xFF111111);
+                context.fill(rightX + 2, itemY, rightX + rightPanelWidth - 10, itemY + itemHeight - 2, bgColor);
+                
+                // Track number
+                String trackNum = (i + 1) + ".";
+                context.drawText(textRenderer, trackNum, rightX + 5, itemY + 3, 
+                               isCurrentTrack ? themeColor : 0xFF888888, false);
+                
+                // URL (truncated)
+                String displayTrackUrl = url;
+                int maxTrackWidth = rightPanelWidth - 40;
+                while (textRenderer.getWidth(displayTrackUrl) > maxTrackWidth && displayTrackUrl.length() > 0) {
+                    displayTrackUrl = displayTrackUrl.substring(0, displayTrackUrl.length() - 1);
+                }
+                if (displayTrackUrl.length() < url.length()) {
+                    displayTrackUrl += "...";
+                }
+                context.drawText(textRenderer, displayTrackUrl, rightX + 25, itemY + 3, 
+                               isCurrentTrack ? 0xFFFFFFFF : 0xFFAAAAAA, false);
+                
+                // Remove button
+                if (isHovered) {
+                    int removeX = rightX + rightPanelWidth - 25;
+                    int removeY = itemY + 5;
+                    boolean removeHovered = mouseX >= removeX && mouseX <= removeX + 15 && 
+                                           mouseY >= removeY && mouseY <= removeY + 15;
+                    context.fill(removeX, removeY, removeX + 15, removeY + 15, 
+                               removeHovered ? 0xFFAA0000 : 0xFF660000);
+                    context.drawText(textRenderer, "X", removeX + 4, removeY + 3, 0xFFFFFFFF, false);
+                }
+            }
+            
+            // Playlist control buttons
+            int plButtonY = rightY + 300;
+            int plButtonWidth = (rightPanelWidth - 15) / 2;
+            int plButtonHeight = 20;
+            
+            // Add to Playlist button
+            int addBtnX = rightX + 5;
+            boolean addHovered = mouseX >= addBtnX && mouseX <= addBtnX + plButtonWidth && 
+                                mouseY >= plButtonY && mouseY <= plButtonY + plButtonHeight;
+            context.fill(addBtnX, plButtonY, addBtnX + plButtonWidth, plButtonY + plButtonHeight, 
+                        addHovered ? 0xFF00AA00 : 0xFF444444);
+            String addText = "Add URL";
+            context.drawText(textRenderer, addText, 
+                           addBtnX + plButtonWidth / 2 - textRenderer.getWidth(addText) / 2, 
+                           plButtonY + 6, 0xFFFFFFFF, false);
+            
+            // Clear Playlist button
+            int clearBtnX = addBtnX + plButtonWidth + 5;
+            boolean clearHovered = mouseX >= clearBtnX && mouseX <= clearBtnX + plButtonWidth && 
+                                  mouseY >= plButtonY && mouseY <= plButtonY + plButtonHeight;
+            context.fill(clearBtnX, plButtonY, clearBtnX + plButtonWidth, plButtonY + plButtonHeight, 
+                        clearHovered ? 0xFFAA0000 : 0xFF444444);
+            String clearText = "Clear";
+            context.drawText(textRenderer, clearText, 
+                           clearBtnX + plButtonWidth / 2 - textRenderer.getWidth(clearText) / 2, 
+                           plButtonY + 6, 0xFFFFFFFF, false);
+            
+            // Play Playlist button
+            int playPlBtnY = plButtonY + plButtonHeight + 5;
+            boolean playPlHovered = mouseX >= addBtnX && mouseX <= addBtnX + rightPanelWidth - 10 && 
+                                   mouseY >= playPlBtnY && mouseY <= playPlBtnY + plButtonHeight;
+            context.fill(addBtnX, playPlBtnY, addBtnX + rightPanelWidth - 10, playPlBtnY + plButtonHeight, 
+                        playPlHovered ? 0xFF0088FF : 0xFF444444);
+            String playPlText = "Play Playlist";
+            context.drawText(textRenderer, playPlText, 
+                           addBtnX + (rightPanelWidth - 10) / 2 - textRenderer.getWidth(playPlText) / 2, 
+                           playPlBtnY + 6, 0xFFFFFFFF, false);
+            
+            // Instructions
+            String instructions = editingUrl ? "Enter: Save | ESC: Cancel | Ctrl+V: Paste" : "ESC: Close";
+            int instrWidth = textRenderer.getWidth(instructions);
+            context.drawText(textRenderer, instructions, centerX - instrWidth / 2, 
+                           centerY + panelHeight / 2 - 15, 0xFF888888, false);
+        }
+
+        
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            if (button == 0) {
+                int centerX = this.width / 2;
+                int centerY = this.height / 2;
+                int panelWidth = 700;
+                int leftPanelWidth = 400;
+                int rightPanelWidth = 280;
+                
+                int leftX = centerX - panelWidth / 2 + 10;
+                int startY = centerY - 160;
+                
+                // Volume slider
+                int volSliderX = leftX;
+                int volSliderY = startY + 15;
+                int sliderWidth = leftPanelWidth - 20;
+                int sliderHeight = 4;
+                
+                if (mouseX >= volSliderX && mouseX <= volSliderX + sliderWidth && 
+                    mouseY >= volSliderY - 4 && mouseY <= volSliderY + sliderHeight + 4) {
+                    draggingSlider = true;
+                    updateVolume(mouseX);
+                    return true;
+                }
+                
+                // Seek slider
+                com.absolute.client.audio.AudioPlayerManager audioManager = 
+                    com.absolute.client.audio.AudioPlayerManager.getInstance();
+                com.sedmelluq.discord.lavaplayer.track.AudioTrack track = audioManager.getCurrentTrack();
+                if (track != null) {
+                    int seekY = startY + 35;
+                    int seekSliderX = leftX;
+                    int seekSliderY = seekY + 15;
+                    
+                    if (mouseX >= seekSliderX && mouseX <= seekSliderX + sliderWidth && 
+                        mouseY >= seekSliderY - 4 && mouseY <= seekSliderY + sliderHeight + 4) {
+                        draggingSeek = true;
+                        updateSeek(mouseX, track);
+                        return true;
+                    }
+                }
+                
+                // URL box
+                int seekY = startY + 35;
+                int urlY = seekY + 35;
+                int urlBoxX = leftX;
+                int urlBoxY = urlY + 15;
+                int urlBoxW = leftPanelWidth - 20;
+                int urlBoxH = 20;
+                
+                if (mouseX >= urlBoxX && mouseX <= urlBoxX + urlBoxW && 
+                    mouseY >= urlBoxY && mouseY <= urlBoxY + urlBoxH) {
+                    editingUrl = !editingUrl;
+                    if (editingUrl) {
+                        cursorPosition = tempUrl.length();
+                        cursorBlinkTime = System.currentTimeMillis();
+                    } else {
+                        musicModule.setUrl(tempUrl);
+                    }
+                    return true;
+                }
+                
+                // Control buttons
+                int buttonY = urlBoxY + 35;
+                int buttonWidth = 90;
+                int buttonHeight = 20;
+                int buttonSpacing = 5;
+                
+                int btn1X = leftX;
+                int btn2X = btn1X + buttonWidth + buttonSpacing;
+                int btn3X = btn2X + buttonWidth + buttonSpacing;
+                
+                // Row 1: Pause, Play, Stop
+                if (mouseX >= btn1X && mouseX <= btn1X + buttonWidth && 
+                    mouseY >= buttonY && mouseY <= buttonY + buttonHeight) {
+                    musicModule.pauseToggle();
+                    return true;
+                }
+                
+                if (mouseX >= btn2X && mouseX <= btn2X + buttonWidth && 
+                    mouseY >= buttonY && mouseY <= buttonY + buttonHeight) {
+                    musicModule.setUrl(tempUrl);
+                    if (!musicModule.isEnabled()) {
+                        musicModule.toggle();
+                    } else {
+                        musicModule.replay();
+                    }
+                    return true;
+                }
+                
+                if (mouseX >= btn3X && mouseX <= btn3X + buttonWidth && 
+                    mouseY >= buttonY && mouseY <= buttonY + buttonHeight) {
+                    if (musicModule.isEnabled()) {
+                        musicModule.toggle();
+                    }
+                    return true;
+                }
+                
+                // Row 2: Previous, Next, Auto-Play
+                int button2Y = buttonY + buttonHeight + buttonSpacing;
+                
+                if (mouseX >= btn1X && mouseX <= btn1X + buttonWidth && 
+                    mouseY >= button2Y && mouseY <= button2Y + buttonHeight) {
+                    audioManager.playPrevious();
+                    return true;
+                }
+                
+                if (mouseX >= btn2X && mouseX <= btn2X + buttonWidth && 
+                    mouseY >= button2Y && mouseY <= button2Y + buttonHeight) {
+                    audioManager.playNext();
+                    return true;
+                }
+                
+                if (mouseX >= btn3X && mouseX <= btn3X + buttonWidth && 
+                    mouseY >= button2Y && mouseY <= button2Y + buttonHeight) {
+                    audioManager.setAutoPlay(!audioManager.isAutoPlay());
+                    return true;
+                }
+                
+                // Playlist panel
+                int rightX = centerX - panelWidth / 2 + leftPanelWidth + 20;
+                int rightY = centerY - 160;
+                
+                // Playlist items - click to play or remove
+                java.util.List<String> playlist = audioManager.getPlaylist();
+                int itemHeight = 30;
+                int visibleItems = 9;
+                int listY = rightY + 20;
+                
+                for (int i = playlistScroll; i < Math.min(playlist.size(), playlistScroll + visibleItems); i++) {
+                    int itemY = listY + (i - playlistScroll) * itemHeight;
+                    
+                    // Remove button
+                    int removeX = rightX + rightPanelWidth - 25;
+                    int removeY = itemY + 5;
+                    if (mouseX >= removeX && mouseX <= removeX + 15 && 
+                        mouseY >= removeY && mouseY <= removeY + 15) {
+                        audioManager.removeFromPlaylist(i);
+                        return true;
+                    }
+                    
+                    // Click item to play
+                    if (mouseX >= rightX && mouseX <= rightX + rightPanelWidth - 10 && 
+                        mouseY >= itemY && mouseY <= itemY + itemHeight) {
+                        audioManager.loadAndPlay(playlist.get(i));
+                        if (!musicModule.isEnabled()) {
+                            musicModule.toggle();
+                        }
+                        return true;
+                    }
+                }
+                
+                // Playlist buttons
+                int plButtonY = rightY + 300;
+                int plButtonWidth = (rightPanelWidth - 15) / 2;
+                int plButtonHeight = 20;
+                int addBtnX = rightX + 5;
+                int clearBtnX = addBtnX + plButtonWidth + 5;
+                
+                // Add URL button
+                if (mouseX >= addBtnX && mouseX <= addBtnX + plButtonWidth && 
+                    mouseY >= plButtonY && mouseY <= plButtonY + plButtonHeight) {
+                    if (!tempUrl.isEmpty()) {
+                        audioManager.addToPlaylist(tempUrl);
+                    }
+                    return true;
+                }
+                
+                // Clear button
+                if (mouseX >= clearBtnX && mouseX <= clearBtnX + plButtonWidth && 
+                    mouseY >= plButtonY && mouseY <= plButtonY + plButtonHeight) {
+                    audioManager.clearPlaylist();
+                    audioManager.stop();
+                    if (musicModule.isEnabled()) {
+                        musicModule.toggle();
+                    }
+                    return true;
+                }
+                
+                // Play Playlist button
+                int playPlBtnY = plButtonY + plButtonHeight + 5;
+                if (mouseX >= addBtnX && mouseX <= addBtnX + rightPanelWidth - 10 && 
+                    mouseY >= playPlBtnY && mouseY <= playPlBtnY + plButtonHeight) {
+                    audioManager.playPlaylist();
+                    if (!musicModule.isEnabled()) {
+                        musicModule.toggle();
+                    }
+                    return true;
+                }
+            }
+            return super.mouseClicked(mouseX, mouseY, button);
+        }
+
+        
+        @Override
+        public boolean mouseReleased(double mouseX, double mouseY, int button) {
+            if (button == 0) {
+                draggingSlider = false;
+                draggingSeek = false;
+            }
+            return super.mouseReleased(mouseX, mouseY, button);
+        }
+        
+        @Override
+        public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+            if (button == 0) {
+                if (draggingSlider) {
+                    updateVolume(mouseX);
+                    return true;
+                }
+                if (draggingSeek) {
+                    com.sedmelluq.discord.lavaplayer.track.AudioTrack track = 
+                        com.absolute.client.audio.AudioPlayerManager.getInstance().getCurrentTrack();
+                    if (track != null) {
+                        updateSeek(mouseX, track);
+                    }
+                    return true;
+                }
+            }
+            return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        }
+        
+        @Override
+        public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+            int centerX = this.width / 2;
+            int centerY = this.height / 2;
+            int panelWidth = 700;
+            int leftPanelWidth = 400;
+            int rightPanelWidth = 280;
+            int rightX = centerX - panelWidth / 2 + leftPanelWidth + 20;
+            int rightY = centerY - 160;
+            
+            // Check if mouse is over playlist panel
+            if (mouseX >= rightX && mouseX <= rightX + rightPanelWidth && 
+                mouseY >= rightY && mouseY <= rightY + 340) {
+                com.absolute.client.audio.AudioPlayerManager audioManager = 
+                    com.absolute.client.audio.AudioPlayerManager.getInstance();
+                int playlistSize = audioManager.getPlaylistSize();
+                int visibleItems = 9;
+                int maxScroll = Math.max(0, playlistSize - visibleItems);
+                
+                playlistScroll -= (int)verticalAmount;
+                playlistScroll = Math.max(0, Math.min(maxScroll, playlistScroll));
+                return true;
+            }
+            return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+        }
+        
+        @Override
+        public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+            if (editingUrl) {
+                if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                    if (keyCode == GLFW.GLFW_KEY_ENTER) {
+                        musicModule.setUrl(tempUrl);
+                    }
+                    editingUrl = false;
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
+                    if (cursorPosition > 0 && !tempUrl.isEmpty()) {
+                        tempUrl = tempUrl.substring(0, cursorPosition - 1) + 
+                                 tempUrl.substring(cursorPosition);
+                        cursorPosition--;
+                    }
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_DELETE) {
+                    if (cursorPosition < tempUrl.length()) {
+                        tempUrl = tempUrl.substring(0, cursorPosition) + 
+                                 tempUrl.substring(cursorPosition + 1);
+                    }
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_LEFT) {
+                    if (cursorPosition > 0) cursorPosition--;
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_RIGHT) {
+                    if (cursorPosition < tempUrl.length()) cursorPosition++;
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_HOME) {
+                    cursorPosition = 0;
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_END) {
+                    cursorPosition = tempUrl.length();
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_A && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                    tempUrl = "";
+                    cursorPosition = 0;
+                    return true;
+                } else if (keyCode == GLFW.GLFW_KEY_V && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                    String clipboard = GLFW.glfwGetClipboardString(net.minecraft.client.MinecraftClient.getInstance().getWindow().getHandle());
+                    if (clipboard != null) {
+                        tempUrl = tempUrl.substring(0, cursorPosition) + clipboard + 
+                                 tempUrl.substring(cursorPosition);
+                        cursorPosition += clipboard.length();
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return super.keyPressed(keyCode, scanCode, modifiers);
+        }
+        
+        @Override
+        public boolean charTyped(char chr, int modifiers) {
+            if (editingUrl) {
+                if (chr >= 32 && chr < 127) {
+                    tempUrl = tempUrl.substring(0, cursorPosition) + chr + 
+                             tempUrl.substring(cursorPosition);
+                    cursorPosition++;
+                }
+                return true;
+            }
+            return super.charTyped(chr, modifiers);
+        }
+        
+        private void updateVolume(double mouseX) {
+            int centerX = this.width / 2;
+            int panelWidth = 700;
+            int leftPanelWidth = 400;
+            int leftX = centerX - panelWidth / 2 + 10;
+            int sliderX = leftX;
+            int sliderWidth = leftPanelWidth - 20;
+            
+            if (mouseX >= sliderX && mouseX <= sliderX + sliderWidth) {
+                volume = (int)((mouseX - sliderX) / sliderWidth * 100);
+                volume = Math.max(0, Math.min(100, volume));
+                musicModule.setVolume(volume / 100.0f);
+            }
+        }
+        
+        private void updateSeek(double mouseX, com.sedmelluq.discord.lavaplayer.track.AudioTrack track) {
+            int centerX = this.width / 2;
+            int panelWidth = 700;
+            int leftPanelWidth = 400;
+            int leftX = centerX - panelWidth / 2 + 10;
+            int sliderX = leftX;
+            int sliderWidth = leftPanelWidth - 20;
+            
+            if (mouseX >= sliderX && mouseX <= sliderX + sliderWidth) {
+                long duration = track.getDuration() / 1000;
+                seekSeconds = (int)((mouseX - sliderX) / sliderWidth * duration);
+                seekSeconds = Math.max(0, Math.min((int)duration, seekSeconds));
+                musicModule.seek(seekSeconds);
+            }
+        }
+        
+        @Override
+        public void close() {
+            if (this.client != null) {
+                this.client.setScreen(parent);
+            }
+        }
+        
+        @Override
+        public boolean shouldPause() {
+            return false;
+        }
+        
+        private int darkenColor(int color, float factor) {
+            int a = (color >> 24) & 0xFF;
+            int r = (int)(((color >> 16) & 0xFF) * factor);
+            int g = (int)(((color >> 8) & 0xFF) * factor);
+            int b = (int)((color & 0xFF) * factor);
+            return (a << 24) | (r << 16) | (g << 8) | b;
+        }
+    }
+
 }

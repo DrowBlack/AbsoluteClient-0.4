@@ -12,6 +12,18 @@ base {
 
 repositories {
 	mavenCentral()
+	maven {
+		name = "Lavalink"
+		url = "https://maven.lavalink.dev/releases"
+	}
+	maven {
+		name = "Jitpack"
+		url = "https://jitpack.io"
+	}
+	maven {
+		name = "Lavalink Snapshots"
+		url = "https://maven.lavalink.dev/snapshots"
+	}
 }
 
 loom {
@@ -31,6 +43,12 @@ dependencies {
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	
+	// LavaPlayer for audio streaming - using latest snapshot for YouTube fix
+	implementation include("dev.arbjerg:lavaplayer:2.2.2")
+	
+	// YouTube plugin for LavaPlayer
+	implementation include("dev.lavalink.youtube:common:1.7.2")
 }
 
 processResources {

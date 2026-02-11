@@ -47,7 +47,7 @@ public class ModuleManager {
     private void init() {
         modules.add(new ClickGuiModule());
         modules.add(new com.absolute.client.module.impl.NotificationsModule());
-        modules.add(new com.absolute.client.module.impl.DiscordRPCModule());
+        modules.add(new com.absolute.client.module.impl.MusicPlayerModule());
         modules.add(new com.absolute.client.module.impl.KillAura());
         modules.add(new com.absolute.client.module.impl.CrystalAura());
         modules.add(new com.absolute.client.module.impl.Sprint());
