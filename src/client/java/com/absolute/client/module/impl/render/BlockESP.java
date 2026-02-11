@@ -4,7 +4,7 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
-import com.absolute.client.util.RenderUtils;
+import com.absolute.client.util.RenderUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.util.math.MatrixStack;
@@ -82,8 +82,8 @@ public class BlockESP extends Module {
                         Box box = new Box(pos);
                         Box renderBox = box.offset(-cameraPos.x, -cameraPos.y, -cameraPos.z);
                         
-                        RenderUtils.drawBox(matrices, renderBox, red, green, blue, 1.0f);
-                        RenderUtils.drawFilledBox(matrices, renderBox, red, green, blue, 0.3f);
+                        RenderUtil.drawBox(matrices, renderBox, red, green, blue, 1.0f);
+                        RenderUtil.drawFilledBox(matrices, renderBox, red, green, blue, 0.3f);
                     }
                 }
             }

@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 
 public class AbsoluteClient implements ClientModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("absolute-client");
+    public static com.absolute.client.util.FontRenderer fontRenderer;
 
     @Override
     public void onInitializeClient() {
@@ -21,6 +22,12 @@ public class AbsoluteClient implements ClientModInitializer {
         
         // Initialize HUD Manager
         HudManager.getInstance();
+        
+        // Initialize custom font renderer (Disabled as per user request: "düz olsun")
+        // fontRenderer = new com.absolute.client.util.FontRenderer(
+        //     "/assets/absolute-client/fonts/comfortaa.ttf", 18f
+        // );
+        // LOGGER.info("Custom FontRenderer initialised.");
         
         // Register HUD rendering callback
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {

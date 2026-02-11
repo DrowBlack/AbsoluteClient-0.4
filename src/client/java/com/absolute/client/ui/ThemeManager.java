@@ -9,6 +9,12 @@ public class ThemeManager {
     public static void registerTheme(Theme theme) {
         themes.put(theme.getName(), theme);
     }
+    
+    static {
+        // Register default themes
+        registerTheme(new Theme("Dark", 0xFF6C63FF, false));
+        registerTheme(new Theme("Client Color", 0xFFFFFFFF, false)); // Placeholder color, will be overridden by customPrimaryColor
+    }
 
     public static void applyTheme(String themeName) {
         if (themes.containsKey(themeName)) {
@@ -24,9 +30,19 @@ public class ThemeManager {
         return themes.get(themeName);
     }
 
+    private static int customPrimaryColor = 0xFF6C63FF; // Default accent
+
+    public static void setPrimaryColor(int color) {
+        customPrimaryColor = color;
+        // Logic to update all modules capable of syncing could go here
+        // or modules can poll getCurrentThemeColor() which we can redirect
+    }
+
     public static int getCurrentThemeColor() {
-        Theme theme = getCurrentTheme();
-        return theme.isAnimated() ? theme.getAnimatedColor() : theme.getPrimaryColor();
+        // If we want to support themes AND custom color
+        // Let's say if Theme is "Custom", use customPrimaryColor
+        // Or just return customPrimaryColor if set
+        return customPrimaryColor;
     }
 
     public static List<String> getThemeNames() {

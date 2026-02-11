@@ -48,6 +48,8 @@ public class ModuleManager {
         modules.add(new ClickGuiModule()); // Already imported
         modules.add(new com.absolute.client.module.impl.client.NotificationsModule());
         modules.add(new com.absolute.client.module.impl.client.MusicPlayerModule());
+        modules.add(new com.absolute.client.module.impl.client.HudEditorModule());
+        modules.add(new com.absolute.client.module.impl.client.TerminalModule());
         
         // Combat
         modules.add(new com.absolute.client.module.impl.combat.KillAura());

@@ -1,11 +1,14 @@
 package com.absolute.client.module.impl.client;
 
+import com.absolute.client.AbsoluteClient;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.ui.Notification;
+import com.absolute.client.util.FontRenderer;
+import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
@@ -249,23 +252,34 @@ public class NotificationsModule extends Module {
     }
     
     private void renderNotification(DrawContext context, Notification notif, int x, int y, int width, int height) {
-        int notifColor = color.getRGB();
+        int notifColor = notif.getType().getColor();
         
-        // Background
-        context.fill(x, y, x + width, y + height, 0xDD000000);
+        // Background with rounded corners
+        RenderUtil.drawRoundedRect(context, x, y, width, height, 4, 0xEE16162A);
         
-        // Colored left border
-        context.fill(x, y, x + 3, y + height, notifColor);
+        // Icon or Accent Bar
+        RenderUtil.drawRoundedRect(context, x + 2, y + 4, 2, height - 8, 1, notifColor);
         
         // Title
-        context.drawText(mc.textRenderer, notif.getTitle(), x + 8, y + 8, 0xFFFFFFFF, true);
+        FontRenderer fr = AbsoluteClient.fontRenderer;
+        if (fr != null) {
+            fr.drawStringWithShadow(context, notif.getTitle(), x + 10, y + 6, 0xFFFFFFFF);
+        } else {
+            context.drawText(mc.textRenderer, notif.getTitle(), x + 10, y + 6, 0xFFFFFFFF, true);
+        }
         
         // Message
-        context.drawText(mc.textRenderer, notif.getMessage(), x + 8, y + 20, 0xFFAAAAAA, false);
+        if (fr != null) {
+            fr.drawString(context, notif.getMessage(), x + 10, y + 18, 0xFFBBBBBB);
+        } else {
+            context.drawText(mc.textRenderer, notif.getMessage(), x + 10, y + 18, 0xFFBBBBBB, false);
+        }
         
         // Progress bar
         float progress = notif.getProgress();
-        int barWidth = (int)((width - 6) * (1.0f - progress));
-        context.fill(x + 3, y + height - 2, x + 3 + barWidth, y + height, notifColor);
+        int barWidth = (int)((width - 12) * (1.0f - progress));
+        if (barWidth > 0) {
+            RenderUtil.drawRoundedRect(context, x + 6, y + height - 4, barWidth, 2, 1, notifColor);
+        }
     }
 }

@@ -9,8 +9,13 @@ public class ColorSetting extends Setting<Integer> {
         return value;
     }
     
+    private boolean open = false;
+
     public void setColor(int color) {
         this.value = color;
         onChange.run();
     }
+    
+    public boolean isOpen() { return open; }
+    public void setOpen(boolean open) { this.open = open; }
 }

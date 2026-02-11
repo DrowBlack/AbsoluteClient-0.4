@@ -113,8 +113,14 @@ public class ThemeMenu {
             int displayY = (int)(itemY + (itemHeight * (1 - itemProgress)));
             
             if (mouseX >= x && mouseX <= x + width && mouseY >= displayY && mouseY <= displayY + itemHeight) {
-                ThemeManager.applyTheme(themeName);
-                com.absolute.client.module.impl.client.ClickGuiModule.theme.setValue(themeName);
+                if (themeName.equals("Client Color")) {
+                    // This is special: it uses the custom color set in ThemeManager
+                    // We might want to open a color picker here? 
+                    // Or just apply the current 'Custom' theme mode?
+                    ThemeManager.applyTheme("Client Color"); 
+                } else {
+                    ThemeManager.applyTheme(themeName);
+                }
                 close();
                 return true;
             }
