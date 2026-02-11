@@ -97,15 +97,15 @@ public class RotationApplierTest {
         RotationAngles targetAngles = new RotationAngles(45.0f, -10.0f);
         
         // Apply rotation with Regular mode
-        applier.applyRotation(targetAngles, AimMode.REGULAR, 10.0f, 8.0f);
+        applier.applyRotation(targetAngles, AimMode.REGULAR, 10.0f, 8.0f, 0.35f);
         
         // Apply rotation with Linear mode
-        applier.applyRotation(targetAngles, AimMode.LINEAR, 5.0f, 5.0f);
+        applier.applyRotation(targetAngles, AimMode.LINEAR, 5.0f, 5.0f, 0.3f);
         
         // Apply rotation with Instant mode
-        applier.applyRotation(targetAngles, AimMode.INSTANT, 0, 0);
+        applier.applyRotation(targetAngles, AimMode.INSTANT, 0, 0, 0);
         
         // Apply rotation with Silent mode (server-side only)
-        applier.applyRotation(targetAngles, AimMode.SILENT, 0, 0);
+        applier.applyRotation(targetAngles, AimMode.SILENT, 0, 0, 0);
     }
 }

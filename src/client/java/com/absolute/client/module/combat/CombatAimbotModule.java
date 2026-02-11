@@ -64,10 +64,10 @@ public class CombatAimbotModule extends Module {
     // ========== Speed Settings ==========
     private final NumberSetting horizontalSpeed;
     private final NumberSetting verticalSpeed;
+    private final NumberSetting smoothness; // YENİ: Smoothness ayarı
     
     // ========== Feature Toggles ==========
     private final BooleanSetting prediction;
-    private final BooleanSetting smoothness;
     private final BooleanSetting requireWeapon;
     private final BooleanSetting requireVisible;
     private final BooleanSetting ignoreTeammates;
@@ -114,20 +114,24 @@ public class CombatAimbotModule extends Module {
             "Center", "Closest", "Mixed");
         
         // ========== Range and FOV Settings (Requirement 7.6) ==========
-        // IMPROVED: 360 derece FOV (arkadaki düşmanları görmek için)
+        // IMPROVED: Geniş FOV (arkadaki düşmanları da görmek için)
         this.minRange = new NumberSetting("Min Range", 0.0, 0.0, 10.0, 0.1);
-        this.maxRange = new NumberSetting("Max Range", 6.0, 1.0, 100.0, 0.1);
+        this.maxRange = new NumberSetting("Max Range", 4.5, 1.0, 100.0, 0.1);
         this.fovAngle = new NumberSetting("FOV Angle", 180.0, 1.0, 180.0, 1.0);
         
         // ========== Speed Settings (Requirement 7.6) ==========
-        // IMPROVED: Daha düşük hız (kamera titrememesi için)
-        this.horizontalSpeed = new NumberSetting("Horizontal Speed", 3.0, 0.1, 50.0, 0.1);
-        this.verticalSpeed = new NumberSetting("Vertical Speed", 3.0, 0.1, 50.0, 0.1);
+        // PROFESSIONAL SETTINGS: Optimized based on research
+        // High speed limits allow fast 180° turns while smoothness controls actual speed
+        this.horizontalSpeed = new NumberSetting("Horizontal Speed", 25.0, 0.1, 50.0, 0.1);
+        this.verticalSpeed = new NumberSetting("Vertical Speed", 25.0, 0.1, 50.0, 0.1);
+        
+        // SMOOTHNESS: Controls aim speed (0.05 = very smooth/slow, 1.0 = very fast)
+        // Default 0.4 provides good balance: smooth but responsive
+        // Increase for faster aim, decrease for more precise tracking
+        this.smoothness = new NumberSetting("Smoothness", 0.4, 0.05, 1.0, 0.05);
         
         // ========== Feature Toggles (Requirement 7.8) ==========
-        // SAFE DEFAULTS: Smoothness AÇIK (kamera titrememesi için ZORUNLU)
         this.prediction = new BooleanSetting("Prediction", false);
-        this.smoothness = new BooleanSetting("Smoothness", true);
         this.requireWeapon = new BooleanSetting("Require Weapon", true);
         this.requireVisible = new BooleanSetting("Require Visible", true);
         this.ignoreTeammates = new BooleanSetting("Ignore Teammates", true);
@@ -144,8 +148,8 @@ public class CombatAimbotModule extends Module {
         addSetting(fovAngle);
         addSetting(horizontalSpeed);
         addSetting(verticalSpeed);
+        addSetting(smoothness); // YENİ: Smoothness setting'i ekle
         addSetting(prediction);
-        addSetting(smoothness);
         addSetting(requireWeapon);
         addSetting(requireVisible);
         addSetting(ignoreTeammates);
@@ -300,33 +304,15 @@ public class CombatAimbotModule extends Module {
             // Calculate aim point on target hitbox
             Vec3d aimPoint = aimCalculator.getAimPoint(currentTarget, getMultipointModeEnum());
             
-            // Apply aim point randomization if smoothness is enabled
-            if (smoothness.getValue()) {
-                aimPoint = aimCalculator.applyAimPointRandomization(aimPoint);
-            }
-            
             // Apply velocity prediction if enabled
             if (prediction.getValue()) {
                 aimPoint = aimCalculator.predictPosition(currentTarget, aimPoint);
             }
             
             // Convert 3D position to rotation angles
-            // Reuse cached RotationAngles instance to avoid allocation (Requirement 10.1)
             RotationAngles targetAngles = aimCalculator.positionToAngles(aimPoint);
             cachedTargetAngles.setYaw(targetAngles.getYaw());
             cachedTargetAngles.setPitch(targetAngles.getPitch());
-            
-            // Apply smoothness if enabled
-            if (smoothness.getValue()) {
-                RotationAngles smoothedAngles = aimCalculator.applySmoothness(
-                    cachedTargetAngles,
-                    cachedCurrentRotation,
-                    horizontalSpeed.getValue().floatValue(),
-                    verticalSpeed.getValue().floatValue()
-                );
-                cachedTargetAngles.setYaw(smoothedAngles.getYaw());
-                cachedTargetAngles.setPitch(smoothedAngles.getPitch());
-            }
         } catch (Exception e) {
             // Log error and skip rotation update (Requirement 10.4)
             System.err.println("[CombatAimbot] Error in aim calculation: " + e.getMessage());
@@ -339,7 +325,8 @@ public class CombatAimbotModule extends Module {
                 cachedTargetAngles,
                 getAimModeEnum(),
                 horizontalSpeed.getValue().floatValue(),
-                verticalSpeed.getValue().floatValue()
+                verticalSpeed.getValue().floatValue(),
+                smoothness.getValue().floatValue() // YENİ: Smoothness parametresi
             );
         } catch (Exception e) {
             // Log error and continue operation

@@ -167,11 +167,8 @@ public class AimCalculator {
     }
 
     /**
-     * Applies smoothness and subtle randomization to target angles to create more natural-looking aim.
-     * IMPROVED: Reduced randomization for smoother, less jittery aim movement.
-     * 
-     * Adds very small random variations to create human-like micro-adjustments.
-     * The randomization is minimal to prevent camera shake while maintaining natural appearance.
+     * Applies smoothness to target angles for natural-looking aim.
+     * IMPROVED: Randomization kaldırıldı, sadece smooth interpolation.
      * 
      * @param targetAngles The calculated target rotation angles
      * @param currentAngles The current rotation angles
@@ -189,58 +186,28 @@ public class AimCalculator {
         float yawDiff = RotationAngles.angleDifference(currentAngles.getYaw(), targetAngles.getYaw());
         float pitchDiff = RotationAngles.angleDifference(currentAngles.getPitch(), targetAngles.getPitch());
 
-        // IMPROVEMENT: Significantly reduced speed variations (±5% instead of ±20%)
-        // This creates smoother movement with less jitter
-        float yawSpeedVariation = horizontalSpeed * (random.nextFloat() * 0.1f - 0.05f);
-        float pitchSpeedVariation = verticalSpeed * (random.nextFloat() * 0.1f - 0.05f);
+        // IMPROVEMENT: Randomization tamamen kaldırıldı - titreme yok
+        // Sadece smooth interpolation
         
-        float effectiveYawSpeed = horizontalSpeed + yawSpeedVariation;
-        float effectivePitchSpeed = verticalSpeed + pitchSpeedVariation;
-        
-        // Ensure speeds remain positive and within reasonable bounds
-        effectiveYawSpeed = Math.max(0.1f, Math.min(effectiveYawSpeed, horizontalSpeed * 1.05f));
-        effectivePitchSpeed = Math.max(0.1f, Math.min(effectivePitchSpeed, verticalSpeed * 1.05f));
-
-        // IMPROVEMENT: Much smaller random offsets (±0.1 degrees instead of ±0.5)
-        // This reduces camera shake while maintaining subtle human-like variations
-        float yawOffset = (random.nextFloat() * 0.2f - 0.1f);
-        float pitchOffset = (random.nextFloat() * 0.2f - 0.1f);
-
-        // Apply the offsets to the target angles
-        float modifiedTargetYaw = targetAngles.getYaw() + yawOffset;
-        float modifiedTargetPitch = targetAngles.getPitch() + pitchOffset;
-
         // Calculate the new rotation with speed limits applied
-        // Clamp the rotation change to the effective speed limits
-        float newYaw = currentAngles.getYaw() + clampFloat(yawDiff, -effectiveYawSpeed, effectiveYawSpeed);
-        float newPitch = currentAngles.getPitch() + clampFloat(pitchDiff, -effectivePitchSpeed, effectivePitchSpeed);
+        float newYaw = currentAngles.getYaw() + clampFloat(yawDiff, -horizontalSpeed, horizontalSpeed);
+        float newPitch = currentAngles.getPitch() + clampFloat(pitchDiff, -verticalSpeed, verticalSpeed);
 
         // Return the smoothed rotation angles
         return new RotationAngles(newYaw, newPitch);
     }
 
     /**
-     * Applies very subtle random offsets to a target aim point to create natural-looking variations.
-     * IMPROVED: Reduced offsets (±0.05 blocks instead of ±0.1) for smoother, less jittery aim.
-     * 
-     * The offsets are minimal and independent for each axis to prevent camera shake
-     * while maintaining subtle human-like micro-adjustments.
+     * Applies very subtle random offsets to a target aim point.
+     * IMPROVED: Randomization devre dışı - titreme yok.
      * 
      * @param aimPoint The original aim point
-     * @return The aim point with subtle random offsets applied
+     * @return The aim point without any offsets (stable aim)
      */
     public Vec3d applyAimPointRandomization(Vec3d aimPoint) {
-        if (aimPoint == null) {
-            return aimPoint;
-        }
-
-        // IMPROVEMENT: Much smaller random offsets (±0.05 blocks instead of ±0.1)
-        // This significantly reduces camera shake while maintaining natural appearance
-        double xOffset = (random.nextDouble() * 0.1 - 0.05);
-        double yOffset = (random.nextDouble() * 0.1 - 0.05);
-        double zOffset = (random.nextDouble() * 0.1 - 0.05);
-
-        return aimPoint.add(xOffset, yOffset, zOffset);
+        // IMPROVEMENT: Randomization tamamen kaldırıldı
+        // Kamera titrememesi için offset yok
+        return aimPoint;
     }
 
     /**

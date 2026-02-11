@@ -631,7 +631,10 @@ public class ClickGUI extends Screen {
             int themeColor = parent.parent.themeColor;
             
             context.fill(x, y, x + width, y + 16, 0x99111111);
-            context.drawText(textRenderer, colorSetting.getName(), x + 4, y + 4, 0xFFAAAAAA, false);
+            
+            // Trim text to fit
+            String displayText = textRenderer.trimToWidth(colorSetting.getName(), width - 20);
+            context.drawText(textRenderer, displayText, x + 4, y + 4, 0xFFAAAAAA, false);
             
             // Draw color preview box with theme color border
             int boxX = x + width - 14;
@@ -675,7 +678,11 @@ public class ClickGUI extends Screen {
         private void drawSlider(DrawContext context, int x, int y, int width, int value, int color, String label) {
             int themeColor = parent.parent.themeColor;
             context.fill(x, y, x + width, y + 16, 0x99000000);
-            context.drawText(textRenderer, label + ": " + value, x + 4, y + 4, 0xFFCCCCCC, false);
+            
+            // Trim text to fit
+            String displayText = textRenderer.trimToWidth(label + ": " + value, width - 44);
+            context.drawText(textRenderer, displayText, x + 4, y + 4, 0xFFCCCCCC, false);
+            
             double percent = value / 255.0;
             int barWidth = width - 40;
             context.fill(x + 36, y + 6, x + 36 + barWidth, y + 10, 0x55555555);
@@ -734,7 +741,10 @@ public class ClickGUI extends Screen {
             int width = parent.parent.width;
             
             context.fill(x, y, x + width, y + 16, 0x99111111);
-            context.drawText(textRenderer, boolSetting.getName(), x + 4, y + 4, 0xFFAAAAAA, false);
+            
+            // Trim text to fit
+            String displayText = textRenderer.trimToWidth(boolSetting.getName(), width - 20);
+            context.drawText(textRenderer, displayText, x + 4, y + 4, 0xFFAAAAAA, false);
             
             // Draw border manual
             int bx = x + width - 14;
@@ -796,9 +806,9 @@ public class ClickGUI extends Screen {
             
             context.fill(x, y, x + width, y + 16, 0x99111111);
             
-            // Trim text to fit within panel width
+            // Trim text to fit within panel width (already done below)
             String fullText = modeSetting.getName() + ": " + modeSetting.getValue();
-            String displayText = textRenderer.trimToWidth(fullText, width - 8);
+            String displayText = textRenderer.trimToWidth(fullText, width - 12);
             context.drawText(textRenderer, displayText, x + 4, y + 4, 0xFFAAAAAA, false);
             
             // Render expanded options if Theme setting
@@ -871,7 +881,11 @@ public class ClickGUI extends Screen {
         private void drawColorSlider(DrawContext context, int x, int y, int width, int value, int color, String label) {
             int themeColor = parent.parent.themeColor;
             context.fill(x, y, x + width, y + 16, 0x99000000);
-            context.drawText(textRenderer, label + ": " + value, x + 4, y + 4, 0xFFCCCCCC, false);
+            
+            // Trim text to fit
+            String displayText = textRenderer.trimToWidth(label + ": " + value, width - 44);
+            context.drawText(textRenderer, displayText, x + 4, y + 4, 0xFFCCCCCC, false);
+            
             double percent = value / 255.0;
             int barWidth = width - 40;
             context.fill(x + 36, y + 6, x + 36 + barWidth, y + 10, 0x55555555);
@@ -996,7 +1010,11 @@ public class ClickGUI extends Screen {
             }
 
             context.fill(x, y, x + width, y + 16, 0x99111111);
-            context.drawText(textRenderer, numSetting.getName() + ": " + String.format("%.2f", numSetting.getValue()), x + 4, y + 4, 0xFFAAAAAA, false);
+            
+            // Trim text to fit
+            String fullText = numSetting.getName() + ": " + String.format("%.2f", numSetting.getValue());
+            String displayText = textRenderer.trimToWidth(fullText, width - 12);
+            context.drawText(textRenderer, displayText, x + 4, y + 4, 0xFFAAAAAA, false);
 
             // Show slider if not collapsed
             if (!collapsed) {
@@ -1118,7 +1136,10 @@ public class ClickGUI extends Screen {
             int width = parent.parent.width;
             
             context.fill(x, y, x + width, y + 32, 0x99111111);
-            context.drawText(textRenderer, stringSetting.getName() + ":", x + 4, y + 4, 0xFFAAAAAA, false);
+            
+            // Trim text to fit
+            String labelText = textRenderer.trimToWidth(stringSetting.getName() + ":", width - 12);
+            context.drawText(textRenderer, labelText, x + 4, y + 4, 0xFFAAAAAA, false);
             
             // Input box
             int boxX = x + 4;

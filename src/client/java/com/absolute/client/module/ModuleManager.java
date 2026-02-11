@@ -53,6 +53,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.Sprint());
         modules.add(new com.absolute.client.module.impl.Velocity());
         modules.add(new com.absolute.client.module.impl.Speed());
+        modules.add(new com.absolute.client.module.impl.Flight());
         modules.add(new com.absolute.client.module.impl.NoRotate());
         modules.add(new com.absolute.client.module.impl.ESP());
         modules.add(new com.absolute.client.module.impl.Fullbright());
