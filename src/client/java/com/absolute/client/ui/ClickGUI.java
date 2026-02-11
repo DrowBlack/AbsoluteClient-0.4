@@ -468,6 +468,8 @@ public class ClickGUI extends Screen {
                     components.add(new BooleanComponent((BooleanSetting) setting, this, settingOffset));
                 } else if (setting instanceof ModeSetting) {
                     components.add(new ModeComponent((ModeSetting) setting, this, settingOffset));
+                } else if (setting instanceof NumberSetting) {
+                    components.add(new NumberComponent((NumberSetting) setting, this, settingOffset));
                 } else if (setting instanceof ColorSetting) {
                     components.add(new ColorComponent((ColorSetting) setting, this, settingOffset));
                 } else if (setting instanceof StringSetting) {
@@ -976,7 +978,7 @@ public class ClickGUI extends Screen {
     private class NumberComponent extends Component {
         private final NumberSetting numSetting;
         private boolean dragging;
-        private boolean collapsed = true;
+        private boolean collapsed = false; // FIXED: Varsayılan olarak AÇIK (sliderlar görünsün)
 
         public NumberComponent(NumberSetting setting, ModuleButton parent, int offset) {
             super(setting, parent, offset);

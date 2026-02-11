@@ -60,6 +60,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.Chams());
         modules.add(new com.absolute.client.module.impl.BlockESP());
         modules.add(new com.absolute.client.module.impl.Criticals());
+        modules.add(new com.absolute.client.module.combat.CombatAimbotModule());
         
         // HUD Modules
         modules.add(new com.absolute.client.module.impl.PositionHudModule());
