@@ -1,0 +1,50 @@
+
+> Configure project :
+Fabric Loom: 1.10.1
+
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :compileClientJava
+C:\absolute-client-template-1.21.8\src\client\java\com\absolute\client\module\impl\movement\Step.java:27: error: cannot find symbol
+            mc.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_STEP_HEIGHT).setBaseValue(0.6f);
+                                                                                          ^
+  symbol:   variable GENERIC_STEP_HEIGHT
+  location: class EntityAttributes
+C:\absolute-client-template-1.21.8\src\client\java\com\absolute\client\module\impl\movement\Step.java:36: error: cannot find symbol
+            mc.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_STEP_HEIGHT).setBaseValue(height.getValue());
+                                                                                          ^
+  symbol:   variable GENERIC_STEP_HEIGHT
+  location: class EntityAttributes
+Note: C:\absolute-client-template-1.21.8\src\client\java\com\absolute\client\AbsoluteClient.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 errors
+
+> Task :compileClientJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/absolute-client-template-1.21.8/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileClientJava'.
+> Compilation failed; see the compiler output below.
+  Note: Recompile with -Xlint:deprecation for details.C:\absolute-client-template-1.21.8\src\client\java\com\absolute\client\module\impl\movement\Step.java:27: error: cannot find symbol
+              mc.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_STEP_HEIGHT).setBaseValue(0.6f);
+                                                                                            ^
+    symbol:   variable GENERIC_STEP_HEIGHT
+    location: class EntityAttributes
+  C:\absolute-client-template-1.21.8\src\client\java\com\absolute\client\module\impl\movement\Step.java:36: error: cannot find symbol
+              mc.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_STEP_HEIGHT).setBaseValue(height.getValue());
+                                                                                            ^
+    symbol:   variable GENERIC_STEP_HEIGHT
+    location: class EntityAttributesNote: C:\absolute-client-template-1.21.8\src\client\java\com\absolute\client\AbsoluteClient.java uses or overrides a deprecated API.
+  2 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 4s
+1 actionable task: 1 executed

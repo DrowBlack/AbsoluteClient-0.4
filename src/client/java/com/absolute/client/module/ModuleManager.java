@@ -54,9 +54,10 @@ public class ModuleManager {
     private void init() {
         modules.add(new ClickGuiModule());
         modules.add(new KillAura());
-        modules.add(new CrystalAura());
+        modules.add(new AutoCrystal());
         modules.add(new Sprint());
         modules.add(new Velocity());
+        modules.add(new Step());
         modules.add(new Speed());
         modules.add(new NoRotate());
         modules.add(new ESP());
@@ -65,6 +66,7 @@ public class ModuleManager {
         modules.add(new Chams());
         modules.add(new BlockESP());
         modules.add(new Criticals());
+        modules.add(new AutoTotem());
 
         // HUD Modules
         modules.add(new PositionHudModule());

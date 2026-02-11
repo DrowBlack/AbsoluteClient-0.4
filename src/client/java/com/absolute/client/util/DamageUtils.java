@@ -50,10 +50,7 @@ public class DamageUtils {
             damage = damage * 3f / 2f;
 
         // Armor
-        if (entity.getArmor() > 0) {
-            damage = getDamageLeft(damage, (float) entity.getArmor(),
-                    (float) entity.getAttributeValue(EntityAttributes.ARMOR_TOUGHNESS));
-        }
+            damage = getDamageLeft(damage, (float) entity.getArmor(), 0F);
 
         // Enchantments (Blast Protection) - simplified approximation
         if (entity.hasStatusEffect(StatusEffects.RESISTANCE)) {
