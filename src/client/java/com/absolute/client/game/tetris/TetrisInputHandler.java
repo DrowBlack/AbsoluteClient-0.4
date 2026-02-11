@@ -9,6 +9,10 @@ public class TetrisInputHandler {
         this.game = game;
     }
     
+    public TetrisGame getGame() {
+        return game;
+    }
+    
     public boolean handleKeyPress(int keyCode) {
         if (game.getState() == TetrisGame.GameState.GAME_OVER) {
             if (keyCode == GLFW.GLFW_KEY_R) {

@@ -53,21 +53,25 @@ public class ModuleManager {
 
     private void init() {
         modules.add(new ClickGuiModule());
+        modules.add(new com.absolute.client.module.impl.NotificationsModule());
+        modules.add(new com.absolute.client.module.impl.MusicPlayerModule());
         modules.add(new KillAura());
         modules.add(new AutoCrystal());
         modules.add(new Sprint());
         modules.add(new Velocity());
         modules.add(new Step());
-        modules.add(new Speed());
-        modules.add(new NoRotate());
+        modules.add(new com.absolute.client.module.impl.Flight());
         modules.add(new ESP());
         modules.add(new Fullbright());
+        modules.add(new Speed());
+        modules.add(new NoRotate());
         modules.add(new Xray());
         modules.add(new Chams());
         modules.add(new BlockESP());
         modules.add(new Criticals());
         modules.add(new AutoTotem());
-
+        modules.add(new com.absolute.client.module.combat.CombatAimbotModule());
+        
         // HUD Modules
         modules.add(new PositionHudModule());
         modules.add(new FpsHudModule());
@@ -86,6 +90,7 @@ public class ModuleManager {
 
         // Games Modules
         modules.add(new TetrisModule());
+        modules.add(new com.absolute.client.module.impl.SnakeModule());
     }
 
     public List<Module> getModules() {
