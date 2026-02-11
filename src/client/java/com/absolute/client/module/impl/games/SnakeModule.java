@@ -1,4 +1,4 @@
-package com.absolute.client.module.impl;
+package com.absolute.client.module.impl.games;
 
 import com.absolute.client.game.snake.SnakeGame;
 import com.absolute.client.module.Category;

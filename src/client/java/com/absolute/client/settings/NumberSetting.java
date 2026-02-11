@@ -13,9 +13,9 @@ public class NumberSetting extends Setting<Double> {
     public double getMin() { return min; }
     public double getMax() { return max; }
     public double getIncrement() { return increment; }
+
     @Override
     public NumberSetting setVisible(java.util.function.Supplier<Boolean> visible) {
-        super.setVisible(visible);
-        return this;
+        return (NumberSetting) super.setVisible(visible);
     }
 }

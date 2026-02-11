@@ -1,7 +1,7 @@
 package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.module.impl.MusicPlayerModule;
+import com.absolute.client.module.impl.client.MusicPlayerModule;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.text.Text;

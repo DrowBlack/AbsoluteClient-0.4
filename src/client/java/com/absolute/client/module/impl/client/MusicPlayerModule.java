@@ -1,4 +1,4 @@
-package com.absolute.client.module.impl;
+package com.absolute.client.module.impl.client;
 
 import com.absolute.client.audio.AudioPlayerManager;
 import com.absolute.client.module.Category;

@@ -819,4 +819,3 @@ public class HudEditorScreen extends Screen {
         }
     }
 }
-

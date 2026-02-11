@@ -1,7 +1,7 @@
 package com.absolute.client.util;
 
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.module.impl.misc.NoRotate;
+import com.absolute.client.module.impl.combat.NoRotate;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 
@@ -63,4 +63,3 @@ public class RotationUtils {
         isSilentUpdate = false;
     }
 }
-

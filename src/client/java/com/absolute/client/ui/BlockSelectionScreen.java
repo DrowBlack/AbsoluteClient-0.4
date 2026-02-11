@@ -124,4 +124,3 @@ public class BlockSelectionScreen extends Screen {
         return true;
     }
 }
-

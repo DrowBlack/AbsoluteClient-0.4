@@ -1,7 +1,7 @@
 package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.module.impl.MusicPlayerModule;
+import com.absolute.client.module.impl.client.MusicPlayerModule;
 import net.minecraft.client.Keyboard;
 import net.minecraft.client.MinecraftClient;
 import org.lwjgl.glfw.GLFW;

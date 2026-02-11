@@ -1,4 +1,4 @@
-package com.absolute.client.module.impl;
+package com.absolute.client.module.impl.movement;
 
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;

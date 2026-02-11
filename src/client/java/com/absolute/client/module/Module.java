@@ -34,7 +34,7 @@ public abstract class Module {
         
         // Notify
         try {
-            com.absolute.client.module.impl.NotificationsModule notif = com.absolute.client.module.impl.NotificationsModule.getInstance();
+            com.absolute.client.module.impl.client.NotificationsModule notif = com.absolute.client.module.impl.client.NotificationsModule.getInstance();
             if (notif != null) {
                 notif.onModuleToggle(this, true);
             }
@@ -47,7 +47,7 @@ public abstract class Module {
         
         // Notify
         try {
-            com.absolute.client.module.impl.NotificationsModule notif = com.absolute.client.module.impl.NotificationsModule.getInstance();
+            com.absolute.client.module.impl.client.NotificationsModule notif = com.absolute.client.module.impl.client.NotificationsModule.getInstance();
             if (notif != null) {
                 notif.onModuleToggle(this, false);
             }

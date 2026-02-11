@@ -1,4 +1,4 @@
-package com.absolute.client.module.impl.misc;
+package com.absolute.client.module.impl.combat;
 
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
