@@ -127,43 +127,47 @@ public class RotationApplier {
         float totalDistance = (float) Math.sqrt(yawDiff * yawDiff + pitchDiff * pitchDiff);
         
         // === STAGE 2: Adaptive Speed Calculation ===
-        // Professional aimbot technique: speed scales with distance
-        // This creates natural-looking aim that's fast for flicks but precise for tracking
+        // IMPROVED: Çok daha agresif hız multiplier'ları
+        // Hem hızlı hem smooth olması için yüksek base değerler
         float distanceMultiplier;
         
-        if (totalDistance < 15.0f) {
-            // CLOSE RANGE (0-15°): Ultra-precise tracking
-            // Linear ramp from 0.4x to 0.8x
-            // This prevents overshooting when already near target
-            distanceMultiplier = 0.4f + (totalDistance / 15.0f) * 0.4f; // 0.4 -> 0.8
-            
-        } else if (totalDistance < 45.0f) {
-            // MEDIUM RANGE (15-45°): Normal speed
+        if (totalDistance < 10.0f) {
+            // CLOSE RANGE (0-10°): Hassas tracking ama yine de hızlı
             // Linear ramp from 0.8x to 1.2x
-            // Balanced between speed and control
-            distanceMultiplier = 0.8f + ((totalDistance - 15.0f) / 30.0f) * 0.4f; // 0.8 -> 1.2
+            distanceMultiplier = 0.8f + (totalDistance / 10.0f) * 0.4f; // 0.8 -> 1.2
             
-        } else if (totalDistance < 90.0f) {
-            // FAR RANGE (45-90°): Fast flick
-            // Linear ramp from 1.2x to 1.8x
-            // Quick response for targets to the side
-            distanceMultiplier = 1.2f + ((totalDistance - 45.0f) / 45.0f) * 0.6f; // 1.2 -> 1.8
+        } else if (totalDistance < 30.0f) {
+            // MEDIUM RANGE (10-30°): Hızlı ve responsive
+            // Linear ramp from 1.2x to 2.0x
+            distanceMultiplier = 1.2f + ((totalDistance - 10.0f) / 20.0f) * 0.8f; // 1.2 -> 2.0
+            
+        } else if (totalDistance < 60.0f) {
+            // FAR RANGE (30-60°): Çok hızlı flick
+            // Linear ramp from 2.0x to 3.0x
+            distanceMultiplier = 2.0f + ((totalDistance - 30.0f) / 30.0f) * 1.0f; // 2.0 -> 3.0
             
         } else {
-            // EXTREME RANGE (90°+): Ultra-fast 180° snap
-            // Capped at 2.2x for maximum speed
-            // Handles enemies behind player
-            distanceMultiplier = 1.8f + Math.min((totalDistance - 90.0f) / 90.0f, 0.4f); // 1.8 -> 2.2
+            // EXTREME RANGE (60°+): Ultra hızlı 180° snap
+            // Capped at 4.0x for maximum speed
+            distanceMultiplier = 3.0f + Math.min((totalDistance - 60.0f) / 60.0f, 1.0f); // 3.0 -> 4.0
         }
         
         // === STAGE 3: Smoothness Calculation ===
-        // Combine user setting with distance-based multiplier
-        // Higher smoothness = faster aim (counterintuitive naming but matches user expectation)
-        float effectiveSmoothness = baseSmoothness * distanceMultiplier;
+        // IMPROVED: Smoothness artık gerçekten smoothness kontrolü yapıyor
+        // Düşük smoothness = daha smooth (daha fazla interpolation step)
+        // Yüksek smoothness = daha az smooth (daha az interpolation step)
+        // Ama hız distance multiplier'dan geliyor, smoothness sadece curve'ü kontrol ediyor
         
-        // Clamp to reasonable range (0.1 - 1.5)
-        // Values > 1.0 allow very fast snaps for 180° turns
-        effectiveSmoothness = clamp(effectiveSmoothness, 0.1f, 1.5f);
+        // Smoothness'i ters çevir: 0.05 -> 0.95, 1.0 -> 0.05
+        // Böylece düşük değer = smooth, yüksek değer = aggressive
+        float smoothnessFactor = 1.05f - baseSmoothness; // 0.05 -> 1.0, 1.0 -> 0.05
+        
+        // Combine with distance multiplier
+        float effectiveSmoothness = distanceMultiplier * smoothnessFactor;
+        
+        // Clamp to reasonable range (0.1 - 3.0)
+        // Yüksek değerler çok hızlı snap için
+        effectiveSmoothness = clamp(effectiveSmoothness, 0.1f, 3.0f);
         
         // === STAGE 4: Exponential Decay Smoothing ===
         // This is the key to smooth, shake-free aiming

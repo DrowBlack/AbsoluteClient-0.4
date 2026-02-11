@@ -120,15 +120,17 @@ public class CombatAimbotModule extends Module {
         this.fovAngle = new NumberSetting("FOV Angle", 180.0, 1.0, 180.0, 1.0);
         
         // ========== Speed Settings (Requirement 7.6) ==========
-        // PROFESSIONAL SETTINGS: Optimized based on research
-        // High speed limits allow fast 180° turns while smoothness controls actual speed
-        this.horizontalSpeed = new NumberSetting("Horizontal Speed", 25.0, 0.1, 50.0, 0.1);
-        this.verticalSpeed = new NumberSetting("Vertical Speed", 25.0, 0.1, 50.0, 0.1);
+        // PROFESSIONAL SETTINGS: Optimized for fast and smooth aim
+        // High speed limits allow fast 180° turns
+        this.horizontalSpeed = new NumberSetting("Horizontal Speed", 30.0, 0.1, 50.0, 0.1);
+        this.verticalSpeed = new NumberSetting("Vertical Speed", 30.0, 0.1, 50.0, 0.1);
         
-        // SMOOTHNESS: Controls aim speed (0.05 = very smooth/slow, 1.0 = very fast)
-        // Default 0.4 provides good balance: smooth but responsive
-        // Increase for faster aim, decrease for more precise tracking
-        this.smoothness = new NumberSetting("Smoothness", 0.4, 0.05, 1.0, 0.05);
+        // SMOOTHNESS: Controls aim smoothness (INVERTED SCALE)
+        // 0.05 = Maximum smoothness (slow, very smooth curves)
+        // 0.5 = Balanced (fast AND smooth) ← RECOMMENDED
+        // 1.0 = Minimum smoothness (instant, aggressive)
+        // Default 0.5 provides best balance: fast response with smooth movement
+        this.smoothness = new NumberSetting("Smoothness", 0.5, 0.05, 1.0, 0.05);
         
         // ========== Feature Toggles (Requirement 7.8) ==========
         this.prediction = new BooleanSetting("Prediction", false);
