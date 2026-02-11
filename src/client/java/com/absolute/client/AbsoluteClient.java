@@ -99,5 +99,25 @@ public class AbsoluteClient implements ClientModInitializer {
         });
         
         LOGGER.info("Absolute Client Initialized!");
+        
+        // Initialize Discord RPC
+        com.absolute.client.discord.DiscordRPCManager.start();
+        
+        // Update RPC on Server Join
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+            if (client.getCurrentServerEntry() != null) {
+                com.absolute.client.discord.DiscordRPCManager.update("Playing on " + client.getCurrentServerEntry().address, "In Game");
+            } else {
+                com.absolute.client.discord.DiscordRPCManager.update("Playing Singleplayer", "In Game");
+            }
+        });
+
+        // Update RPC on Disconnect
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            com.absolute.client.discord.DiscordRPCManager.update("In Main Menu", "Idle");
+        });
+
+        // Shutdown RPC on close
+        Runtime.getRuntime().addShutdownHook(new Thread(com.absolute.client.discord.DiscordRPCManager::stop));
     }
 }

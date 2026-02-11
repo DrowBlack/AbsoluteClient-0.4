@@ -52,6 +52,9 @@ dependencies {
     
     // Core Lavaplayer dependencies (must be included explicitly for Fabric)
     implementation include("dev.arbjerg:lava-common:2.2.2")
+
+    // Discord Game SDK (Pure Java)
+    implementation "com.github.JnCrMx:discord-game-sdk4j:v1.0.0"
 }
 
 processResources {
