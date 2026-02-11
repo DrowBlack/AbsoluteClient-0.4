@@ -49,6 +49,9 @@ dependencies {
 	
 	// YouTube plugin for LavaPlayer
 	implementation include("dev.lavalink.youtube:common:1.7.2")
+    
+    // Core Lavaplayer dependencies (must be included explicitly for Fabric)
+    implementation include("dev.arbjerg:lava-common:2.2.2")
 }
 
 processResources {
