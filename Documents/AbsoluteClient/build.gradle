@@ -1,0 +1,87 @@
+plugins {
+	id 'fabric-loom' version '1.10.1'
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	mavenCentral()
+	maven {
+		name = "Lavalink"
+		url = "https://maven.lavalink.dev/releases"
+	}
+	maven {
+		name = "Jitpack"
+		url = "https://jitpack.io"
+	}
+	maven {
+		name = "Lavalink Snapshots"
+		url = "https://maven.lavalink.dev/snapshots"
+	}
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "absolute-client" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	
+	// LavaPlayer for audio streaming - using latest snapshot for YouTube fix
+	implementation include("dev.arbjerg:lavaplayer:2.2.2")
+	
+	// YouTube plugin for LavaPlayer
+	implementation include("dev.lavalink.youtube:common:1.7.2")
+    
+    // Core Lavaplayer dependencies (must be included explicitly for Fabric)
+    implementation include("dev.arbjerg:lava-common:2.2.2")
+
+    // Discord Game SDK (Pure Java)
+    implementation "com.github.JnCrMx:discord-game-sdk4j:v1.0.0"
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+	
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${base.archivesName.get()}"}
+	}
+}

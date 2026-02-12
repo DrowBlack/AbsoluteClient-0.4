@@ -1,0 +1,706 @@
+﻿
+> Configure project :
+Fabric Loom: 1.10.1
+
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :compileClientJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/musab/Documents/AbsoluteClient/build/reports/problems/problems-report.html
+.\gradlew : C:\Users\musab\Documents\Abso
+luteClient\src\client\java\com\absolute\c
+lient\ui\clickgui\ParticleRenderer.java:6
+1: error: incompatible types: float canno
+t be converted to Matrix3x2f
+At line:1 char:1
++ .\gradlew runClient --stacktrace 2>&1 |
+ Out-File -FilePath run_err.tx ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecifi 
+   ed: (C:\Users\musab\...d to Matrix3x  
+  2f:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeComm 
+   andError
+ 
+                ctx.getMatrices().transla
+te(p.x, p.y, 0.0f);
+                                         
+             ^
+C:\Users\musab\Documents\AbsoluteClient\s
+rc\client\java\com\absolute\client\ui\cli
+ckgui\ParticleRenderer.java:63: error: ca
+nnot find symbol
+                        .multiply(net.min
+ecraft.util.math.RotationAxis.POSITIVE_Z.
+rotationDegrees(p.rotation));
+                        ^
+  symbol:   method multiply(Quaternionf)
+  location: class Matrix3x2fStack
+Note: C:\Users\musab\Documents\AbsoluteCl
+ient\src\client\java\com\absolute\client\
+AbsoluteClient.java uses or overrides a d
+eprecated API.
+Note: Recompile with -Xlint:deprecation f
+or details.
+Note: Some messages have been simplified;
+ recompile with -Xdiags:verbose to get fu
+ll output
+2 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileClient
+Java'.
+> Compilation failed; see the compiler ou
+tput below.
+  Note: Some messages have been simplifie
+d; recompile with -Xdiags:verbose to get 
+full outputNote: Recompile with -Xlint:de
+precation for details.C:\Users\musab\Docu
+ments\AbsoluteClient\src\client\java\com\
+absolute\client\ui\clickgui\ParticleRende
+rer.java:63: error: cannot find symbol
+                          .multiply(net.m
+inecraft.util.math.RotationAxis.POSITIVE_
+Z.rotationDegrees(p.rotation));
+                          ^
+    symbol:   method multiply(Quaternionf
+)
+    location: class Matrix3x2fStackC:\Use
+rs\musab\Documents\AbsoluteClient\src\cli
+ent\java\com\absolute\client\ui\clickgui\
+ParticleRenderer.java:61: error: incompat
+ible types: float cannot be converted to 
+Matrix3x2f
+                  ctx.getMatrices().trans
+late(p.x, p.y, 0.0f);
+                                         
+               ^Note: C:\Users\musab\Docu
+ments\AbsoluteClient\src\client\java\com\
+absolute\client\AbsoluteClient.java uses 
+or overrides a deprecated API.
+  2 errors
+
+* Try:
+> Check your code and dependencies to fix
+ the compilation error(s)
+> Run with --scan to get full insights.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionExcepti
+on: Execution failed for task ':compileCl
+ientJava'.
+	at org.gradle.api.internal.tasks.executi
+on.ExecuteActionsTaskExecuter.lambda$exec
+uteIfValid$1(ExecuteActionsTaskExecuter.j
+ava:130)
+	at org.gradle.internal.Try$Failure.ifSuc
+cessfulOrElse(Try.java:293)
+	at org.gradle.api.internal.tasks.executi
+on.ExecuteActionsTaskExecuter.executeIfVa
+lid(ExecuteActionsTaskExecuter.java:128)
+	at org.gradle.api.internal.tasks.executi
+on.ExecuteActionsTaskExecuter.execute(Exe
+cuteActionsTaskExecuter.java:116)
+	at org.gradle.api.internal.tasks.executi
+on.ProblemsTaskPathTrackingTaskExecuter.e
+xecute(ProblemsTaskPathTrackingTaskExecut
+er.java:40)
+	at org.gradle.api.internal.tasks.executi
+on.FinalizePropertiesTaskExecuter.execute
+(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.executi
+on.ResolveTaskExecutionModeExecuter.execu
+te(ResolveTaskExecutionModeExecuter.java:
+51)
+	at org.gradle.api.internal.tasks.executi
+on.SkipTaskWithNoActionsExecuter.execute(
+SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.executi
+on.SkipOnlyIfTaskExecuter.execute(SkipOnl
+yIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.executi
+on.CatchExceptionTaskExecuter.execute(Cat
+chExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.executi
+on.EventFiringTaskExecuter$1.executeTask(
+EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.executi
+on.EventFiringTaskExecuter$1.call(EventFi
+ringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.executi
+on.EventFiringTaskExecuter$1.call(EventFi
+ringTaskExecuter.java:52)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$CallableBuildOperat
+ionWorker.execute(DefaultBuildOperationRu
+nner.java:209)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$CallableBuildOperat
+ionWorker.execute(DefaultBuildOperationRu
+nner.java:204)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:66)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:166)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.call(DefaultBuildOp
+erationRunner.java:53)
+	at org.gradle.api.internal.tasks.executi
+on.EventFiringTaskExecuter.execute(EventF
+iringTaskExecuter.java:52)
+	at org.gradle.execution.plan.LocalTaskNo
+deExecutor.execute(LocalTaskNodeExecutor.
+java:42)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$InvokeNodeExecutorsAc
+tion.execute(DefaultTaskExecutionGraph.ja
+va:331)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$InvokeNodeExecutorsAc
+tion.execute(DefaultTaskExecutionGraph.ja
+va:318)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$BuildOperationAwareEx
+ecutionAction.lambda$execute$0(DefaultTas
+kExecutionGraph.java:314)
+	at org.gradle.internal.operations.Curren
+tBuildOperationRef.with(CurrentBuildOpera
+tionRef.java:85)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$BuildOperationAwareEx
+ecutionAction.execute(DefaultTaskExecutio
+nGraph.java:314)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$BuildOperationAwareEx
+ecutionAction.execute(DefaultTaskExecutio
+nGraph.java:303)
+	at org.gradle.execution.plan.DefaultPlan
+Executor$ExecutorWorker.execute(DefaultPl
+anExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlan
+Executor$ExecutorWorker.run(DefaultPlanEx
+ecutor.java:376)
+	at org.gradle.internal.concurrent.Execut
+orPolicy$CatchAndRecordFailures.onExecute
+(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.Abstra
+ctManagedExecutor$1.run(AbstractManagedEx
+ecutor.java:48)
+Caused by: org.gradle.api.internal.tasks.
+compile.CompilationFailedException: Compi
+lation failed; see the compiler output be
+low.
+Note: Some messages have been simplified;
+ recompile with -Xdiags:verbose to get fu
+ll outputNote: Recompile with -Xlint:depr
+ecation for details.C:\Users\musab\Docume
+nts\AbsoluteClient\src\client\java\com\ab
+solute\client\ui\clickgui\ParticleRendere
+r.java:63: error: cannot find symbol
+                        .multiply(net.min
+ecraft.util.math.RotationAxis.POSITIVE_Z.
+rotationDegrees(p.rotation));
+                        ^
+  symbol:   method multiply(Quaternionf)
+  location: class Matrix3x2fStackC:\Users
+\musab\Documents\AbsoluteClient\src\clien
+t\java\com\absolute\client\ui\clickgui\Pa
+rticleRenderer.java:61: error: incompatib
+le types: float cannot be converted to Ma
+trix3x2f
+                ctx.getMatrices().transla
+te(p.x, p.y, 0.0f);
+                                         
+             ^Note: C:\Users\musab\Docume
+nts\AbsoluteClient\src\client\java\com\ab
+solute\client\AbsoluteClient.java uses or
+ overrides a deprecated API.
+2 errors
+	at org.gradle.api.internal.tasks.compile
+.JdkJavaCompiler.execute(JdkJavaCompiler.
+java:84)
+	at org.gradle.api.internal.tasks.compile
+.JdkJavaCompiler.execute(JdkJavaCompiler.
+java:46)
+	at org.gradle.api.internal.tasks.compile
+.NormalizingJavaCompiler.delegateAndHandl
+eErrors(NormalizingJavaCompiler.java:98)
+	at org.gradle.api.internal.tasks.compile
+.NormalizingJavaCompiler.execute(Normaliz
+ingJavaCompiler.java:52)
+	at org.gradle.api.internal.tasks.compile
+.NormalizingJavaCompiler.execute(Normaliz
+ingJavaCompiler.java:38)
+	at org.gradle.api.internal.tasks.compile
+.AnnotationProcessorDiscoveringCompiler.e
+xecute(AnnotationProcessorDiscoveringComp
+iler.java:52)
+	at org.gradle.api.internal.tasks.compile
+.AnnotationProcessorDiscoveringCompiler.e
+xecute(AnnotationProcessorDiscoveringComp
+iler.java:38)
+	at org.gradle.api.internal.tasks.compile
+.ModuleApplicationNameWritingCompiler.exe
+cute(ModuleApplicationNameWritingCompiler
+.java:46)
+	at org.gradle.api.internal.tasks.compile
+.ModuleApplicationNameWritingCompiler.exe
+cute(ModuleApplicationNameWritingCompiler
+.java:36)
+	at org.gradle.jvm.toolchain.internal.Def
+aultToolchainJavaCompiler.execute(Default
+ToolchainJavaCompiler.java:57)
+	at org.gradle.api.tasks.compile.JavaComp
+ile.lambda$createToolchainCompiler$3(Java
+Compile.java:205)
+	at org.gradle.api.internal.tasks.compile
+.CleaningJavaCompiler.execute(CleaningJav
+aCompiler.java:53)
+	at org.gradle.api.internal.tasks.compile
+.incremental.IncrementalCompilerFactory.l
+ambda$createRebuildAllCompiler$0(Incremen
+talCompilerFactory.java:52)
+	at org.gradle.api.internal.tasks.compile
+.incremental.SelectiveCompiler.execute(Se
+lectiveCompiler.java:70)
+	at org.gradle.api.internal.tasks.compile
+.incremental.SelectiveCompiler.execute(Se
+lectiveCompiler.java:44)
+	at org.gradle.api.internal.tasks.compile
+.incremental.IncrementalResultStoringComp
+iler.execute(IncrementalResultStoringComp
+iler.java:66)
+	at org.gradle.api.internal.tasks.compile
+.incremental.IncrementalResultStoringComp
+iler.execute(IncrementalResultStoringComp
+iler.java:52)
+	at org.gradle.api.internal.tasks.compile
+.CompileJavaBuildOperationReportingCompil
+er$1.call(CompileJavaBuildOperationReport
+ingCompiler.java:64)
+	at org.gradle.api.internal.tasks.compile
+.CompileJavaBuildOperationReportingCompil
+er$1.call(CompileJavaBuildOperationReport
+ingCompiler.java:48)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$CallableBuildOperat
+ionWorker.execute(DefaultBuildOperationRu
+nner.java:209)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$CallableBuildOperat
+ionWorker.execute(DefaultBuildOperationRu
+nner.java:204)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:66)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:166)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.call(DefaultBuildOp
+erationRunner.java:53)
+	at org.gradle.api.internal.tasks.compile
+.CompileJavaBuildOperationReportingCompil
+er.execute(CompileJavaBuildOperationRepor
+tingCompiler.java:48)
+	at org.gradle.api.tasks.compile.JavaComp
+ile.performCompilation(JavaCompile.java:2
+23)
+	at org.gradle.api.tasks.compile.JavaComp
+ile.performIncrementalCompilation(JavaCom
+pile.java:164)
+	at org.gradle.api.tasks.compile.JavaComp
+ile.compile(JavaCompile.java:149)
+	at java.base/jdk.internal.reflect.Direct
+MethodHandleAccessor.invoke(DirectMethodH
+andleAccessor.java:103)
+	at org.gradle.internal.reflect.JavaMetho
+d.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskf
+actory.IncrementalTaskAction.doExecute(In
+crementalTaskAction.java:45)
+	at org.gradle.api.internal.project.taskf
+actory.StandardTaskAction.execute(Standar
+dTaskAction.java:51)
+	at org.gradle.api.internal.project.taskf
+actory.IncrementalTaskAction.execute(Incr
+ementalTaskAction.java:26)
+	at org.gradle.api.internal.project.taskf
+actory.StandardTaskAction.execute(Standar
+dTaskAction.java:29)
+	at org.gradle.api.internal.tasks.executi
+on.TaskExecution$3.run(TaskExecution.java
+:244)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$1.execute(DefaultBu
+ildOperationRunner.java:29)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$1.execute(DefaultBu
+ildOperationRunner.java:26)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:66)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:166)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.run(DefaultBuildOpe
+rationRunner.java:47)
+	at org.gradle.api.internal.tasks.executi
+on.TaskExecution.executeAction(TaskExecut
+ion.java:229)
+	at org.gradle.api.internal.tasks.executi
+on.TaskExecution.executeActions(TaskExecu
+tion.java:212)
+	at org.gradle.api.internal.tasks.executi
+on.TaskExecution.executeWithPreviousOutpu
+tFiles(TaskExecution.java:195)
+	at org.gradle.api.internal.tasks.executi
+on.TaskExecution.execute(TaskExecution.ja
+va:162)
+	at org.gradle.internal.execution.steps.E
+xecuteStep.executeInternal(ExecuteStep.ja
+va:105)
+	at org.gradle.internal.execution.steps.E
+xecuteStep.access$000(ExecuteStep.java:44
+)
+	at org.gradle.internal.execution.steps.E
+xecuteStep$1.call(ExecuteStep.java:59)
+	at org.gradle.internal.execution.steps.E
+xecuteStep$1.call(ExecuteStep.java:56)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$CallableBuildOperat
+ionWorker.execute(DefaultBuildOperationRu
+nner.java:209)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$CallableBuildOperat
+ionWorker.execute(DefaultBuildOperationRu
+nner.java:204)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:66)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:166)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.call(DefaultBuildOp
+erationRunner.java:53)
+	at org.gradle.internal.execution.steps.E
+xecuteStep.execute(ExecuteStep.java:56)
+	at org.gradle.internal.execution.steps.E
+xecuteStep.execute(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.C
+ancelExecutionStep.execute(CancelExecutio
+nStep.java:42)
+	at org.gradle.internal.execution.steps.T
+imeoutStep.executeWithoutTimeout(TimeoutS
+tep.java:75)
+	at org.gradle.internal.execution.steps.T
+imeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.P
+reCreateOutputParentsStep.execute(PreCrea
+teOutputParentsStep.java:50)
+	at org.gradle.internal.execution.steps.P
+reCreateOutputParentsStep.execute(PreCrea
+teOutputParentsStep.java:28)
+	at org.gradle.internal.execution.steps.R
+emovePreviousOutputsStep.execute(RemovePr
+eviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.R
+emovePreviousOutputsStep.execute(RemovePr
+eviousOutputsStep.java:37)
+	at org.gradle.internal.execution.steps.B
+roadcastChangingOutputsStep.execute(Broad
+castChangingOutputsStep.java:61)
+	at org.gradle.internal.execution.steps.B
+roadcastChangingOutputsStep.execute(Broad
+castChangingOutputsStep.java:26)
+	at org.gradle.internal.execution.steps.C
+aptureOutputsAfterExecutionStep.execute(C
+aptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.C
+aptureOutputsAfterExecutionStep.execute(C
+aptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.R
+esolveInputChangesStep.execute(ResolveInp
+utChangesStep.java:40)
+	at org.gradle.internal.execution.steps.R
+esolveInputChangesStep.execute(ResolveInp
+utChangesStep.java:29)
+	at org.gradle.internal.execution.steps.B
+uildCacheStep.executeWithoutCache(BuildCa
+cheStep.java:189)
+	at org.gradle.internal.execution.steps.B
+uildCacheStep.lambda$execute$1(BuildCache
+Step.java:75)
+	at org.gradle.internal.Either$Right.fold
+(Either.java:175)
+	at org.gradle.internal.execution.caching
+.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.B
+uildCacheStep.execute(BuildCacheStep.java
+:73)
+	at org.gradle.internal.execution.steps.B
+uildCacheStep.execute(BuildCacheStep.java
+:48)
+	at org.gradle.internal.execution.steps.S
+toreExecutionStateStep.execute(StoreExecu
+tionStateStep.java:46)
+	at org.gradle.internal.execution.steps.S
+toreExecutionStateStep.execute(StoreExecu
+tionStateStep.java:35)
+	at org.gradle.internal.execution.steps.S
+kipUpToDateStep.executeBecause(SkipUpToDa
+teStep.java:75)
+	at org.gradle.internal.execution.steps.S
+kipUpToDateStep.lambda$execute$2(SkipUpTo
+DateStep.java:53)
+	at org.gradle.internal.execution.steps.S
+kipUpToDateStep.execute(SkipUpToDateStep.
+java:53)
+	at org.gradle.internal.execution.steps.S
+kipUpToDateStep.execute(SkipUpToDateStep.
+java:35)
+	at org.gradle.internal.execution.steps.l
+egacy.MarkSnapshottingInputsFinishedStep.
+execute(MarkSnapshottingInputsFinishedSte
+p.java:37)
+	at org.gradle.internal.execution.steps.l
+egacy.MarkSnapshottingInputsFinishedStep.
+execute(MarkSnapshottingInputsFinishedSte
+p.java:27)
+	at org.gradle.internal.execution.steps.R
+esolveIncrementalCachingStateStep.execute
+Delegate(ResolveIncrementalCachingStateSt
+ep.java:49)
+	at org.gradle.internal.execution.steps.R
+esolveIncrementalCachingStateStep.execute
+Delegate(ResolveIncrementalCachingStateSt
+ep.java:27)
+	at org.gradle.internal.execution.steps.A
+bstractResolveCachingStateStep.execute(Ab
+stractResolveCachingStateStep.java:71)
+	at org.gradle.internal.execution.steps.A
+bstractResolveCachingStateStep.execute(Ab
+stractResolveCachingStateStep.java:39)
+	at org.gradle.internal.execution.steps.R
+esolveChangesStep.execute(ResolveChangesS
+tep.java:65)
+	at org.gradle.internal.execution.steps.R
+esolveChangesStep.execute(ResolveChangesS
+tep.java:36)
+	at org.gradle.internal.execution.steps.V
+alidateStep.execute(ValidateStep.java:107
+)
+	at org.gradle.internal.execution.steps.V
+alidateStep.execute(ValidateStep.java:56)
+	at org.gradle.internal.execution.steps.A
+bstractCaptureStateBeforeExecutionStep.ex
+ecute(AbstractCaptureStateBeforeExecution
+Step.java:64)
+	at org.gradle.internal.execution.steps.A
+bstractCaptureStateBeforeExecutionStep.ex
+ecute(AbstractCaptureStateBeforeExecution
+Step.java:43)
+	at org.gradle.internal.execution.steps.A
+bstractSkipEmptyWorkStep.executeWithNonEm
+ptySources(AbstractSkipEmptyWorkStep.java
+:125)
+	at org.gradle.internal.execution.steps.A
+bstractSkipEmptyWorkStep.execute(Abstract
+SkipEmptyWorkStep.java:61)
+	at org.gradle.internal.execution.steps.A
+bstractSkipEmptyWorkStep.execute(Abstract
+SkipEmptyWorkStep.java:36)
+	at org.gradle.internal.execution.steps.l
+egacy.MarkSnapshottingInputsStartedStep.e
+xecute(MarkSnapshottingInputsStartedStep.
+java:38)
+	at org.gradle.internal.execution.steps.L
+oadPreviousExecutionStateStep.execute(Loa
+dPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.L
+oadPreviousExecutionStateStep.execute(Loa
+dPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.H
+andleStaleOutputsStep.execute(HandleStale
+OutputsStep.java:75)
+	at org.gradle.internal.execution.steps.H
+andleStaleOutputsStep.execute(HandleStale
+OutputsStep.java:41)
+	at org.gradle.internal.execution.steps.A
+ssignMutableWorkspaceStep.lambda$execute$
+0(AssignMutableWorkspaceStep.java:35)
+	at org.gradle.api.internal.tasks.executi
+on.TaskExecution$4.withWorkspace(TaskExec
+ution.java:289)
+	at org.gradle.internal.execution.steps.A
+ssignMutableWorkspaceStep.execute(AssignM
+utableWorkspaceStep.java:31)
+	at org.gradle.internal.execution.steps.A
+ssignMutableWorkspaceStep.execute(AssignM
+utableWorkspaceStep.java:22)
+	at org.gradle.internal.execution.steps.C
+hoosePipelineStep.execute(ChoosePipelineS
+tep.java:40)
+	at org.gradle.internal.execution.steps.C
+hoosePipelineStep.execute(ChoosePipelineS
+tep.java:23)
+	at org.gradle.internal.execution.steps.E
+xecuteWorkBuildOperationFiringStep.lambda
+$execute$2(ExecuteWorkBuildOperationFirin
+gStep.java:67)
+	at org.gradle.internal.execution.steps.E
+xecuteWorkBuildOperationFiringStep.execut
+e(ExecuteWorkBuildOperationFiringStep.jav
+a:67)
+	at org.gradle.internal.execution.steps.E
+xecuteWorkBuildOperationFiringStep.execut
+e(ExecuteWorkBuildOperationFiringStep.jav
+a:39)
+	at org.gradle.internal.execution.steps.I
+dentityCacheStep.execute(IdentityCacheSte
+p.java:46)
+	at org.gradle.internal.execution.steps.I
+dentityCacheStep.execute(IdentityCacheSte
+p.java:34)
+	at org.gradle.internal.execution.steps.I
+dentifyStep.execute(IdentifyStep.java:48)
+	at org.gradle.internal.execution.steps.I
+dentifyStep.execute(IdentifyStep.java:35)
+	at org.gradle.internal.execution.impl.De
+faultExecutionEngine$1.execute(DefaultExe
+cutionEngine.java:61)
+	at org.gradle.api.internal.tasks.executi
+on.ExecuteActionsTaskExecuter.executeIfVa
+lid(ExecuteActionsTaskExecuter.java:127)
+	at org.gradle.api.internal.tasks.executi
+on.ExecuteActionsTaskExecuter.execute(Exe
+cuteActionsTaskExecuter.java:116)
+	at org.gradle.api.internal.tasks.executi
+on.ProblemsTaskPathTrackingTaskExecuter.e
+xecute(ProblemsTaskPathTrackingTaskExecut
+er.java:40)
+	at org.gradle.api.internal.tasks.executi
+on.FinalizePropertiesTaskExecuter.execute
+(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.executi
+on.ResolveTaskExecutionModeExecuter.execu
+te(ResolveTaskExecutionModeExecuter.java:
+51)
+	at org.gradle.api.internal.tasks.executi
+on.SkipTaskWithNoActionsExecuter.execute(
+SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.executi
+on.SkipOnlyIfTaskExecuter.execute(SkipOnl
+yIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.executi
+on.CatchExceptionTaskExecuter.execute(Cat
+chExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.executi
+on.EventFiringTaskExecuter$1.executeTask(
+EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.executi
+on.EventFiringTaskExecuter$1.call(EventFi
+ringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.executi
+on.EventFiringTaskExecuter$1.call(EventFi
+ringTaskExecuter.java:52)
+1 actionable task: 1 executed
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$CallableBuildOperat
+ionWorker.execute(DefaultBuildOperationRu
+nner.java:209)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$CallableBuildOperat
+ionWorker.execute(DefaultBuildOperationRu
+nner.java:204)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:66)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner$2.execute(DefaultBu
+ildOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:166)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.execute(DefaultBuil
+dOperationRunner.java:59)
+	at org.gradle.internal.operations.Defaul
+tBuildOperationRunner.call(DefaultBuildOp
+erationRunner.java:53)
+	at org.gradle.api.internal.tasks.executi
+on.EventFiringTaskExecuter.execute(EventF
+iringTaskExecuter.java:52)
+	at org.gradle.execution.plan.LocalTaskNo
+deExecutor.execute(LocalTaskNodeExecutor.
+java:42)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$InvokeNodeExecutorsAc
+tion.execute(DefaultTaskExecutionGraph.ja
+va:331)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$InvokeNodeExecutorsAc
+tion.execute(DefaultTaskExecutionGraph.ja
+va:318)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$BuildOperationAwareEx
+ecutionAction.lambda$execute$0(DefaultTas
+kExecutionGraph.java:314)
+	at org.gradle.internal.operations.Curren
+tBuildOperationRef.with(CurrentBuildOpera
+tionRef.java:85)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$BuildOperationAwareEx
+ecutionAction.execute(DefaultTaskExecutio
+nGraph.java:314)
+	at org.gradle.execution.taskgraph.Defaul
+tTaskExecutionGraph$BuildOperationAwareEx
+ecutionAction.execute(DefaultTaskExecutio
+nGraph.java:303)
+	at org.gradle.execution.plan.DefaultPlan
+Executor$ExecutorWorker.execute(DefaultPl
+anExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlan
+Executor$ExecutorWorker.run(DefaultPlanEx
+ecutor.java:376)
+	at org.gradle.internal.concurrent.Execut
+orPolicy$CatchAndRecordFailures.onExecute
+(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.Abstra
+ctManagedExecutor$1.run(AbstractManagedEx
+ecutor.java:48)
+
+
+BUILD FAILED in 2s
