@@ -1,4 +1,4 @@
-plugins {
+git branch -M mainplugins {
 	id 'fabric-loom' version '1.10.1'
 	id 'maven-publish'
 }
