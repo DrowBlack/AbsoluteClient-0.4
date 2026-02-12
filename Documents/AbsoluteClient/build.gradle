@@ -1,4 +1,4 @@
-git branch -M mainplugins {
+	plugins {
 	id 'fabric-loom' version '1.10.1'
 	id 'maven-publish'
 }
@@ -44,18 +44,14 @@ dependencies {
 
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	
-	// LavaPlayer for audio streaming - using latest snapshot for YouTube fix
+	// LavaPlayer for audio streaming
 	implementation include("dev.arbjerg:lavaplayer:2.2.2")
 	
-	// YouTube plugin for LavaPlayer
-	implementation include("dev.lavalink.youtube:common:1.7.2")
+	// YouTube source plugin for LavaPlayer (replaces deprecated built-in YouTube support)
+	implementation include("dev.lavalink.youtube:common:1.8.3")
     
-    // Core Lavaplayer dependencies (must be included explicitly for Fabric)
+    // Core Lavaplayer dependencies
     implementation include("dev.arbjerg:lava-common:2.2.2")
-    
-    // Rhino JavaScript engine (required for LavaPlayer YouTube support)
-    implementation include("org.mozilla:rhino:1.7.15")
-    implementation include("org.mozilla:rhino-engine:1.7.15")
 
     // Discord Game SDK (Pure Java)
     implementation include("com.github.JnCrMx:discord-game-sdk4j:v1.0.0")

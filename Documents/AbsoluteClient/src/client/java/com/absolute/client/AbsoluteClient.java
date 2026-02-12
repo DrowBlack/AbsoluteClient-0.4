@@ -92,6 +92,46 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.hud.SessionInfoHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.TargetHudModule) {
+                            ((com.absolute.client.module.impl.hud.TargetHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.NowPlayingHudModule) {
+                            ((com.absolute.client.module.impl.hud.NowPlayingHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.SpeedHudModule) {
+                            ((com.absolute.client.module.impl.hud.SpeedHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.BiomeHudModule) {
+                            ((com.absolute.client.module.impl.hud.BiomeHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.DirectionHudModule) {
+                            ((com.absolute.client.module.impl.hud.DirectionHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.ComboCounterHudModule) {
+                            ((com.absolute.client.module.impl.hud.ComboCounterHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.PotionEffectsHudModule) {
+                            ((com.absolute.client.module.impl.hud.PotionEffectsHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.TpsHudModule) {
+                            ((com.absolute.client.module.impl.hud.TpsHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.ReachDisplayHudModule) {
+                            ((com.absolute.client.module.impl.hud.ReachDisplayHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.CoordinatesHudModule) {
+                            ((com.absolute.client.module.impl.hud.CoordinatesHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
                         }
                     }
                 }

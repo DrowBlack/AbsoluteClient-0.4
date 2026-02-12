@@ -7,7 +7,8 @@ import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.Monster;
+import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
@@ -15,27 +16,77 @@ import org.lwjgl.glfw.GLFW;
 
 public class ESP extends Module {
     public static ESP INSTANCE;
-    public final BooleanSetting players = new BooleanSetting("Players", true);
-    public final BooleanSetting mobs = new BooleanSetting("Mobs", false);
-    public final ColorSetting color = new ColorSetting("Color", 0xFF800080); // ARGB
+    
+    private final BooleanSetting showPlayers = new BooleanSetting("Players", true);
+    private final BooleanSetting showHostileMobs = new BooleanSetting("Hostile Mobs", true);
+    private final BooleanSetting showPassiveMobs = new BooleanSetting("Passive Mobs", true);
+    
+    private final ColorSetting playerColor = new ColorSetting("Player Color", 0xFFFF0000);
+    private final ColorSetting hostileMobColor = new ColorSetting("Hostile Color", 0xFFFF8800);
+    private final ColorSetting passiveMobColor = new ColorSetting("Passive Color", 0xFF00FF00);
 
     public ESP() {
-        super("ESP", "Highlights entities through walls", Category.RENDER, GLFW.GLFW_KEY_UNKNOWN);
+        super("ESP", "Renders bounding boxes around entities", Category.RENDER, GLFW.GLFW_KEY_UNKNOWN);
         INSTANCE = this;
-        addSetting(players);
-        addSetting(mobs);
-        addSetting(color);
+        
+        addSetting(showPlayers);
+        addSetting(showHostileMobs);
+        addSetting(showPassiveMobs);
+        addSetting(playerColor);
+        addSetting(hostileMobColor);
+        addSetting(passiveMobColor);
     }
     
-    // We don't need onRender3D for Glowing ESP (handled by Mixin)
-    // But we might want Box ESP too? User asked for "Outer Line" (Glowing).
-    // So we can remove onRender3D or keep it for Box ESP option?
-    // User said "ESP çalışmıyor ... en dışta bir çizgi çeksin outline olarak".
-    // This implies they WANT the outline, replacing the box? Or in addition?
-    // Usually Outline is preferred. I'll comment out Box ESP to save performance/visual clutter.
+    public BooleanSetting getShowPlayers() {
+        return showPlayers;
+    }
     
+    public BooleanSetting getShowHostileMobs() {
+        return showHostileMobs;
+    }
+    
+    public BooleanSetting getShowPassiveMobs() {
+        return showPassiveMobs;
+    }
+
     @Override
     public void onRender3D(MatrixStack matrices) {
-        // Box ESP disabled in favor of Glowing/Outline
+        if (mc.world == null || mc.player == null) return;
+        
+        Vec3d cameraPos = mc.gameRenderer.getCamera().getPos();
+
+        for (Entity entity : mc.world.getEntities()) {
+            if (entity == mc.player) continue;
+            
+            boolean shouldRender = false;
+            int color = 0xFFFFFFFF;
+            
+            if (entity instanceof PlayerEntity && showPlayers.getValue()) {
+                shouldRender = true;
+                color = playerColor.getValue();
+            } else if (entity instanceof Monster && showHostileMobs.getValue()) {
+                shouldRender = true;
+                color = hostileMobColor.getValue();
+            } else if (entity instanceof PassiveEntity && showPassiveMobs.getValue()) {
+                shouldRender = true;
+                color = passiveMobColor.getValue();
+            }
+            
+            if (shouldRender) {
+                Box box = entity.getBoundingBox();
+                if (box != null) {
+                    box = box.offset(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+                    
+                    float r = ((color >> 16) & 0xFF) / 255.0f;
+                    float g = ((color >> 8) & 0xFF) / 255.0f;
+                    float b = (color & 0xFF) / 255.0f;
+                    float a = ((color >> 24) & 0xFF) / 255.0f;
+                    
+                    if (a == 0) a = 1.0f;
+                    
+                    RenderUtil.drawBox(matrices, box, r, g, b, a);
+                }
+            }
+        }
     }
 }
