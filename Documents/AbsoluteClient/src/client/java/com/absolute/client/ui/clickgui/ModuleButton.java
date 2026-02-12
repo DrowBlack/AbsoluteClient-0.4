@@ -229,6 +229,12 @@ public class ModuleButton {
                             .setScreen(new com.absolute.client.ui.MusicPlayerScreen());
                     return true;
                 }
+                if (module instanceof com.absolute.client.module.impl.client.TerminalModule) {
+                    module.enable();
+                    net.minecraft.client.MinecraftClient.getInstance()
+                            .setScreen(new com.absolute.client.ui.terminal.TerminalScreen());
+                    return true;
+                }
 
                 if (!settingComponents.isEmpty()) {
                     expanded = !expanded;

@@ -52,9 +52,13 @@ dependencies {
     
     // Core Lavaplayer dependencies (must be included explicitly for Fabric)
     implementation include("dev.arbjerg:lava-common:2.2.2")
+    
+    // Rhino JavaScript engine (required for LavaPlayer YouTube support)
+    implementation include("org.mozilla:rhino:1.7.15")
+    implementation include("org.mozilla:rhino-engine:1.7.15")
 
     // Discord Game SDK (Pure Java)
-    implementation "com.github.JnCrMx:discord-game-sdk4j:v1.0.0"
+    implementation include("com.github.JnCrMx:discord-game-sdk4j:v1.0.0")
 }
 
 processResources {
