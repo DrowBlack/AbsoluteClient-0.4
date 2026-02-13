@@ -1,0 +1,601 @@
+{
+  "md5": "837fdc3de2fa9274a08230d209469dfe",
+  "sha2": "985c4e0b30a6996152f990876dc86572f8965bcf",
+  "sha256": "254503fed390873378b01d75e05f67ed4f3d3ac40583085d0d36760f6a944b0a",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/mixin/registry/sync/client/ClientRegistriesMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/registry/sync/client/ClientRegistriesMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "skipEmptyRegistries",
+            "acc": 2,
+            "dsc": "(Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/resource/ResourceFactory;Lnet/fabricmc/fabric/mixin/registry/sync/client/ClientRegistriesDynamicRegistriesAccessor;Z)Ljava/util/List;",
+            "sig": "(Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/util/List<Lnet/minecraft/registry/RegistryLoader$Entry<*>;>;>;Lnet/minecraft/resource/ResourceFactory;Lnet/fabricmc/fabric/mixin/registry/sync/client/ClientRegistriesDynamicRegistriesAccessor;Z)Ljava/util/List<Lnet/minecraft/registry/RegistryLoader$Entry<*>;>;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation;",
+                "vals": [
+                  "method",
+                  [
+                    "createRegistryManager(Lnet/minecraft/resource/ResourceFactory;Lnet/minecraft/client/network/ClientRegistries$DynamicRegistries;Z)Lnet/minecraft/registry/DynamicRegistryManager;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "FIELD",
+                        "target",
+                        "Lnet/minecraft/registry/RegistryLoader;SYNCED_REGISTRIES:Ljava/util/List;",
+                        "opcode",
+                        178
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$skipEmptyRegistries$0",
+            "acc": 4106,
+            "dsc": "(Ljava/util/Map;Lnet/minecraft/registry/RegistryLoader$Entry;)Z"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientRegistries"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/registry/sync/ClientRegistrySyncHandler.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/client/registry/sync/ClientRegistrySyncHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "receivePacket",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/thread/ThreadExecutor;Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler;Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler$RegistrySyncPayload;Z)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "<T::Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler$RegistrySyncPayload;>(Lnet/minecraft/util/thread/ThreadExecutor<*>;Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler<TT;>;TT;Z)Ljava/util/concurrent/CompletableFuture<Ljava/lang/Boolean;>;"
+          },
+          {
+            "nme": "apply",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler$SyncedPacketData;)V",
+            "exs": [
+              "net/fabricmc/fabric/impl/registry/sync/RemapException"
+            ]
+          },
+          {
+            "nme": "checkRemoteRemap",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler$SyncedPacketData;)V",
+            "exs": [
+              "net/fabricmc/fabric/impl/registry/sync/RemapException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/VisibleForTesting;"
+              }
+            ]
+          },
+          {
+            "nme": "missingRegistriesError",
+            "acc": 10,
+            "dsc": "(Ljava/util/List;)Lnet/minecraft/text/Text;",
+            "sig": "(Ljava/util/List<Lnet/minecraft/util/Identifier;>;)Lnet/minecraft/text/Text;"
+          },
+          {
+            "nme": "missingEntriesError",
+            "acc": 10,
+            "dsc": "(Ljava/util/Map;)Lnet/minecraft/text/Text;",
+            "sig": "(Ljava/util/Map<Lnet/minecraft/util/Identifier;Ljava/util/List<Lnet/minecraft/util/Identifier;>;>;)Lnet/minecraft/text/Text;"
+          },
+          {
+            "nme": "isRegistryOptional",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler$SyncedPacketData;)Z"
+          },
+          {
+            "nme": "lambda$checkRemoteRemap$1",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Ljava/util/List;"
+          },
+          {
+            "nme": "lambda$receivePacket$0",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler$SyncedPacketData;)Ljava/lang/Boolean;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/registry/sync/FabricRegistryClientInit.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/client/registry/sync/FabricRegistryClientInit",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onInitializeClient",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "registerSyncPacketReceiver",
+            "acc": 2,
+            "dsc": "(Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler;)V",
+            "sig": "<T::Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler$RegistrySyncPayload;>(Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler<TT;>;)V"
+          },
+          {
+            "nme": "getText",
+            "acc": 2,
+            "dsc": "(Ljava/lang/Throwable;)Lnet/minecraft/text/Text;"
+          },
+          {
+            "nme": "lambda$registerSyncPacketReceiver$2",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler;Lnet/fabricmc/fabric/impl/registry/sync/packet/RegistryPacketHandler$RegistrySyncPayload;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context;)V"
+          },
+          {
+            "nme": "lambda$registerSyncPacketReceiver$1",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context;Ljava/lang/Boolean;Ljava/lang/Throwable;)V"
+          },
+          {
+            "nme": "lambda$registerSyncPacketReceiver$0",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context;Ljava/lang/Throwable;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/registry/sync/client/MinecraftClientMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/registry/sync/client/MinecraftClientMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "disconnectAfter",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/gui/screen/Screen;ZLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "method",
+                  [
+                    "disconnect(Lnet/minecraft/client/gui/screen/Screen;Z)V"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "afterModInit",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/RunArgs;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Ljava/lang/Thread;currentThread()Ljava/lang/Thread;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "unmap",
+            "acc": 10,
+            "dsc": "()V",
+            "exs": [
+              "net/fabricmc/fabric/impl/registry/sync/RemapException"
+            ],
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Unique;"
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 10,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/MinecraftClient"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/registry/sync/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/registry/sync/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/registry/sync/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/client/registry/sync/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/registry/sync/client/ClientRegistriesDynamicRegistriesAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/registry/sync/client/ClientRegistriesDynamicRegistriesAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getDynamicRegistries",
+            "acc": 1025,
+            "dsc": "()Ljava/util/Map;",
+            "sig": "()Ljava/util/Map<Lnet/minecraft/registry/RegistryKey<+Lnet/minecraft/registry/Registry<*>;>;Ljava/util/List<Lnet/minecraft/registry/SerializableRegistries$SerializedRegistryEntry;>;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "dynamicRegistries"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "targets",
+              [
+                "net/minecraft/client/network/ClientRegistries$DynamicRegistries"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/registry/sync/client/BlockColorsMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/registry/sync/client/BlockColorsMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "create",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>()V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "providers",
+            "dsc": "Lnet/minecraft/util/collection/IdList;",
+            "sig": "Lnet/minecraft/util/collection/IdList<Lnet/minecraft/client/color/block/BlockColorProvider;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/color/block/BlockColors"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/registry/sync/client/ParticleManagerMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/registry/sync/client/ParticleManagerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onInit",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/world/ClientWorld;Lnet/minecraft/client/texture/TextureManager;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/world/ClientWorld;Lnet/minecraft/client/texture/TextureManager;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "factories",
+            "dsc": "Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;",
+            "sig": "Lit/unimi/dsi/fastutil/ints/Int2ObjectMap<Lnet/minecraft/client/particle/ParticleFactory<*>;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/particle/ParticleManager"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

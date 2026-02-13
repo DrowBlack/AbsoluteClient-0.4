@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "com.absolute.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "KeyboardMixin",
+    "ClientPlayerEntityMixin",
+    "ClientConnectionMixin",
+    "ClientPlayerInteractionManagerMixin",
+    "AbstractBlockStateMixin",
+    "XrayMixin",
+    "MouseMixin",
+    "ChatMixin"
+  ],
+  "client": [
+    "LightmapTextureManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
