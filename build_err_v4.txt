@@ -1,0 +1,79 @@
+﻿Initialized native services in: C:\Users\musab\.gradle\native
+Initialized jansi services in: C:\Users\musab\.gradle\native
+Found daemon DaemonInfo{pid=24988, address=[a484a83b-a657-41a2-a9b3-db6758dcb781 port:43373, addresses:[/127.0.0.1]], state=Idle, lastBusy=1770848670453, context=DefaultDaemonContext[uid=bf241487-91ac-4236-9eae-2bc5d4d06055,javaHome=C:\Program Files\Java\jdk-21,javaVersion=21,javaVendor=Oracle Corporation,daemonRegistryDir=C:\Users\musab\.gradle\daemon,pid=24988,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx4G,-Dfile.encoding=UTF-8,-Duser.country=TR,-Duser.language=tr,-Duser.variant]} however its context does not match the desired criteria.
+At least one daemon option is different.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Java\jdk-21 (no JDK specified, using current Java home), daemonOpts=[-Xmx1G, -Dfile.encoding=UTF-8, -Duser.country=TR, -Duser.language=tr, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=bf241487-91ac-4236-9eae-2bc5d4d06055,javaHome=C:\Program Files\Java\jdk-21,javaVersion=21,javaVendor=Oracle Corporation,daemonRegistryDir=C:\Users\musab\.gradle\daemon,pid=24988,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-Xmx4G,-Dfile.encoding=UTF-8,-Duser.country=TR,-Duser.language=tr,-Duser.variant]
+
+  Looking for a different daemon...
+The client will now receive all logging from the daemon (pid: 2720). The daemon log file: C:\Users\musab\.gradle\daemon\8.12\daemon-2720.out.log
+Starting 35th build in daemon [uptime: 52 mins 22.748 secs, performance: 100%, GC rate: 0.00/s, heap usage: 0% of 1 GiB]
+Using 12 worker leases.
+Now considering [C:\Users\musab\Documents\AbsoluteClient] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Settings evaluated using settings file 'C:\Users\musab\Documents\AbsoluteClient\settings.gradle'.
+Projects loaded. Root project using build file 'C:\Users\musab\Documents\AbsoluteClient\build.gradle'.
+Included projects: [root project 'AbsoluteClient']
+
+> Configure project :
+Evaluating root project 'AbsoluteClient' using build file 'C:\Users\musab\Documents\AbsoluteClient\build.gradle'.
+Resolved plugin [id: 'fabric-loom', version: '1.10.1']
+Resolved plugin [id: 'maven-publish']
+Fabric Loom: 1.10.1
+(kotlin.metadata.jvm.KotlinClassMetadata) with version (2.0.21-release-482) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-metadata-jvm/2.0.21/dd8294df485f71ba735d14173a286e3f3eef44f9/kotlin-metadata-jvm-2.0.21.jar)
+(org.objectweb.asm.ClassVisitor) with version (9.7.1) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.7.1/f0ed132a49244b042cd0e15702ab9f2ce3cc8436/asm-9.7.1.jar)
+(org.objectweb.asm.tree.analysis.Analyzer) with version (9.7.1) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.7.1/f97a3b319f0ed6a8cd944dc79060d3912a28985f/asm-analysis-9.7.1.jar)
+(org.objectweb.asm.commons.ClassRemapper) with version (9.7.1) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.7.1/406c6a2225cfe1819f102a161e54cc16a5c24f75/asm-commons-9.7.1.jar)
+(org.objectweb.asm.tree.ClassNode) with version (9.7.1) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.7.1/3a53139787663b139de76b627fca0084ab60d32c/asm-tree-9.7.1.jar)
+(org.objectweb.asm.util.ASMifier) with version (9.7.1) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.7.1/9e23359b598ec6b74b23e53110dd5c577adf2243/asm-util-9.7.1.jar)
+(com.google.gson.Gson) with version (null) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar)
+(com.google.common.base.Preconditions) with version (null) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.0.0-jre/161ba27964a62f241533807a46b8711b13c1d94b/guava-33.0.0-jre.jar)
+(org.apache.commons.io.FileUtils) with version (2.15.1) was loaded from (/C:/Users/musab/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar)
+file or directory 'C:\Users\musab\Documents\AbsoluteClient\src\main\resources', not found
+:setting up loom dependencies
+Applying installer data from C:\Users\musab\.gradle\caches\modules-2\files-2.1\net.fabricmc\fabric-loader\0.18.4\dc4682125d5db647d6ce80a98b98945835adcd4b\fabric-loader-0.18.4.jar
+Found another installer JSON in (C:\Users\musab\.gradle\caches\modules-2\files-2.1\net.fabricmc\fabric-loader\0.18.4\dc4682125d5db647d6ce80a98b98945835adcd4b\fabric-loader-0.18.4.jar), ignoring
+Configuring compiler arguments for Java
+Adding mixin to classpath of AP config: clientAnnotationProcessor
+Adding mixin to classpath of AP config: annotationProcessor
+Adding mixin to classpath of AP config: testAnnotationProcessor
+All projects evaluated.
+Could not find refmap definition, will be using default name: absolute-client-refmap.json
+Task name matched 'compileClientJava'
+Selected primary task 'compileClientJava' from project :
+Tasks to be executed: [task ':compileJava', task ':processResources', task ':classes', task ':compileClientJava']
+Tasks that were excluded: []
+Resolve mutations for :compileJava (Thread[#3217,Execution worker,5,main]) started.
+:compileJava (Thread[#3221,Execution worker Thread 5,5,main]) started.
+
+> Task :compileJava NO-SOURCE
+Skipping task ':compileJava' as it has no source files and no previous output files.
+Resolve mutations for :processResources (Thread[#3221,Execution worker Thread 5,5,main]) started.
+:processResources (Thread[#3221,Execution worker Thread 5,5,main]) started.
+
+> Task :processResources NO-SOURCE
+Skipping task ':processResources' as it has no source files and no previous output files.
+Resolve mutations for :classes (Thread[#3221,Execution worker Thread 5,5,main]) started.
+:classes (Thread[#3224,Execution worker Thread 8,5,main]) started.
+
+> Task :classes UP-TO-DATE
+Skipping task ':classes' as it has no actions.
+Resolve mutations for :compileClientJava (Thread[#3222,Execution worker Thread 6,5,main]) started.
+:compileClientJava (Thread[#3222,Execution worker Thread 6,5,main]) started.
+
+> Task :compileClientJava FAILED
+Caching disabled for task ':compileClientJava' because:
+  Build cache is disabled
+Task ':compileClientJava' is not up-to-date because:
+  Task has failed previously.
+The input changes require a full rebuild for incremental task ':compileClientJava'.
+Compilation mode: in-process compilation
+Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
+Compiling with toolchain 'C:\Program Files\Java\jdk-21'.
+Compiling with JDK Java compiler API.
+
+[Incubating] Problems report is available at: file:///C:/Users/musab/Documents/AbsoluteClient/build/reports/problems/problems-report.html
+1 actionable task: 1 executed
+Watched directory hierarchies: [C:\Users\musab\Documents\AbsoluteClient]

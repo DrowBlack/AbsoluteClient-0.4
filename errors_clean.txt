@@ -1,0 +1,9 @@
+﻿
+ava:111: error: cannot find symbol
+ckGUI.java:136: error: incompatible types
+uiModule.java:111: error: cannot find sym
+ava:136: error: incompatible types: int c
+Module.java:111: error: cannot find symbo
+a:136: error: incompatible types: int can
+
+
