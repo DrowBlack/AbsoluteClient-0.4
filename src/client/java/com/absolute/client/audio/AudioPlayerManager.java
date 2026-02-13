@@ -37,9 +37,45 @@ public class AudioPlayerManager {
         // Configure audio format to match what we'll use
         playerManager.getConfiguration().setOutputFormat(StandardAudioDataFormats.COMMON_PCM_S16_BE);
         
-        // Register audio sources (YouTube, SoundCloud, etc.)
-        AudioSourceManagers.registerRemoteSources(playerManager);
-        AudioSourceManagers.registerLocalSource(playerManager);
+        // Register audio sources manually to have full control
+        System.out.println("[AudioPlayerManager] Registering audio sources...");
+        
+        // 1. Register the new YouTube source manager (replaces deprecated built-in)
+        try {
+            dev.lavalink.youtube.YoutubeAudioSourceManager ytSource = 
+                new dev.lavalink.youtube.YoutubeAudioSourceManager();
+            playerManager.registerSourceManager(ytSource);
+            System.out.println("[AudioPlayerManager] ✓ YouTube source registered");
+        } catch (Exception e) {
+            System.err.println("[AudioPlayerManager] ✗ Failed to register YouTube source: " + e.getMessage());
+            e.printStackTrace();
+        }
+        
+        // 2. Register HTTP source for direct MP3/audio URLs
+        playerManager.registerSourceManager(new com.sedmelluq.discord.lavaplayer.source.http.HttpAudioSourceManager());
+        System.out.println("[AudioPlayerManager] ✓ HTTP source registered");
+        
+        // 3. Register SoundCloud
+        playerManager.registerSourceManager(com.sedmelluq.discord.lavaplayer.source.soundcloud.SoundCloudAudioSourceManager.createDefault());
+        System.out.println("[AudioPlayerManager] ✓ SoundCloud source registered");
+        
+        // 4. Register Bandcamp
+        playerManager.registerSourceManager(new com.sedmelluq.discord.lavaplayer.source.bandcamp.BandcampAudioSourceManager());
+        System.out.println("[AudioPlayerManager] ✓ Bandcamp source registered");
+        
+        // 5. Register Vimeo
+        playerManager.registerSourceManager(new com.sedmelluq.discord.lavaplayer.source.vimeo.VimeoAudioSourceManager());
+        System.out.println("[AudioPlayerManager] ✓ Vimeo source registered");
+        
+        // 6. Register Twitch
+        playerManager.registerSourceManager(new com.sedmelluq.discord.lavaplayer.source.twitch.TwitchStreamAudioSourceManager());
+        System.out.println("[AudioPlayerManager] ✓ Twitch source registered");
+        
+        // 7. Register local file source
+        playerManager.registerSourceManager(new com.sedmelluq.discord.lavaplayer.source.local.LocalAudioSourceManager());
+        System.out.println("[AudioPlayerManager] ✓ Local file source registered");
+        
+        System.out.println("[AudioPlayerManager] All audio sources registered successfully!");
         
         this.player = playerManager.createPlayer();
         
@@ -91,9 +127,17 @@ public class AudioPlayerManager {
     }
     
     public void loadAndPlay(String identifier) {
+        System.out.println("[AudioPlayerManager] Loading: " + identifier);
+        
+        // Stop any currently playing track first
+        if (player.getPlayingTrack() != null) {
+            stop();
+        }
+        
         playerManager.loadItem(identifier, new AudioLoadResultHandler() {
             @Override
             public void trackLoaded(AudioTrack track) {
+                System.out.println("[AudioPlayerManager] Track loaded: " + track.getInfo().title);
                 MinecraftClient mc = MinecraftClient.getInstance();
                 if (mc.player != null) {
                     mc.player.sendMessage(Text.literal("§a[Music] Çalıyor: " + track.getInfo().title), false);
@@ -105,6 +149,7 @@ public class AudioPlayerManager {
             
             @Override
             public void playlistLoaded(AudioPlaylist playlist) {
+                System.out.println("[AudioPlayerManager] Playlist loaded: " + playlist.getName());
                 MinecraftClient mc = MinecraftClient.getInstance();
                 if (mc.player != null) {
                     mc.player.sendMessage(Text.literal("§a[Music] Playlist yüklendi: " + playlist.getName()), false);
@@ -123,32 +168,62 @@ public class AudioPlayerManager {
             
             @Override
             public void noMatches() {
+                System.err.println("[AudioPlayerManager] No matches found for: " + identifier);
                 MinecraftClient mc = MinecraftClient.getInstance();
                 if (mc.player != null) {
                     mc.player.sendMessage(Text.literal("§c[Music] Şarkı bulunamadı!"), false);
+                    mc.player.sendMessage(Text.literal("§7URL: " + identifier), false);
                 }
             }
             
             @Override
             public void loadFailed(FriendlyException exception) {
+                System.err.println("[AudioPlayerManager] Load failed for: " + identifier);
+                System.err.println("[AudioPlayerManager] Error: " + exception.getMessage());
+                exception.printStackTrace();
+                
                 MinecraftClient mc = MinecraftClient.getInstance();
                 if (mc.player != null) {
-                    mc.player.sendMessage(Text.literal("§c[Music] Yükleme hatası: " + exception.getMessage()), false);
+                    mc.player.sendMessage(Text.literal("§c[Music] Yükleme hatası!"), false);
+                    mc.player.sendMessage(Text.literal("§7" + exception.getMessage()), false);
                 }
-                exception.printStackTrace();
             }
         });
     }
     
     private void startPlayback() {
-        if (isPlaying) return;
+        if (isPlaying && playbackThread != null && playbackThread.isAlive()) {
+            System.out.println("[AudioPlayerManager] Playback already running");
+            return; // Already playing
+        }
         
+        System.out.println("[AudioPlayerManager] Starting playback...");
         isPlaying = true;
+        
+        // Ensure audio line is ready
+        if (audioLine != null && !audioLine.isOpen()) {
+            try {
+                AudioFormat format = new AudioFormat(
+                    AudioFormat.Encoding.PCM_SIGNED,
+                    48000.0f, 16, 2, 4, 48000.0f, true
+                );
+                audioLine.open(format, 8192);
+                System.out.println("[AudioPlayerManager] Audio line opened");
+            } catch (LineUnavailableException e) {
+                System.err.println("Failed to open audio line: " + e.getMessage());
+                e.printStackTrace();
+                isPlaying = false;
+                return;
+            }
+        }
+        
         if (audioLine != null && !audioLine.isActive()) {
             audioLine.start();
+            System.out.println("[AudioPlayerManager] Audio line started");
         }
         
         playbackThread = new Thread(() -> {
+            System.out.println("[AudioPlayerManager] Playback thread started");
             // Create frame with proper format
             MutableAudioFrame frame = new MutableAudioFrame();
             frame.setFormat(StandardAudioDataFormats.COMMON_PCM_S16_BE);
@@ -157,33 +232,48 @@ public class AudioPlayerManager {
             ByteBuffer buffer = ByteBuffer.allocate(StandardAudioDataFormats.COMMON_PCM_S16_BE.maximumChunkSize());
             frame.setBuffer(buffer);
             
+            int frameCount = 0;
             while (isPlaying && player.getPlayingTrack() != null) {
                 try {
                     if (player.provide(frame)) {
-                        // Get the audio data from the frame
-                        byte[] data = frame.getData();
-                        
-                        // Apply volume
-                        if (volume != 1.0f) {
-                            applyVolume(data);
+                        frameCount++;
+                        if (frameCount % 100 == 0) {
+                            System.out.println("[AudioPlayerManager] Frames processed: " + frameCount);
                         }
                         
-                        // Write to audio line
-                        if (audioLine != null && audioLine.isOpen()) {
-                            audioLine.write(data, 0, data.length);
+                        // Get the audio data from the frame
+                        byte[] frameData = frame.getData();
+                        
+                        if (frameData != null && frameData.length > 0) {
+                            // Copy data to prevent buffer reuse issues
+                            byte[] data = new byte[frameData.length];
+                            System.arraycopy(frameData, 0, data, 0, frameData.length);
+                            
+                            // Apply volume
+                            if (volume != 1.0f) {
+                                applyVolume(data);
+                            }
+                            
+                            // Write to audio line
+                            if (audioLine != null && audioLine.isOpen()) {
+                                audioLine.write(data, 0, data.length);
+                            }
                         }
                     } else {
                         // No data available, wait a bit
-                        Thread.sleep(10);
+                        Thread.sleep(5);
                     }
                 } catch (InterruptedException e) {
+                    System.out.println("Playback thread interrupted");
                     break;
                 } catch (Exception e) {
                     System.err.println("Audio playback error: " + e.getMessage());
                     e.printStackTrace();
+                    // Don't break on error, try to continue
                 }
             }
             
+            System.out.println("[AudioPlayerManager] Playback thread ended. Total frames: " + frameCount);
             isPlaying = false;
             if (audioLine != null && audioLine.isActive()) {
                 audioLine.stop();
@@ -214,10 +304,17 @@ public class AudioPlayerManager {
         
         if (playbackThread != null && playbackThread.isAlive()) {
             playbackThread.interrupt();
+            try {
+                playbackThread.join(1000); // Wait up to 1 second
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
         
-        if (audioLine != null && audioLine.isActive()) {
-            audioLine.stop();
+        if (audioLine != null) {
+            if (audioLine.isActive()) {
+                audioLine.stop();
+            }
             audioLine.flush();
         }
         

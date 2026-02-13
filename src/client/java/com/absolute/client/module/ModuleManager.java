@@ -50,12 +50,16 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.client.MusicPlayerModule());
         modules.add(new com.absolute.client.module.impl.client.HudEditorModule());
         modules.add(new com.absolute.client.module.impl.client.TerminalModule());
+        modules.add(new com.absolute.client.module.impl.client.FontManagerModule());
         
         // Combat
         modules.add(new com.absolute.client.module.impl.combat.KillAura());
         modules.add(new com.absolute.client.module.impl.combat.CrystalAura());
         modules.add(new com.absolute.client.module.impl.combat.Criticals());
         modules.add(new com.absolute.client.module.impl.combat.NoRotate());
+        modules.add(new com.absolute.client.module.impl.combat.Offhand());
+        modules.add(new com.absolute.client.module.impl.combat.Surround());
+        modules.add(new com.absolute.client.module.impl.combat.AutoPot());
         modules.add(new com.absolute.client.module.combat.CombatAimbotModule());
 
         // Movement
@@ -76,6 +80,13 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.JumpCircleFX());
         
         // HUD Modules
+        modules.add(new com.absolute.client.module.impl.render.ESP());
+        modules.add(new com.absolute.client.module.impl.render.Fullbright());
+        modules.add(new com.absolute.client.module.impl.render.Xray());
+        modules.add(new com.absolute.client.module.impl.render.BlockESP());
+        
+        // HUD Modules
+        modules.add(new com.absolute.client.module.impl.hud.HotkeysHudModule());
         modules.add(new com.absolute.client.module.impl.hud.PositionHudModule());
         modules.add(new com.absolute.client.module.impl.hud.FpsHudModule());
         modules.add(new com.absolute.client.module.impl.hud.WatermarkHudModule());
@@ -90,6 +101,16 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.hud.ServerBrandHudModule());
         modules.add(new com.absolute.client.module.impl.hud.TotemCounterHudModule());
         modules.add(new com.absolute.client.module.impl.hud.SessionInfoHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.TargetHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.NowPlayingHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.SpeedHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.BiomeHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.DirectionHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.ComboCounterHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.PotionEffectsHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.TpsHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.ReachDisplayHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.CoordinatesHudModule());
         
         // Games Modules
         modules.add(new com.absolute.client.module.impl.games.TetrisModule());

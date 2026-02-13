@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 plugins {
+=======
+	plugins {
+>>>>>>> 064707d41f4a6a5b5eb571e98a5f2f51a7ba7700
 	id 'fabric-loom' version '1.10.1'
 	id 'maven-publish'
 }
@@ -44,6 +48,7 @@ dependencies {
 
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	
+<<<<<<< HEAD
 	// LavaPlayer for audio streaming - using latest snapshot for YouTube fix
 	implementation include("dev.arbjerg:lavaplayer:2.2.2")
 	
@@ -56,6 +61,16 @@ dependencies {
     // Rhino JavaScript engine (required for LavaPlayer YouTube support)
     implementation include("org.mozilla:rhino:1.7.15")
     implementation include("org.mozilla:rhino-engine:1.7.15")
+=======
+	// LavaPlayer for audio streaming
+	implementation include("dev.arbjerg:lavaplayer:2.2.2")
+	
+	// YouTube source plugin for LavaPlayer (replaces deprecated built-in YouTube support)
+	implementation include("dev.lavalink.youtube:common:1.8.3")
+    
+    // Core Lavaplayer dependencies
+    implementation include("dev.arbjerg:lava-common:2.2.2")
+>>>>>>> 064707d41f4a6a5b5eb571e98a5f2f51a7ba7700
 
     // Discord Game SDK (Pure Java)
     implementation include("com.github.JnCrMx:discord-game-sdk4j:v1.0.0")
@@ -88,6 +103,7 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_${base.archivesName.get()}"}
 	}
+<<<<<<< HEAD
 }
 
 // ============================================================================
@@ -291,4 +307,6 @@ tasks.register('obfuscateBuild') {
     doLast {
         logger.lifecycle("Obfuscated build complete: build/libs/${base.archivesName.get()}-${version}-obf.jar")
     }
+=======
+>>>>>>> 064707d41f4a6a5b5eb571e98a5f2f51a7ba7700
 }

@@ -21,6 +21,32 @@ public class ClientPlayerInteractionManagerMixin {
             if (criticals != null && criticals.isEnabled()) {
                 criticals.onAttack();
             }
+            
+            // Update Target HUD
+            if (target instanceof net.minecraft.entity.LivingEntity livingEntity) {
+                com.absolute.client.module.impl.hud.TargetHudModule targetHud = 
+                    (com.absolute.client.module.impl.hud.TargetHudModule) ModuleManager.INSTANCE.getModule(
+                        com.absolute.client.module.impl.hud.TargetHudModule.class);
+                if (targetHud != null && targetHud.isEnabled()) {
+                    targetHud.setTarget(livingEntity);
+                }
+                
+                // Update Combo Counter
+                com.absolute.client.module.impl.hud.ComboCounterHudModule comboCounter = 
+                    (com.absolute.client.module.impl.hud.ComboCounterHudModule) ModuleManager.INSTANCE.getModule(
+                        com.absolute.client.module.impl.hud.ComboCounterHudModule.class);
+                if (comboCounter != null && comboCounter.isEnabled()) {
+                    comboCounter.onHit(livingEntity);
+                }
+                
+                // Update Reach Display
+                com.absolute.client.module.impl.hud.ReachDisplayHudModule reachDisplay = 
+                    (com.absolute.client.module.impl.hud.ReachDisplayHudModule) ModuleManager.INSTANCE.getModule(
+                        com.absolute.client.module.impl.hud.ReachDisplayHudModule.class);
+                if (reachDisplay != null && reachDisplay.isEnabled()) {
+                    reachDisplay.onHit(target);
+                }
+            }
         }
     }
 }
