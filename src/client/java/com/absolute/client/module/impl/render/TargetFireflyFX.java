@@ -241,12 +241,10 @@ public class TargetFireflyFX extends Module {
                 double fy = entityY + f.y;
                 double fz = entityZ + f.z;
                 
-                // Draw 3 crossing lines to make a 3D "star" or "dot"
+                // Draw 3 lines to make a dot (cube)
                 float s = (float) (size.getValue() * 0.2); 
                 
-                drawStarLine(consumer, vertexMethod, colorMethod, normalMethod, nextMethod, fx - s, fy, fz, fx + s, fy, fz, r, g, b, 255);
-                drawStarLine(consumer, vertexMethod, colorMethod, normalMethod, nextMethod, fx, fy - s, fz, fx, fy + s, fz, r, g, b, 255);
-                drawStarLine(consumer, vertexMethod, colorMethod, normalMethod, nextMethod, fx, fy, fz - s, fx, fy, fz + s, r, g, b, 255);
+                drawStarLine(consumer, vertexMethod, colorMethod, normalMethod, nextMethod, fx, fy, fz, s, r, g, b, 255);
             }
             
             // Flush
@@ -260,21 +258,48 @@ public class TargetFireflyFX extends Module {
         }
     }
     
-    private void drawStarLine(Object consumer, Method v, Method c, Method n, Method next, double x1, double y1, double z1, double x2, double y2, double z2, int r, int g, int b, int a) throws Exception {
-        Object chain;
-        // Vertex 1
-        if (v.getParameterTypes()[0] == float.class) chain = v.invoke(consumer, (float)x1, (float)y1, (float)z1);
-        else chain = v.invoke(consumer, x1, y1, z1);
+    private void drawStarLine(Object consumer, Method v, Method c, Method n, Method next, double x, double y, double z, double size, int r, int g, int b, int a) throws Exception {
+        // Draw a small cube "dot"
+        float s = (float)size;
+        float x1 = (float)(x - s);
+        float y1 = (float)(y - s);
+        float z1 = (float)(z - s);
+        float x2 = (float)(x + s);
+        float y2 = (float)(y + s);
+        float z2 = (float)(z + s);
         
+        // Draw 3 lines to form a small box/point style visual or just a small solid-ish shape using lines
+        // Bottom square
+        drawLine(consumer, v, c, n, next, x1, y1, z1, x2, y1, z1, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x2, y1, z1, x2, y1, z2, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x2, y1, z2, x1, y1, z2, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x1, y1, z2, x1, y1, z1, r, g, b, a);
+        
+        // Top square
+        drawLine(consumer, v, c, n, next, x1, y2, z1, x2, y2, z1, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x2, y2, z1, x2, y2, z2, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x2, y2, z2, x1, y2, z2, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x1, y2, z2, x1, y2, z1, r, g, b, a);
+        
+        // Vertical pillars
+        drawLine(consumer, v, c, n, next, x1, y1, z1, x1, y2, z1, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x2, y1, z1, x2, y2, z1, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x2, y1, z2, x2, y2, z2, r, g, b, a);
+        drawLine(consumer, v, c, n, next, x1, y1, z2, x1, y2, z2, r, g, b, a);
+    }
+
+    private void drawLine(Object consumer, Method v, Method c, Method n, Method next, float x1, float y1, float z1, float x2, float y2, float z2, int r, int g, int b, int a) throws Exception {
+        Object chain;
+        if (v.getParameterTypes()[0] == float.class) chain = v.invoke(consumer, x1, y1, z1);
+        else chain = v.invoke(consumer, (double)x1, (double)y1, (double)z1);
         c.invoke(chain, r, g, b, a);
-        if (n != null) n.invoke(chain, 0f, 1f, 0f); // Provide normal
+        if (n != null) n.invoke(chain, 0f, 1f, 0f);
         if (next != null) next.invoke(chain);
 
-        // Vertex 2
-        if (v.getParameterTypes()[0] == float.class) chain = v.invoke(consumer, (float)x2, (float)y2, (float)z2);
-        else chain = v.invoke(consumer, x2, y2, z2);
+        if (v.getParameterTypes()[0] == float.class) chain = v.invoke(consumer, x2, y2, z2);
+        else chain = v.invoke(consumer, (double)x2, (double)y2, (double)z2);
         c.invoke(chain, r, g, b, a);
-        if (n != null) n.invoke(chain, 0f, 1f, 0f); // Provide normal
+        if (n != null) n.invoke(chain, 0f, 1f, 0f);
         if (next != null) next.invoke(chain);
     }
 

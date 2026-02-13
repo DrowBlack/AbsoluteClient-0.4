@@ -251,6 +251,13 @@ public class RotationApplier {
     private void applySilentMode(RotationAngles targetAngles) {
         // Send rotation packet to server without modifying client camera (Requirement 9.2)
         sendRotationPacket(targetAngles.getYaw(), targetAngles.getPitch());
+        
+        // Update local player head/body rotation for F5 visualization (Client-side visual only)
+        // This makes the character look at the target in F5 without moving the actual camera
+        if (client.player != null) {
+            client.player.setHeadYaw(targetAngles.getYaw());
+            client.player.setBodyYaw(targetAngles.getYaw());
+        }
     }
 
     /**

@@ -192,15 +192,14 @@ public class CombatAimbotModule extends Module {
     }
     
     /**
-     * Called every game tick to update aim.
-     * Orchestrates the aim pipeline: detection → selection → calculation → application.
+     * Called every game tick to update target selection.
      * 
      * Requirements: 7.5, 1.1, 1.2, 10.2
      */
     @Override
     public void onTick() {
         try {
-            updateAim();
+            updateTargetSelection();
         } catch (Exception e) {
             // Log error and continue operation (Requirement 10.3)
             System.err.println("[CombatAimbot] Error in onTick: " + e.getMessage());
@@ -209,13 +208,20 @@ public class CombatAimbotModule extends Module {
     }
     
     /**
-     * Called every render frame to draw visual feedback.
-     * Renders FOV circle and target indicators when enabled.
+     * Called every render frame to update aim and draw visual feedback.
+     * Handles aim calculation and rotation application for smooth movement.
      * 
-     * Requirements: 8.4
+     * Requirements: 8.4, Smoothness
      */
     @Override
     public void onRender3D(MatrixStack matrices) {
+        // Update Aim (Per Frame)
+        try {
+            updateAim();
+        } catch (Exception e) {
+            System.err.println("[CombatAimbot] Error in updateAim (Render): " + e.getMessage());
+        }
+
         // Only render if visual feedback is enabled (Requirement 8.3)
         if (!visualFeedback.getValue()) {
             return;
@@ -236,12 +242,12 @@ public class CombatAimbotModule extends Module {
     }
     
     /**
-     * Orchestrates the aim pipeline.
-     * Coordinates all components to detect, select, calculate, and apply aim.
+     * Orchestrates the target selection pipeline (Heavy logic).
+     * Coordinates detection and selection.
      * 
-     * Requirements: 1.1, 1.2, 10.2
+     * Requirements: 1.1, 1.2
      */
-    private void updateAim() {
+    private void updateTargetSelection() {
         // Validate preconditions
         if (mc.player == null || mc.world == null) {
             currentTarget = null;
@@ -295,10 +301,23 @@ public class CombatAimbotModule extends Module {
             System.err.println("[CombatAimbot] Error in target selection: " + e.getMessage());
             return;
         }
-        
-        // If no target selected, skip aim calculation (Requirement 10.2)
-        if (currentTarget == null) {
+    }
+
+    /**
+     * Orchestrates the aim calculation and application (Light logic, Per Frame).
+     * 
+     * Requirements: 10.2, Smoothness
+     */
+    private void updateAim() {
+        // Validate preconditions
+        if (mc.player == null || mc.world == null || currentTarget == null) {
             return;
+        }
+
+        // Check if target is still valid/alive
+        if (!currentTarget.isAlive()) {
+             currentTarget = null;
+             return;
         }
         
         // ========== Phase 3: Aim Calculation ==========
@@ -313,6 +332,8 @@ public class CombatAimbotModule extends Module {
             
             // Convert 3D position to rotation angles
             RotationAngles targetAngles = aimCalculator.positionToAngles(aimPoint);
+            
+            // Direct set target angles for caching
             cachedTargetAngles.setYaw(targetAngles.getYaw());
             cachedTargetAngles.setPitch(targetAngles.getPitch());
         } catch (Exception e) {
@@ -323,12 +344,18 @@ public class CombatAimbotModule extends Module {
         
         // ========== Phase 4: Rotation Application ==========
         try {
+            // Adjust speed based on frame time if needed, but horizontalSpeed is likely in degrees/tick
+            // For per-frame smoothness, we might want to scale speed by delta time? 
+            // Standard Aimbot usually defines speed as degrees per tick.
+            // If running at 60fps (3 frames per tick), we should apply 1/3rd speed per frame?
+            // Or just rely on the 'smoothness' factor.
+            
             rotationApplier.applyRotation(
                 cachedTargetAngles,
                 getAimModeEnum(),
-                horizontalSpeed.getValue().floatValue(),
+                horizontalSpeed.getValue().floatValue(), // Speed is effectively "per update" now
                 verticalSpeed.getValue().floatValue(),
-                smoothness.getValue().floatValue() // YENİ: Smoothness parametresi
+                smoothness.getValue().floatValue() 
             );
         } catch (Exception e) {
             // Log error and continue operation

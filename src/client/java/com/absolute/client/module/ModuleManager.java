@@ -66,12 +66,14 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Step());
 
         // Render
-        modules.add(new com.absolute.client.module.impl.render.ESP());
         modules.add(new com.absolute.client.module.impl.render.Fullbright());
         modules.add(new com.absolute.client.module.impl.render.Xray());
         modules.add(new com.absolute.client.module.impl.render.Chams());
         modules.add(new com.absolute.client.module.impl.render.BlockESP());
+        modules.add(new com.absolute.client.module.impl.render.EntityESP());
+        modules.add(new com.absolute.client.module.impl.render.StorageESP());
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
+        modules.add(new com.absolute.client.module.impl.render.JumpCircleFX());
         
         // HUD Modules
         modules.add(new com.absolute.client.module.impl.hud.PositionHudModule());
