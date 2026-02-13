@@ -18,6 +18,7 @@ public class JumpCircleFX extends Module {
     private final ColorSetting color = new ColorSetting("Color", new Color(255, 255, 255, 255).getRGB());
     private final NumberSetting maxRadius = new NumberSetting("MaxRadius", 2.5, 1.0, 5.0, 0.1);
     private final NumberSetting speed = new NumberSetting("Speed", 0.05, 0.01, 0.2, 0.01);
+    private final NumberSetting thickness = new NumberSetting("Thickness", 2.0, 0.5, 10.0, 0.5);
 
     private final List<Circle> circles = new ArrayList<>();
     private boolean wasOnGround = false;
@@ -25,12 +26,14 @@ public class JumpCircleFX extends Module {
     // Reflection cache
     private static boolean renderInit = false;
     private static boolean renderAvailable = false;
+    private static Method setShaderLineWidthMethod;
     
     public JumpCircleFX() {
         super("JumpCircleFX", "Spawns expanding circles when you jump", Category.RENDER, 0);
         addSetting(color);
         addSetting(maxRadius);
         addSetting(speed);
+        addSetting(thickness);
     }
 
     @Override
@@ -66,6 +69,11 @@ public class JumpCircleFX extends Module {
             }
 
             if (circles.isEmpty()) return;
+            
+            // Set line width via reflection
+            if (setShaderLineWidthMethod != null) {
+                setShaderLineWidthMethod.invoke(null, thickness.getValue().floatValue());
+            }
 
             // Camera calculations
             Object gameRenderer = mc.gameRenderer;
@@ -156,6 +164,11 @@ public class JumpCircleFX extends Module {
             // Flush (OPTIONAL, sometimes needed if not immediate)
             // In 1.21 buffers usually flush at end of frame or manually
             // We can leave it to MC's main loop if we used the main buffer provider
+            
+            // Reset line width (optional, usually good practice)
+            if (setShaderLineWidthMethod != null) {
+                setShaderLineWidthMethod.invoke(null, 1.0f);
+            }
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -186,6 +199,19 @@ public class JumpCircleFX extends Module {
             // Check essential classes
             findClass("net.minecraft.client.render.VertexConsumerProvider", "net.minecraft.client.renderer.MultiBufferSource");
             findClass("net.minecraft.client.render.RenderLayer", "net.minecraft.client.renderer.RenderType");
+            
+            // RenderSystem for line width
+            try {
+                Class<?> rsClass = findClass("com.mojang.blaze3d.systems.RenderSystem");
+                try {
+                    setShaderLineWidthMethod = rsClass.getMethod("setShaderLineWidth", float.class);
+                } catch (NoSuchMethodException e) {
+                    setShaderLineWidthMethod = rsClass.getMethod("lineWidth", float.class);
+                }
+            } catch (Exception e) {
+                System.out.println("JumpCircleFX: RenderSystem not found or lineWidth method missing");
+            }
+
             renderAvailable = true;
         } catch (Exception e) {
             renderAvailable = false;

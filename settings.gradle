@@ -7,11 +7,5 @@ pluginManagement {
 		mavenCentral()
 		gradlePluginPortal()
 	}
-<<<<<<< HEAD
-}
-
-// Must match archives_base_name so Skidfuscator finds the output jar
 rootProject.name = 'absolute-client'
-=======
 }
->>>>>>> 064707d41f4a6a5b5eb571e98a5f2f51a7ba7700

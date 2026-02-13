@@ -279,6 +279,52 @@ public final class RenderUtil {
     }
 
     // ---------------------------------------------------------------
+    //  drawGlassMorphismPanel
+    // ---------------------------------------------------------------
+
+    /**
+     * Draw a premium glass-morphism panel with background blur effect simulation,
+     * subtle borders, and a clean modern aesthetic.
+     */
+    public static void drawGlassMorphismPanel(DrawContext ctx, float x, float y,
+                                               float width, float height,
+                                               float radius, int baseColor, int accentColor) {
+        
+        // STEP 1: Subtle backdrop darkening (less layers for cleaner look)
+        for (int i = 5; i >= 1; i--) {
+            float expand = i * 0.8f;
+            int alpha = (int)(6 + i * 2);
+            int darkLayer = (alpha << 24) | 0x000000;
+            drawRoundedRect(ctx, x - expand, y - expand, 
+                          width + expand * 2, height + expand * 2, 
+                          radius + expand * 0.3f, darkLayer);
+        }
+        
+        // STEP 2: Main glass panel - translucent
+        int glassAlpha = 45;
+        int glassColor = (glassAlpha << 24) | (baseColor & 0x00FFFFFF);
+        drawRoundedRect(ctx, x, y, width, height, radius, glassColor);
+        
+        // STEP 3: REMOVED white highlight - cleaner look!
+        
+        // STEP 4: Subtle bottom shadow only
+        int shadow = 0x20000000;
+        float shadowHeight = height * 0.25f;
+        drawGradientRoundedRect(ctx, x + 1, y + height - shadowHeight, 
+                              width - 2, shadowHeight, radius - 1, 
+                              0x00000000, shadow);
+        
+        // STEP 5: Clean accent border
+        int borderAlpha = 200;
+        int borderColor = (borderAlpha << 24) | (accentColor & 0x00FFFFFF);
+        drawRoundedRectOutline(ctx, x, y, width, height, radius, 1, borderColor);
+        
+        // STEP 6: Subtle outer glow
+        int outerGlow = (50 << 24) | (accentColor & 0x00FFFFFF);
+        drawRoundedRectOutline(ctx, x - 1, y - 1, width + 2, height + 2, radius + 1, 1, outerGlow);
+    }
+
+    // ---------------------------------------------------------------
     //  Scissor  (clipping / masking)
     // ---------------------------------------------------------------
 
