@@ -71,5 +71,5 @@ public class ReachDisplayHudModule extends Module {
     public int getY() { return y; }
     public void setPosition(int x, int y) { this.x = x; this.y = y; }
     public int getDefaultX() { return 5; }
-    public int getDefaultY() { return 425; }
+    public int getDefaultY() { return 350; }
 }

@@ -50,6 +50,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.client.MusicPlayerModule());
         modules.add(new com.absolute.client.module.impl.client.HudEditorModule());
         modules.add(new com.absolute.client.module.impl.client.TerminalModule());
+        modules.add(new com.absolute.client.module.impl.client.FontManagerModule());
         
         // Combat
         modules.add(new com.absolute.client.module.impl.combat.KillAura());
@@ -75,6 +76,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.BlockESP());
         
         // HUD Modules
+        modules.add(new com.absolute.client.module.impl.hud.HotkeysHudModule());
         modules.add(new com.absolute.client.module.impl.hud.PositionHudModule());
         modules.add(new com.absolute.client.module.impl.hud.FpsHudModule());
         modules.add(new com.absolute.client.module.impl.hud.WatermarkHudModule());
@@ -82,7 +84,6 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.hud.InventoryViewerHudModule());
         modules.add(new com.absolute.client.module.impl.hud.KeyStrokesHudModule());
         modules.add(new com.absolute.client.module.impl.hud.CpsCounterHudModule());
-        modules.add(new com.absolute.client.module.impl.hud.LagNotifierHudModule());
         modules.add(new com.absolute.client.module.impl.hud.ArmorHudModule());
         modules.add(new com.absolute.client.module.impl.hud.PingHudModule());
         modules.add(new com.absolute.client.module.impl.hud.EntityListHudModule());

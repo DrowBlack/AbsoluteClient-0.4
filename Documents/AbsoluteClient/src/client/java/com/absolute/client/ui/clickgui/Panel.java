@@ -1,11 +1,10 @@
 package com.absolute.client.ui.clickgui;
 
-import com.absolute.client.AbsoluteClient;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.util.AnimationUtil;
-import com.absolute.client.util.FontRenderer;
+import com.absolute.client.util.GUIFontRenderer;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 
@@ -211,24 +210,13 @@ public class Panel {
         RenderUtil.drawRoundedRectOutline(ctx, x, y, PANEL_WIDTH, totalH, 6, 1, 0x44FFFFFF);
 
         // --- Header text ---
-        FontRenderer fr = AbsoluteClient.fontRenderer;
-        if (fr != null) {
-            float textX = x + (PANEL_WIDTH - fr.getWidth(category.name())) / 2f;
-            fr.drawStringWithShadow(ctx, category.name(), textX, y + 4, COLOR_HEADER_TEXT);
-        } else {
-            net.minecraft.client.font.TextRenderer tr = net.minecraft.client.MinecraftClient.getInstance().textRenderer;
-            int textX = x + (PANEL_WIDTH - tr.getWidth(category.name())) / 2;
-            ctx.drawText(tr, category.name(), textX, y + 6, COLOR_HEADER_TEXT, false);
-        }
+        GUIFontRenderer guiFont = GUIFontRenderer.getInstance();
+        float textX = x + (PANEL_WIDTH - guiFont.getWidth(category.name())) / 2f;
+        guiFont.drawStringWithShadow(ctx, category.name(), textX, y + 4, COLOR_HEADER_TEXT);
 
         // --- Toggle arrow ---
         String arrow = open ? "v" : ">";
-        if (fr != null) {
-            fr.drawString(ctx, arrow, x + PANEL_WIDTH - 14, y + 4, 0xAAFFFFFF);
-        } else {
-            net.minecraft.client.font.TextRenderer tr = net.minecraft.client.MinecraftClient.getInstance().textRenderer;
-            ctx.drawText(tr, arrow, x + PANEL_WIDTH - 14, y + 6, 0xAAFFFFFF, false);
-        }
+        guiFont.drawString(ctx, arrow, x + PANEL_WIDTH - 14, y + 4, 0xAAFFFFFF);
 
         // --- Module buttons (scissored) ---
         if (openAnimation > 0.01f) {

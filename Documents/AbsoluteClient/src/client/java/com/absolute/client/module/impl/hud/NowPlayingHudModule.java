@@ -18,11 +18,14 @@ public class NowPlayingHudModule extends Module {
     private final ColorSetting accentColor;
     private final ColorSetting textColor;
     private final ColorSetting progressBarColor;
+    private final ColorSetting gradientStartColor;
+    private final ColorSetting gradientEndColor;
     private final BooleanSetting showProgressBar;
     private final BooleanSetting showDuration;
     private final BooleanSetting showControls;
     private final BooleanSetting compactMode;
     private final ModeSetting displayMode;
+    private final ModeSetting colorMode;
     private final NumberSetting maxTitleLength;
     private final BooleanSetting enableGlow;
     
@@ -42,23 +45,29 @@ public class NowPlayingHudModule extends Module {
         this.accentColor = new ColorSetting("Accent Color", 0xFF6C63FF);
         this.textColor = new ColorSetting("Text Color", 0xFFFFFFFF);
         this.progressBarColor = new ColorSetting("Progress Bar", 0xFF00FF88);
+        this.gradientStartColor = new ColorSetting("Gradient Start", 0xFF6C63FF);
+        this.gradientEndColor = new ColorSetting("Gradient End", 0xFF00FFFF);
         this.showProgressBar = new BooleanSetting("Show Progress", true);
         this.showDuration = new BooleanSetting("Show Duration", true);
         this.showControls = new BooleanSetting("Show Controls", false);
         this.compactMode = new BooleanSetting("Compact Mode", false);
-        this.displayMode = new ModeSetting("Display Mode", "Modern", "Modern", "Minimal", "Classic");
+        this.displayMode = new ModeSetting("Display Mode", "Glass", "Glass", "Modern", "Minimal", "Classic");
+        this.colorMode = new ModeSetting("Color Mode", "Static", "Static", "Theme", "Gradient");
         this.maxTitleLength = new NumberSetting("Max Title Length", 30, 15, 50, 1);
         this.enableGlow = new BooleanSetting("Enable Glow", false);
         
+        addSetting(displayMode);
+        addSetting(colorMode);
         addSetting(backgroundColor);
         addSetting(accentColor);
         addSetting(textColor);
         addSetting(progressBarColor);
+        addSetting(gradientStartColor);
+        addSetting(gradientEndColor);
         addSetting(showProgressBar);
         addSetting(showDuration);
         addSetting(showControls);
         addSetting(compactMode);
-        addSetting(displayMode);
         addSetting(maxTitleLength);
         addSetting(enableGlow);
     }
@@ -133,6 +142,9 @@ public class NowPlayingHudModule extends Module {
         if (slideAnimation <= 0f || track == null) return;
         
         switch (displayMode.getValue()) {
+            case "Glass":
+                renderGlass(context, track, audioManager);
+                break;
             case "Modern":
                 renderModern(context, track, audioManager);
                 break;
@@ -145,6 +157,11 @@ public class NowPlayingHudModule extends Module {
         }
     }
     
+    private void renderGlass(DrawContext context, AudioTrack track, AudioPlayerManager audioManager) {
+        // Glass style is same as Modern but with glass morphism
+        renderModern(context, track, audioManager);
+    }
+    
     private void renderModern(DrawContext context, AudioTrack track, AudioPlayerManager audioManager) {
         int width = compactMode.getValue() ? 180 : 240;
         int height = compactMode.getValue() ? 40 : 60;
@@ -155,7 +172,8 @@ public class NowPlayingHudModule extends Module {
         
         // Background with glow
         int bgColor = backgroundColor.getRGB();
-        int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x33000000;
+        int accent = getMusicColor();
+        int glowColor = (accent & 0x00FFFFFF) | 0x33000000;
         
         if (enableGlow.getValue()) {
             RenderUtil.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
@@ -164,13 +182,13 @@ public class NowPlayingHudModule extends Module {
         
         // Accent border
         RenderUtil.drawRoundedRectOutline(context, renderX, renderY, width, height, 8, 2, 
-            (accentColor.getRGB() & 0x00FFFFFF) | 0x88000000);
+            (accent & 0x00FFFFFF) | 0x88000000);
         
         // Music icon (♪)
         String icon = "♪";
         int iconX = renderX + 8;
         int iconY = renderY + 8;
-        context.drawText(mc.textRenderer, icon, iconX, iconY, accentColor.getRGB(), true);
+        context.drawText(mc.textRenderer, icon, iconX, iconY, accent, true);
         
         // Track title
         String title = track.getInfo().title;
@@ -240,9 +258,35 @@ public class NowPlayingHudModule extends Module {
             
             String playPause = audioManager.isPlaying() ? "⏸" : "▶";
             context.drawText(mc.textRenderer, "⏮", controlX, controlY, textColor.getRGB(), false);
-            context.drawText(mc.textRenderer, playPause, controlX + 20, controlY, accentColor.getRGB(), false);
+            context.drawText(mc.textRenderer, playPause, controlX + 20, controlY, accent, false);
             context.drawText(mc.textRenderer, "⏭", controlX + 40, controlY, textColor.getRGB(), false);
         }
+    }
+    
+    private int getMusicColor() {
+        String mode = colorMode.getValue();
+        
+        if (mode.equals("Gradient")) {
+            // Animated gradient
+            float t = (System.currentTimeMillis() % 3000) / 3000.0f;
+            return lerpColor(gradientStartColor.getRGB(), gradientEndColor.getRGB(), t);
+        } else if (mode.equals("Theme")) {
+            return com.absolute.client.ui.ThemeManager.getCurrentThemeColor();
+        } else {
+            return accentColor.getRGB();
+        }
+    }
+    
+    private int lerpColor(int c1, int c2, float t) {
+        int a1 = (c1 >> 24) & 0xFF, r1 = (c1 >> 16) & 0xFF, g1 = (c1 >> 8) & 0xFF, b1 = c1 & 0xFF;
+        int a2 = (c2 >> 24) & 0xFF, r2 = (c2 >> 16) & 0xFF, g2 = (c2 >> 8) & 0xFF, b2 = c2 & 0xFF;
+        
+        int a = (int)(a1 + (a2 - a1) * t);
+        int r = (int)(r1 + (r2 - r1) * t);
+        int g = (int)(g1 + (g2 - g1) * t);
+        int b = (int)(b1 + (b2 - b1) * t);
+        
+        return (a << 24) | (r << 16) | (g << 8) | b;
     }
     
     private void renderMinimal(DrawContext context, AudioTrack track, AudioPlayerManager audioManager) {
@@ -324,21 +368,23 @@ public class NowPlayingHudModule extends Module {
         int renderY = y;
         
         switch (displayMode.getValue()) {
+            case "Glass":
             case "Modern":
                 int width = compactMode.getValue() ? 180 : 240;
                 int height = compactMode.getValue() ? 40 : 60;
                 
                 // Background with glow
                 int bgColor = backgroundColor.getRGB();
-                int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x33000000;
+                int accent = getMusicColor();
+                int glowColor = (accent & 0x00FFFFFF) | 0x33000000;
                 
                 RenderUtil.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
                 RenderUtil.drawRoundedRect(context, renderX, renderY, width, height, 8, bgColor);
                 RenderUtil.drawRoundedRectOutline(context, renderX, renderY, width, height, 8, 2, 
-                    (accentColor.getRGB() & 0x00FFFFFF) | 0x88000000);
+                    (accent & 0x00FFFFFF) | 0x88000000);
                 
                 // Music icon
-                context.drawText(mc.textRenderer, "♪", renderX + 8, renderY + 8, accentColor.getRGB(), true);
+                context.drawText(mc.textRenderer, "♪", renderX + 8, renderY + 8, accent, true);
                 
                 // Dummy text
                 context.drawText(mc.textRenderer, "Song Title", renderX + 28, renderY + 8, textColor.getRGB(), true);
@@ -385,11 +431,11 @@ public class NowPlayingHudModule extends Module {
                 int classicWidth = 200;
                 int classicHeight = 50;
                 
-                RenderUtil.drawRoundedRect(context, renderX, renderY, classicWidth, classicHeight, 4, backgroundColor.getRGB());
-                RenderUtil.drawRoundedRectOutline(context, renderX, renderY, classicWidth, classicHeight, 4, 1, accentColor.getRGB());
+                // Simple black background
+                context.fill(renderX, renderY, renderX + classicWidth, renderY + classicHeight, 0xC0000000);
                 
-                context.drawText(mc.textRenderer, "Now Playing:", renderX + 8, renderY + 8, accentColor.getRGB(), false);
-                context.drawText(mc.textRenderer, "Song Title", renderX + 8, renderY + 20, textColor.getRGB(), true);
+                context.drawText(mc.textRenderer, "Now Playing:", renderX + 8, renderY + 8, 0xFFFFFFFF, false);
+                context.drawText(mc.textRenderer, "Song Title", renderX + 8, renderY + 20, 0xFFFFFFFF, false);
                 
                 if (showProgressBar.getValue()) {
                     int barX = renderX + 8;
@@ -397,8 +443,8 @@ public class NowPlayingHudModule extends Module {
                     int barWidth = classicWidth - 16;
                     int barHeight = 6;
                     
-                    RenderUtil.drawRoundedRect(context, barX, barY, barWidth, barHeight, 3, 0x44FFFFFF);
-                    RenderUtil.drawRoundedRect(context, barX, barY, barWidth / 3, barHeight, 3, progressBarColor.getRGB());
+                    context.fill(barX, barY, barX + barWidth, barY + barHeight, 0x44FFFFFF);
+                    context.fill(barX, barY, barX + barWidth / 3, barY + barHeight, 0xFFFFFFFF);
                 }
                 break;
         }

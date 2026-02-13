@@ -18,6 +18,14 @@ public class ModeSetting extends Setting<String> {
         this.value = modes.get(index);
         onChange.run();
     }
+    
+    public void setValue(String mode) {
+        if (modes.contains(mode)) {
+            this.value = mode;
+            this.index = modes.indexOf(mode);
+            onChange.run();
+        }
+    }
 
     public List<String> getModes() { 
         return modes; 

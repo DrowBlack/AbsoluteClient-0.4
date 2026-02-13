@@ -60,12 +60,12 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.hud.KeyStrokesHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
-                        } else if (module instanceof com.absolute.client.module.impl.hud.CpsCounterHudModule) {
-                            ((com.absolute.client.module.impl.hud.CpsCounterHudModule) module).render(
+                        } else if (module instanceof com.absolute.client.module.impl.hud.HotkeysHudModule) {
+                            ((com.absolute.client.module.impl.hud.HotkeysHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
-                        } else if (module instanceof com.absolute.client.module.impl.hud.LagNotifierHudModule) {
-                            ((com.absolute.client.module.impl.hud.LagNotifierHudModule) module).render(
+                        } else if (module instanceof com.absolute.client.module.impl.hud.CpsCounterHudModule) {
+                            ((com.absolute.client.module.impl.hud.CpsCounterHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
                         } else if (module instanceof com.absolute.client.module.impl.hud.ArmorHudModule) {

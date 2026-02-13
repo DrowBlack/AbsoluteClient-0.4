@@ -23,11 +23,14 @@ public class TargetHudModule extends Module {
     private final ColorSetting textColor;
     private final BooleanSetting showArmor;
     private final BooleanSetting showHead;
+    private final BooleanSetting enableBorder;
     private final ModeSetting animationMode;
     private final NumberSetting animationSpeed;
     private final BooleanSetting enableGlow;
+    private final ModeSetting displayMode;
+    private final NumberSetting panelScale;
     
-    private int x = 10;
+    private int x = 300;
     private int y = 300;
     
     private LivingEntity currentTarget;
@@ -47,15 +50,18 @@ public class TargetHudModule extends Module {
     public TargetHudModule() {
         super("Target HUD", "Shows target player information", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
         
-        this.backgroundColor = new ColorSetting("Background", 0xDD000000);
-        this.healthBarColor = new ColorSetting("Health Bar", 0xFF6C63FF);
+        this.backgroundColor = new ColorSetting("Background", 0x2D1A1A2E);
+        this.healthBarColor = new ColorSetting("Health Bar", 0xFF8B7FFF);
         this.damageColor = new ColorSetting("Damage Color", 0xFFFF4444);
-        this.textColor = new ColorSetting("Text Color", 0xFFFFFFFF);
+        this.textColor = new ColorSetting("Text Color", 0xFFE0E0E0);
         this.showArmor = new BooleanSetting("Show Armor", true);
         this.showHead = new BooleanSetting("Show Head", true);
         this.animationMode = new ModeSetting("Animation", "Smooth", "Smooth", "Slide", "Fade", "Scale", "Bounce");
         this.animationSpeed = new NumberSetting("Animation Speed", 0.15, 0.05, 0.5, 0.05);
         this.enableGlow = new BooleanSetting("Enable Glow", false);
+        this.enableBorder = new BooleanSetting("Enable Border", true);
+        this.displayMode = new ModeSetting("Display Mode", "Glass", "Glass", "Modern", "Compact", "Minimal", "Classic");
+        this.panelScale = new NumberSetting("Panel Scale", 1.0, 0.5, 1.5, 0.1);
         
         addSetting(backgroundColor);
         addSetting(healthBarColor);
@@ -63,8 +69,11 @@ public class TargetHudModule extends Module {
         addSetting(textColor);
         addSetting(showArmor);
         addSetting(showHead);
+        addSetting(displayMode);
+        addSetting(panelScale);
         addSetting(animationMode);
         addSetting(animationSpeed);
+        addSetting(enableBorder);
         addSetting(enableGlow);
     }
     
@@ -214,8 +223,37 @@ public class TargetHudModule extends Module {
         
         AnimationUtil.updateDelta();
         
-        int width = 220;
-        int height = 60;
+        // Apply scale
+        float scale = panelScale.getValue().floatValue();
+        int baseWidth = 200;
+        int baseHeight = 55;
+        
+        // Different sizes based on display mode
+        switch (displayMode.getValue()) {
+            case "Glass":
+                baseWidth = 180;
+                baseHeight = 50;
+                break;
+            case "Modern":
+                baseWidth = 200;
+                baseHeight = 55;
+                break;
+            case "Compact":
+                baseWidth = 160;
+                baseHeight = 45;
+                break;
+            case "Minimal":
+                baseWidth = 140;
+                baseHeight = 40;
+                break;
+            case "Classic":
+                baseWidth = 150;
+                baseHeight = 42;
+                break;
+        }
+        
+        int width = (int)(baseWidth * scale);
+        int height = (int)(baseHeight * scale);
         
         // Calculate animation values
         float currentAnim = animationProgress;
@@ -249,9 +287,9 @@ public class TargetHudModule extends Module {
                 break;
             case "Scale":
             case "Bounce":
-                float scale = 0.5f + (currentAnim * 0.5f);
-                renderWidth = (int) (width * scale);
-                renderHeight = (int) (height * scale);
+                float animScale = 0.5f + (currentAnim * 0.5f);
+                renderWidth = (int) (width * animScale);
+                renderHeight = (int) (height * animScale);
                 renderX = x + (width - renderWidth) / 2;
                 renderY = y + (height - renderHeight) / 2;
                 break;
@@ -260,25 +298,89 @@ public class TargetHudModule extends Module {
         // Clamp alpha
         alpha = Math.max(0, Math.min(1, alpha));
         
-        // Background with glow effect
+        // Render based on display mode
+        float contentScale = renderWidth / 200.0f; // Base width is 200
+        
+        switch (displayMode.getValue()) {
+            case "Glass":
+                renderGlassStyle(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+                break;
+            case "Modern":
+                renderModernStyle(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+                break;
+            case "Compact":
+                renderCompactStyle(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+                break;
+            case "Minimal":
+                renderMinimalStyle(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+                break;
+            case "Classic":
+                renderClassicStyle(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+                break;
+        }
+    }
+    
+    private void renderGlassStyle(DrawContext context, int renderX, int renderY, int renderWidth, int renderHeight, float alpha, float contentScale) {
+        // Glass style: Clean glass morphism with subtle effects
+        int bgColor = applyAlpha(backgroundColor.getRGB(), alpha);
+        int accentColor = applyAlpha(healthBarColor.getRGB(), alpha);
+        
+        // Glass morphism panel
+        RenderUtil.drawGlassMorphismPanel(context, renderX, renderY, renderWidth, renderHeight, 12, bgColor, accentColor);
+        
+        // Border outline (NO left vertical bar)
+        if (enableBorder.getValue()) {
+            RenderUtil.drawRoundedRectOutline(context, renderX, renderY, renderWidth, renderHeight, 12, 1, applyAlpha(accentColor, 0.6f));
+        }
+        
+        // Content rendering
+        renderTargetContent(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+    }
+    
+    private void renderClassicStyle(DrawContext context, int renderX, int renderY, int renderWidth, int renderHeight, float alpha, float contentScale) {
+        // Classic mode: Simple black background, white text, no effects
+        int bgColor = applyAlpha(0xC0000000, alpha);
+        context.fill(renderX, renderY, renderX + renderWidth, renderY + renderHeight, bgColor);
+        
+        // Content rendering
+        renderTargetContent(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+    }
+    
+    private void renderModernStyle(DrawContext context, int renderX, int renderY, int renderWidth, int renderHeight, float alpha, float contentScale) {
         int bgColor = applyAlpha(backgroundColor.getRGB(), alpha);
         int glowColor = applyAlpha(healthBarColor.getRGB(), alpha * 0.3f);
         
-        // Draw glow
         if (enableGlow.getValue()) {
             RenderUtil.drawGlow(context, renderX - 2, renderY - 2, renderWidth + 4, renderHeight + 4, 15, glowColor);
         }
         
-        // Draw background
         RenderUtil.drawRoundedRect(context, renderX, renderY, renderWidth, renderHeight, 10, bgColor);
         
-        // Draw border
         int borderColor = applyAlpha(healthBarColor.getRGB(), alpha * 0.5f);
         RenderUtil.drawRoundedRectOutline(context, renderX, renderY, renderWidth, renderHeight, 10, 2, borderColor);
         
-        // Calculate scaled positions for content
-        float contentScale = renderWidth / (float) width;
+        renderTargetContent(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+    }
+    
+    private void renderCompactStyle(DrawContext context, int renderX, int renderY, int renderWidth, int renderHeight, float alpha, float contentScale) {
+        int bgColor = applyAlpha(0x2D000000, alpha);
+        int accentColor = applyAlpha(healthBarColor.getRGB(), alpha);
         
+        RenderUtil.drawGlassMorphismPanel(context, renderX, renderY, renderWidth, renderHeight, 10, bgColor, accentColor);
+        renderTargetContent(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+    }
+    
+    private void renderMinimalStyle(DrawContext context, int renderX, int renderY, int renderWidth, int renderHeight, float alpha, float contentScale) {
+        int bgColor = applyAlpha(0x20000000, alpha);
+        RenderUtil.drawRoundedRect(context, renderX, renderY, renderWidth, renderHeight, 8, bgColor);
+        
+        int borderColor = applyAlpha(healthBarColor.getRGB(), alpha * 0.4f);
+        RenderUtil.drawRoundedRectOutline(context, renderX, renderY, renderWidth, renderHeight, 8, 1, borderColor);
+        
+        renderTargetContent(context, renderX, renderY, renderWidth, renderHeight, alpha, contentScale);
+    }
+    
+    private void renderTargetContent(DrawContext context, int renderX, int renderY, int renderWidth, int renderHeight, float alpha, float contentScale) {
         // Player head
         int headSize = (int) (48 * contentScale);
         int headX = renderX + (int) (6 * contentScale);

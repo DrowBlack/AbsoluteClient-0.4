@@ -4,7 +4,11 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.settings.BooleanSetting;
+import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
+import com.absolute.client.settings.NumberSetting;
+import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.SmoothFontRenderer;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -13,19 +17,43 @@ import java.util.Comparator;
 import java.util.List;
 
 public class ArrayListHudModule extends Module {
+    private final ColorSetting backgroundColor;
+    private final ColorSetting accentColor;
+    private final ColorSetting gradientStartColor;
+    private final ColorSetting gradientEndColor;
     private final ModeSetting colorMode;
     private final BooleanSetting sortByLength;
+    private final BooleanSetting enableGlow;
+    private final BooleanSetting showBackground;
+    private final ModeSetting displayMode;
+    private final NumberSetting panelScale;
     private int x = 0;
     private int y = 0;
     
     public ArrayListHudModule() {
         super("ArrayList", "Shows active modules", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
         
-        this.colorMode = new ModeSetting("Color Mode", "Rainbow", "Rainbow", "Static", "Theme");
+        this.backgroundColor = new ColorSetting("Background", 0x2D1A1A2E);
+        this.accentColor = new ColorSetting("Accent Color", 0xFF6C63FF);
+        this.gradientStartColor = new ColorSetting("Gradient Start", 0xFF8B7FFF);
+        this.gradientEndColor = new ColorSetting("Gradient End", 0xFF00FFFF);
+        this.colorMode = new ModeSetting("Color Mode", "Rainbow", "Rainbow", "Static", "Theme", "Gradient");
         this.sortByLength = new BooleanSetting("Sort by Length", true);
+        this.enableGlow = new BooleanSetting("Enable Glow", false);
+        this.showBackground = new BooleanSetting("Show Background", true);
+        this.displayMode = new ModeSetting("Display Mode", "Modern", "Modern", "Classic", "Minimal");
+        this.panelScale = new NumberSetting("Panel Scale", 1.0, 0.5, 2.0, 0.1);
         
+        addSetting(displayMode);
+        addSetting(panelScale);
         addSetting(colorMode);
         addSetting(sortByLength);
+        addSetting(showBackground);
+        addSetting(enableGlow);
+        addSetting(backgroundColor);
+        addSetting(accentColor);
+        addSetting(gradientStartColor);
+        addSetting(gradientEndColor);
     }
     
     public void render(DrawContext context, int screenWidth, int screenHeight) {
@@ -51,32 +79,107 @@ public class ArrayListHudModule extends Module {
         }
         
         int startY = y;
+        
+        switch (displayMode.getValue()) {
+            case "Modern":
+                renderModern(context, enabledModules, startX, startY);
+                break;
+            case "Classic":
+                renderClassic(context, enabledModules, startX, startY);
+                break;
+            case "Minimal":
+                renderMinimal(context, enabledModules, startX, startY);
+                break;
+        }
+    }
+    
+    private void renderModern(DrawContext context, List<Module> modules, int startX, int startY) {
+        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        float scale = panelScale.getValue().floatValue();
         int yOffset = 0;
         
-        for (int i = 0; i < enabledModules.size(); i++) {
-            Module module = enabledModules.get(i);
+        for (int i = 0; i < modules.size(); i++) {
+            Module module = modules.get(i);
             String name = module.getName();
-            int textWidth = mc.textRenderer.getWidth(name);
-            int textHeight = mc.textRenderer.fontHeight;
+            int textWidth = (int) (font.getStringWidth(name) * scale);
+            int textHeight = (int) (font.getFontHeight() * scale);
             
-            int color = getColor(i, enabledModules.size());
+            int color = getColor(i, modules.size());
+            
+            // Calculate positions
+            int moduleWidth = textWidth + (int)(16 * scale);
+            int moduleHeight = textHeight + (int)(8 * scale);
+            int moduleX = startX - moduleWidth;
+            int moduleY = startY + yOffset;
+            
+            // TRUE Glass Morphism Background
+            if (showBackground.getValue()) {
+                int bgColor = 0x2D000000; // Very translucent for glass
+                RenderUtil.drawGlassMorphismPanel(context, moduleX, moduleY, moduleWidth, moduleHeight, (int)(8 * scale), bgColor, color);
+            }
+            
+            // Text
+            font.drawString(context, name, moduleX + (int)(8 * scale), moduleY + (int)(4 * scale), color, true);
+            
+            yOffset += moduleHeight + (int)(2 * scale);
+        }
+    }
+    
+    private void renderClassic(DrawContext context, List<Module> modules, int startX, int startY) {
+        float scale = panelScale.getValue().floatValue();
+        int yOffset = 0;
+        
+        for (int i = 0; i < modules.size(); i++) {
+            Module module = modules.get(i);
+            String name = module.getName();
+            int textWidth = (int)(mc.textRenderer.getWidth(name) * scale);
+            int textHeight = (int)(mc.textRenderer.fontHeight * scale);
+            
+            int color = getColor(i, modules.size());
             
             // Right aligned
-            int textX = startX - textWidth - 4;
-            int textY = startY + yOffset + 2;
+            int textX = startX - textWidth - (int)(4 * scale);
+            int textY = startY + yOffset + (int)(2 * scale);
             
             // Draw background with gradient
-            int bgColor1 = 0xA0000000;
-            int bgColor2 = 0x50000000;
-            context.fillGradient(textX - 2, startY + yOffset, startX, startY + yOffset + textHeight + 4, bgColor1, bgColor2);
+            if (showBackground.getValue()) {
+                int bgColor1 = 0xA0000000;
+                int bgColor2 = 0x50000000;
+                int bgWidth = textWidth + (int)(4 * scale);
+                int bgHeight = textHeight + (int)(4 * scale);
+                context.fillGradient(textX - (int)(2 * scale), startY + yOffset, startX, startY + yOffset + bgHeight, bgColor1, bgColor2);
+            }
             
             // Draw colored side bar
-            context.fill(startX - 2, startY + yOffset, startX, startY + yOffset + textHeight + 4, color);
+            context.fill(startX - (int)(2 * scale), startY + yOffset, startX, startY + yOffset + textHeight + (int)(4 * scale), color);
             
             // Draw text with shadow
             context.drawText(mc.textRenderer, name, textX, textY, color, true);
             
-            yOffset += textHeight + 4;
+            yOffset += textHeight + (int)(4 * scale);
+        }
+    }
+    
+    private void renderMinimal(DrawContext context, List<Module> modules, int startX, int startY) {
+        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        float scale = panelScale.getValue().floatValue();
+        int yOffset = 0;
+        
+        for (int i = 0; i < modules.size(); i++) {
+            Module module = modules.get(i);
+            String name = module.getName();
+            int textWidth = (int) (font.getStringWidth(name) * scale);
+            int textHeight = (int) (font.getFontHeight() * scale);
+            
+            int color = getColor(i, modules.size());
+            
+            // Right aligned text only
+            int textX = startX - textWidth;
+            int textY = startY + yOffset;
+            
+            font.drawString(context, name, textX, textY, color, true);
+            
+            yOffset += textHeight + (int)(2 * scale);
         }
     }
     
@@ -85,12 +188,27 @@ public class ArrayListHudModule extends Module {
         
         if (mode.equals("Rainbow")) {
             float hue = (System.currentTimeMillis() % 10000) / 10000.0f + (index * 0.1f);
-            return java.awt.Color.HSBtoRGB(hue % 1.0f, 0.8f, 1.0f);
+            return java.awt.Color.HSBtoRGB(hue % 1.0f, 0.8f, 1.0f) | 0xFF000000;
+        } else if (mode.equals("Gradient")) {
+            float t = (float) index / Math.max(1, total - 1);
+            return lerpColor(gradientStartColor.getRGB(), gradientEndColor.getRGB(), t);
         } else if (mode.equals("Theme")) {
             return com.absolute.client.ui.ThemeManager.getCurrentThemeColor();
         } else {
-            return 0xFFFFFFFF;
+            return accentColor.getRGB();
         }
+    }
+    
+    private int lerpColor(int c1, int c2, float t) {
+        int a1 = (c1 >> 24) & 0xFF, r1 = (c1 >> 16) & 0xFF, g1 = (c1 >> 8) & 0xFF, b1 = c1 & 0xFF;
+        int a2 = (c2 >> 24) & 0xFF, r2 = (c2 >> 16) & 0xFF, g2 = (c2 >> 8) & 0xFF, b2 = c2 & 0xFF;
+        
+        int a = (int)(a1 + (a2 - a1) * t);
+        int r = (int)(r1 + (r2 - r1) * t);
+        int g = (int)(g1 + (g2 - g1) * t);
+        int b = (int)(b1 + (b2 - b1) * t);
+        
+        return (a << 24) | (r << 16) | (g << 8) | b;
     }
     
     public int getWidth() {
@@ -104,7 +222,8 @@ public class ArrayListHudModule extends Module {
                 enabledModules.add(module);
             }
         }
-        return enabledModules.size() * (mc.textRenderer.fontHeight + 4);
+        float scale = panelScale.getValue().floatValue();
+        return (int)(enabledModules.size() * (mc.textRenderer.fontHeight + 4) * scale);
     }
     
     public int getX() { return x; }
