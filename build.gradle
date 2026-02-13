@@ -199,6 +199,14 @@ flow {
     enabled = true
 }
 
+// ── Anti-Debug & Native ── DO IT TRUE BEFORE BUILD
+antiDebug {
+    enabled = true
+}
+native {
+    enabled = true
+}
+
 // ── String Encryption ──
 stringEncryption {
     enabled = true

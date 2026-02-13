@@ -5,8 +5,8 @@ import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import net.minecraft.client.render.*; // Includes VertexFormats, Tessellator, BufferBuilder, etc.
+import net.minecraft.client.render.GameRenderer;
+import net.minecraft.client.render.Tessellator;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.hit.EntityHitResult;
@@ -15,12 +15,31 @@ import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 
 import java.awt.Color;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 public class TargetFireflyFX extends Module {
 
     private final ColorSetting color = new ColorSetting("Color", new Color(255, 170, 0, 255).getRGB());
     private final NumberSetting speed = new NumberSetting("Speed", 1.0, 0.1, 5.0, 0.1);
     private final NumberSetting size = new NumberSetting("Size", 0.1, 0.05, 0.5, 0.01);
+
+    private static Object quadsMode;
+    private static Object posColorFormat;
+    private static Method beginMethod;
+    private static Method drawMethod;
+    private static Method glEnableBlend;
+    private static Method glDisableBlend;
+    private static Method glBlendFunc;
+    private static Method glEnableDepthTest;
+    private static Method glDisableDepthTest;
+    private static Method setShaderMethod;
+    private static Object shaderSupplier;
+    private static String interpFieldPrefix;
+    private static Method tickDeltaMethod;
+    private static boolean tickDeltaHasArg;
+    private static boolean renderInit = false;
+    private static boolean renderAvailable = false;
 
     public TargetFireflyFX() {
         super("TargetFireflyFX", "Renders fireflies around the target.", Category.RENDER, 0);
@@ -29,127 +48,347 @@ public class TargetFireflyFX extends Module {
         addSetting(size);
     }
 
+    private static void initRender() {
+        if (renderInit) return;
+        renderInit = true;
+        try {
+            Class<?> vfClass = findClass("net.minecraft.client.render.VertexFormat", "com.mojang.blaze3d.vertex.VertexFormat");
+            
+            Class<?> modeClass;
+            try {
+                modeClass = Class.forName(vfClass.getName() + "$DrawMode");
+            } catch (ClassNotFoundException e) {
+                try {
+                    modeClass = Class.forName(vfClass.getName() + "$Mode");
+                } catch (ClassNotFoundException e2) {
+                     modeClass = findClass("net.minecraft.client.render.VertexFormat$DrawMode", "com.mojang.blaze3d.vertex.VertexFormat$DrawMode");
+                }
+            }
+
+            for (Object e : modeClass.getEnumConstants()) {
+                if (e.toString().equals("QUADS")) { quadsMode = e; break; }
+            }
+            
+            Class<?> vfsClass = findClass("net.minecraft.client.render.VertexFormats", "com.mojang.blaze3d.vertex.VertexFormats");
+            posColorFormat = vfsClass.getField("POSITION_COLOR").get(null);
+            
+            Class<?> tessClass = findClass("net.minecraft.client.render.Tessellator", "com.mojang.blaze3d.vertex.Tessellator");
+            beginMethod = tessClass.getMethod("begin", modeClass, vfClass);
+            
+            // DEBUG: Print all Tessellator methods to find the draw one
+            System.out.println("___ TESSELATOR METHODS ___");
+            for (Method m : tessClass.getMethods()) System.out.println(m.getName());
+            System.out.println("__________________________");
+
+            Class<?> bbClass = findClass("net.minecraft.client.render.BufferBuilder", "com.mojang.blaze3d.vertex.BufferBuilder");
+            Method endMethod = bbClass.getMethod("end");
+            
+            // Try to find a draw method on Tessellator first (classic way)
+            try {
+                drawMethod = tessClass.getMethod("draw");
+                // If found, we invocation target is the tessellator instance
+            } catch (NoSuchMethodException e) {
+                 // Try BufferRenderer / BufferUploader logic...
+                 System.out.println("Tessellator.draw() not found. Searching renderers...");
+                 Class<?> rendererClass;
+                 try {
+                     rendererClass = findClass("net.minecraft.client.render.BufferRenderer", "com.mojang.blaze3d.vertex.BufferRenderer");
+                     try {
+                         drawMethod = rendererClass.getMethod("drawWithGlobalProgram", endMethod.getReturnType());
+                     } catch (NoSuchMethodException nsm) {
+                         drawMethod = rendererClass.getMethod("draw", endMethod.getReturnType());
+                     }
+                 } catch (ClassNotFoundException cnf) {
+                     try {
+                        rendererClass = findClass("net.minecraft.client.render.BufferUploader", "com.mojang.blaze3d.vertex.BufferUploader");
+                        // Print methods of BufferUploader if found
+                        System.out.println("___ BUFFERUPLOADER METHODS ___");
+                        for (Method m : rendererClass.getMethods()) System.out.println(m.getName());
+                        
+                        try {
+                            drawMethod = rendererClass.getMethod("drawWithShader", endMethod.getReturnType());
+                        } catch (NoSuchMethodException nsm2) {
+                            try {
+                                drawMethod = rendererClass.getMethod("draw", endMethod.getReturnType());
+                            } catch (NoSuchMethodException nsm3) {
+                                // Maybe it's called something else?
+                                for (Method m : rendererClass.getMethods()) {
+                                    if (m.getParameterCount() == 1 && m.getParameterTypes()[0].isAssignableFrom(endMethod.getReturnType())) {
+                                        drawMethod = m;
+                                        break;
+                                    }
+                                }
+                                if (drawMethod == null) throw new NoSuchMethodException("No draw method in BufferUploader");
+                            }
+                        }
+                     } catch (ClassNotFoundException | NoSuchMethodException e2) {
+                          // Check BuiltBuffer methods
+                          System.out.println("Checking BuiltBuffer methods...");
+                          Class<?> builtBufClass = endMethod.getReturnType();
+                          for (Method m : builtBufClass.getMethods()) System.out.println(m.getName());
+                          
+                          try {
+                              drawMethod = builtBufClass.getMethod("draw");
+                          } catch (NoSuchMethodException e3) {
+                              throw new ClassNotFoundException("No draw method found anywhere!");
+                          }
+                     }
+                 }
+            }
+
+            Class<?> glsm = findClass("com.mojang.blaze3d.platform.GlStateManager", "com.mojang.blaze3d.systems.RenderSystem");
+            try { glEnableBlend = glsm.getMethod("_enableBlend"); } catch (Exception e) { glEnableBlend = glsm.getMethod("enableBlend"); }
+            try { glDisableBlend = glsm.getMethod("_disableBlend"); } catch (Exception e) { glDisableBlend = glsm.getMethod("disableBlend"); }
+            try { glBlendFunc = glsm.getMethod("_blendFunc", int.class, int.class); } catch (Exception e) { glBlendFunc = glsm.getMethod("blendFunc", int.class, int.class); }
+            try { glEnableDepthTest = glsm.getMethod("_enableDepthTest"); } catch (Exception e) { glEnableDepthTest = glsm.getMethod("enableDepthTest"); }
+            try { glDisableDepthTest = glsm.getMethod("_disableDepthTest"); } catch (Exception e) { glDisableDepthTest = glsm.getMethod("disableDepthTest"); }
+
+            try {
+                setShaderMethod = RenderSystem.class.getMethod("setShader", java.util.function.Supplier.class);
+            } catch (NoSuchMethodException nsm) {
+                setShaderMethod = null;
+            }
+
+            try {
+                GameRenderer.class.getMethod("getPositionColorProgram");
+                shaderSupplier = (java.util.function.Supplier<Object>) () -> {
+                    try { return GameRenderer.class.getMethod("getPositionColorProgram").invoke(null); }
+                    catch (Exception e1) { return null; }
+                };
+            } catch (NoSuchMethodException nsm) {
+                try {
+                    GameRenderer.class.getMethod("getPositionColorShader");
+                    shaderSupplier = (java.util.function.Supplier<Object>) () -> {
+                        try { return GameRenderer.class.getMethod("getPositionColorShader").invoke(null); }
+                        catch (Exception e1) { return null; }
+                    };
+                } catch (NoSuchMethodException nsm2) {
+                    shaderSupplier = null;
+                }
+            }
+
+            try {
+                net.minecraft.entity.Entity.class.getField("lastRenderX");
+                interpFieldPrefix = "lastRender";
+            } catch (NoSuchFieldException nsfe) {
+                try {
+                    net.minecraft.entity.Entity.class.getField("prevX");
+                    interpFieldPrefix = "prev";
+                } catch (NoSuchFieldException nsfe2) {
+                    interpFieldPrefix = null;
+                }
+            }
+
+            Class<?> rtcClass = findClass("net.minecraft.client.render.RenderTickCounter");
+            try {
+                tickDeltaMethod = rtcClass.getMethod("getTickDelta", boolean.class);
+                tickDeltaHasArg = true;
+            } catch (NoSuchMethodException nsm) {
+                try {
+                    tickDeltaMethod = rtcClass.getMethod("getTickFraction", boolean.class);
+                    tickDeltaHasArg = true;
+                } catch (NoSuchMethodException nsm2) {
+                    try {
+                        tickDeltaMethod = rtcClass.getMethod("getTickDelta");
+                        tickDeltaHasArg = false;
+                    } catch (NoSuchMethodException nsm3) {
+                        try {
+                            tickDeltaMethod = rtcClass.getMethod("getTickProgress");
+                            tickDeltaHasArg = false;
+                        } catch (Exception e1) {
+                            tickDeltaMethod = null;
+                        }
+                    }
+                }
+            }
+
+            renderAvailable = true;
+            System.out.println("[FireflyFX] Render initialized successfully.");
+        } catch (Exception e) {
+            System.err.println("[FireflyFX] Failed to initialize: " + e.getMessage());
+            e.printStackTrace();
+            renderAvailable = false;
+        }
+    }
+    
+    private static Class<?> findClass(String... names) throws ClassNotFoundException {
+        for (String name : names) {
+            try { return Class.forName(name); }
+            catch (ClassNotFoundException ignored) {}
+        }
+        throw new ClassNotFoundException(names[0]);
+    }
+
     @Override
     public void onRender3D(MatrixStack matrices) {
-        if (mc.crosshairTarget instanceof EntityHitResult hitResult && hitResult.getEntity() instanceof LivingEntity target) {
-            
-            // 1. Math & Animation (Interpolate Entity Position)
-            // RenderTickCounter signature: usually getTickDelta(boolean ignoreFreeze) in 1.21
-            float tickDelta = mc.getRenderTickCounter().getTickDelta(true);
+        if (mc.player == null || mc.world == null) return;
+        
+        LivingEntity target = getTarget();
+        if (target == null) return;
 
-            double x = MathHelper.lerp(tickDelta, target.prevX, target.getX());
-            double y = MathHelper.lerp(tickDelta, target.prevY, target.getY());
-            double z = MathHelper.lerp(tickDelta, target.prevZ, target.getZ());
+        initRender();
+        if (!renderAvailable) return;
 
-            // 2. Adjust for Camera Position (Render Loop Requirement)
-            Vec3d cameraPos = mc.gameRenderer.getCamera().getPos();
-            
-            // Entity Center
-            double entityX = x - cameraPos.x;
-            double entityY = y - cameraPos.y + target.getHeight() / 2.0;
-            double entityZ = z - cameraPos.z;
+        try {
+            // System.out.println("[FireflyFX] Rendering on " + target.getName().getString());
+            float tickDelta = getTickDelta();
+            double[] interp = getInterpPos(target, tickDelta);
 
-            // 3. Rendering Setup
-            RenderSystem.setShader(GameRenderer::getPositionColorShader);
-            RenderSystem.enableBlend();
-            RenderSystem.defaultBlendFunc();
-            RenderSystem.disableDepthTest();
+            Vec3d cam = mc.gameRenderer.getCamera().getPos();
+            // Coordinates relative to camera for rendering
+            double entityX = interp[0] - cam.x;
+            double entityY = interp[1] - cam.y + target.getHeight() * 0.5;
+            double entityZ = interp[2] - cam.z;
+
+            glEnableBlend.invoke(null);
+            glBlendFunc.invoke(null, 770, 771);
+            glDisableDepthTest.invoke(null);
+
+            if (setShaderMethod != null && shaderSupplier != null) {
+                setShaderMethod.invoke(null, shaderSupplier);
+            }
 
             Tessellator tessellator = Tessellator.getInstance();
-            // BufferBuilder usage in 1.21
-            BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-
+            Object buffer = beginMethod.invoke(tessellator, quadsMode, posColorFormat);
             Matrix4f matrix = matrices.peek().getPositionMatrix();
-            long time = System.currentTimeMillis();
-            
+
             int colorInt = color.getRGB();
             float r = ((colorInt >> 16) & 0xFF) / 255f;
             float g = ((colorInt >> 8) & 0xFF) / 255f;
             float b = (colorInt & 0xFF) / 255f;
-            
+
             double speedVal = speed.getValue();
-            double sizeVal = size.getValue();
+            double sizeVal = size.getValue() * 1.5; // Slightly larger for visibility
+            long time = System.currentTimeMillis();
 
-            // 4. Generate 5 Orbiting Points
-            for (int i = 0; i < 5; i++) {
-                double offset = (Math.PI * 2.0 / 5.0) * i;
-                
-                double timeScale = time * 0.001 * speedVal;
-                double radius = 1.0 + Math.sin(timeScale + i) * 0.2; 
-                double heightOscillation = Math.sin(timeScale * 1.5 + offset) * 0.5;
-
-                double offsetX = Math.sin(timeScale + offset) * radius;
-                double offsetZ = Math.cos(timeScale + offset) * radius;
-
-                float fx = (float) (entityX + offsetX);
-                float fy = (float) (entityY + heightOscillation);
-                float fz = (float) (entityZ + offsetZ);
-
-                double dist = Math.sqrt(fx * fx + fy * fy + fz * fz);
-                double entityDist = Math.sqrt(entityX*entityX + entityY*entityY + entityZ*entityZ);
-                
-                boolean inFront = dist < entityDist; 
-                // Simple depth cueing / glow
-                float alphaBase = (float) MathHelper.clamp(1.0 - (dist - entityDist), 0.3, 1.0); 
-                float alpha = MathHelper.clamp(alphaBase, 0.3f, 1.0f);
-
-                drawSmallQuad(buffer, matrix, fx, fy, fz, (float)sizeVal, r, g, b, alpha);
-            }
-
-            // End and Draw
-            // In 1.21, we try standard BufferRenderer if available, else standard fallback
+            Method vertexMethod;
             try {
-                BufferRenderer.drawWithGlobalProgram(buffer.end());
-            } catch (Throwable e) {
-                // Fallback for older/newer mappings if BufferRenderer is moved
-                // e.g. tessellator.draw() might work if begin() sets up state
-                // But since we called tessellator.begin(), buffer is from tessellator
-                // Try reflection or just suppress if compile fails.
+                vertexMethod = buffer.getClass().getMethod("vertex", Matrix4f.class, float.class, float.class, float.class);
+            } catch (NoSuchMethodException nsm) {
+                vertexMethod = buffer.getClass().getMethod("vertex", float.class, float.class, float.class);
+            }
+            Method colorMethod = buffer.getClass().getMethod("color", float.class, float.class, float.class, float.class);
+
+            for (int i = 0; i < 8; i++) { // More fireflies
+                double phase = (Math.PI * 2.0 / 8.0) * i;
+                double t = time * 0.001 * speedVal;
+                double radius = 1.2 + Math.sin(t + i) * 0.3;
+                double hOsc = Math.sin(t * 1.5 + phase) * 0.6;
+                double ox = Math.sin(t + phase) * radius;
+                double oz = Math.cos(t + phase) * radius;
+                float fx = (float) (entityX + ox);
+                float fy = (float) (entityY + hOsc);
+                float fz = (float) (entityZ + oz);
+                drawQuad(buffer, vertexMethod, colorMethod, matrix, fx, fy, fz, (float) sizeVal, r, g, b, 0.8f);
             }
 
-            // Cleanup
-            RenderSystem.enableDepthTest();
-            RenderSystem.disableBlend();
+            Method endMethod = buffer.getClass().getMethod("end");
+            Object built = endMethod.invoke(buffer);
+            if (built != null) {
+                if (drawMethod.getDeclaringClass().equals(tessellator.getClass())) {
+                     // Using Tessellator directly
+                     drawMethod.invoke(tessellator);
+                } else if (java.lang.reflect.Modifier.isStatic(drawMethod.getModifiers())) {
+                    drawMethod.invoke(null, built);
+                } else {
+                    // If it's an instance method, we assume it's on the BuiltBuffer instance itself
+                    drawMethod.invoke(built);
+                }
+            }
+
+            glEnableDepthTest.invoke(null);
+            glDisableBlend.invoke(null);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
-    private void drawSmallQuad(BufferBuilder buffer, Matrix4f matrix, float x, float y, float z, float s, float r, float g, float b, float a) {
-        float half = s / 2.0f;
+    private LivingEntity getTarget() {
+        if (mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity le) return le;
         
-        // Top Face
-        buffer.vertex(matrix, x - half, y + half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x - half, y + half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y + half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y + half, z - half).color(r, g, b, a);
+        // Manual scan if crosshair isn't on it (sometimes happens in certain states)
+        Vec3d start = mc.player.getCameraPosVec(1.0f);
+        Vec3d rot = mc.player.getRotationVec(1.0f);
+        Vec3d end = start.add(rot.x * 6.0, rot.y * 6.0, rot.z * 6.0); // 6 block reach
+        
+        net.minecraft.util.math.Box box = mc.player.getBoundingBox().stretch(rot.multiply(6.0)).expand(1.0);
+        for (net.minecraft.entity.Entity entity : mc.world.getEntitiesByClass(LivingEntity.class, box, e -> e != mc.player)) {
+            net.minecraft.util.math.Box eb = entity.getBoundingBox().expand(entity.getTargetingMargin());
+            if (eb.raycast(start, end).isPresent()) return (LivingEntity) entity;
+        }
+        return null;
+    }
 
-        // Bottom Face
-        buffer.vertex(matrix, x - half, y - half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y - half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y - half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x - half, y - half, z + half).color(r, g, b, a);
+    private float getTickDelta() throws Exception {
+        Object counter = mc.getRenderTickCounter();
+        if (tickDeltaMethod == null) return 1.0f;
+        if (tickDeltaHasArg) return (float) tickDeltaMethod.invoke(counter, true);
+        return (float) tickDeltaMethod.invoke(counter);
+    }
+
+    private double[] getInterpPos(LivingEntity target, float delta) throws Exception {
+        double[] result = new double[3];
+        if (interpFieldPrefix != null) {
+            String[] axes = {"X", "Y", "Z"};
+            String[] getters = {"getX", "getY", "getZ"};
+            for (int i = 0; i < 3; i++) {
+                try {
+                    Field f = findField(net.minecraft.entity.Entity.class, interpFieldPrefix + axes[i]);
+                    f.setAccessible(true);
+                    double prev = f.getDouble(target);
+                    double curr = (double) target.getClass().getMethod(getters[i]).invoke(target);
+                    result[i] = MathHelper.lerp(delta, prev, curr);
+                } catch (Exception e) {
+                    result[i] = (double) target.getClass().getMethod(getters[i]).invoke(target);
+                }
+            }
+        } else {
+            result[0] = target.getX();
+            result[1] = target.getY();
+            result[2] = target.getZ();
+        }
+        return result;
+    }
+
+    private static Field findField(Class<?> clazz, String name) throws NoSuchFieldException {
+        Class<?> c = clazz;
+        while (c != null) {
+            try { return c.getDeclaredField(name); }
+            catch (NoSuchFieldException e) { c = c.getSuperclass(); }
+        }
+        throw new NoSuchFieldException(name);
+    }
+
+    private void drawQuad(Object buf, Method vtx, Method clr, Matrix4f mat,
+                           float x, float y, float z, float s,
+                           float r, float g, float b, float a) throws Exception {
+        float h = s * 0.5f;
+        // Draw 6 faces of a cube
+        v(buf, vtx, clr, mat, x-h,y+h,z-h, r,g,b,a); v(buf, vtx, clr, mat, x-h,y+h,z+h, r,g,b,a);
+        v(buf, vtx, clr, mat, x+h,y+h,z+h, r,g,b,a); v(buf, vtx, clr, mat, x+h,y+h,z-h, r,g,b,a);
         
-        // Front Face
-        buffer.vertex(matrix, x - half, y - half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y - half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y + half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x - half, y + half, z + half).color(r, g, b, a);
+        v(buf, vtx, clr, mat, x-h,y-h,z-h, r,g,b,a); v(buf, vtx, clr, mat, x+h,y-h,z-h, r,g,b,a);
+        v(buf, vtx, clr, mat, x+h,y-h,z+h, r,g,b,a); v(buf, vtx, clr, mat, x-h,y-h,z+h, r,g,b,a);
         
-        // Back Face
-        buffer.vertex(matrix, x - half, y - half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x - half, y + half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y + half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y - half, z - half).color(r, g, b, a);
+        v(buf, vtx, clr, mat, x-h,y-h,z-h, r,g,b,a); v(buf, vtx, clr, mat, x-h,y+h,z-h, r,g,b,a);
+        v(buf, vtx, clr, mat, x+h,y+h,z-h, r,g,b,a); v(buf, vtx, clr, mat, x+h,y-h,z-h, r,g,b,a);
         
-        // Left Face
-        buffer.vertex(matrix, x - half, y - half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x - half, y - half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x - half, y + half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x - half, y + half, z - half).color(r, g, b, a);
+        v(buf, vtx, clr, mat, x-h,y-h,z+h, r,g,b,a); v(buf, vtx, clr, mat, x+h,y-h,z+h, r,g,b,a);
+        v(buf, vtx, clr, mat, x+h,y+h,z+h, r,g,b,a); v(buf, vtx, clr, mat, x-h,y+h,z+h, r,g,b,a);
         
-        // Right Face
-        buffer.vertex(matrix, x + half, y - half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y + half, z - half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y + half, z + half).color(r, g, b, a);
-        buffer.vertex(matrix, x + half, y - half, z + half).color(r, g, b, a);
+        v(buf, vtx, clr, mat, x-h,y-h,z-h, r,g,b,a); v(buf, vtx, clr, mat, x-h,y-h,z+h, r,g,b,a);
+        v(buf, vtx, clr, mat, x-h,y+h,z+h, r,g,b,a); v(buf, vtx, clr, mat, x-h,y+h,z-h, r,g,b,a);
+        
+        v(buf, vtx, clr, mat, x+h,y-h,z-h, r,g,b,a); v(buf, vtx, clr, mat, x+h,y+h,z-h, r,g,b,a);
+        v(buf, vtx, clr, mat, x+h,y+h,z+h, r,g,b,a); v(buf, vtx, clr, mat, x+h,y-h,z+h, r,g,b,a);
+    }
+
+    private void v(Object buf, Method vtx, Method clr, Matrix4f mat,
+                    float x, float y, float z, float r, float g, float b, float a) throws Exception {
+        if (vtx.getParameterCount() == 4)
+            vtx.invoke(buf, mat, x, y, z);
+        else
+            vtx.invoke(buf, x, y, z);
+        clr.invoke(buf, r, g, b, a);
     }
 }

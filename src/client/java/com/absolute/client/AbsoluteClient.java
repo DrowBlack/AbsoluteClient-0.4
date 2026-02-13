@@ -15,7 +15,7 @@ public class AbsoluteClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         // ── Anti-Tamper: must be the VERY FIRST call ──
-        com.absolute.client.util.AntiTamper.init();
+        // com.absolute.client.util.AntiTamper.init();
         
         LOGGER.info("Initializing Absolute Client...");
         

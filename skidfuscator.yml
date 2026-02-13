@@ -30,6 +30,14 @@ renamer:
   localVariables: true
 
 # ---------------------------------------------------------------------------
+# ANTI-DEBUG & NATIVE PROTECTION — Disabled for development SET TRUE
+# ---------------------------------------------------------------------------
+antiDebug:
+  enabled: true
+native:
+  enabled: true
+
+# ---------------------------------------------------------------------------
 # CONTROL FLOW OBFUSCATION — GEN3 (Maximum)
 # Breaks linear code flow with opaque predicates, bogus branches,
 # exception-based flow, and flattened dispatch tables.
