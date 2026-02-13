@@ -1,0 +1,609 @@
+{
+  "md5": "abc7c487788e326f6f4d3cd913116fec",
+  "sha2": "0ce5a933507ac63d295d8f27a542d656e87081d8",
+  "sha256": "551340d4571915442febbfdb430dc4ba55a57acae218c8e4728bb5f96ce7fed7",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/mixin/command/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/command/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/command/client/ClientCommandSourceMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/command/client/ClientCommandSourceMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "sendFeedback",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/text/Text;)V"
+          },
+          {
+            "nme": "sendError",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/text/Text;)V"
+          },
+          {
+            "nme": "getClient",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "nme": "getPlayer",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/network/ClientPlayerEntity;"
+          },
+          {
+            "nme": "getWorld",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/world/ClientWorld;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "client",
+            "dsc": "Lnet/minecraft/client/MinecraftClient;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientCommandSource"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/command/client/ClientPlayNetworkHandlerMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/command/client/ClientPlayNetworkHandlerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onGameJoin",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/network/packet/s2c/play/GameJoinS2CPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "onGameJoin(Lnet/minecraft/network/packet/s2c/play/GameJoinS2CPacket;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "onOnCommandTree",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/network/packet/s2c/play/CommandTreeS2CPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "onCommandTree(Lnet/minecraft/network/packet/s2c/play/CommandTreeS2CPacket;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "onSendCommand",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Lnet/minecraft/client/gui/screen/Screen;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "runClickEventCommand(Ljava/lang/String;Lnet/minecraft/client/gui/screen/Screen;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "HEAD"
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "cancellable",
+                  true
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "onSendCommand",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "sendChatCommand(Ljava/lang/String;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "HEAD"
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "cancellable",
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "commandDispatcher",
+            "dsc": "Lcom/mojang/brigadier/CommandDispatcher;",
+            "sig": "Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/command/CommandSource;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "commandSource",
+            "dsc": "Lnet/minecraft/client/network/ClientCommandSource;"
+          },
+          {
+            "acc": 2,
+            "nme": "enabledFeatures",
+            "dsc": "Lnet/minecraft/resource/featuretoggle/FeatureSet;"
+          },
+          {
+            "acc": 2,
+            "nme": "combinedDynamicRegistries",
+            "dsc": "Lnet/minecraft/registry/DynamicRegistryManager$Immutable;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientPlayNetworkHandler"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "sendFeedback",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/text/Text;)V"
+          },
+          {
+            "nme": "sendError",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/text/Text;)V"
+          },
+          {
+            "nme": "getClient",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "nme": "getPlayer",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/network/ClientPlayerEntity;"
+          },
+          {
+            "nme": "getEntity",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/entity/Entity;"
+          },
+          {
+            "nme": "getPosition",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/math/Vec3d;"
+          },
+          {
+            "nme": "getRotation",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/math/Vec2f;"
+          },
+          {
+            "nme": "getWorld",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/world/ClientWorld;"
+          },
+          {
+            "nme": "getMeta",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/Object;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/command/v2/ClientCommandManager.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/command/v2/ClientCommandManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getActiveDispatcher",
+            "acc": 9,
+            "dsc": "()Lcom/mojang/brigadier/CommandDispatcher;",
+            "sig": "()Lcom/mojang/brigadier/CommandDispatcher<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "literal",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;",
+            "sig": "(Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;"
+          },
+          {
+            "nme": "argument",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;",
+            "sig": "<T:Ljava/lang/Object;>(Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType<TT;>;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;TT;>;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/command/client/ClientCommandInternals.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/command/client/ClientCommandInternals",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setActiveDispatcher",
+            "acc": 9,
+            "dsc": "(Lcom/mojang/brigadier/CommandDispatcher;)V",
+            "sig": "(Lcom/mojang/brigadier/CommandDispatcher<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;)V"
+          },
+          {
+            "nme": "getActiveDispatcher",
+            "acc": 9,
+            "dsc": "()Lcom/mojang/brigadier/CommandDispatcher;",
+            "sig": "()Lcom/mojang/brigadier/CommandDispatcher<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "executeCommand",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "isIgnoredException",
+            "acc": 10,
+            "dsc": "(Lcom/mojang/brigadier/exceptions/CommandExceptionType;)Z"
+          },
+          {
+            "nme": "getErrorMessage",
+            "acc": 10,
+            "dsc": "(Lcom/mojang/brigadier/exceptions/CommandSyntaxException;)Lnet/minecraft/text/Text;"
+          },
+          {
+            "nme": "finalizeInit",
+            "acc": 9,
+            "dsc": "()V"
+          },
+          {
+            "nme": "executeRootHelp",
+            "acc": 10,
+            "dsc": "(Lcom/mojang/brigadier/context/CommandContext;)I",
+            "sig": "(Lcom/mojang/brigadier/context/CommandContext<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;)I"
+          },
+          {
+            "nme": "executeArgumentHelp",
+            "acc": 10,
+            "dsc": "(Lcom/mojang/brigadier/context/CommandContext;)I",
+            "sig": "(Lcom/mojang/brigadier/context/CommandContext<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;)I",
+            "exs": [
+              "com/mojang/brigadier/exceptions/CommandSyntaxException"
+            ]
+          },
+          {
+            "nme": "executeHelp",
+            "acc": 10,
+            "dsc": "(Lcom/mojang/brigadier/tree/CommandNode;Lcom/mojang/brigadier/context/CommandContext;)I",
+            "sig": "(Lcom/mojang/brigadier/tree/CommandNode<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;Lcom/mojang/brigadier/context/CommandContext<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;)I"
+          },
+          {
+            "nme": "addCommands",
+            "acc": 9,
+            "dsc": "(Lcom/mojang/brigadier/CommandDispatcher;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;)V",
+            "sig": "(Lcom/mojang/brigadier/CommandDispatcher<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;)V"
+          },
+          {
+            "nme": "copyChildren",
+            "acc": 10,
+            "dsc": "(Lcom/mojang/brigadier/tree/CommandNode;Lcom/mojang/brigadier/tree/CommandNode;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;Ljava/util/Map;)V",
+            "sig": "(Lcom/mojang/brigadier/tree/CommandNode<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;Lcom/mojang/brigadier/tree/CommandNode<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;Ljava/util/Map<Lcom/mojang/brigadier/tree/CommandNode<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;Lcom/mojang/brigadier/tree/CommandNode<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;>;)V"
+          },
+          {
+            "nme": "lambda$copyChildren$2",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/brigadier/context/CommandContext;)I",
+            "exs": [
+              "com/mojang/brigadier/exceptions/CommandSyntaxException"
+            ]
+          },
+          {
+            "nme": "lambda$copyChildren$1",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;)Z"
+          },
+          {
+            "nme": "lambda$finalizeInit$0",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/brigadier/tree/CommandNode;Lcom/mojang/brigadier/tree/CommandNode;Lcom/mojang/brigadier/tree/CommandNode;Ljava/util/Collection;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "API_COMMAND_NAME",
+            "dsc": "Ljava/lang/String;",
+            "val": "fabric-command-api-v2:client"
+          },
+          {
+            "acc": 26,
+            "nme": "SHORT_API_COMMAND_NAME",
+            "dsc": "Ljava/lang/String;",
+            "val": "fcc"
+          },
+          {
+            "acc": 10,
+            "nme": "activeDispatcher",
+            "dsc": "Lcom/mojang/brigadier/CommandDispatcher;",
+            "sig": "Lcom/mojang/brigadier/CommandDispatcher<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/command/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/command/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/command/v2/ClientCommandRegistrationCallback.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/command/v2/ClientCommandRegistrationCallback",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "register",
+            "acc": 1025,
+            "dsc": "(Lcom/mojang/brigadier/CommandDispatcher;Lnet/minecraft/command/CommandRegistryAccess;)V",
+            "sig": "(Lcom/mojang/brigadier/CommandDispatcher<Lnet/fabricmc/fabric/api/client/command/v2/FabricClientCommandSource;>;Lnet/minecraft/command/CommandRegistryAccess;)V"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/command/v2/ClientCommandRegistrationCallback;)Lnet/fabricmc/fabric/api/client/command/v2/ClientCommandRegistrationCallback;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/command/v2/ClientCommandRegistrationCallback;Lcom/mojang/brigadier/CommandDispatcher;Lnet/minecraft/command/CommandRegistryAccess;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "EVENT",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/command/v2/ClientCommandRegistrationCallback;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

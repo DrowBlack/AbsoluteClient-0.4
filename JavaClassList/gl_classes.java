@@ -1,0 +1,15 @@
+// net/minecraft/client/gl/BufferManager.class
+// net/minecraft/client/gl/CompiledShader.class
+// net/minecraft/client/gl/CompiledShaderPipeline.class
+// net/minecraft/client/gl/Framebuffer.class
+// net/minecraft/client/gl/GlGpuBuffer.class
+// net/minecraft/client/gl/GpuBufferManager.class
+// net/minecraft/client/gl/MappableRingBuffer.class
+// net/minecraft/client/gl/RenderPassImpl.class
+// net/minecraft/client/gl/RenderPipelines.class
+// net/minecraft/client/gl/ShaderLoader.class
+// net/minecraft/client/gl/ShaderProgram.class
+// net/minecraft/client/gl/SimpleFramebuffer.class
+// net/minecraft/client/gl/SimpleFramebufferFactory.class
+// net/minecraft/client/gl/VertexBufferManager.class
+// net/minecraft/client/gl/WindowFramebuffer.class

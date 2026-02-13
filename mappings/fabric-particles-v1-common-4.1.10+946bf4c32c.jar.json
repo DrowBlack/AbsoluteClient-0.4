@@ -1,0 +1,847 @@
+{
+  "md5": "8ae42ab64f73da41cea1873e58689a5c",
+  "sha2": "a2d30d8af17941b3e18c8dd1d30597cca50f59b3",
+  "sha256": "5976e7632a47248e1d892e958ea41f70de6435906b0788302869e05855bd19a6",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/mixin/particle/BreezeEntityMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/particle/BreezeEntityMixin",
+        "super": "net/minecraft/entity/mob/HostileEntity",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/entity/EntityType;Lnet/minecraft/world/World;)V",
+            "sig": "(Lnet/minecraft/entity/EntityType<+Lnet/minecraft/entity/mob/HostileEntity;>;Lnet/minecraft/world/World;)V"
+          },
+          {
+            "nme": "modifyBlockStateParticleEffect",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/particle/BlockStateParticleEffect;)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "addLongJumpingParticles()V",
+                    "addBlockParticles(I)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/entity/mob/BreezeEntity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/particle/BlockStateParticleEffectExtension.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/impl/particle/BlockStateParticleEffectExtension",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_setBlockPos",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/util/math/BlockPos;)V"
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/mixin/particle/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/particle/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/particle/LivingEntityMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/particle/LivingEntityMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "modifyBlockStateParticleEffect",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/particle/BlockStateParticleEffect;DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "fall(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/entity/LivingEntity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectPacketCodec.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectPacketCodec",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/codec/PacketCodec;)V",
+            "sig": "(Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;Lnet/minecraft/particle/BlockStateParticleEffect;>;)V"
+          },
+          {
+            "nme": "decode",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/RegistryByteBuf;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+          },
+          {
+            "nme": "encode",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/RegistryByteBuf;Lnet/minecraft/particle/BlockStateParticleEffect;)V"
+          },
+          {
+            "nme": "decode",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Object;)Ljava/lang/Object;"
+          },
+          {
+            "nme": "encode",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Object;Ljava/lang/Object;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "PACKET_MARKER",
+            "dsc": "I",
+            "val": -1
+          },
+          {
+            "acc": 18,
+            "nme": "fallback",
+            "dsc": "Lnet/minecraft/network/codec/PacketCodec;",
+            "sig": "Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;Lnet/minecraft/particle/BlockStateParticleEffect;>;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectSync.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectSync",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onInitialize",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "shouldEncodeFallback",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/RegistryByteBuf;)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "PACKET_ID",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/particle/WardenEntityMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/particle/WardenEntityMixin",
+        "super": "net/minecraft/entity/mob/HostileEntity",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/entity/EntityType;Lnet/minecraft/world/World;)V",
+            "sig": "(Lnet/minecraft/entity/EntityType<+Lnet/minecraft/entity/mob/HostileEntity;>;Lnet/minecraft/world/World;)V"
+          },
+          {
+            "nme": "modifyBlockStateParticleEffect",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/particle/BlockStateParticleEffect;)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "addDigParticles(Lnet/minecraft/entity/AnimationState;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/entity/mob/WardenEntity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$2.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$2",
+        "super": "net/minecraft/particle/ParticleType",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(ZLcom/mojang/serialization/MapCodec;Lnet/minecraft/network/codec/PacketCodec;)V"
+          },
+          {
+            "nme": "getCodec",
+            "acc": 1,
+            "dsc": "()Lcom/mojang/serialization/MapCodec;",
+            "sig": "()Lcom/mojang/serialization/MapCodec<TT;>;"
+          },
+          {
+            "nme": "getPacketCodec",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/network/codec/PacketCodec;",
+            "sig": "()Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;TT;>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4112,
+            "nme": "val$codec",
+            "dsc": "Lcom/mojang/serialization/MapCodec;"
+          },
+          {
+            "acc": 4112,
+            "nme": "val$packetCodec",
+            "dsc": "Lnet/minecraft/network/codec/PacketCodec;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/particle/v1/FabricBlockStateParticleEffect.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/particle/v1/FabricBlockStateParticleEffect",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "sig": "(Lnet/minecraft/particle/ParticleType<Lnet/minecraft/particle/BlockStateParticleEffect;>;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+          },
+          {
+            "nme": "getBlockPos",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/math/BlockPos;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$1.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$1",
+        "super": "net/minecraft/particle/SimpleParticleType",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "getType",
+            "acc": 4161,
+            "dsc": "()Lnet/minecraft/particle/ParticleType;"
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/mixin/particle/BrushItemMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/particle/BrushItemMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "modifyBlockStateParticleEffect",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/particle/BlockStateParticleEffect;Lnet/minecraft/world/World;Lnet/minecraft/util/hit/BlockHitResult;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/Vec3d;Lnet/minecraft/util/Arm;)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "addDustParticles(Lnet/minecraft/world/World;Lnet/minecraft/util/hit/BlockHitResult;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/Vec3d;Lnet/minecraft/util/Arm;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/item/BrushItem"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/particle/ServerPlayerEntityMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/particle/ServerPlayerEntityMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "modifyBlockStateParticleEffect",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/particle/BlockStateParticleEffect;DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "fall(DZLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/server/network/ServerPlayerEntity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectSync$DummyPayload.class": {
+        "ver": 65,
+        "acc": 65585,
+        "nme": "net/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectSync$DummyPayload",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getId",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/network/packet/CustomPayload$Id;",
+            "sig": "()Lnet/minecraft/network/packet/CustomPayload$Id<+Lnet/minecraft/network/packet/CustomPayload;>;"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "INSTANCE",
+            "dsc": "Lnet/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectSync$DummyPayload;"
+          },
+          {
+            "acc": 25,
+            "nme": "CODEC",
+            "dsc": "Lnet/minecraft/network/codec/PacketCodec;",
+            "sig": "Lnet/minecraft/network/codec/PacketCodec<Lnet/minecraft/network/PacketByteBuf;Lnet/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectSync$DummyPayload;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "ID",
+            "dsc": "Lnet/minecraft/network/packet/CustomPayload$Id;",
+            "sig": "Lnet/minecraft/network/packet/CustomPayload$Id<Lnet/fabricmc/fabric/impl/particle/ExtendedBlockStateParticleEffectSync$DummyPayload;>;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/particle/BlockStateParticleEffectFactoryImpl.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/particle/BlockStateParticleEffectFactoryImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "sig": "(Lnet/minecraft/particle/ParticleType<Lnet/minecraft/particle/BlockStateParticleEffect;>;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/api/particle/v1/FabricParticleTypes.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/particle/v1/FabricParticleTypes",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "simple",
+            "acc": 9,
+            "dsc": "()Lnet/minecraft/particle/SimpleParticleType;"
+          },
+          {
+            "nme": "simple",
+            "acc": 9,
+            "dsc": "(Z)Lnet/minecraft/particle/SimpleParticleType;"
+          },
+          {
+            "nme": "complex",
+            "acc": 9,
+            "dsc": "(Lcom/mojang/serialization/MapCodec;Lnet/minecraft/network/codec/PacketCodec;)Lnet/minecraft/particle/ParticleType;",
+            "sig": "<T::Lnet/minecraft/particle/ParticleEffect;>(Lcom/mojang/serialization/MapCodec<TT;>;Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;TT;>;)Lnet/minecraft/particle/ParticleType<TT;>;"
+          },
+          {
+            "nme": "complex",
+            "acc": 9,
+            "dsc": "(ZLcom/mojang/serialization/MapCodec;Lnet/minecraft/network/codec/PacketCodec;)Lnet/minecraft/particle/ParticleType;",
+            "sig": "<T::Lnet/minecraft/particle/ParticleEffect;>(ZLcom/mojang/serialization/MapCodec<TT;>;Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;TT;>;)Lnet/minecraft/particle/ParticleType<TT;>;"
+          },
+          {
+            "nme": "complex",
+            "acc": 9,
+            "dsc": "(Ljava/util/function/Function;Ljava/util/function/Function;)Lnet/minecraft/particle/ParticleType;",
+            "sig": "<T::Lnet/minecraft/particle/ParticleEffect;>(Ljava/util/function/Function<Lnet/minecraft/particle/ParticleType<TT;>;Lcom/mojang/serialization/MapCodec<TT;>;>;Ljava/util/function/Function<Lnet/minecraft/particle/ParticleType<TT;>;Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;TT;>;>;)Lnet/minecraft/particle/ParticleType<TT;>;"
+          },
+          {
+            "nme": "complex",
+            "acc": 9,
+            "dsc": "(ZLjava/util/function/Function;Ljava/util/function/Function;)Lnet/minecraft/particle/ParticleType;",
+            "sig": "<T::Lnet/minecraft/particle/ParticleEffect;>(ZLjava/util/function/Function<Lnet/minecraft/particle/ParticleType<TT;>;Lcom/mojang/serialization/MapCodec<TT;>;>;Ljava/util/function/Function<Lnet/minecraft/particle/ParticleType<TT;>;Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;TT;>;>;)Lnet/minecraft/particle/ParticleType<TT;>;"
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/mixin/particle/EntityMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/particle/EntityMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "modifyBlockStateParticleEffect",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/particle/BlockStateParticleEffect;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "spawnSprintingParticles()V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/entity/Entity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/particle/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/particle/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/particle/ParticleUtilMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/particle/ParticleUtilMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "modifyBlockStateParticleEffect",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/particle/BlockStateParticleEffect;Lnet/minecraft/world/WorldAccess;Lnet/minecraft/util/math/BlockPos;I)Lnet/minecraft/particle/BlockStateParticleEffect;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "spawnSmashAttackParticles(Lnet/minecraft/world/WorldAccess;Lnet/minecraft/util/math/BlockPos;I)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "(Lnet/minecraft/particle/ParticleType;Lnet/minecraft/block/BlockState;)Lnet/minecraft/particle/BlockStateParticleEffect;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/particle/ParticleUtil"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/particle/BlockStateParticleEffectMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/particle/BlockStateParticleEffectMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getBlockPos",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/math/BlockPos;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "fabric_setBlockPos",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/BlockPos;)V"
+          },
+          {
+            "nme": "modifyPacketCodec",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/network/codec/PacketCodec;)Lnet/minecraft/network/codec/PacketCodec;",
+            "sig": "(Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;Lnet/minecraft/particle/BlockStateParticleEffect;>;)Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;Lnet/minecraft/particle/BlockStateParticleEffect;>;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyReturnValue;",
+                "vals": [
+                  "method",
+                  [
+                    "createPacketCodec(Lnet/minecraft/particle/ParticleType;)Lnet/minecraft/network/codec/PacketCodec;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "blockPos",
+            "dsc": "Lnet/minecraft/util/math/BlockPos;"
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/particle/BlockStateParticleEffect"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$3.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/api/particle/v1/FabricParticleTypes$3",
+        "super": "net/minecraft/particle/ParticleType",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(ZLjava/util/function/Function;Ljava/util/function/Function;)V"
+          },
+          {
+            "nme": "getCodec",
+            "acc": 1,
+            "dsc": "()Lcom/mojang/serialization/MapCodec;",
+            "sig": "()Lcom/mojang/serialization/MapCodec<TT;>;"
+          },
+          {
+            "nme": "getPacketCodec",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/network/codec/PacketCodec;",
+            "sig": "()Lnet/minecraft/network/codec/PacketCodec<-Lnet/minecraft/network/RegistryByteBuf;TT;>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4112,
+            "nme": "val$codecGetter",
+            "dsc": "Ljava/util/function/Function;"
+          },
+          {
+            "acc": 4112,
+            "nme": "val$packetCodecGetter",
+            "dsc": "Ljava/util/function/Function;"
+          }
+        ]
+      }
+    }
+  }
+}

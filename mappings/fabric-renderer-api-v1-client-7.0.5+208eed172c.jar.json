@@ -1,0 +1,4135 @@
+{
+  "md5": "f1fccc534ce1215a239fceab90f99067",
+  "sha2": "35838a4a030c9a17065622c2f323e8b47059e39d",
+  "sha256": "efcd5e030966c35b52d823afe4bc687ca4617a799dc8faf5c8762bd165946ed6",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "pos",
+            "acc": 1025,
+            "dsc": "(IFFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "pos",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector3f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "pos",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector3fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "color",
+            "acc": 1025,
+            "dsc": "(II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "color",
+            "acc": 1,
+            "dsc": "(IIII)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "uv",
+            "acc": 1025,
+            "dsc": "(IFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "uv",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector2f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "uv",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector2fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "spriteBake",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/texture/Sprite;I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "uvUnitSquare",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "lightmap",
+            "acc": 1025,
+            "dsc": "(II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "lightmap",
+            "acc": 1,
+            "dsc": "(IIII)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "normal",
+            "acc": 1025,
+            "dsc": "(IFFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "normal",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector3f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "normal",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector3fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "nominalFace",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "cullFace",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "renderLayer",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "emissive",
+            "acc": 1025,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "diffuseShade",
+            "acc": 1025,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "ambientOcclusion",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/util/TriState;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "glint",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/item/ItemRenderState$Glint;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "shadeMode",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "tintIndex",
+            "acc": 1025,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "tag",
+            "acc": 1025,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "copyFrom",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "fromVanilla",
+            "acc": 1025,
+            "dsc": "([II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "fromBakedQuad",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/model/BakedQuad;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "square",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/Direction;FFFFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "pushTransform",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadTransform;)V"
+          },
+          {
+            "nme": "popTransform",
+            "acc": 1025,
+            "dsc": "()V"
+          },
+          {
+            "nme": "emit",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "fromBakedQuad",
+            "acc": 4161,
+            "dsc": "(Lnet/minecraft/client/render/model/BakedQuad;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "fromVanilla",
+            "acc": 4161,
+            "dsc": "([II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "copyFrom",
+            "acc": 4161,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "tag",
+            "acc": 4161,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "tintIndex",
+            "acc": 4161,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "shadeMode",
+            "acc": 4161,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "glint",
+            "acc": 4161,
+            "dsc": "(Lnet/minecraft/client/render/item/ItemRenderState$Glint;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "ambientOcclusion",
+            "acc": 4161,
+            "dsc": "(Lnet/fabricmc/fabric/api/util/TriState;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "diffuseShade",
+            "acc": 4161,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "emissive",
+            "acc": 4161,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "renderLayer",
+            "acc": 4161,
+            "dsc": "(Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "cullFace",
+            "acc": 4161,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "nominalFace",
+            "acc": 4161,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "normal",
+            "acc": 4161,
+            "dsc": "(ILorg/joml/Vector3fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "normal",
+            "acc": 4161,
+            "dsc": "(ILorg/joml/Vector3f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "normal",
+            "acc": 4161,
+            "dsc": "(IFFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "lightmap",
+            "acc": 4161,
+            "dsc": "(IIII)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "lightmap",
+            "acc": 4161,
+            "dsc": "(II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "spriteBake",
+            "acc": 4161,
+            "dsc": "(Lnet/minecraft/client/texture/Sprite;I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "uv",
+            "acc": 4161,
+            "dsc": "(ILorg/joml/Vector2fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "uv",
+            "acc": 4161,
+            "dsc": "(ILorg/joml/Vector2f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "uv",
+            "acc": 4161,
+            "dsc": "(IFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "color",
+            "acc": 4161,
+            "dsc": "(IIII)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "color",
+            "acc": 4161,
+            "dsc": "(II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "pos",
+            "acc": 4161,
+            "dsc": "(ILorg/joml/Vector3fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "pos",
+            "acc": 4161,
+            "dsc": "(ILorg/joml/Vector3f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "pos",
+            "acc": 4161,
+            "dsc": "(IFFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "CULL_FACE_EPSILON",
+            "dsc": "F",
+            "val": 1.0E-5
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/QuadSpriteBaker$VertexModifier.class": {
+        "ver": 65,
+        "acc": 1536,
+        "nme": "net/fabricmc/fabric/impl/renderer/QuadSpriteBaker$VertexModifier",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "apply",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/sprite/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/sprite/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/sprite/SpriteAtlasTextureMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/sprite/SpriteAtlasTextureMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "uploadHook",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/texture/SpriteLoader$StitchResult;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "method",
+                  [
+                    "upload(Lnet/minecraft/client/texture/SpriteLoader$StitchResult;)V"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "spriteFinder",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "sprites",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/texture/Sprite;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "missingSprite",
+            "dsc": "Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "acc": 66,
+            "nme": "spriteFinder",
+            "dsc": "Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/texture/SpriteAtlasTexture"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/render/FallingBlockEntityRendererMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/render/FallingBlockEntityRendererMixin",
+        "super": "net/minecraft/client/render/entity/EntityRenderer",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/render/entity/EntityRendererFactory$Context;)V"
+          },
+          {
+            "nme": "render",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/entity/state/FallingBlockEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Overwrite;"
+              }
+            ]
+          },
+          {
+            "nme": "render",
+            "acc": 4161,
+            "dsc": "(Lnet/minecraft/client/render/entity/state/EntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Overwrite;"
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "blockRenderManager",
+            "dsc": "Lnet/minecraft/client/render/block/BlockRenderManager;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/entity/FallingBlockEntityRenderer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/particle/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/particle/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/particle/BlockModelsMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/particle/BlockModelsMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/block/BlockModels"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/renderer/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/sprite/ErrorCollectingSpriteGetterMixin.class": {
+        "ver": 65,
+        "acc": 1536,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/sprite/ErrorCollectingSpriteGetterMixin",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/ErrorCollectingSpriteGetter"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/item/BasicItemModelUnbakedMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/item/BasicItemModelUnbakedMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "captureMesh",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/render/model/BakedGeometry;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Lnet/minecraft/client/render/model/BakedGeometry;",
+            "sig": "(Lnet/minecraft/client/render/model/BakedGeometry;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;>;)Lnet/minecraft/client/render/model/BakedGeometry;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "bake(Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;)Lnet/minecraft/client/render/item/model/ItemModel;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/render/model/BakedSimpleModel;bakeGeometry(Lnet/minecraft/client/render/model/ModelTextures;Lnet/minecraft/client/render/model/Baker;Lnet/minecraft/client/render/model/ModelBakeSettings;)Lnet/minecraft/client/render/model/BakedGeometry;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "injectMesh",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/render/item/model/BasicItemModel;Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)Lnet/minecraft/client/render/item/model/BasicItemModel;",
+            "sig": "(Lnet/minecraft/client/render/item/model/BasicItemModel;Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;>;)Lnet/minecraft/client/render/item/model/BasicItemModel;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "bake(Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;)Lnet/minecraft/client/render/item/model/ItemModel;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "Lnet/minecraft/client/render/item/model/BasicItemModel;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/item/model/BasicItemModel$Unbaked"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/sprite/SpriteLoaderStitchResultMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/sprite/SpriteLoaderStitchResultMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "spriteFinder",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          },
+          {
+            "nme": "fabric_spriteFinderNullable",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "missing",
+            "dsc": "Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "acc": 2,
+            "nme": "regions",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/texture/Sprite;>;"
+          },
+          {
+            "acc": 66,
+            "nme": "spriteFinder",
+            "dsc": "Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/texture/SpriteLoader$StitchResult"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/render/BlockModelRendererMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/render/BlockModelRendererMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/block/BlockModelRenderer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/sprite/FabricStitchResult.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/sprite/FabricStitchResult",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "spriteFinder",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/FabricBlockStateModel.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/FabricBlockStateModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "emitQuads",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          },
+          {
+            "nme": "createGeometryKey",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;)Ljava/lang/Object;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "particleSprite",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter$1.class": {
+        "ver": 65,
+        "acc": 4128,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4120,
+            "nme": "$SwitchMap$net$minecraft$util$math$Direction",
+            "dsc": "[I"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode.class": {
+        "ver": 65,
+        "acc": 16433,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "ENHANCED",
+            "dsc": "Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "VANILLA",
+            "dsc": "Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/sprite/BakedModelManager1Mixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/sprite/BakedModelManager1Mixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "spriteFinder",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 0,
+            "nme": "field_55477",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/SpriteAtlasManager$AtlasPreparation;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "targets",
+              [
+                "net/minecraft/client/render/model/BakedModelManager$1"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/VanillaBlockModelPartEncoder.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/renderer/VanillaBlockModelPartEncoder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "emitQuads",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockModelPart;Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/minecraft/client/render/model/BlockModelPart;Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/sprite/FabricErrorCollectingSpriteGetter.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/sprite/FabricErrorCollectingSpriteGetter",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "spriteFinder",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/mesh/QuadTransform.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/QuadTransform",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "transform",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;)Z"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper$4.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper$4",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lnet/minecraft/util/math/AffineTransformation;Lnet/minecraft/client/render/model/ModelBakeSettings;)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "getRotation",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/math/AffineTransformation;"
+          },
+          {
+            "nme": "forward",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lorg/joml/Matrix4fc;"
+          },
+          {
+            "nme": "reverse",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lorg/joml/Matrix4fc;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4112,
+            "nme": "val$transformation",
+            "dsc": "Lnet/minecraft/util/math/AffineTransformation;"
+          },
+          {
+            "acc": 4112,
+            "nme": "val$faceTransformDelegate",
+            "dsc": "Lnet/minecraft/client/render/model/ModelBakeSettings;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/render/FabricBlockModelRenderer.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/render/FabricBlockModelRenderer",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "render",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/client/render/model/BlockStateModel;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/util/math/MatrixStack;Lnet/fabricmc/fabric/api/renderer/v1/render/BlockVertexConsumerProvider;ZJI)V"
+          },
+          {
+            "nme": "render",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/util/math/MatrixStack$Entry;Lnet/fabricmc/fabric/api/renderer/v1/render/BlockVertexConsumerProvider;Lnet/minecraft/client/render/model/BlockStateModel;FFFIILnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/Renderer.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/Renderer",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "get",
+            "acc": 9,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/Renderer;"
+          },
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/Renderer;)V"
+          },
+          {
+            "nme": "mutableMesh",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableMesh;"
+          },
+          {
+            "nme": "render",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/block/BlockModelRenderer;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/client/render/model/BlockStateModel;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/util/math/MatrixStack;Lnet/fabricmc/fabric/api/renderer/v1/render/BlockVertexConsumerProvider;ZJI)V",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/ApiStatus$OverrideOnly;"
+              }
+            ]
+          },
+          {
+            "nme": "render",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/util/math/MatrixStack$Entry;Lnet/fabricmc/fabric/api/renderer/v1/render/BlockVertexConsumerProvider;Lnet/minecraft/client/render/model/BlockStateModel;FFFIILnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;)V",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/ApiStatus$OverrideOnly;"
+              }
+            ]
+          },
+          {
+            "nme": "renderBlockAsEntity",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/block/BlockRenderManager;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;IILnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;)V",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/ApiStatus$OverrideOnly;"
+              }
+            ]
+          },
+          {
+            "nme": "getLayerRenderStateEmitter",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/item/ItemRenderState$LayerRenderState;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/ApiStatus$OverrideOnly;"
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/RendererManager.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/renderer/RendererManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getRenderer",
+            "acc": 9,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/Renderer;"
+          },
+          {
+            "nme": "registerRenderer",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/Renderer;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 10,
+            "nme": "activeRenderer",
+            "dsc": "Lnet/fabricmc/fabric/api/renderer/v1/Renderer;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/SpriteFinderImpl.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/renderer/SpriteFinderImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/util/Map;Lnet/minecraft/client/texture/Sprite;)V",
+            "sig": "(Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/texture/Sprite;>;Lnet/minecraft/client/texture/Sprite;)V"
+          },
+          {
+            "nme": "find",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;)Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "nme": "find",
+            "acc": 1,
+            "dsc": "(FF)Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 18,
+            "nme": "root",
+            "dsc": "Lnet/fabricmc/fabric/impl/renderer/SpriteFinderImpl$Node;"
+          },
+          {
+            "acc": 18,
+            "nme": "missingSprite",
+            "dsc": "Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "acc": 2,
+            "nme": "badSpriteCount",
+            "dsc": "I"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/SimpleBlockStateModelMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/SimpleBlockStateModelMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "emitQuads",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          },
+          {
+            "nme": "createGeometryKey",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;)Ljava/lang/Object;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "part",
+            "dsc": "Lnet/minecraft/client/render/model/BlockModelPart;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/SimpleBlockStateModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/render/RenderLayerHelper.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/render/RenderLayerHelper",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getMovingBlockLayer",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/minecraft/client/render/RenderLayer;"
+          },
+          {
+            "nme": "getEntityBlockLayer",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/minecraft/client/render/RenderLayer;"
+          },
+          {
+            "nme": "movingDelegate",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/render/VertexConsumerProvider;)Lnet/fabricmc/fabric/api/renderer/v1/render/BlockVertexConsumerProvider;"
+          },
+          {
+            "nme": "entityDelegate",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/render/VertexConsumerProvider;)Lnet/fabricmc/fabric/api/renderer/v1/render/BlockVertexConsumerProvider;"
+          },
+          {
+            "nme": "lambda$entityDelegate$1",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/VertexConsumerProvider;Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/minecraft/client/render/VertexConsumer;"
+          },
+          {
+            "nme": "lambda$movingDelegate$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/VertexConsumerProvider;Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/minecraft/client/render/VertexConsumer;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/StitchResultExtension.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/impl/renderer/StitchResultExtension",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_spriteFinderNullable",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/BlockModelPartMixin.class": {
+        "ver": 65,
+        "acc": 1536,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/BlockModelPartMixin",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/BlockModelPart"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/item/BasicItemModelMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/item/BasicItemModelMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onReturnUpdate",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/render/item/ItemRenderState$LayerRenderState;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "update(Lnet/minecraft/client/render/item/ItemRenderState;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/item/ItemModelManager;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/world/ClientWorld;Lnet/minecraft/entity/LivingEntity;I)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "fabric_setMesh",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;Lnet/minecraft/client/render/model/ErrorCollectingSpriteGetter;)V"
+          },
+          {
+            "nme": "lambda$fabric_setMesh$0",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "animated",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "mesh",
+            "dsc": "Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/item/model/BasicItemModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/QuadSpriteBaker.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/renderer/QuadSpriteBaker",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "bakeSprite",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;Lnet/minecraft/client/texture/Sprite;I)V"
+          },
+          {
+            "nme": "interpolate",
+            "acc": 10,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;Lnet/minecraft/client/texture/Sprite;)V"
+          },
+          {
+            "nme": "applyModifier",
+            "acc": 10,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;Lnet/fabricmc/fabric/impl/renderer/QuadSpriteBaker$VertexModifier;)V"
+          },
+          {
+            "nme": "lambda$static$11",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$static$10",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$static$9",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$static$8",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$static$7",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$static$6",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$static$5",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$static$4",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$static$3",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$bakeSprite$2",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$bakeSprite$1",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "lambda$bakeSprite$0",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;I)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "NORMALIZER",
+            "dsc": "F",
+            "val": 0.0625
+          },
+          {
+            "acc": 26,
+            "nme": "ROTATIONS",
+            "dsc": "[Lnet/fabricmc/fabric/impl/renderer/QuadSpriteBaker$VertexModifier;"
+          },
+          {
+            "acc": 26,
+            "nme": "UVLOCKERS",
+            "dsc": "[Lnet/fabricmc/fabric/impl/renderer/QuadSpriteBaker$VertexModifier;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/render/PistonBlockEntityRendererMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/render/PistonBlockEntityRendererMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "renderModel",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;Lnet/minecraft/world/World;ZI)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Overwrite;"
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "manager",
+            "dsc": "Lnet/minecraft/client/render/block/BlockRenderManager;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/block/entity/PistonBlockEntityRenderer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/render/ItemFrameEntityRendererMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/render/ItemFrameEntityRendererMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "renderProxy",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/util/math/MatrixStack$Entry;Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/model/BlockStateModel;FFFIILnet/minecraft/block/BlockState;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "render(Lnet/minecraft/client/render/entity/state/ItemFrameEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/client/render/block/BlockModelRenderer;render(Lnet/minecraft/client/util/math/MatrixStack$Entry;Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/model/BlockStateModel;FFFII)V"
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$renderProxy$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/minecraft/client/render/VertexConsumer;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/entity/ItemFrameEntityRenderer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/MultipartBlockStateModelMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/MultipartBlockStateModelMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "emitQuads",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          },
+          {
+            "nme": "createGeometryKey",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;)Ljava/lang/Object;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "particleSprite",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "bakedModels",
+            "dsc": "Lnet/minecraft/client/render/model/MultipartBlockStateModel$MultipartBakedModel;"
+          },
+          {
+            "acc": 2,
+            "nme": "state",
+            "dsc": "Lnet/minecraft/block/BlockState;"
+          },
+          {
+            "acc": 2,
+            "nme": "models",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/MultipartBlockStateModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/GeometryBakedModelMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/GeometryBakedModelMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "emitQuads",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          },
+          {
+            "nme": "lambda$emitQuads$0",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;)Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "quads",
+            "dsc": "Lnet/minecraft/client/render/model/BakedGeometry;"
+          },
+          {
+            "acc": 2,
+            "nme": "useAmbientOcclusion",
+            "dsc": "Z"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/GeometryBakedModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/FabricBlockModels.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/FabricBlockModels",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getModelParticleSprite",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/client/texture/Sprite;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/item/ItemRenderStateLayerRenderStateMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/item/ItemRenderStateLayerRenderStateMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/item/ItemRenderState$LayerRenderState"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/particle/BlockMarkerParticleMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/particle/BlockMarkerParticleMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getModelParticleSpriteProxy",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/render/block/BlockModels;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/world/ClientWorld;DDDLnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/world/ClientWorld;DDDLnet/minecraft/block/BlockState;)V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/client/render/block/BlockModels;getModelParticleSprite(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;"
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/particle/BlockMarkerParticle"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/render/BlockVertexConsumerProvider.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/render/BlockVertexConsumerProvider",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getBuffer",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/minecraft/client/render/VertexConsumer;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/sprite/FabricSpriteAtlasTexture.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/sprite/FabricSpriteAtlasTexture",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "spriteFinder",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/FabricBlockModelPart.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/FabricBlockModelPart",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "emitQuads",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/MultipartBlockStateModelMultipartBakedModelAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/MultipartBlockStateModelMultipartBakedModelAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getSelectors",
+            "acc": 1025,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/minecraft/client/render/model/MultipartBlockStateModel$Selector<Lnet/minecraft/client/render/model/BlockStateModel;>;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "selectors"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/MultipartBlockStateModel$MultipartBakedModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper$2.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper$2",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lnet/minecraft/util/math/AffineTransformation;Ljava/util/Map;Ljava/util/Map;)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "getRotation",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/math/AffineTransformation;"
+          },
+          {
+            "nme": "forward",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lorg/joml/Matrix4fc;"
+          },
+          {
+            "nme": "reverse",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lorg/joml/Matrix4fc;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4112,
+            "nme": "val$transformation",
+            "dsc": "Lnet/minecraft/util/math/AffineTransformation;"
+          },
+          {
+            "acc": 4112,
+            "nme": "val$faceTransformations",
+            "dsc": "Ljava/util/Map;"
+          },
+          {
+            "acc": 4112,
+            "nme": "val$inverseFaceTransformations",
+            "dsc": "Ljava/util/Map;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/DebugHudClient.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/renderer/DebugHudClient",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onInitializeClient",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$onInitializeClient$0",
+            "acc": 4106,
+            "dsc": "(Ljava/util/List;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/mesh/QuadView.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/QuadView",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "x",
+            "acc": 1025,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "y",
+            "acc": 1025,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "z",
+            "acc": 1025,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "posByIndex",
+            "acc": 1025,
+            "dsc": "(II)F"
+          },
+          {
+            "nme": "copyPos",
+            "acc": 1025,
+            "dsc": "(ILorg/joml/Vector3f;)Lorg/joml/Vector3f;"
+          },
+          {
+            "nme": "color",
+            "acc": 1025,
+            "dsc": "(I)I"
+          },
+          {
+            "nme": "u",
+            "acc": 1025,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "v",
+            "acc": 1025,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "copyUv",
+            "acc": 1025,
+            "dsc": "(ILorg/joml/Vector2f;)Lorg/joml/Vector2f;"
+          },
+          {
+            "nme": "lightmap",
+            "acc": 1025,
+            "dsc": "(I)I"
+          },
+          {
+            "nme": "hasNormal",
+            "acc": 1025,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "normalX",
+            "acc": 1025,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "normalY",
+            "acc": 1025,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "normalZ",
+            "acc": 1025,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "copyNormal",
+            "acc": 1025,
+            "dsc": "(ILorg/joml/Vector3f;)Lorg/joml/Vector3f;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "faceNormal",
+            "acc": 1025,
+            "dsc": "()Lorg/joml/Vector3fc;"
+          },
+          {
+            "nme": "lightFace",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/util/math/Direction;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "nominalFace",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/util/math/Direction;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "cullFace",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/util/math/Direction;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "renderLayer",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/render/BlockRenderLayer;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "emissive",
+            "acc": 1025,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "diffuseShade",
+            "acc": 1025,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "ambientOcclusion",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/util/TriState;"
+          },
+          {
+            "nme": "glint",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/render/item/ItemRenderState$Glint;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "shadeMode",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;"
+          },
+          {
+            "nme": "tintIndex",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "tag",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "toVanilla",
+            "acc": 1025,
+            "dsc": "([II)V"
+          },
+          {
+            "nme": "toBakedQuad",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/texture/Sprite;)Lnet/minecraft/client/render/model/BakedQuad;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "VANILLA_VERTEX_STRIDE",
+            "dsc": "I"
+          },
+          {
+            "acc": 25,
+            "nme": "VANILLA_QUAD_STRIDE",
+            "dsc": "I"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/render/FabricLayerRenderState.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/render/FabricLayerRenderState",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "emitter",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/BasicItemModelExtension.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/impl/renderer/BasicItemModelExtension",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_setMesh",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;Lnet/minecraft/client/render/model/ErrorCollectingSpriteGetter;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/SpriteFinder.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/SpriteFinder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "find",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;)Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "nme": "find",
+            "acc": 1025,
+            "dsc": "(FF)Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "nme": "get",
+            "acc": 131081,
+            "dsc": "(Lnet/minecraft/client/texture/SpriteAtlasTexture;)Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;",
+            "vanns": [
+              {
+                "dsc": "Ljava/lang/Deprecated;"
+              }
+            ]
+          },
+          {
+            "nme": "find",
+            "acc": 131073,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;I)Lnet/minecraft/client/texture/Sprite;",
+            "vanns": [
+              {
+                "dsc": "Ljava/lang/Deprecated;"
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper$1.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lnet/minecraft/util/math/AffineTransformation;)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "getRotation",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/math/AffineTransformation;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4112,
+            "nme": "val$transformation",
+            "dsc": "Lnet/minecraft/util/math/AffineTransformation;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/particle/InGameOverlayRendererMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/particle/InGameOverlayRendererMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getModelParticleSpriteProxy",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/client/render/block/BlockModels;Lnet/minecraft/block/BlockState;Lnet/minecraft/entity/player/PlayerEntity;)Lnet/minecraft/client/texture/Sprite;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "renderOverlays(ZF)V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/client/render/block/BlockModels;getModelParticleSprite(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;"
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "onReturnGetInWallBlockState",
+            "acc": 10,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/util/math/BlockPos$Mutable;)V",
+            "sig": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/block/BlockState;>;Lnet/minecraft/util/math/BlockPos$Mutable;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "getInWallBlockState(Lnet/minecraft/entity/player/PlayerEntity;)Lnet/minecraft/block/BlockState;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 10,
+            "nme": "pos",
+            "dsc": "Lnet/minecraft/util/math/BlockPos;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/gui/hud/InGameOverlayRenderer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/sprite/FabricAtlasPreparation.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/sprite/FabricAtlasPreparation",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "spriteFinder",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/renderer/SpriteFinderImpl$Node.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/impl/renderer/SpriteFinderImpl$Node",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lnet/fabricmc/fabric/impl/renderer/SpriteFinderImpl;FFF)V"
+          },
+          {
+            "nme": "add",
+            "acc": 0,
+            "dsc": "(Lnet/minecraft/client/texture/Sprite;)V"
+          },
+          {
+            "nme": "addInner",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/texture/Sprite;Ljava/lang/Object;II)Ljava/lang/Object;"
+          },
+          {
+            "nme": "find",
+            "acc": 2,
+            "dsc": "(FF)Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "nme": "findInner",
+            "acc": 2,
+            "dsc": "(Ljava/lang/Object;FF)Lnet/minecraft/client/texture/Sprite;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16,
+            "nme": "midU",
+            "dsc": "F"
+          },
+          {
+            "acc": 16,
+            "nme": "midV",
+            "dsc": "F"
+          },
+          {
+            "acc": 16,
+            "nme": "cellRadius",
+            "dsc": "F"
+          },
+          {
+            "acc": 0,
+            "nme": "lowLow",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 0,
+            "nme": "lowHigh",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 0,
+            "nme": "highLow",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 0,
+            "nme": "highHigh",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 24,
+            "nme": "EPS",
+            "dsc": "F",
+            "val": 1.0E-5
+          },
+          {
+            "acc": 4112,
+            "nme": "this$0",
+            "dsc": "Lnet/fabricmc/fabric/impl/renderer/SpriteFinderImpl;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/render/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/render/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "of",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/math/AffineTransformation;Z)Lnet/minecraft/client/render/model/ModelBakeSettings;"
+          },
+          {
+            "nme": "multiply",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/render/model/ModelBakeSettings;Lnet/minecraft/client/render/model/ModelBakeSettings;)Lnet/minecraft/client/render/model/ModelBakeSettings;"
+          },
+          {
+            "nme": "asQuadTransform",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/render/model/ModelBakeSettings;Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadTransform;"
+          },
+          {
+            "nme": "lambda$asQuadTransform$1",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/model/ModelBakeSettings;Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;Lorg/joml/Vector3f;Lorg/joml/Vector4f;Lorg/joml/Matrix4fc;Lorg/joml/Matrix3f;Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;)Z"
+          },
+          {
+            "nme": "lambda$asQuadTransform$0",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "DIRECTIONS",
+            "dsc": "[Lnet/minecraft/util/math/Direction;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/render/FabricBlockRenderManager.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/render/FabricBlockRenderManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "renderBlockAsEntity",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/block/BlockState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;IILnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/sprite/SpriteAtlasManagerAtlasPreparationMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/sprite/SpriteAtlasManagerAtlasPreparationMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "spriteFinder",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "stitchResult",
+            "dsc": "Lnet/minecraft/client/texture/SpriteLoader$StitchResult;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/SpriteAtlasManager$AtlasPreparation"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/mesh/Mesh.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/Mesh",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/ModelHelper.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/ModelHelper",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toFaceIndex",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)I"
+          },
+          {
+            "nme": "faceFromIndex",
+            "acc": 9,
+            "dsc": "(I)Lnet/minecraft/util/math/Direction;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "toQuadLists",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;)[Ljava/util/List;",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;)[Ljava/util/List<Lnet/minecraft/client/render/model/BakedQuad;>;"
+          },
+          {
+            "nme": "lambda$toQuadLists$0",
+            "acc": 4106,
+            "dsc": "([Lcom/google/common/collect/ImmutableList$Builder;Lnet/fabricmc/fabric/api/renderer/v1/model/SpriteFinder;Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "FACES",
+            "dsc": "[Lnet/minecraft/util/math/Direction;"
+          },
+          {
+            "acc": 25,
+            "nme": "NULL_FACE_ID",
+            "dsc": "I",
+            "val": 6
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/item/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/item/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/BlockStateModelMixin.class": {
+        "ver": 65,
+        "acc": 1536,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/BlockStateModelMixin",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/BlockStateModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper$3.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/ModelBakeSettingsHelper$3",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lnet/minecraft/util/math/AffineTransformation;Ljava/util/Map;Ljava/util/Map;)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "getRotation",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/math/AffineTransformation;"
+          },
+          {
+            "nme": "forward",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lorg/joml/Matrix4fc;"
+          },
+          {
+            "nme": "reverse",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lorg/joml/Matrix4fc;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4112,
+            "nme": "val$transformation",
+            "dsc": "Lnet/minecraft/util/math/AffineTransformation;"
+          },
+          {
+            "acc": 4112,
+            "nme": "val$faceTransformations",
+            "dsc": "Ljava/util/Map;"
+          },
+          {
+            "acc": 4112,
+            "nme": "val$inverseFaceTransformations",
+            "dsc": "Ljava/util/Map;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "pos",
+            "acc": 1025,
+            "dsc": "(IFFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "pos",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector3f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "pos",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector3fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "color",
+            "acc": 1025,
+            "dsc": "(II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "color",
+            "acc": 1,
+            "dsc": "(IIII)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "uv",
+            "acc": 1025,
+            "dsc": "(IFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "uv",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector2f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "uv",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector2fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "spriteBake",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/texture/Sprite;I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "lightmap",
+            "acc": 1025,
+            "dsc": "(II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "lightmap",
+            "acc": 1,
+            "dsc": "(IIII)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "normal",
+            "acc": 1025,
+            "dsc": "(IFFF)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "normal",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector3f;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "normal",
+            "acc": 1,
+            "dsc": "(ILorg/joml/Vector3fc;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "nominalFace",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "cullFace",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/util/math/Direction;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "renderLayer",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "emissive",
+            "acc": 1025,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "diffuseShade",
+            "acc": 1025,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "ambientOcclusion",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/util/TriState;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "glint",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/item/ItemRenderState$Glint;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "shadeMode",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/ShadeMode;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "tintIndex",
+            "acc": 1025,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "tag",
+            "acc": 1025,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "copyFrom",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "fromVanilla",
+            "acc": 1025,
+            "dsc": "([II)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          },
+          {
+            "nme": "fromBakedQuad",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/model/BakedQuad;)Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "BAKE_ROTATE_NONE",
+            "dsc": "I",
+            "val": 0
+          },
+          {
+            "acc": 25,
+            "nme": "BAKE_ROTATE_90",
+            "dsc": "I",
+            "val": 1
+          },
+          {
+            "acc": 25,
+            "nme": "BAKE_ROTATE_180",
+            "dsc": "I",
+            "val": 2
+          },
+          {
+            "acc": 25,
+            "nme": "BAKE_ROTATE_270",
+            "dsc": "I",
+            "val": 3
+          },
+          {
+            "acc": 25,
+            "nme": "BAKE_LOCK_UV",
+            "dsc": "I",
+            "val": 4
+          },
+          {
+            "acc": 25,
+            "nme": "BAKE_FLIP_U",
+            "dsc": "I",
+            "val": 8
+          },
+          {
+            "acc": 25,
+            "nme": "BAKE_FLIP_V",
+            "dsc": "I",
+            "val": 16
+          },
+          {
+            "acc": 25,
+            "nme": "BAKE_NORMALIZED",
+            "dsc": "I",
+            "val": 32
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/render/BlockRenderManagerMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/render/BlockRenderManagerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/block/BlockRenderManager"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/mesh/MutableMesh.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/MutableMesh",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "emitter",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;"
+          },
+          {
+            "nme": "forEachMutable",
+            "acc": 1025,
+            "dsc": "(Ljava/util/function/Consumer;)V",
+            "sig": "(Ljava/util/function/Consumer<-Lnet/fabricmc/fabric/api/renderer/v1/mesh/MutableQuadView;>;)V"
+          },
+          {
+            "nme": "immutableCopy",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;"
+          },
+          {
+            "nme": "clear",
+            "acc": 1025,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/WeightedBlockStateModelMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/WeightedBlockStateModelMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "emitQuads",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          },
+          {
+            "nme": "createGeometryKey",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;)Ljava/lang/Object;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "particleSprite",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "models",
+            "dsc": "Lnet/minecraft/util/collection/Pool;",
+            "sig": "Lnet/minecraft/util/collection/Pool<Lnet/minecraft/client/render/model/BlockStateModel;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/WeightedBlockStateModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/particle/BlockDustParticleMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/particle/BlockDustParticleMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getModelParticleSpriteProxy",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/render/block/BlockModels;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/world/ClientWorld;DDDDDDLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/client/texture/Sprite;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/world/ClientWorld;DDDDDDLnet/minecraft/block/BlockState;Lnet/minecraft/util/math/BlockPos;)V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/client/render/block/BlockModels;getModelParticleSprite(Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;"
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/particle/BlockDustParticle"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/render/RenderLayerHelper$1.class": {
+        "ver": 65,
+        "acc": 4128,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/render/RenderLayerHelper$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4120,
+            "nme": "$SwitchMap$net$minecraft$client$render$BlockRenderLayer",
+            "dsc": "[I"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/render/SnowGolemPumpkinFeatureRendererMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/render/SnowGolemPumpkinFeatureRendererMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "renderProxy",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/util/math/MatrixStack$Entry;Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/model/BlockStateModel;FFFIILnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/client/render/entity/state/SnowGolemEntityRenderState;FFLnet/minecraft/block/BlockState;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;ILnet/minecraft/client/render/entity/state/SnowGolemEntityRenderState;FF)V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/client/render/block/BlockModelRenderer;render(Lnet/minecraft/client/util/math/MatrixStack$Entry;Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/model/BlockStateModel;FFFII)V"
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$renderProxy$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/minecraft/client/render/VertexConsumer;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "blockRenderManager",
+            "dsc": "Lnet/minecraft/client/render/block/BlockRenderManager;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/entity/feature/SnowGolemPumpkinFeatureRenderer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/render/MooshroomMushroomFeatureRendererMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/render/MooshroomMushroomFeatureRendererMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "renderProxy",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/util/math/MatrixStack$Entry;Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/model/BlockStateModel;FFFIILnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;IZLnet/minecraft/block/BlockState;ILnet/minecraft/client/render/model/BlockStateModel;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "renderMushroom(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;IZLnet/minecraft/block/BlockState;ILnet/minecraft/client/render/model/BlockStateModel;)V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/client/render/block/BlockModelRenderer;render(Lnet/minecraft/client/util/math/MatrixStack$Entry;Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/model/BlockStateModel;FFFII)V"
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$renderProxy$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/render/BlockRenderLayer;)Lnet/minecraft/client/render/VertexConsumer;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/entity/feature/MooshroomMushroomFeatureRenderer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/renderer/client/block/model/MultipartBlockStateModelMixin$1Key.class": {
+        "ver": 65,
+        "acc": 65584,
+        "nme": "net/fabricmc/fabric/mixin/renderer/client/block/model/MultipartBlockStateModelMixin$1Key",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Ljava/lang/Object;>;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "subkeys",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Ljava/lang/Object;>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "subkeys",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ljava/lang/Object;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/model/MeshBakedGeometry.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/model/MeshBakedGeometry",
+        "super": "net/minecraft/client/render/model/BakedGeometry",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;)V"
+          },
+          {
+            "nme": "getMesh",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "mesh",
+            "dsc": "Lnet/fabricmc/fabric/api/renderer/v1/mesh/Mesh;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/renderer/v1/mesh/MeshView.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/renderer/v1/mesh/MeshView",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "size",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "forEach",
+            "acc": 1025,
+            "dsc": "(Ljava/util/function/Consumer;)V",
+            "sig": "(Ljava/util/function/Consumer<-Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadView;>;)V"
+          },
+          {
+            "nme": "outputTo",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
