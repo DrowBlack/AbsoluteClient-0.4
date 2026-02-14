@@ -1,0 +1,862 @@
+{
+  "md5": "a9c01629c9f4e52865695a381d45fc92",
+  "sha2": "2675486589f3acd534934288abfe7959de96579f",
+  "sha256": "cfd618d8aba758262ffc870e35ca7482c1f9322e1ee7b6fdc281877044290049",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/impl/gametest/SavingXmlReportingTestCompletionListener.class": {
+        "ver": 65,
+        "acc": 48,
+        "nme": "net/fabricmc/fabric/impl/gametest/SavingXmlReportingTestCompletionListener",
+        "super": "net/minecraft/test/XmlReportingTestCompletionListener",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/io/File;)V",
+            "exs": [
+              "javax/xml/parsers/ParserConfigurationException"
+            ]
+          },
+          {
+            "nme": "saveReport",
+            "acc": 1,
+            "dsc": "(Ljava/io/File;)V",
+            "exs": [
+              "javax/xml/transform/TransformerException"
+            ]
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/impl/gametest/TestAnnotationLocator.class": {
+        "ver": 65,
+        "acc": 48,
+        "nme": "net/fabricmc/fabric/impl/gametest/TestAnnotationLocator",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lnet/fabricmc/loader/api/FabricLoader;)V"
+          },
+          {
+            "nme": "getTestMethods",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/fabricmc/fabric/impl/gametest/TestAnnotationLocator$TestMethod;>;"
+          },
+          {
+            "nme": "findMagicMethods",
+            "acc": 2,
+            "dsc": "(Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer;)Ljava/util/List;",
+            "sig": "(Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer<Ljava/lang/Object;>;)Ljava/util/List<Lnet/fabricmc/fabric/impl/gametest/TestAnnotationLocator$TestMethod;>;"
+          },
+          {
+            "nme": "findMagicMethods",
+            "acc": 2,
+            "dsc": "(Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer;Ljava/lang/Class;Ljava/util/List;)V",
+            "sig": "(Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer<Ljava/lang/Object;>;Ljava/lang/Class<*>;Ljava/util/List<Lnet/fabricmc/fabric/impl/gametest/TestAnnotationLocator$TestMethod;>;)V"
+          },
+          {
+            "nme": "validateMethod",
+            "acc": 2,
+            "dsc": "(Ljava/lang/reflect/Method;)V"
+          },
+          {
+            "nme": "lambda$getTestMethods$0",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer;)Ljava/util/stream/Stream;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "ENTRYPOINT_KEY",
+            "dsc": "Ljava/lang/String;",
+            "val": "fabric-gametest"
+          },
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 18,
+            "nme": "fabricLoader",
+            "dsc": "Lnet/fabricmc/loader/api/FabricLoader;"
+          },
+          {
+            "acc": 2,
+            "nme": "testMethods",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/fabricmc/fabric/impl/gametest/TestAnnotationLocator$TestMethod;>;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gametest/server/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/gametest/server/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gametest/StructureTemplateManagerMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/gametest/StructureTemplateManagerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "createTemplate",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/nbt/NbtCompound;)Lnet/minecraft/structure/StructureTemplate;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Shadow;"
+              }
+            ]
+          },
+          {
+            "nme": "fabric_loadSnbtFromResource",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Ljava/util/Optional;",
+            "sig": "(Lnet/minecraft/util/Identifier;)Ljava/util/Optional<Lnet/minecraft/structure/StructureTemplate;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Unique;"
+              }
+            ]
+          },
+          {
+            "nme": "streamTemplatesFromResource",
+            "acc": 2,
+            "dsc": "()Ljava/util/stream/Stream;",
+            "sig": "()Ljava/util/stream/Stream<Lnet/minecraft/util/Identifier;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Unique;"
+              }
+            ]
+          },
+          {
+            "nme": "addFabricTemplateProvider",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/resource/ResourceManager;Lnet/minecraft/world/level/storage/LevelStorage$Session;Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/registry/RegistryEntryLookup;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/google/common/collect/ImmutableList$Builder;)V",
+            "sig": "(Lnet/minecraft/resource/ResourceManager;Lnet/minecraft/world/level/storage/LevelStorage$Session;Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/registry/RegistryEntryLookup<Lnet/minecraft/block/Block;>;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lcom/google/common/collect/ImmutableList$Builder<Lnet/minecraft/structure/StructureTemplateManager$Provider;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/resource/ResourceManager;Lnet/minecraft/world/level/storage/LevelStorage$Session;Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/registry/RegistryEntryLookup;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lcom/google/common/collect/ImmutableList$Builder;add(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;",
+                        "ordinal",
+                        2,
+                        "shift",
+                        [
+                          "Lorg/spongepowered/asm/mixin/injection/At$Shift;",
+                          "AFTER"
+                        ],
+                        "remap",
+                        false
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "resourceManager",
+            "dsc": "Lnet/minecraft/resource/ResourceManager;"
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/structure/StructureTemplateManager"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/gametest/FabricGameTestRunner.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/gametest/FabricGameTestRunner",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "runHeadlessServer",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/world/level/storage/LevelStorage$Session;Lnet/minecraft/resource/ResourcePackManager;)V"
+          },
+          {
+            "nme": "lambda$runHeadlessServer$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/world/level/storage/LevelStorage$Session;Lnet/minecraft/resource/ResourcePackManager;Ljava/util/Optional;ZLjava/lang/Thread;)Lnet/minecraft/test/TestServer;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "ENABLED",
+            "dsc": "Z"
+          },
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "GAMETEST_STRUCTURE_PATH",
+            "dsc": "Ljava/lang/String;",
+            "val": "gametest/structure"
+          },
+          {
+            "acc": 25,
+            "nme": "GAMETEST_STRUCTURE_FINDER",
+            "dsc": "Lnet/minecraft/resource/ResourceFinder;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/gametest/v1/GameTest.class": {
+        "ver": 65,
+        "acc": 9729,
+        "nme": "net/fabricmc/fabric/api/gametest/v1/GameTest",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "environment",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "structure",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "maxTicks",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "setupTicks",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "required",
+            "acc": 1025,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "rotation",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/util/BlockRotation;"
+          },
+          {
+            "nme": "manualOnly",
+            "acc": 1025,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "maxAttempts",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "requiredSuccesses",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "skyAccess",
+            "acc": 1025,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/annotation/Retention;",
+            "vals": [
+              "value",
+              [
+                "Ljava/lang/annotation/RetentionPolicy;",
+                "RUNTIME"
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Target;",
+            "vals": [
+              "value",
+              [
+                [
+                  "Ljava/lang/annotation/ElementType;",
+                  "METHOD"
+                ]
+              ]
+            ]
+          },
+          {
+            "dsc": "Ljava/lang/annotation/Documented;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gametest/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/gametest/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/gametest/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/gametest/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/gametest/FabricGameTestModInitializer.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/gametest/FabricGameTestModInitializer",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onInitialize",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "registerDynamicEntries",
+            "acc": 9,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Lnet/minecraft/registry/RegistryLoader$Loader<*>;>;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 10,
+            "nme": "locator",
+            "dsc": "Lnet/fabricmc/fabric/impl/gametest/TestAnnotationLocator;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/gametest/v1/CustomTestMethodInvoker.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/gametest/v1/CustomTestMethodInvoker",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "invokeTestMethod",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/test/TestContext;Ljava/lang/reflect/Method;)V",
+            "exs": [
+              "java/lang/ReflectiveOperationException"
+            ]
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/impl/gametest/TestAnnotationLocator$TestMethod.class": {
+        "ver": 65,
+        "acc": 65585,
+        "nme": "net/fabricmc/fabric/impl/gametest/TestAnnotationLocator$TestMethod",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/reflect/Method;Lnet/fabricmc/fabric/api/gametest/v1/GameTest;Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer;)V",
+            "sig": "(Ljava/lang/reflect/Method;Lnet/fabricmc/fabric/api/gametest/v1/GameTest;Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer<Ljava/lang/Object;>;)V"
+          },
+          {
+            "nme": "identifier",
+            "acc": 0,
+            "dsc": "()Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "nme": "testFunction",
+            "acc": 0,
+            "dsc": "()Ljava/util/function/Consumer;",
+            "sig": "()Ljava/util/function/Consumer<Lnet/minecraft/test/TestContext;>;"
+          },
+          {
+            "nme": "testData",
+            "acc": 0,
+            "dsc": "(Lnet/minecraft/registry/Registry;)Lnet/minecraft/test/TestData;",
+            "sig": "(Lnet/minecraft/registry/Registry<Lnet/minecraft/test/TestEnvironmentDefinition;>;)Lnet/minecraft/test/TestData<Lnet/minecraft/registry/entry/RegistryEntry<Lnet/minecraft/test/TestEnvironmentDefinition;>;>;"
+          },
+          {
+            "nme": "testInstance",
+            "acc": 0,
+            "dsc": "(Lnet/minecraft/registry/Registry;)Lnet/minecraft/test/TestInstance;",
+            "sig": "(Lnet/minecraft/registry/Registry<Lnet/minecraft/test/TestEnvironmentDefinition;>;)Lnet/minecraft/test/TestInstance;"
+          },
+          {
+            "nme": "camelToSnake",
+            "acc": 10,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "method",
+            "acc": 1,
+            "dsc": "()Ljava/lang/reflect/Method;"
+          },
+          {
+            "nme": "gameTest",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/gametest/v1/GameTest;"
+          },
+          {
+            "nme": "entrypoint",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer;",
+            "sig": "()Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer<Ljava/lang/Object;>;"
+          },
+          {
+            "nme": "lambda$testFunction$0",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/test/TestContext;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "method",
+            "dsc": "Ljava/lang/reflect/Method;"
+          },
+          {
+            "acc": 18,
+            "nme": "gameTest",
+            "dsc": "Lnet/fabricmc/fabric/api/gametest/v1/GameTest;"
+          },
+          {
+            "acc": 18,
+            "nme": "entrypoint",
+            "dsc": "Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer;",
+            "sig": "Lnet/fabricmc/loader/api/entrypoint/EntrypointContainer<Ljava/lang/Object;>;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gametest/RegistryLoaderMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/gametest/RegistryLoaderMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "loadFromResources",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/resource/ResourceManager;Ljava/util/List;Ljava/util/List;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+            "sig": "(Lnet/minecraft/resource/ResourceManager;Ljava/util/List<Lnet/minecraft/registry/RegistryWrapper$Impl<*>;>;Ljava/util/List<Lnet/minecraft/registry/RegistryLoader$Entry<*>;>;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/registry/DynamicRegistryManager$Immutable;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "loadFromResource(Lnet/minecraft/resource/ResourceManager;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/registry/DynamicRegistryManager$Immutable;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "HEAD"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "beforeFreeze",
+            "acc": 10,
+            "dsc": "(Ljava/lang/Object;Ljava/util/List;Ljava/util/List;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Ljava/util/List;)V",
+            "sig": "(Ljava/lang/Object;Ljava/util/List<Lnet/minecraft/registry/RegistryWrapper$Impl<*>;>;Ljava/util/List<Lnet/minecraft/registry/RegistryLoader$Entry<*>;>;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/registry/DynamicRegistryManager$Immutable;>;Ljava/util/List<Lnet/minecraft/registry/RegistryLoader$Loader<*>;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "load(Lnet/minecraft/registry/RegistryLoader$RegistryLoadable;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/registry/DynamicRegistryManager$Immutable;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Ljava/util/List;forEach(Ljava/util/function/Consumer;)V",
+                        "ordinal",
+                        1
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$loadFromResources$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/registry/RegistryLoader$Entry;)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOADING_DYNAMIC_REGISTRIES",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/registry/RegistryLoader"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gametest/TestServerMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/gametest/TestServerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "isDedicated",
+            "acc": 1,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+            "sig": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/lang/Boolean;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "isDedicated()Z"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "HEAD"
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "cancellable",
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/test/TestServer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gametest/server/MainMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/gametest/server/MainMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "isEulaAgreedTo",
+            "acc": 10,
+            "dsc": "(Z)Z",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "main([Ljava/lang/String;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/server/dedicated/EulaReader;isEulaAgreedTo()Z"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "main",
+            "acc": 10,
+            "dsc": "([Ljava/lang/String;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/world/level/storage/LevelStorage$Session;Lnet/minecraft/resource/ResourcePackManager;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "main([Ljava/lang/String;)V"
+                  ],
+                  "cancellable",
+                  true,
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE_ASSIGN",
+                        "target",
+                        "Lnet/minecraft/resource/VanillaDataPackProvider;createManager(Lnet/minecraft/world/level/storage/LevelStorage$Session;)Lnet/minecraft/resource/ResourcePackManager;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "exitOnError",
+            "acc": 10,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "main([Ljava/lang/String;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lorg/slf4j/Logger;error(Lorg/slf4j/Marker;Ljava/lang/String;Ljava/lang/Throwable;)V",
+                        "shift",
+                        [
+                          "Lorg/spongepowered/asm/mixin/injection/At$Shift;",
+                          "AFTER"
+                        ],
+                        "remap",
+                        false
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "remap",
+                  false
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/server/Main"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/gametest/GameTestSystemProperties.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/gametest/GameTestSystemProperties",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "ENABLED",
+            "dsc": "Ljava/lang/String;",
+            "val": "fabric-api.gametest"
+          },
+          {
+            "acc": 25,
+            "nme": "REPORT_FILE",
+            "dsc": "Ljava/lang/String;",
+            "val": "fabric-api.gametest.report-file"
+          },
+          {
+            "acc": 25,
+            "nme": "FILTER",
+            "dsc": "Ljava/lang/String;",
+            "val": "fabric-api.gametest.filter"
+          },
+          {
+            "acc": 25,
+            "nme": "VERIFY",
+            "dsc": "Ljava/lang/String;",
+            "val": "fabric-api.gametest.verify"
+          }
+        ]
+      }
+    }
+  }
+}

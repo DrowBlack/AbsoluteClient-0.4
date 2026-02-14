@@ -1,0 +1,5789 @@
+{
+  "md5": "37a1036200920b032ea2e1b32142bef6",
+  "sha2": "3b926f1efa8a2fdca9e272dbdddefc8dc4bc2785",
+  "sha256": "91592f91f9121fdf29d33a5cfe8bb7eb782a35a096f4d32c8a97c8a84088add7",
+  "contents": {
+    "classes": {
+      "de/jcm/discordgamesdk/Core$CorePrivate$1.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "de/jcm/discordgamesdk/Core$CorePrivate$1",
+        "super": "de/jcm/discordgamesdk/DiscordEventAdapter",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/GetImage$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/GetImage$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageHandle;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "type",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "id",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "format",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "size",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetActivity.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetActivity",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "user_id",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetActivity$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetActivity$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(ILde/jcm/discordgamesdk/activity/Activity;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "pid",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "activity",
+            "dsc": "Lde/jcm/discordgamesdk/activity/Activity;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/activity/ActivityButton.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityButton",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getLabel",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setLabel",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getUrl",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setUrl",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "label",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "url",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/Error.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/Error",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getCode",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getMessage",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "code",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "message",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/Core.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/Core",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getDiscordChannel",
+            "acc": 25,
+            "dsc": "()Lde/jcm/discordgamesdk/impl/channel/DiscordChannel;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/CreateParams;)V"
+          },
+          {
+            "nme": "sendString",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "receiveString",
+            "acc": 2,
+            "dsc": "()Lde/jcm/discordgamesdk/Core$Res;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "sendCommand",
+            "acc": 2,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/util/function/Consumer;)V",
+            "sig": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/impl/Command;>;)V"
+          },
+          {
+            "nme": "sendHandshake",
+            "acc": 2,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "registerEvents",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "receiveCommand",
+            "acc": 2,
+            "dsc": "()Lde/jcm/discordgamesdk/impl/Command;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "handleCommand",
+            "acc": 2,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "activityManager",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/ActivityManager;"
+          },
+          {
+            "nme": "applicationManager",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/ApplicationManager;"
+          },
+          {
+            "nme": "userManager",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/UserManager;"
+          },
+          {
+            "nme": "overlayManager",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/OverlayManager;"
+          },
+          {
+            "nme": "relationshipManager",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/RelationshipManager;"
+          },
+          {
+            "nme": "imageManager",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/ImageManager;"
+          },
+          {
+            "nme": "voiceManager",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/VoiceManager;"
+          },
+          {
+            "nme": "runCallbacks",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "isDiscordRunning",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "setLogHook",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/LogLevel;Ljava/util/function/BiConsumer;)V",
+            "sig": "(Lde/jcm/discordgamesdk/LogLevel;Ljava/util/function/BiConsumer<Lde/jcm/discordgamesdk/LogLevel;Ljava/lang/String;>;)V"
+          },
+          {
+            "nme": "isOpen",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "close",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$registerEvents$2",
+            "acc": 4098,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/LogLevel;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/Result;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "DEFAULT_CALLBACK",
+            "dsc": "Ljava/util/function/Consumer;",
+            "sig": "Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "DEFAULT_LOG_HOOK",
+            "dsc": "Ljava/util/function/BiConsumer;",
+            "sig": "Ljava/util/function/BiConsumer<Lde/jcm/discordgamesdk/LogLevel;Ljava/lang/String;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "channel",
+            "dsc": "Lde/jcm/discordgamesdk/impl/channel/DiscordChannel;"
+          },
+          {
+            "acc": 2,
+            "nme": "state",
+            "dsc": "Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          },
+          {
+            "acc": 18,
+            "nme": "gson",
+            "dsc": "Lcom/google/gson/Gson;"
+          },
+          {
+            "acc": 2,
+            "nme": "nonce",
+            "dsc": "J"
+          },
+          {
+            "acc": 18,
+            "nme": "handlers",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/lang/String;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/impl/Command;>;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "events",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Events;"
+          },
+          {
+            "acc": 18,
+            "nme": "eventAdapter",
+            "dsc": "Lde/jcm/discordgamesdk/DiscordEventAdapter;"
+          },
+          {
+            "acc": 2,
+            "nme": "logHook",
+            "dsc": "Ljava/util/function/BiConsumer;",
+            "sig": "Ljava/util/function/BiConsumer<Lde/jcm/discordgamesdk/LogLevel;Ljava/lang/String;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "minLogLevel",
+            "dsc": "Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "acc": 2,
+            "nme": "suppressExceptions",
+            "dsc": "Z"
+          },
+          {
+            "acc": 18,
+            "nme": "corePrivate",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          },
+          {
+            "acc": 18,
+            "nme": "createParams",
+            "dsc": "Lde/jcm/discordgamesdk/CreateParams;"
+          },
+          {
+            "acc": 18,
+            "nme": "open",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "activityManager",
+            "dsc": "Lde/jcm/discordgamesdk/ActivityManager;"
+          },
+          {
+            "acc": 18,
+            "nme": "applicationManager",
+            "dsc": "Lde/jcm/discordgamesdk/ApplicationManager;"
+          },
+          {
+            "acc": 18,
+            "nme": "userManager",
+            "dsc": "Lde/jcm/discordgamesdk/UserManager;"
+          },
+          {
+            "acc": 18,
+            "nme": "overlayManager",
+            "dsc": "Lde/jcm/discordgamesdk/OverlayManager;"
+          },
+          {
+            "acc": 18,
+            "nme": "relationshipManager",
+            "dsc": "Lde/jcm/discordgamesdk/RelationshipManager;"
+          },
+          {
+            "acc": 18,
+            "nme": "imageManager",
+            "dsc": "Lde/jcm/discordgamesdk/ImageManager;"
+          },
+          {
+            "acc": 18,
+            "nme": "voiceManager",
+            "dsc": "Lde/jcm/discordgamesdk/VoiceManager;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/VoiceManager.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/VoiceManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "getInputMode",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/voice/VoiceInputMode;"
+          },
+          {
+            "nme": "setInputMode",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/voice/VoiceInputMode;Ljava/util/function/Consumer;)V",
+            "sig": "(Lde/jcm/discordgamesdk/voice/VoiceInputMode;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "setInputMode",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/voice/VoiceInputMode;)V"
+          },
+          {
+            "nme": "isSelfMute",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "setSelfMute",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "isSelfDeaf",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "setSelfDeaf",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "isLocalMute",
+            "acc": 1,
+            "dsc": "(J)Z"
+          },
+          {
+            "nme": "setLocalMute",
+            "acc": 1,
+            "dsc": "(JZ)V"
+          },
+          {
+            "nme": "getLocalVolume",
+            "acc": 1,
+            "dsc": "(J)I"
+          },
+          {
+            "nme": "setLocalVolume",
+            "acc": 1,
+            "dsc": "(JI)V"
+          },
+          {
+            "nme": "lambda$setLocalVolume$4",
+            "acc": 4098,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$setLocalMute$3",
+            "acc": 4098,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$setSelfDeaf$2",
+            "acc": 4098,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$setSelfMute$1",
+            "acc": 4098,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$setInputMode$0",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/activity/ActivityTimestamps.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityTimestamps",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setStart",
+            "acc": 1,
+            "dsc": "(Ljava/time/Instant;)V"
+          },
+          {
+            "nme": "getStart",
+            "acc": 1,
+            "dsc": "()Ljava/time/Instant;"
+          },
+          {
+            "nme": "setEnd",
+            "acc": 1,
+            "dsc": "(Ljava/time/Instant;)V"
+          },
+          {
+            "nme": "getEnd",
+            "acc": 1,
+            "dsc": "()Ljava/time/Instant;"
+          },
+          {
+            "nme": "setStartAndEnd",
+            "acc": 1,
+            "dsc": "(Ljava/time/Instant;Ljava/time/Instant;)V"
+          },
+          {
+            "nme": "clearStart",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "clearEnd",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "clear",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "start",
+            "dsc": "Ljava/lang/Long;"
+          },
+          {
+            "acc": 2,
+            "nme": "end",
+            "dsc": "Ljava/lang/Long;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/activity/ActivitySecrets.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/activity/ActivitySecrets",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setMatchSecret",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getMatchSecret",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setJoinSecret",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getJoinSecret",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setSpectateSecret",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getSpectateSecret",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "match",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "join",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "spectate",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/Result.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/Result",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "fromCode",
+            "acc": 9,
+            "dsc": "(I)Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "OK",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SERVICE_UNAVAILABLE",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_VERSION",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LOCK_FAILED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INTERNAL_ERROR",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_PAYLOAD",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_COMMAND",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_PERMISSIONS",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NOT_FETCHED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NOT_FOUND",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CONFLICT",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_SECRET",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_JOIN_SECRET",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NO_ELIGIBLE_ACTIVITY",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_INVITE",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NOT_AUTHENTICATED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_ACCESS_TOKEN",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "APPLICATION_MISMATCH",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_DATA_URL",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_BASE64",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NOT_FILTERED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LOBBY_FULL",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_LOBBY_SECRET",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_FILENAME",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_FILE_SIZE",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_ENTITLEMENT",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NOT_INSTALLED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NOT_RUNNING",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INSUFFICIENT_BUFFER",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PURCHASE_CANCELED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_GUILD",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_EVENT",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_CHANNEL",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_ORIGIN",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "RATE_LIMITED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "OAUTH2_ERROR",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SELECT_CHANNEL_TIMEOUT",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "GET_GUILD_TIMEOUT",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SELECT_VOICE_FORCE_REQUIRED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CAPTURE_SHORTCUT_ALREADY_LISTENING",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "UNAUTHORIZED_FOR_ACHIEVEMENT",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INVALID_GIFT_CODE",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PURCHASE_ERROR",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 16409,
+            "nme": "TRANSACTION_ABORTED",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/Result;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/CreateParams.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/CreateParams",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setClientID",
+            "acc": 1,
+            "dsc": "(J)V"
+          },
+          {
+            "nme": "getClientID",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "setFlags",
+            "acc": 129,
+            "dsc": "([Lde/jcm/discordgamesdk/CreateParams$Flags;)V"
+          },
+          {
+            "nme": "setFlags",
+            "acc": 1,
+            "dsc": "(J)V"
+          },
+          {
+            "nme": "getFlags",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "registerEventHandler",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/DiscordEventAdapter;)V"
+          },
+          {
+            "nme": "getDefaultFlags",
+            "acc": 9,
+            "dsc": "()J"
+          },
+          {
+            "nme": "close",
+            "acc": 131073,
+            "dsc": "()V",
+            "vanns": [
+              {
+                "dsc": "Ljava/lang/Deprecated;"
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 0,
+            "nme": "flags",
+            "dsc": "J"
+          },
+          {
+            "acc": 0,
+            "nme": "clientID",
+            "dsc": "J"
+          },
+          {
+            "acc": 0,
+            "nme": "eventAdapter",
+            "dsc": "Lde/jcm/discordgamesdk/DiscordEventAdapter;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/ApplicationManager.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/ApplicationManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "getOAuth2Token",
+            "acc": 1,
+            "dsc": "(Ljava/util/function/BiConsumer;)V",
+            "sig": "(Ljava/util/function/BiConsumer<Lde/jcm/discordgamesdk/Result;Lde/jcm/discordgamesdk/ApplicationManager$DiscordOAuth2Token;>;)V"
+          },
+          {
+            "nme": "authenticate",
+            "acc": 1,
+            "dsc": "(Ljava/util/function/BiConsumer;)V",
+            "sig": "(Ljava/util/function/BiConsumer<Lde/jcm/discordgamesdk/Result;Lde/jcm/discordgamesdk/ApplicationManager$AuthenticationData;>;)V"
+          },
+          {
+            "nme": "lambda$authenticate$1",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/BiConsumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$getOAuth2Token$0",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/BiConsumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/EventHandler.class": {
+        "ver": 60,
+        "acc": 1057,
+        "nme": "de/jcm/discordgamesdk/impl/EventHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1025,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V",
+            "sig": "(Lde/jcm/discordgamesdk/impl/Command;TData;)V"
+          },
+          {
+            "nme": "handleObject",
+            "acc": 17,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V"
+          },
+          {
+            "nme": "getDataClass",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/Class;",
+            "sig": "()Ljava/lang/Class<*>;"
+          },
+          {
+            "nme": "shouldRegister",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getRegisterArgs",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Object;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 20,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SendActivityJoinInvite.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SendActivityJoinInvite",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/OpenOverlayGuildInvite$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/OpenOverlayGuildInvite$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "code",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "pid",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/ConnectionState.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/impl/ConnectionState",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "HANDSHAKE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CONNECTED",
+            "dsc": "Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ERROR",
+            "dsc": "Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SendActivityJoinInvite$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SendActivityJoinInvite$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "user_id",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/image/ImageHandle.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/image/ImageHandle",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageType;JI)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(IJI)V"
+          },
+          {
+            "nme": "getType",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/image/ImageType;"
+          },
+          {
+            "nme": "setType",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageType;)V"
+          },
+          {
+            "nme": "getId",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "setId",
+            "acc": 1,
+            "dsc": "(J)V"
+          },
+          {
+            "nme": "getSize",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "setSize",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "equals",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 1,
+            "dsc": "()I"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "type",
+            "dsc": "Lde/jcm/discordgamesdk/image/ImageType;"
+          },
+          {
+            "acc": 2,
+            "nme": "id",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "size",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/activity/ActivityType.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "PLAYING",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "STREAMING",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LISTENING",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "WATCHING",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CUSTOM",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "COMPETING",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/activity/ActivityType;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/Command.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/Command",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getCmd",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "nme": "setCmd",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command$Type;)V"
+          },
+          {
+            "nme": "getData",
+            "acc": 1,
+            "dsc": "()Lcom/google/gson/JsonElement;"
+          },
+          {
+            "nme": "setData",
+            "acc": 1,
+            "dsc": "(Lcom/google/gson/JsonElement;)V"
+          },
+          {
+            "nme": "getArgs",
+            "acc": 1,
+            "dsc": "()Lcom/google/gson/JsonElement;"
+          },
+          {
+            "nme": "setArgs",
+            "acc": 1,
+            "dsc": "(Lcom/google/gson/JsonElement;)V"
+          },
+          {
+            "nme": "getEvent",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "nme": "setEvt",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command$Event;)V"
+          },
+          {
+            "nme": "isError",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getNonce",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setNonce",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "cmd",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 2,
+            "nme": "data",
+            "dsc": "Lcom/google/gson/JsonElement;"
+          },
+          {
+            "acc": 2,
+            "nme": "args",
+            "dsc": "Lcom/google/gson/JsonElement;"
+          },
+          {
+            "acc": 2,
+            "nme": "evt",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 2,
+            "nme": "nonce",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/OpenOverlayGuildInvite.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/OpenOverlayGuildInvite",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/GetImage.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/GetImage",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/Command$Type.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/impl/Command$Type",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "ACTIVITY_INVITE_USER",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CLOSE_ACTIVITY_JOIN_REQUEST",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "DISPATCH",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "GET_IMAGE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "GET_NETWORKING_CONFIG",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "GET_RELATIONSHIPS",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "GET_USER",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "OPEN_OVERLAY_ACTIVITY_INVITE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "OPEN_OVERLAY_GUILD_INVITE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "OPEN_OVERLAY_VOICE_SETTINGS",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SEND_ACTIVITY_JOIN_INVITE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SET_ACTIVITY",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SET_OVERLAY_LOCKED",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SUBSCRIBE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "AUTHENTICATE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SET_VOICE_SETTINGS_2",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SET_USER_VOICE_SETTINGS_2",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Type;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/impl/Command$Type;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/image/ImageDimensions.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/image/ImageDimensions",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(II)V"
+          },
+          {
+            "nme": "getWidth",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getHeight",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "width",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "height",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/channel/NoSuchInstanceException.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/channel/NoSuchInstanceException",
+        "super": "de/jcm/discordgamesdk/GameSDKException",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "i",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/GameSDKException.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/GameSDKException",
+        "super": "java/lang/RuntimeException",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/Result;)V"
+          },
+          {
+            "nme": "getResult",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/Result;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "result",
+            "dsc": "Lde/jcm/discordgamesdk/Result;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/RelationshipUpdateEvent$Handler.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/RelationshipUpdateEvent$Handler",
+        "super": "de/jcm/discordgamesdk/impl/EventHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Lde/jcm/discordgamesdk/impl/DataProxies$RelationshipImpl;)V"
+          },
+          {
+            "nme": "getDataClass",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Class;",
+            "sig": "()Ljava/lang/Class<*>;"
+          },
+          {
+            "nme": "handle",
+            "acc": 4161,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/events/ActivityJoinEvent$Handler.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/ActivityJoinEvent$Handler",
+        "super": "de/jcm/discordgamesdk/impl/EventHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Lde/jcm/discordgamesdk/impl/events/ActivityJoinEvent$Data;)V"
+          },
+          {
+            "nme": "getDataClass",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Class;",
+            "sig": "()Ljava/lang/Class<*>;"
+          },
+          {
+            "nme": "handle",
+            "acc": 4161,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/RelationshipManager.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/RelationshipManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "getWith",
+            "acc": 1,
+            "dsc": "(J)Lde/jcm/discordgamesdk/user/Relationship;"
+          },
+          {
+            "nme": "filter",
+            "acc": 1,
+            "dsc": "(Ljava/util/function/Predicate;)V",
+            "sig": "(Ljava/util/function/Predicate<Lde/jcm/discordgamesdk/user/Relationship;>;)V"
+          },
+          {
+            "nme": "count",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getAt",
+            "acc": 1,
+            "dsc": "(I)Lde/jcm/discordgamesdk/user/Relationship;"
+          },
+          {
+            "nme": "asList",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lde/jcm/discordgamesdk/user/Relationship;>;"
+          },
+          {
+            "nme": "lambda$new$5",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$static$4",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/user/Relationship;)Z"
+          },
+          {
+            "nme": "lambda$static$3",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/user/Relationship;)Z"
+          },
+          {
+            "nme": "lambda$static$2",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/user/Relationship;)Z"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/user/Relationship;)Z"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/user/Relationship;)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "NO_FILTER",
+            "dsc": "Ljava/util/function/Predicate;",
+            "sig": "Ljava/util/function/Predicate<Lde/jcm/discordgamesdk/user/Relationship;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "FRIEND_FILTER",
+            "dsc": "Ljava/util/function/Predicate;",
+            "sig": "Ljava/util/function/Predicate<Lde/jcm/discordgamesdk/user/Relationship;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "ONLINE_FILTER",
+            "dsc": "Ljava/util/function/Predicate;",
+            "sig": "Ljava/util/function/Predicate<Lde/jcm/discordgamesdk/user/Relationship;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "OFFLINE_FILTER",
+            "dsc": "Ljava/util/function/Predicate;",
+            "sig": "Ljava/util/function/Predicate<Lde/jcm/discordgamesdk/user/Relationship;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "SPECIAL_FILTER",
+            "dsc": "Ljava/util/function/Predicate;",
+            "sig": "Ljava/util/function/Predicate<Lde/jcm/discordgamesdk/user/Relationship;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          },
+          {
+            "acc": 2,
+            "nme": "relationships",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lde/jcm/discordgamesdk/user/Relationship;>;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/OverlayUpdateEvent$Handler.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/OverlayUpdateEvent$Handler",
+        "super": "de/jcm/discordgamesdk/impl/EventHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Lde/jcm/discordgamesdk/impl/events/OverlayUpdateEvent$Data;)V"
+          },
+          {
+            "nme": "getDataClass",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Class;",
+            "sig": "()Ljava/lang/Class<*>;"
+          },
+          {
+            "nme": "getRegisterArgs",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Object;"
+          },
+          {
+            "nme": "handle",
+            "acc": 4161,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/events/ActivityJoinEvent.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/ActivityJoinEvent",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/events/CurrentUserUpdateEvent$Handler.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/CurrentUserUpdateEvent$Handler",
+        "super": "de/jcm/discordgamesdk/impl/EventHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Lde/jcm/discordgamesdk/user/DiscordUser;)V"
+          },
+          {
+            "nme": "getDataClass",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Class;",
+            "sig": "()Ljava/lang/Class<*>;"
+          },
+          {
+            "nme": "shouldRegister",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "handle",
+            "acc": 4161,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/UserManager.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/UserManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "getCurrentUser",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/DiscordUser;"
+          },
+          {
+            "nme": "getUser",
+            "acc": 1,
+            "dsc": "(JLjava/util/function/BiConsumer;)V",
+            "sig": "(JLjava/util/function/BiConsumer<Lde/jcm/discordgamesdk/Result;Lde/jcm/discordgamesdk/user/DiscordUser;>;)V"
+          },
+          {
+            "nme": "getCurrentUserPremiumType",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/PremiumType;"
+          },
+          {
+            "nme": "currentUserHasFlag",
+            "acc": 1,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "lambda$getUser$0",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/BiConsumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          },
+          {
+            "acc": 25,
+            "nme": "USER_FLAG_PARTNER",
+            "dsc": "I",
+            "val": 2
+          },
+          {
+            "acc": 25,
+            "nme": "USER_FLAG_HYPE_SQUAD_EVENTS",
+            "dsc": "I",
+            "val": 4
+          },
+          {
+            "acc": 25,
+            "nme": "USER_FLAG_HYPE_SQUAD_HOUSE1",
+            "dsc": "I",
+            "val": 64
+          },
+          {
+            "acc": 25,
+            "nme": "USER_FLAG_HYPE_SQUAD_HOUSE2",
+            "dsc": "I",
+            "val": 128
+          },
+          {
+            "acc": 25,
+            "nme": "USER_FLAG_HYPE_SQUAD_HOUSE3",
+            "dsc": "I",
+            "val": 256
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/user/PremiumType.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/user/PremiumType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/user/PremiumType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/user/PremiumType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/user/PremiumType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "NONE",
+            "dsc": "Lde/jcm/discordgamesdk/user/PremiumType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "TIER1",
+            "dsc": "Lde/jcm/discordgamesdk/user/PremiumType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "TIER2",
+            "dsc": "Lde/jcm/discordgamesdk/user/PremiumType;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/user/PremiumType;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/OpenOverlayVoiceSettings.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/OpenOverlayVoiceSettings",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/Core$CorePrivate.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/Core$CorePrivate",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lde/jcm/discordgamesdk/Core;)V"
+          },
+          {
+            "nme": "getEventAdapter",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/DiscordEventAdapter;"
+          },
+          {
+            "nme": "ready",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getCore",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/Core;"
+          },
+          {
+            "nme": "sendCommand",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command$Type;Ljava/lang/Object;Ljava/util/function/Consumer;)V",
+            "sig": "(Lde/jcm/discordgamesdk/impl/Command$Type;Ljava/lang/Object;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/impl/Command;>;)V"
+          },
+          {
+            "nme": "sendCommandNoResponse",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command$Type;Ljava/lang/Object;Ljava/util/function/Consumer;)V",
+            "sig": "(Lde/jcm/discordgamesdk/impl/Command$Type;Ljava/lang/Object;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/impl/Command;>;)V"
+          },
+          {
+            "nme": "getGson",
+            "acc": 1,
+            "dsc": "()Lcom/google/gson/Gson;"
+          },
+          {
+            "nme": "log",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/LogLevel;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "checkError",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;)Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "nme": "lambda$sendCommandNoResponse$0",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command$Type;Ljava/util/function/Consumer;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "workQueue",
+            "dsc": "Ljava/util/Queue;",
+            "sig": "Ljava/util/Queue<Ljava/lang/Runnable;>;"
+          },
+          {
+            "acc": 1,
+            "nme": "pid",
+            "dsc": "I"
+          },
+          {
+            "acc": 1,
+            "nme": "currentUser",
+            "dsc": "Lde/jcm/discordgamesdk/user/DiscordUser;"
+          },
+          {
+            "acc": 1,
+            "nme": "relationships",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/lang/Long;Lde/jcm/discordgamesdk/user/Relationship;>;"
+          },
+          {
+            "acc": 1,
+            "nme": "overlayData",
+            "dsc": "Lde/jcm/discordgamesdk/impl/events/OverlayUpdateEvent$Data;"
+          },
+          {
+            "acc": 1,
+            "nme": "voiceData",
+            "dsc": "Lde/jcm/discordgamesdk/impl/events/VoiceSettingsUpdate2Event$Data;"
+          },
+          {
+            "acc": 26,
+            "nme": "NULL_ADAPTER",
+            "dsc": "Lde/jcm/discordgamesdk/DiscordEventAdapter;"
+          },
+          {
+            "acc": 4112,
+            "nme": "this$0",
+            "dsc": "Lde/jcm/discordgamesdk/Core;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/ReadyEvent$Handler.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/ReadyEvent$Handler",
+        "super": "de/jcm/discordgamesdk/impl/EventHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Lde/jcm/discordgamesdk/impl/events/ReadyEvent$Data;)V"
+          },
+          {
+            "nme": "getDataClass",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Class;",
+            "sig": "()Ljava/lang/Class<*>;"
+          },
+          {
+            "nme": "shouldRegister",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "handle",
+            "acc": 4161,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V"
+          },
+          {
+            "nme": "lambda$handle$0",
+            "acc": 4098,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/events/ReadyEvent$Data.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/ReadyEvent$Data",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 0,
+            "nme": "v",
+            "dsc": "I"
+          },
+          {
+            "acc": 0,
+            "nme": "config",
+            "dsc": "Lde/jcm/discordgamesdk/impl/events/ReadyEvent$Data$Config;"
+          },
+          {
+            "acc": 0,
+            "nme": "user",
+            "dsc": "Lde/jcm/discordgamesdk/user/DiscordUser;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/RelationshipUpdateEvent.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/RelationshipUpdateEvent",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/GetRelationships$Response.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/GetRelationships$Response",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getRelationships",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lde/jcm/discordgamesdk/impl/DataProxies$RelationshipImpl;>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "relationships",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lde/jcm/discordgamesdk/impl/DataProxies$RelationshipImpl;>;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetVoiceSettings2$SelfDeaf.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetVoiceSettings2$SelfDeaf",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Z)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "self_deaf",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/Core$Res.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "de/jcm/discordgamesdk/Core$Res",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/ConnectionState;Ljava/lang/String;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "result",
+            "dsc": "Lde/jcm/discordgamesdk/impl/ConnectionState;"
+          },
+          {
+            "acc": 1,
+            "nme": "data",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/ReadyEvent.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/ReadyEvent",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/activity/ActivityParty.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityParty",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setID",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getID",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "size",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/ActivityPartySize;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "id",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "size",
+            "dsc": "[I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/channel/UnixDiscordChannel.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/channel/UnixDiscordChannel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getSockets",
+            "acc": 10,
+            "dsc": "()[Ljava/lang/String;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "close",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "configureBlocking",
+            "acc": 1,
+            "dsc": "(Z)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "isAvailable",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "([Ljava/nio/ByteBuffer;II)J",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "lambda$getSockets$10",
+            "acc": 4106,
+            "dsc": "(I)[Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$getSockets$9",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Ljava/util/stream/Stream;"
+          },
+          {
+            "nme": "lambda$getSockets$8",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "lambda$getSockets$7",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;I)Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$getSockets$6",
+            "acc": 4106,
+            "dsc": "(I)I"
+          },
+          {
+            "nme": "lambda$getSockets$5",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "lambda$getSockets$4",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Ljava/util/stream/Stream;"
+          },
+          {
+            "nme": "lambda$getSockets$3",
+            "acc": 4106,
+            "dsc": "(Ljava/io/File;Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "lambda$getSockets$2",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$getSockets$1",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$getSockets$0",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "channel",
+            "dsc": "Ljava/nio/channels/SocketChannel;"
+          },
+          {
+            "acc": 2,
+            "nme": "path",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/CurrentUserUpdateEvent.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/CurrentUserUpdateEvent",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/events/VoiceSettingsUpdate2Event.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/VoiceSettingsUpdate2Event",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/Command$Event.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/impl/Command$Event",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "ACTIVITY_INVITE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ACTIVITY_JOIN",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ACTIVITY_JOIN_REQUEST",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ACTIVITY_SPECTATE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "CURRENT_USER_UPDATE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ERROR",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LOBBY_DELETE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LOBBY_MEMBER_CONNECT",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LOBBY_MEMBER_DISCONNECT",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LOBBY_MEMBER_UPDATE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LOBBY_MESSAGE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LOBBY_UPDATE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "OVERLAY_UPDATE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "READY",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "RELATIONSHIP_UPDATE",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SPEAKING_START",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SPEAKING_STOP",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 16409,
+            "nme": "VOICE_SETTINGS_UPDATE_2",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/impl/Command$Event;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/activity/ActivityJoinRequestReply.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityJoinRequestReply",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "NO",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;"
+          },
+          {
+            "acc": 16409,
+            "nme": "YES",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;"
+          },
+          {
+            "acc": 16409,
+            "nme": "IGNORE",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/ActivityInviteUser$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/ActivityInviteUser$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(ILjava/lang/String;Ljava/lang/String;I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "type",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "user_id",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "content",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "pid",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/ActivityJoinEvent$Data.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/ActivityJoinEvent$Data",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 0,
+            "nme": "secret",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/ApplicationManager$Application.class": {
+        "ver": 60,
+        "acc": 65585,
+        "nme": "de/jcm/discordgamesdk/ApplicationManager$Application",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;IZZ)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "id",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "name",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "icon",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "description",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "type",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "coverImage",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "summary",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "monetized",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "verified",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "verifyKey",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "flags",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "hook",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "storefrontAvailable",
+            "acc": 1,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "id",
+            "dsc": "J"
+          },
+          {
+            "acc": 18,
+            "nme": "name",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "icon",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "description",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "type",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "coverImage",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "summary",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "monetized",
+            "dsc": "Z"
+          },
+          {
+            "acc": 18,
+            "nme": "verified",
+            "dsc": "Z"
+          },
+          {
+            "acc": 18,
+            "nme": "verifyKey",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "flags",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "hook",
+            "dsc": "Z"
+          },
+          {
+            "acc": 18,
+            "nme": "storefrontAvailable",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/HandshakeMessage.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/HandshakeMessage",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getVersion",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getClientID",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(ILjava/lang/String;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "v",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "client_id",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/channel/DiscordChannel.class": {
+        "ver": 60,
+        "acc": 1537,
+        "nme": "de/jcm/discordgamesdk/impl/channel/DiscordChannel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "close",
+            "acc": 1025,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "configureBlocking",
+            "acc": 1025,
+            "dsc": "(Z)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 1025,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 1025,
+            "dsc": "([Ljava/nio/ByteBuffer;II)J",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1025,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "isAvailable",
+            "acc": 1025,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/Events$1.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "de/jcm/discordgamesdk/impl/Events$1",
+        "super": "de/jcm/discordgamesdk/impl/EventHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Events;Lde/jcm/discordgamesdk/Core$CorePrivate;Ljava/util/function/Consumer;Ljava/lang/Class;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V",
+            "sig": "(Lde/jcm/discordgamesdk/impl/Command;TT;)V"
+          },
+          {
+            "nme": "getDataClass",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Class;",
+            "sig": "()Ljava/lang/Class<*>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4112,
+            "nme": "val$consumer",
+            "dsc": "Ljava/util/function/Consumer;"
+          },
+          {
+            "acc": 4112,
+            "nme": "val$clazz",
+            "dsc": "Ljava/lang/Class;"
+          },
+          {
+            "acc": 4112,
+            "nme": "this$0",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Events;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/OpenOverlayVoiceSettings$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/OpenOverlayVoiceSettings$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "pid",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetOverlayLocked.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetOverlayLocked",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/user/Relationship.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/user/Relationship",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/user/RelationshipType;Lde/jcm/discordgamesdk/user/DiscordUser;Lde/jcm/discordgamesdk/user/Presence;)V"
+          },
+          {
+            "nme": "getType",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "nme": "getUser",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/DiscordUser;"
+          },
+          {
+            "nme": "getPresence",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/Presence;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "type",
+            "dsc": "Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "acc": 18,
+            "nme": "user",
+            "dsc": "Lde/jcm/discordgamesdk/user/DiscordUser;"
+          },
+          {
+            "acc": 18,
+            "nme": "presence",
+            "dsc": "Lde/jcm/discordgamesdk/user/Presence;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/OverlayUpdateEvent.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/OverlayUpdateEvent",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/DiscordEventAdapter.class": {
+        "ver": 60,
+        "acc": 1057,
+        "nme": "de/jcm/discordgamesdk/DiscordEventAdapter",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onActivityJoin",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "onActivitySpectate",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "onActivityJoinRequest",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/user/DiscordUser;)V"
+          },
+          {
+            "nme": "onCurrentUserUpdate",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onOverlayToggle",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "onRelationshipRefresh",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onRelationshipUpdate",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/user/Relationship;)V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/activity/Activity.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/activity/Activity",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getApplicationId",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "getName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setState",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getState",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setDetails",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getDetails",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setType",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/activity/ActivityType;)V"
+          },
+          {
+            "nme": "getType",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/ActivityType;"
+          },
+          {
+            "nme": "timestamps",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/ActivityTimestamps;"
+          },
+          {
+            "nme": "assets",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/ActivityAssets;"
+          },
+          {
+            "nme": "party",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/ActivityParty;"
+          },
+          {
+            "nme": "secrets",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/ActivitySecrets;"
+          },
+          {
+            "nme": "setInstance",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "getInstance",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "close",
+            "acc": 131073,
+            "dsc": "()V",
+            "vanns": [
+              {
+                "dsc": "Ljava/lang/Deprecated;"
+              }
+            ]
+          },
+          {
+            "nme": "getButtons",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lde/jcm/discordgamesdk/activity/ActivityButton;>;"
+          },
+          {
+            "nme": "addButton",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/activity/ActivityButton;)V"
+          },
+          {
+            "nme": "removeButton",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/activity/ActivityButton;)Z"
+          },
+          {
+            "nme": "setActivityButtonsMode",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/activity/ActivityButtonsMode;)V"
+          },
+          {
+            "nme": "getActivityButtonsMode",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/ActivityButtonsMode;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "applicationId",
+            "dsc": "Ljava/lang/Long;"
+          },
+          {
+            "acc": 2,
+            "nme": "name",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "type",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "state",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "details",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "instance",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "buttons",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lde/jcm/discordgamesdk/activity/ActivityButton;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "timestamps",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityTimestamps;"
+          },
+          {
+            "acc": 18,
+            "nme": "assets",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityAssets;"
+          },
+          {
+            "acc": 18,
+            "nme": "party",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityParty;"
+          },
+          {
+            "acc": 2,
+            "nme": "secrets",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivitySecrets;"
+          },
+          {
+            "acc": 146,
+            "nme": "secretsBak",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivitySecrets;"
+          },
+          {
+            "acc": 146,
+            "nme": "buttonsBak",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lde/jcm/discordgamesdk/activity/ActivityButton;>;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/DataProxies$EmojiImpl.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/DataProxies$EmojiImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "name",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/DiscordUtils.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/DiscordUtils",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "completer",
+            "acc": 9,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;)Ljava/util/function/Consumer;",
+            "sig": "(Ljava/util/concurrent/CompletableFuture<Ljava/lang/Void;>;)Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;"
+          },
+          {
+            "nme": "returningCompleter",
+            "acc": 9,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;)Ljava/util/function/BiConsumer;",
+            "sig": "<T:Ljava/lang/Object;>(Ljava/util/concurrent/CompletableFuture<TT;>;)Ljava/util/function/BiConsumer<Lde/jcm/discordgamesdk/Result;TT;>;"
+          },
+          {
+            "nme": "dateTimeFromSnowflake",
+            "acc": 9,
+            "dsc": "(J)Ljava/time/Instant;"
+          },
+          {
+            "nme": "lambda$returningCompleter$1",
+            "acc": 4106,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;Lde/jcm/discordgamesdk/Result;Ljava/lang/Object;)V"
+          },
+          {
+            "nme": "lambda$completer$0",
+            "acc": 4106,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;Lde/jcm/discordgamesdk/Result;)V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetVoiceSettings2$SelfMute.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetVoiceSettings2$SelfMute",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Z)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "self_mute",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings$Volume.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings$Volume",
+        "super": "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings$Args",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "volume",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/channel/WindowsDiscordChannel.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/channel/WindowsDiscordChannel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "close",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "configureBlocking",
+            "acc": 1,
+            "dsc": "(Z)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "isAvailable",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "([Ljava/nio/ByteBuffer;II)J",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "write",
+            "acc": 1,
+            "dsc": "(Ljava/nio/ByteBuffer;)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "channel",
+            "dsc": "Ljava/nio/channels/FileChannel;"
+          },
+          {
+            "acc": 2,
+            "nme": "blocking",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "path",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/Subscribe$Response.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/Subscribe$Response",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getEvent",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/impl/Command$Event;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "evt",
+            "dsc": "Lde/jcm/discordgamesdk/impl/Command$Event;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/Authenticate$Response$Application.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/Authenticate$Response$Application",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toApplication",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/ApplicationManager$Application;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 0,
+            "nme": "id",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "name",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "icon",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "description",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "type",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "cover_image",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "summary",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "is_monetized",
+            "dsc": "Z"
+          },
+          {
+            "acc": 0,
+            "nme": "is_verified",
+            "dsc": "Z"
+          },
+          {
+            "acc": 0,
+            "nme": "verify_key",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "flags",
+            "dsc": "I"
+          },
+          {
+            "acc": 0,
+            "nme": "hook",
+            "dsc": "Z"
+          },
+          {
+            "acc": 0,
+            "nme": "storefront_available",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/Events.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/Events",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "registerEvents",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "forEvent",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command$Event;)Lde/jcm/discordgamesdk/impl/EventHandler;",
+            "sig": "(Lde/jcm/discordgamesdk/impl/Command$Event;)Lde/jcm/discordgamesdk/impl/EventHandler<*>;"
+          },
+          {
+            "nme": "register",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command$Event;Ljava/lang/Class;Ljava/util/function/Consumer;)V",
+            "sig": "<T:Ljava/lang/Object;>(Lde/jcm/discordgamesdk/impl/Command$Event;Ljava/lang/Class<TT;>;Ljava/util/function/Consumer<TT;>;)V"
+          },
+          {
+            "nme": "getEventTypes",
+            "acc": 1,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Ljava/util/Map$Entry<Lde/jcm/discordgamesdk/impl/Command$Event;Lde/jcm/discordgamesdk/impl/EventHandler<*>;>;>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          },
+          {
+            "acc": 18,
+            "nme": "handlers",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lde/jcm/discordgamesdk/impl/Command$Event;Lde/jcm/discordgamesdk/impl/EventHandler<*>;>;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/ImageManager.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/ImageManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "fetch",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageHandle;ZLjava/util/function/BiConsumer;)V",
+            "sig": "(Lde/jcm/discordgamesdk/image/ImageHandle;ZLjava/util/function/BiConsumer<Lde/jcm/discordgamesdk/Result;Lde/jcm/discordgamesdk/image/ImageHandle;>;)V"
+          },
+          {
+            "nme": "getDimensions",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageHandle;)Lde/jcm/discordgamesdk/image/ImageDimensions;"
+          },
+          {
+            "nme": "getData",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageHandle;Lde/jcm/discordgamesdk/image/ImageDimensions;)[B"
+          },
+          {
+            "nme": "getData",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageHandle;I)[B"
+          },
+          {
+            "nme": "getAsBufferedImage",
+            "acc": 131073,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageHandle;Lde/jcm/discordgamesdk/image/ImageDimensions;)Ljava/awt/image/BufferedImage;",
+            "vanns": [
+              {
+                "dsc": "Ljava/lang/Deprecated;"
+              }
+            ]
+          },
+          {
+            "nme": "getAsBufferedImage",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/image/ImageHandle;)Ljava/awt/image/BufferedImage;"
+          },
+          {
+            "nme": "lambda$fetch$0",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/BiConsumer;Lde/jcm/discordgamesdk/image/ImageHandle;Lde/jcm/discordgamesdk/impl/Command;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          },
+          {
+            "acc": 18,
+            "nme": "imageCache",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lde/jcm/discordgamesdk/image/ImageHandle;Ljava/awt/image/BufferedImage;>;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetVoiceSettings2.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetVoiceSettings2",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetVoiceSettings2$InputMode.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetVoiceSettings2$InputMode",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/voice/VoiceInputMode;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "input_mode",
+            "dsc": "Lde/jcm/discordgamesdk/voice/VoiceInputMode;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/LogLevel.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/LogLevel",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "ERROR",
+            "dsc": "Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "acc": 16409,
+            "nme": "WARN",
+            "dsc": "Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "acc": 16409,
+            "nme": "INFO",
+            "dsc": "Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "acc": 16409,
+            "nme": "DEBUG",
+            "dsc": "Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "acc": 16409,
+            "nme": "VERBOSE",
+            "dsc": "Lde/jcm/discordgamesdk/LogLevel;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/LogLevel;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/ApplicationManager$AuthenticationData.class": {
+        "ver": 60,
+        "acc": 65585,
+        "nme": "de/jcm/discordgamesdk/ApplicationManager$AuthenticationData",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/ApplicationManager$DiscordOAuth2Token;Lde/jcm/discordgamesdk/ApplicationManager$Application;Lde/jcm/discordgamesdk/user/DiscordUser;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "token",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/ApplicationManager$DiscordOAuth2Token;"
+          },
+          {
+            "nme": "application",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/ApplicationManager$Application;"
+          },
+          {
+            "nme": "user",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/DiscordUser;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "token",
+            "dsc": "Lde/jcm/discordgamesdk/ApplicationManager$DiscordOAuth2Token;"
+          },
+          {
+            "acc": 18,
+            "nme": "application",
+            "dsc": "Lde/jcm/discordgamesdk/ApplicationManager$Application;"
+          },
+          {
+            "acc": 18,
+            "nme": "user",
+            "dsc": "Lde/jcm/discordgamesdk/user/DiscordUser;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/Subscribe.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/Subscribe",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/DataProxies$ActivityImpl.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/DataProxies$ActivityImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toActivity",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/Activity;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "created_at",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "emoji",
+            "dsc": "Lde/jcm/discordgamesdk/impl/DataProxies$EmojiImpl;"
+          },
+          {
+            "acc": 2,
+            "nme": "id",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "name",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "state",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "type",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/ReadyEvent$Data$Config.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "de/jcm/discordgamesdk/impl/events/ReadyEvent$Data$Config",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 0,
+            "nme": "cdn_host",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "api_endpoint",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 0,
+            "nme": "environment",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/user/Presence.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/user/Presence",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/user/OnlineStatus;Lde/jcm/discordgamesdk/activity/Activity;)V"
+          },
+          {
+            "nme": "getStatus",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "nme": "getActivity",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/activity/Activity;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "status",
+            "dsc": "Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "acc": 18,
+            "nme": "activity",
+            "dsc": "Lde/jcm/discordgamesdk/activity/Activity;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/user/OnlineStatus.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/user/OnlineStatus",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "OFFLINE",
+            "dsc": "Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ONLINE",
+            "dsc": "Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "acc": 16409,
+            "nme": "IDLE",
+            "dsc": "Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "acc": 16409,
+            "nme": "DO_NO_DISTURB",
+            "dsc": "Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/user/OnlineStatus;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/DataProxies$PresenceImpl.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/DataProxies$PresenceImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toPresence",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/Presence;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "status",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "activity",
+            "dsc": "Lde/jcm/discordgamesdk/impl/DataProxies$ActivityImpl;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/Authenticate.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/Authenticate",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/activity/ActivityAssets.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityAssets",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setLargeImage",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getLargeImage",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setLargeText",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getLargeText",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setSmallImage",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getSmallImage",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setSmallText",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getSmallText",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "large_image",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "large_text",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "small_image",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "small_text",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/DiscordEventHandler.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/DiscordEventHandler",
+        "super": "de/jcm/discordgamesdk/DiscordEventAdapter",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "addListener",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/DiscordEventAdapter;)V"
+          },
+          {
+            "nme": "removeListener",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/DiscordEventAdapter;)Z"
+          },
+          {
+            "nme": "removeAllListeners",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onActivityJoin",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "onActivitySpectate",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "onActivityJoinRequest",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/user/DiscordUser;)V"
+          },
+          {
+            "nme": "onCurrentUserUpdate",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onOverlayToggle",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "onRelationshipRefresh",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onRelationshipUpdate",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/user/Relationship;)V"
+          },
+          {
+            "nme": "lambda$onRelationshipUpdate$4",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/user/Relationship;Lde/jcm/discordgamesdk/DiscordEventAdapter;)V"
+          },
+          {
+            "nme": "lambda$onOverlayToggle$3",
+            "acc": 4106,
+            "dsc": "(ZLde/jcm/discordgamesdk/DiscordEventAdapter;)V"
+          },
+          {
+            "nme": "lambda$onActivityJoinRequest$2",
+            "acc": 4106,
+            "dsc": "(Lde/jcm/discordgamesdk/user/DiscordUser;Lde/jcm/discordgamesdk/DiscordEventAdapter;)V"
+          },
+          {
+            "nme": "lambda$onActivitySpectate$1",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;Lde/jcm/discordgamesdk/DiscordEventAdapter;)V"
+          },
+          {
+            "nme": "lambda$onActivityJoin$0",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;Lde/jcm/discordgamesdk/DiscordEventAdapter;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "listeners",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lde/jcm/discordgamesdk/DiscordEventAdapter;>;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/OpenOverlayActivityInvite.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/OpenOverlayActivityInvite",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/CoreClosedException.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/CoreClosedException",
+        "super": "java/lang/IllegalStateException",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/image/ImageType.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/image/ImageType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/image/ImageType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/image/ImageType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/image/ImageType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "USER",
+            "dsc": "Lde/jcm/discordgamesdk/image/ImageType;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/image/ImageType;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/user/DiscordUser.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/user/DiscordUser",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(J)V"
+          },
+          {
+            "nme": "getUserId",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "getUsername",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getDiscriminator",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getAvatar",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "isBot",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getFlags",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "userId",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "username",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "discriminator",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "avatar",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "avatar_decoration",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "bot",
+            "dsc": "Ljava/lang/Boolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "flags",
+            "dsc": "Ljava/lang/Integer;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/CreateParams$Flags.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/CreateParams$Flags",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;IJ)V",
+            "sig": "(J)V"
+          },
+          {
+            "nme": "toLong",
+            "acc": 137,
+            "dsc": "([Lde/jcm/discordgamesdk/CreateParams$Flags;)J"
+          },
+          {
+            "nme": "fromLong",
+            "acc": 9,
+            "dsc": "(J)[Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          },
+          {
+            "nme": "lambda$fromLong$1",
+            "acc": 4106,
+            "dsc": "(I)[Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          },
+          {
+            "nme": "lambda$fromLong$0",
+            "acc": 4106,
+            "dsc": "(JLde/jcm/discordgamesdk/CreateParams$Flags;)Z"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "DEFAULT",
+            "dsc": "Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NO_REQUIRE_DISCORD",
+            "dsc": "Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SUPPRESS_EXCEPTIONS",
+            "dsc": "Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          },
+          {
+            "acc": 18,
+            "nme": "value",
+            "dsc": "J"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/CreateParams$Flags;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "nativeValue",
+            "acc": 2,
+            "dsc": "()I"
+          },
+          {
+            "nme": "javaValue",
+            "acc": 10,
+            "dsc": "(I)Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "VOICE_ACTIVITY",
+            "dsc": "Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PUSH_TO_TALK",
+            "dsc": "Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          },
+          {
+            "acc": 26,
+            "nme": "OFFSET",
+            "dsc": "I",
+            "val": 0
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/activity/Activity$1.class": {
+        "ver": 60,
+        "acc": 4128,
+        "nme": "de/jcm/discordgamesdk/activity/Activity$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4120,
+            "nme": "$SwitchMap$de$jcm$discordgamesdk$activity$ActivityButtonsMode",
+            "dsc": "[I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/VoiceSettingsUpdate2Event$Data.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/VoiceSettingsUpdate2Event$Data",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getInputMode",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/voice/VoiceInputMode;"
+          },
+          {
+            "nme": "getLocalMutes",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "nme": "getLocalVolumes",
+            "acc": 1,
+            "dsc": "()Ljava/util/Map;",
+            "sig": "()Ljava/util/Map<Ljava/lang/String;Ljava/lang/Integer;>;"
+          },
+          {
+            "nme": "isSelfMute",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isSelfDeaf",
+            "acc": 1,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "input_mode",
+            "dsc": "Lde/jcm/discordgamesdk/voice/VoiceInputMode;"
+          },
+          {
+            "acc": 1,
+            "nme": "local_mutes",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 1,
+            "nme": "local_volumes",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/lang/String;Ljava/lang/Integer;>;"
+          },
+          {
+            "acc": 1,
+            "nme": "self_mute",
+            "dsc": "Z"
+          },
+          {
+            "acc": 1,
+            "nme": "self_deaf",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/DataProxies$RelationshipImpl.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/DataProxies$RelationshipImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toRelationship",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/user/Relationship;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "type",
+            "dsc": "I"
+          },
+          {
+            "acc": 1,
+            "nme": "user",
+            "dsc": "Lde/jcm/discordgamesdk/user/DiscordUser;"
+          },
+          {
+            "acc": 1,
+            "nme": "presence",
+            "dsc": "Lde/jcm/discordgamesdk/impl/DataProxies$PresenceImpl;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/OverlayUpdateEvent$Data.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/OverlayUpdateEvent$Data",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "isEnabled",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isLocked",
+            "acc": 1,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "enabled",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "locked",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/activity/ActivityButtonsMode.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityButtonsMode",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/activity/ActivityButtonsMode;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/activity/ActivityButtonsMode;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/activity/ActivityButtonsMode;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "SECRETS",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityButtonsMode;"
+          },
+          {
+            "acc": 16409,
+            "nme": "BUTTONS",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityButtonsMode;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/activity/ActivityButtonsMode;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/OverlayManager.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/OverlayManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "isEnabled",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isLocked",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "setLocked",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "setLocked",
+            "acc": 1,
+            "dsc": "(ZLjava/util/function/Consumer;)V",
+            "sig": "(ZLjava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "openActivityInvite",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/activity/ActivityActionType;)V"
+          },
+          {
+            "nme": "openActivityInvite",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/activity/ActivityActionType;Ljava/util/function/Consumer;)V",
+            "sig": "(Lde/jcm/discordgamesdk/activity/ActivityActionType;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "openGuildInvite",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "openGuildInvite",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/util/function/Consumer;)V",
+            "sig": "(Ljava/lang/String;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "openVoiceSettings",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "openVoiceSettings",
+            "acc": 1,
+            "dsc": "(Ljava/util/function/Consumer;)V",
+            "sig": "(Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "lambda$openVoiceSettings$3",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$openGuildInvite$2",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$openActivityInvite$1",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$setLocked$0",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/ActivityManager.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/ActivityManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "registerCommand",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "nme": "registerSteam",
+            "acc": 1,
+            "dsc": "(I)Lde/jcm/discordgamesdk/Result;"
+          },
+          {
+            "nme": "updateActivity",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/activity/Activity;)V"
+          },
+          {
+            "nme": "updateActivity",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/activity/Activity;Ljava/util/function/Consumer;)V",
+            "sig": "(Lde/jcm/discordgamesdk/activity/Activity;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "clearActivity",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "clearActivity",
+            "acc": 1,
+            "dsc": "(Ljava/util/function/Consumer;)V",
+            "sig": "(Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "sendRequestReply",
+            "acc": 1,
+            "dsc": "(JLde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;)V"
+          },
+          {
+            "nme": "sendRequestReply",
+            "acc": 1,
+            "dsc": "(JLde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;Ljava/util/function/Consumer;)V",
+            "sig": "(JLde/jcm/discordgamesdk/activity/ActivityJoinRequestReply;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "sendInvite",
+            "acc": 1,
+            "dsc": "(JLde/jcm/discordgamesdk/activity/ActivityActionType;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "sendInvite",
+            "acc": 1,
+            "dsc": "(JLde/jcm/discordgamesdk/activity/ActivityActionType;Ljava/lang/String;Ljava/util/function/Consumer;)V",
+            "sig": "(JLde/jcm/discordgamesdk/activity/ActivityActionType;Ljava/lang/String;Ljava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "acceptRequest",
+            "acc": 1,
+            "dsc": "(J)V"
+          },
+          {
+            "nme": "acceptRequest",
+            "acc": 1,
+            "dsc": "(JLjava/util/function/Consumer;)V",
+            "sig": "(JLjava/util/function/Consumer<Lde/jcm/discordgamesdk/Result;>;)V"
+          },
+          {
+            "nme": "lambda$sendInvite$3",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$sendRequestReply$2",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$sendRequestReply$1",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          },
+          {
+            "nme": "lambda$updateActivity$0",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/Consumer;Lde/jcm/discordgamesdk/impl/Command;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "core",
+            "dsc": "Lde/jcm/discordgamesdk/Core$CorePrivate;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/activity/ActivityPartySize.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityPartySize",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "([I)V"
+          },
+          {
+            "nme": "setCurrentSize",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "getCurrentSize",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "setMaxSize",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "getMaxSize",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "size",
+            "dsc": "[I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/ActivityInviteUser.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/ActivityInviteUser",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings$Mute.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings$Mute",
+        "super": "de/jcm/discordgamesdk/impl/commands/SetUserVoiceSettings$Args",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Z)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "mute",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/OverlayUpdateEvent$Handler$Args.class": {
+        "ver": 60,
+        "acc": 32,
+        "nme": "de/jcm/discordgamesdk/impl/events/OverlayUpdateEvent$Handler$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "pid",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/Authenticate$Response.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/Authenticate$Response",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "toDiscordOAuth2Token",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/ApplicationManager$DiscordOAuth2Token;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 1,
+            "nme": "access_token",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 1,
+            "nme": "scopes",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 1,
+            "nme": "expires",
+            "dsc": "Ljava/util/Date;"
+          },
+          {
+            "acc": 1,
+            "nme": "user",
+            "dsc": "Lde/jcm/discordgamesdk/user/DiscordUser;"
+          },
+          {
+            "acc": 1,
+            "nme": "application",
+            "dsc": "Lde/jcm/discordgamesdk/impl/commands/Authenticate$Response$Application;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/OpenOverlayActivityInvite$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/OpenOverlayActivityInvite$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(II)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "type",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "pid",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/voice/VoiceInputMode.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/voice/VoiceInputMode",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(ILjava/lang/String;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getType",
+            "acc": 1,
+            "dsc": "()Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          },
+          {
+            "nme": "setType",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;)V"
+          },
+          {
+            "nme": "getShortcut",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setShortcut",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "equals",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getNativeType",
+            "acc": 0,
+            "dsc": "()I"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "type",
+            "dsc": "Lde/jcm/discordgamesdk/voice/VoiceInputMode$InputModeType;"
+          },
+          {
+            "acc": 2,
+            "nme": "shortcut",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/GetImage$Response.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/GetImage$Response",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getDataURL",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getData",
+            "acc": 1,
+            "dsc": "()[B"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "data_url",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/commands/GetRelationships.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/GetRelationships",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/impl/commands/SetOverlayLocked$Args.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/commands/SetOverlayLocked$Args",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(ZI)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "locked",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "pid",
+            "dsc": "I"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/DataProxies.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/DataProxies",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/ApplicationManager$DiscordOAuth2Token.class": {
+        "ver": 60,
+        "acc": 65585,
+        "nme": "de/jcm/discordgamesdk/ApplicationManager$DiscordOAuth2Token",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/util/Set;Ljava/util/Date;)V",
+            "sig": "(Ljava/lang/String;Ljava/util/Set<Ljava/lang/String;>;Ljava/util/Date;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "accessToken",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "scopes",
+            "acc": 1,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Ljava/lang/String;>;"
+          },
+          {
+            "nme": "expires",
+            "acc": 1,
+            "dsc": "()Ljava/util/Date;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "accessToken",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "scopes",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "expires",
+            "dsc": "Ljava/util/Date;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/user/RelationshipType.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/user/RelationshipType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "NONE",
+            "dsc": "Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "FRIEND",
+            "dsc": "Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "BLOCKED",
+            "dsc": "Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PENDING_INCOMING",
+            "dsc": "Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PENDING_OUTGOING",
+            "dsc": "Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "IMPLICIT",
+            "dsc": "Lde/jcm/discordgamesdk/user/RelationshipType;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/user/RelationshipType;"
+          }
+        ]
+      },
+      "de/jcm/discordgamesdk/impl/events/VoiceSettingsUpdate2Event$Handler.class": {
+        "ver": 60,
+        "acc": 33,
+        "nme": "de/jcm/discordgamesdk/impl/events/VoiceSettingsUpdate2Event$Handler",
+        "super": "de/jcm/discordgamesdk/impl/EventHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/Core$CorePrivate;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Lde/jcm/discordgamesdk/impl/events/VoiceSettingsUpdate2Event$Data;)V"
+          },
+          {
+            "nme": "getDataClass",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Class;",
+            "sig": "()Ljava/lang/Class<*>;"
+          },
+          {
+            "nme": "handle",
+            "acc": 4161,
+            "dsc": "(Lde/jcm/discordgamesdk/impl/Command;Ljava/lang/Object;)V"
+          }
+        ],
+        "flds": []
+      },
+      "de/jcm/discordgamesdk/activity/ActivityActionType.class": {
+        "ver": 60,
+        "acc": 16433,
+        "nme": "de/jcm/discordgamesdk/activity/ActivityActionType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lde/jcm/discordgamesdk/activity/ActivityActionType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lde/jcm/discordgamesdk/activity/ActivityActionType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "nativeValue",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lde/jcm/discordgamesdk/activity/ActivityActionType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "JOIN",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityActionType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SPECTATE",
+            "dsc": "Lde/jcm/discordgamesdk/activity/ActivityActionType;"
+          },
+          {
+            "acc": 26,
+            "nme": "OFFSET",
+            "dsc": "I",
+            "val": 1
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lde/jcm/discordgamesdk/activity/ActivityActionType;"
+          }
+        ]
+      }
+    }
+  }
+}

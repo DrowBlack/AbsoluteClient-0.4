@@ -1,0 +1,182 @@
+{
+  "md5": "ff90324a11661f0a0f7643b87a4d5a61",
+  "sha2": "3896f904fd14674c831bc7e6892b7fa3ca885f65",
+  "sha256": "6db2f70f70c657ad8adeb713603be48cdebaebe47b9a7c3e47b37470f21f0ea3",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRendering$1.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRendering$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRendering.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRendering",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/fluid/Fluid;Lnet/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRenderHandler;)V"
+          },
+          {
+            "nme": "getHandler",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/fluid/Fluid;)Lnet/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRenderHandler;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getHandlerOrDefault",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/fluid/Fluid;)Lnet/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRenderHandler;"
+          },
+          {
+            "nme": "getTooltip",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;)Ljava/util/List;",
+            "sig": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;)Ljava/util/List<Lnet/minecraft/text/Text;>;"
+          },
+          {
+            "nme": "getTooltip",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;Lnet/minecraft/item/tooltip/TooltipType;)Ljava/util/List;",
+            "sig": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;Lnet/minecraft/item/tooltip/TooltipType;)Ljava/util/List<Lnet/minecraft/text/Text;>;"
+          },
+          {
+            "nme": "getSprites",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;)[Lnet/minecraft/client/texture/Sprite;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getSprite",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;)Lnet/minecraft/client/texture/Sprite;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getColor",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;)I"
+          },
+          {
+            "nme": "getColor",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;)I"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "HANDLERS",
+            "dsc": "Lnet/fabricmc/fabric/api/lookup/v1/custom/ApiProviderMap;",
+            "sig": "Lnet/fabricmc/fabric/api/lookup/v1/custom/ApiProviderMap<Lnet/minecraft/fluid/Fluid;Lnet/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRenderHandler;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "DEFAULT_HANDLER",
+            "dsc": "Lnet/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRenderHandler;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRenderHandler.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/transfer/v1/client/fluid/FluidVariantRenderHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "appendTooltip",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;Ljava/util/List;Lnet/minecraft/item/tooltip/TooltipType;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;Ljava/util/List<Lnet/minecraft/text/Text;>;Lnet/minecraft/item/tooltip/TooltipType;)V"
+          },
+          {
+            "nme": "getSprites",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;)[Lnet/minecraft/client/texture/Sprite;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getColor",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;)I"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
