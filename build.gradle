@@ -202,11 +202,31 @@ exempt = [
 
     // 2. KRİTİK DÜZELTME: Sonu 'Mixin' ile biten HER ŞEYİ hariç tut.
     // Bu kural, çökme sorununu %100 çözecektir.
-    "class{.*Mixin\$}",
+    "class{.*Mixin}",
 
-    // 3. Sizin eklediğiniz diğer özel sınıflar
-    "class{^com\\\\/absolute\\\\/client\\\\/AbsoluteClient\\\$}",
-    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/client\\\\/FontManagerModule\\\$}"
+    // 3. Diğer özel sınıflar (inner class dahil)
+    "class{^com\\\\/absolute\\\\/client\\\\/AbsoluteClient.*}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/client\\\\/FontManagerModule.*}",
+
+    // 4. Modül Sistemi Temel Sınıfları (Inheritance/Reference hatasını çözmek için)
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/Module}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/ModuleManager}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/Category}",
+
+    // 5. Font Renderers
+    "class{^com\\\\/absolute\\\\/client\\\\/util\\\\/CustomFontRenderer}",
+    "class{^com\\\\/absolute\\\\/client\\\\/util\\\\/FontRenderer}",
+    "class{^com\\\\/absolute\\\\/client\\\\/util\\\\/GUIFontRenderer}",
+    "class{^com\\\\/absolute\\\\/client\\\\/util\\\\/SmoothFontRenderer}",
+
+    // 6. Managers (AbsoluteClient tarafından statik olarak çağrılıyor)
+    "class{^com\\\\/absolute\\\\/client\\\\/discord\\\\/DiscordRPCManager}",
+    "class{^com\\\\/absolute\\\\/client\\\\/command\\\\/CommandManager}",
+    "class{^com\\\\/absolute\\\\/client\\\\/hud\\\\/HudManager}",
+
+    // 7. Client ve HUD Modülleri (AbsoluteClient içinde cast ediliyor veya doğrudan erişiliyor)
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/client\\\\/.*}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/hud\\\\/.*}"
 ]
 
 // Explicit list of libraries
