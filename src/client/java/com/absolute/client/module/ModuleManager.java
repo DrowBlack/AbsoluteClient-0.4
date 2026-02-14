@@ -80,6 +80,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.TargetESP());
         modules.add(new com.absolute.client.module.impl.render.Tracers());
         modules.add(new com.absolute.client.module.impl.render.Skybox());
+        modules.add(new com.absolute.client.module.impl.render.ViewModel());
 
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
         modules.add(new com.absolute.client.module.impl.render.JumpCircleFX());

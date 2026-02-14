@@ -14,7 +14,8 @@
     "MixinChatInputSuggestor",
     "DimensionEffectsMixin",
     "ClientWorldMixin",
-    "FogRendererMixin"
+    "FogRendererMixin",
+    "HeldItemRendererMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"
