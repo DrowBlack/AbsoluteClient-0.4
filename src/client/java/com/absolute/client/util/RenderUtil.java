@@ -1,12 +1,13 @@
 package com.absolute.client.util;
 
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.Box;
 import org.joml.Matrix4f;
-
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 
 /**
  * Unified rendering utility for Absolute Client.
@@ -371,246 +372,99 @@ public final class RenderUtil {
     }
 
     // ===============================================================
-    //  3D WORLD RENDERING  (reflection-based for maximum compat)
+    //  3D WORLD RENDERING  (direct VertexConsumer API – zero reflection)
     // ===============================================================
 
-    private static Class<?> tessellatorClass;
-    private static Method getInstanceMethod;
-    private static Method beginMethod;
-    private static Method getBufferMethod;
-
-    private static Class<?> bufferBuilderClass;
-    private static Method vertexMethod;
-    private static Method colorMethod;
-    private static Method endMethod;
-
-    private static Class<?> vertexFormatClass;
-    private static Class<?> vertexFormatsClass;
-    private static Object positionColorFormat;
-    private static Object debugLinesMode;
-    private static Object quadsMode;
-
-    private static Class<?> bufferRendererClass;
-    private static Method drawMethod;
-
-    private static boolean initialized3D = false;
-    private static boolean available3D = false;
-
-    private static void init3D() {
-        if (initialized3D) return;
-        initialized3D = true;
-        try {
-            tessellatorClass = findClass("net.minecraft.client.render.Tessellator", "com.mojang.blaze3d.vertex.Tessellator");
-            getInstanceMethod = tessellatorClass.getMethod("getInstance");
-
-            try {
-                vertexFormatClass = findClass("net.minecraft.client.render.VertexFormat", "com.mojang.blaze3d.vertex.VertexFormat");
-                vertexFormatsClass = findClass("net.minecraft.client.render.VertexFormats", "com.mojang.blaze3d.vertex.VertexFormats");
-
-                Field posColorField = vertexFormatsClass.getField("POSITION_COLOR");
-                positionColorFormat = posColorField.get(null);
-
-                Class<?> modeClass = null;
-                try {
-                    modeClass = Class.forName(vertexFormatClass.getName() + "$DrawMode");
-                } catch (ClassNotFoundException e) {
-                    try {
-                        modeClass = Class.forName(vertexFormatClass.getName() + "$Mode");
-                    } catch (ClassNotFoundException e2) {
-                        modeClass = findClass(
-                            "net.minecraft.client.render.VertexFormat$DrawMode",
-                            "com.mojang.blaze3d.vertex.VertexFormat$DrawMode");
-                    }
-                }
-
-                if (modeClass != null) {
-                    for (Object enumConstant : modeClass.getEnumConstants()) {
-                        String name = enumConstant.toString();
-                        if (name.equals("DEBUG_LINES") || name.equals("LINES")) {
-                            debugLinesMode = enumConstant;
-                        }
-                        if (name.equals("QUADS")) {
-                            quadsMode = enumConstant;
-                        }
-                    }
-                }
-
-                beginMethod = tessellatorClass.getMethod("begin", modeClass, vertexFormatClass);
-            } catch (Exception e) {
-                getBufferMethod = tessellatorClass.getMethod("getBuffer");
-            }
-
-            bufferBuilderClass = findClass("net.minecraft.client.render.BufferBuilder", "com.mojang.blaze3d.vertex.BufferBuilder");
-
-            try {
-                vertexMethod = bufferBuilderClass.getMethod("vertex", Matrix4f.class, float.class, float.class, float.class);
-            } catch (NoSuchMethodException e) {
-                vertexMethod = bufferBuilderClass.getMethod("vertex", float.class, float.class, float.class);
-            }
-
-            colorMethod = bufferBuilderClass.getMethod("color", float.class, float.class, float.class, float.class);
-
-            try {
-                endMethod = bufferBuilderClass.getMethod("end");
-                bufferRendererClass = findClass("net.minecraft.client.render.BufferRenderer", "com.mojang.blaze3d.vertex.BufferRenderer");
-                try {
-                    drawMethod = bufferRendererClass.getMethod("drawWithGlobalProgram", endMethod.getReturnType());
-                } catch (Exception e) {
-                    drawMethod = bufferRendererClass.getMethod("draw", endMethod.getReturnType());
-                }
-            } catch (Exception e) {
-                // older: tessellator.draw()
-            }
-
-            available3D = true;
-        } catch (Exception e) {
-            System.err.println("[AbsoluteClient] Failed to initialize RenderUtil 3D reflection: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-
-    private static Class<?> findClass(String... names) throws ClassNotFoundException {
-        for (String name : names) {
-            try {
-                return Class.forName(name);
-            } catch (ClassNotFoundException ignored) {}
-        }
-        throw new ClassNotFoundException("Could not find class: " + names[0]);
-    }
-
     /**
-     * Draw a wireframe box in 3D world-space (ESP outlines).
+     * Draw a wireframe box in 3D world-space using the game's shared buffer.
+     * Compatibility wrapper – creates its own VertexConsumer per call.
+     * For batching many boxes, prefer drawBox(MatrixStack, VertexConsumer, Box, ...).
      */
     public static void drawBox(MatrixStack matrices, Box box, float r, float g, float b, float a) {
-        init3D();
-        if (!available3D) return;
-
-        try {
-            Object tessellator = getInstanceMethod.invoke(null);
-            Object buffer = null;
-
-            if (beginMethod != null && debugLinesMode != null) {
-                buffer = beginMethod.invoke(tessellator, debugLinesMode, positionColorFormat);
-            } else if (getBufferMethod != null) {
-                buffer = getBufferMethod.invoke(tessellator);
-            }
-            if (buffer == null) return;
-
-            Matrix4f matrix = matrices.peek().getPositionMatrix();
-            float x1 = (float)box.minX, y1 = (float)box.minY, z1 = (float)box.minZ;
-            float x2 = (float)box.maxX, y2 = (float)box.maxY, z2 = (float)box.maxZ;
-
-            // Bottom face edges
-            drawVertex(buffer, matrix, x1, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y1, z1, r, g, b, a);
-            // Top face edges
-            drawVertex(buffer, matrix, x1, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z1, r, g, b, a);
-            // Vertical edges
-            drawVertex(buffer, matrix, x1, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z2, r, g, b, a);
-
-            if (endMethod != null && drawMethod != null) {
-                Object builtBuffer = endMethod.invoke(buffer);
-                if (builtBuffer != null) drawMethod.invoke(null, builtBuffer);
-            } else {
-                tessellatorClass.getMethod("draw").invoke(tessellator);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            available3D = false;
-        }
+        MinecraftClient mc = MinecraftClient.getInstance();
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
+        drawBox(matrices, buffer, box, (int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));
+        immediate.draw();
     }
 
     /**
-     * Draw a filled (solid) box in 3D world-space (ESP fills).
+     * Draw a wireframe box – batched version.
+     * Call with a shared VertexConsumer to avoid per-call buffer creation.
      */
-    public static void drawFilledBox(MatrixStack matrices, Box box, float r, float g, float b, float a) {
-        init3D();
-        if (!available3D) return;
+    public static void drawBox(MatrixStack matrices, VertexConsumer buffer, Box box,
+                                int r, int g, int b, int a) {
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        float x1 = (float)box.minX, y1 = (float)box.minY, z1 = (float)box.minZ;
+        float x2 = (float)box.maxX, y2 = (float)box.maxY, z2 = (float)box.maxZ;
 
-        try {
-            Object tessellator = getInstanceMethod.invoke(null);
-            Object buffer = null;
-
-            if (beginMethod != null && quadsMode != null) {
-                buffer = beginMethod.invoke(tessellator, quadsMode, positionColorFormat);
-            }
-            if (buffer == null) return;
-
-            Matrix4f matrix = matrices.peek().getPositionMatrix();
-            float x1 = (float)box.minX, y1 = (float)box.minY, z1 = (float)box.minZ;
-            float x2 = (float)box.maxX, y2 = (float)box.maxY, z2 = (float)box.maxZ;
-
-            // Bottom
-            drawVertex(buffer, matrix, x1, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y1, z2, r, g, b, a);
-            // Top
-            drawVertex(buffer, matrix, x1, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z1, r, g, b, a);
-            // North
-            drawVertex(buffer, matrix, x1, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z1, r, g, b, a);
-            // South
-            drawVertex(buffer, matrix, x1, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z2, r, g, b, a);
-            // West
-            drawVertex(buffer, matrix, x1, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y1, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x1, y2, z1, r, g, b, a);
-            // East
-            drawVertex(buffer, matrix, x2, y1, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z1, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y2, z2, r, g, b, a);
-            drawVertex(buffer, matrix, x2, y1, z2, r, g, b, a);
-
-            if (endMethod != null && drawMethod != null) {
-                Object builtBuffer = endMethod.invoke(buffer);
-                if (builtBuffer != null) drawMethod.invoke(null, builtBuffer);
-            } else {
-                tessellatorClass.getMethod("draw").invoke(tessellator);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        // Bottom face edges
+        drawLineVert(buffer, matrix, x1, y1, z1, x2, y1, z1, r, g, b, a);
+        drawLineVert(buffer, matrix, x2, y1, z1, x2, y1, z2, r, g, b, a);
+        drawLineVert(buffer, matrix, x2, y1, z2, x1, y1, z2, r, g, b, a);
+        drawLineVert(buffer, matrix, x1, y1, z2, x1, y1, z1, r, g, b, a);
+        // Top face edges
+        drawLineVert(buffer, matrix, x1, y2, z1, x2, y2, z1, r, g, b, a);
+        drawLineVert(buffer, matrix, x2, y2, z1, x2, y2, z2, r, g, b, a);
+        drawLineVert(buffer, matrix, x2, y2, z2, x1, y2, z2, r, g, b, a);
+        drawLineVert(buffer, matrix, x1, y2, z2, x1, y2, z1, r, g, b, a);
+        // Vertical edges
+        drawLineVert(buffer, matrix, x1, y1, z1, x1, y2, z1, r, g, b, a);
+        drawLineVert(buffer, matrix, x2, y1, z1, x2, y2, z1, r, g, b, a);
+        drawLineVert(buffer, matrix, x2, y1, z2, x2, y2, z2, r, g, b, a);
+        drawLineVert(buffer, matrix, x1, y1, z2, x1, y2, z2, r, g, b, a);
     }
 
-    private static void drawVertex(Object buffer, Matrix4f matrix,
-                                    float x, float y, float z,
-                                    float r, float g, float b, float a) throws Exception {
-        if (vertexMethod.getParameterCount() == 4) {
-            vertexMethod.invoke(buffer, matrix, x, y, z);
-        } else {
-            vertexMethod.invoke(buffer, x, y, z);
-        }
-        colorMethod.invoke(buffer, r, g, b, a);
+    /**
+     * Draw a filled (solid) box in 3D world-space.
+     * Compatibility wrapper – creates its own VertexConsumer per call.
+     */
+    public static void drawFilledBox(MatrixStack matrices, Box box, float r, float g, float b, float a) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
+        // Use lines to draw filled box outline (filled boxes with QUADS not available without custom RenderLayer)
+        drawBox(matrices, buffer, box, (int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));
+        immediate.draw();
+    }
+
+    /**
+     * Draw a 3D line between two points.
+     * Compatibility wrapper – creates its own VertexConsumer per call.
+     */
+    public static void drawLine(MatrixStack matrices, float x1, float y1, float z1,
+                                 float x2, float y2, float z2,
+                                 float r, float g, float b, float a) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        drawLineVert(buffer, matrix, x1, y1, z1, x2, y2, z2,
+                     (int)(r * 255), (int)(g * 255), (int)(b * 255), (int)(a * 255));
+        immediate.draw();
+    }
+
+    /**
+     * Draw a 3D line – batched version using a shared VertexConsumer.
+     */
+    public static void drawLine(MatrixStack matrices, VertexConsumer buffer,
+                                 float x1, float y1, float z1,
+                                 float x2, float y2, float z2,
+                                 int r, int g, int b, int a) {
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        drawLineVert(buffer, matrix, x1, y1, z1, x2, y2, z2, r, g, b, a);
+    }
+
+    /**
+     * Internal: emit two vertices for a line segment.
+     * Uses .normal(0, 1, 0) as required by Minecraft 1.21.8 LINES format.
+     */
+    private static void drawLineVert(VertexConsumer buffer, Matrix4f matrix,
+                                      float x1, float y1, float z1,
+                                      float x2, float y2, float z2,
+                                      int r, int g, int b, int a) {
+        buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a).normal(0, 1, 0);
+        buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a).normal(0, 1, 0);
     }
 }
 

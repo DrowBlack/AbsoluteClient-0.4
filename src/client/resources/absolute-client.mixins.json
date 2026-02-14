@@ -10,7 +10,8 @@
     "AbstractBlockStateMixin",
     "XrayMixin",
     "MouseMixin",
-    "ChatMixin"
+    "ChatMixin",
+    "MixinChatInputSuggestor"
   ],
   "client": [
     "LightmapTextureManagerMixin"

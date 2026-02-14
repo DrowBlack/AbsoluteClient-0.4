@@ -19,6 +19,8 @@ public class CommandManager {
         commands.add(new ModuleCommand());
         commands.add(new HelpCommand());
         commands.add(new BindsCommand());
+        commands.add(new PresetCommand());
+        commands.add(new FolderCommand());
     }
 
     public List<Command> getCommands() {

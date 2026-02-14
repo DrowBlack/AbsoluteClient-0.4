@@ -3,30 +3,36 @@ package com.absolute.client.module.impl.render;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
-import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class BlockESP extends Module {
     private final ColorSetting color = new ColorSetting("Color", 0xFF00FF00);
-    // Ideally this would be a ListSetting or similar, but for now we hardcode or use a command to add blocks.
-    // For this prototype, I'll add a few default valuable blocks.
     private final List<Block> targetBlocks = new ArrayList<>();
 
+    // Cache system: rescan every 2 seconds instead of every frame
+    private final Set<BlockPos> cachedPositions = new HashSet<>();
+    private long lastScanTime = 0;
+    private static final long SCAN_INTERVAL_MS = 2000; // 2 seconds
+    private static final int RANGE = 24; // Reduced from 32 for better perf
+
     public BlockESP() {
-        super("BlockESP", "Highlights specific blocks", Category.RENDER, GLFW.GLFW_KEY_UNKNOWN);
+        super("BlockESP", "Highlights specific blocks", Category.RENDER, 0);
         addSetting(color);
         targetBlocks.add(Blocks.DIAMOND_ORE);
         targetBlocks.add(Blocks.DEEPSLATE_DIAMOND_ORE);
@@ -38,6 +44,8 @@ public class BlockESP extends Module {
             Block block = Registries.BLOCK.get(Identifier.of(name));
             if (block != Blocks.AIR && !targetBlocks.contains(block)) {
                 targetBlocks.add(block);
+                cachedPositions.clear(); // Force rescan
+                lastScanTime = 0;
             }
         } catch (Exception e) {
         }
@@ -47,6 +55,8 @@ public class BlockESP extends Module {
         try {
             Block block = Registries.BLOCK.get(Identifier.of(name));
             targetBlocks.remove(block);
+            cachedPositions.clear(); // Force rescan
+            lastScanTime = 0;
         } catch (Exception e) {
         }
     }
@@ -60,30 +70,69 @@ public class BlockESP extends Module {
     }
 
     @Override
+    public void onDisable() {
+        cachedPositions.clear();
+        lastScanTime = 0;
+    }
+
+    @Override
     public void onRender3D(MatrixStack matrices) {
         if (mc.world == null || mc.player == null) return;
-        
+
+        // Timer-based rescan instead of every frame
+        long now = System.currentTimeMillis();
+        if (now - lastScanTime > SCAN_INTERVAL_MS) {
+            lastScanTime = now;
+            rescanBlocks();
+        }
+
+        if (cachedPositions.isEmpty()) return;
+
         Vec3d cameraPos = mc.gameRenderer.getCamera().getPos();
+
+        // Extract color once — no per-block allocation
+        int argb = color.getRGB();
+        float red = ((argb >> 16) & 0xFF) / 255f;
+        float green = ((argb >> 8) & 0xFF) / 255f;
+        float blue = (argb & 0xFF) / 255f;
+
+        // Single shared buffer
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
+
+        int r = (int)(red * 255);
+        int g = (int)(green * 255);
+        int b = (int)(blue * 255);
+
+        for (BlockPos pos : cachedPositions) {
+            double x = pos.getX() - cameraPos.x;
+            double y = pos.getY() - cameraPos.y;
+            double z = pos.getZ() - cameraPos.z;
+
+            Box renderBox = new Box(x, y, z, x + 1, y + 1, z + 1);
+            RenderUtil.drawBox(matrices, buffer, renderBox, r, g, b, 255);
+        }
+
+        // Single flush
+        immediate.draw();
+    }
+
+    /**
+     * Rescan blocks in range and update cache.
+     * Called every SCAN_INTERVAL_MS instead of every frame.
+     */
+    private void rescanBlocks() {
+        cachedPositions.clear();
+        if (mc.world == null || mc.player == null) return;
+
         BlockPos playerPos = mc.player.getBlockPos();
-        int range = 32; // Limit range for performance
-
-        float red = ((color.getRGB() >> 16) & 0xFF) / 255f;
-        float green = ((color.getRGB() >> 8) & 0xFF) / 255f;
-        float blue = (color.getRGB() & 0xFF) / 255f;
-
-        // Simple inefficient scan for demonstration. In a real client, use chunk updates or a separate thread/cache.
-        for (int x = -range; x <= range; x++) {
-            for (int y = -range; y <= range; y++) {
-                for (int z = -range; z <= range; z++) {
+        for (int x = -RANGE; x <= RANGE; x++) {
+            for (int y = -RANGE; y <= RANGE; y++) {
+                for (int z = -RANGE; z <= RANGE; z++) {
                     BlockPos pos = playerPos.add(x, y, z);
                     Block block = mc.world.getBlockState(pos).getBlock();
-                    
                     if (targetBlocks.contains(block)) {
-                        Box box = new Box(pos);
-                        Box renderBox = box.offset(-cameraPos.x, -cameraPos.y, -cameraPos.z);
-                        
-                        RenderUtil.drawBox(matrices, renderBox, red, green, blue, 1.0f);
-                        RenderUtil.drawFilledBox(matrices, renderBox, red, green, blue, 0.3f);
+                        cachedPositions.add(pos.toImmutable());
                     }
                 }
             }

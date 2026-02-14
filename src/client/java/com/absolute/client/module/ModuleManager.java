@@ -65,6 +65,7 @@ public class ModuleManager {
         // Movement
         modules.add(new com.absolute.client.module.impl.movement.Sprint());
         modules.add(new com.absolute.client.module.impl.movement.Velocity());
+        modules.add(new com.absolute.client.module.impl.movement.FakeLag());
         modules.add(new com.absolute.client.module.impl.movement.Speed());
         modules.add(new com.absolute.client.module.impl.movement.Flight());
         modules.add(new com.absolute.client.module.impl.movement.Step());
@@ -77,6 +78,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.EntityESP());
         modules.add(new com.absolute.client.module.impl.render.StorageESP());
         modules.add(new com.absolute.client.module.impl.render.TargetESP());
+        modules.add(new com.absolute.client.module.impl.render.Tracers());
+
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
         modules.add(new com.absolute.client.module.impl.render.JumpCircleFX());
         modules.add(new com.absolute.client.module.impl.render.TargetSpinningCircleFX());

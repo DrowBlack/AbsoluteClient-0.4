@@ -12,8 +12,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ClientConnection.class)
 public class ClientConnectionMixin {
 
-    @Inject(method = "send(Lnet/minecraft/network/packet/Packet;)V", at = @At("HEAD"))
+    @Inject(method = "send(Lnet/minecraft/network/packet/Packet;)V", at = @At("HEAD"), cancellable = true)
     private void onSend(Packet<?> packet, CallbackInfo ci) {
+        // FakeLag / Blink
+        com.absolute.client.module.impl.movement.FakeLag fakeLag = com.absolute.client.module.ModuleManager.INSTANCE.getModule(com.absolute.client.module.impl.movement.FakeLag.class);
+        if (fakeLag != null && fakeLag.isEnabled()) {
+            if (fakeLag.onSendPacket(packet)) {
+                ci.cancel();
+                return;
+            }
+        }
+
         if (packet instanceof PlayerMoveC2SPacket && RotationUtils.isSilentUpdate()) {
             PlayerMoveC2SPacket movePacket = (PlayerMoveC2SPacket) packet;
             if (movePacket.changesLook()) {
