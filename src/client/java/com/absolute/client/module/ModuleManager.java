@@ -11,9 +11,10 @@ public class ModuleManager {
 
     public ModuleManager() {
         init();
-        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.LAST.register(context -> {
+        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> {
             for (Module module : modules) {
                 if (module.isEnabled()) {
+                    module.onRender3D(context);
                     module.onRender3D(context.matrixStack());
                 }
             }
@@ -69,6 +70,9 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Speed());
         modules.add(new com.absolute.client.module.impl.movement.Flight());
         modules.add(new com.absolute.client.module.impl.movement.Step());
+        
+        // Misc
+        modules.add(new com.absolute.client.module.impl.misc.FakePlayer());
 
         // Render
         modules.add(new com.absolute.client.module.impl.render.Fullbright());
@@ -79,10 +83,14 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.StorageESP());
         modules.add(new com.absolute.client.module.impl.render.TargetESP());
         modules.add(new com.absolute.client.module.impl.render.Tracers());
+        modules.add(new com.absolute.client.module.impl.render.Skybox());
+        modules.add(new com.absolute.client.module.impl.render.ViewModel());
 
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
         modules.add(new com.absolute.client.module.impl.render.JumpCircleFX());
         modules.add(new com.absolute.client.module.impl.render.TargetSpinningCircleFX());
+        modules.add(new com.absolute.client.module.impl.render.ChinaHatFX());
+        modules.add(new com.absolute.client.module.impl.render.Nametags());
         
         // HUD Modules
         modules.add(new com.absolute.client.module.impl.render.ESP()); // Keep legacy logic if needed, or remove if fully replaced by EntityESP/StorageESP. User task said "Deleted ESP", but it's here. I'll comment it out or leave it if unsure. Task said "Deleted ESP".

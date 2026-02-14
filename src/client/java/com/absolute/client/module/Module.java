@@ -71,6 +71,9 @@ public abstract class Module {
 
     public void onRender3D(net.minecraft.client.util.math.MatrixStack matrices) {
     }
+    
+    public void onRender3D(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext context) {
+    }
 
     public String getName() {
         return name;

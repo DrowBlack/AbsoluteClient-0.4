@@ -19,6 +19,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.chunk.WorldChunk;
+import org.lwjgl.opengl.GL11;
 
 import java.util.Map;
 
@@ -54,11 +55,13 @@ public class StorageESP extends Module {
 
         Vec3d cameraPos = mc.gameRenderer.getCamera().getPos();
 
-        // Single shared buffer for ALL block entities
-        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
-        VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
+        // Disable depth test for wallhack effect
+        GL11.glDisable(GL11.GL_DEPTH_TEST);
 
-        // Tracer start point (computed once)
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer buffer = immediate.getBuffer(RenderLayer.LINES);
+
+        // Tracer start point
         float startX = 0, startY = 0, startZ = 0;
         if (tracer.getValue()) {
             Vec3d forward = new Vec3d(0, 0, 1)
@@ -69,7 +72,6 @@ public class StorageESP extends Module {
             startZ = (float) (forward.z * 0.1);
         }
 
-        // Iterate loaded chunks directly — no reflection, no ArrayList allocation
         ClientWorld world = mc.world;
         for (net.minecraft.world.chunk.Chunk chunk : getLoadedChunks(world)) {
             if (!(chunk instanceof WorldChunk wc)) continue;
@@ -79,11 +81,11 @@ public class StorageESP extends Module {
                 int argb = getColorForBlockEntity(be);
                 if (argb == 0) continue;
 
-                // Inline ARGB extraction — no new Color()
                 int r = (argb >> 16) & 0xFF;
                 int g = (argb >> 8) & 0xFF;
                 int b = argb & 0xFF;
                 int a = (argb >> 24) & 0xFF;
+                if (a == 0) a = 255;
 
                 BlockPos pos = be.getPos();
                 double x = pos.getX() - cameraPos.x;
@@ -104,8 +106,10 @@ public class StorageESP extends Module {
             }
         }
 
-        // Single flush
         immediate.draw();
+
+        // Re-enable depth test
+        GL11.glEnable(GL11.GL_DEPTH_TEST);
     }
 
     /**

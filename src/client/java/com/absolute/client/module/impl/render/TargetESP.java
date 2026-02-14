@@ -24,16 +24,18 @@ import org.joml.Quaternionf;
  */
 public class TargetESP extends Module {
 
-    private final ModeSetting colorMode = new ModeSetting("Color Mode", "Static", "Static", "RGB Chroma", "Health Based", "Rainbow Pulse");
+    private final ModeSetting colorMode = new ModeSetting("Color Mode", "Static", "Static", "RGB Chroma", "Health Based", "Rainbow Pulse", "Gradient");
     private final ColorSetting baseColor = new ColorSetting("Base Color", 0xFFFF00FF);
+    private final ColorSetting gradientColor = new ColorSetting("Gradient Color", 0xFF00FFFF);
     private final NumberSetting rotationSpeed = new NumberSetting("Rotation Speed", 2.0, 0.0, 10.0, 0.1);
-    private final NumberSetting scale = new NumberSetting("Scale", 0.8, 0.3, 2.0, 0.05);
+    private final NumberSetting scale = new NumberSetting("Scale", 1.0, 0.3, 3.0, 0.05);
     private final NumberSetting distance = new NumberSetting("Distance", 0.5, 0.1, 2.0, 0.05);
-    private final NumberSetting lineWidth = new NumberSetting("Line Width", 2.0, 0.5, 10.0, 0.5);
+    private final NumberSetting lineWidth = new NumberSetting("Line Width", 3.0, 1.0, 10.0, 0.5);
     private final NumberSetting glowRadius = new NumberSetting("Glow Radius", 0.15, 0.05, 0.5, 0.01);
-    private final NumberSetting glowLayers = new NumberSetting("Glow Layers", 8.0, 1.0, 15.0, 1.0);
-    private final NumberSetting glowIntensity = new NumberSetting("Glow Intensity", 1.0, 0.3, 2.0, 0.1);
-    private final NumberSetting bracketSize = new NumberSetting("Bracket Size", 0.3, 0.1, 0.5, 0.05);
+    private final NumberSetting glowLayers = new NumberSetting("Glow Layers", 1.0, 1.0, 15.0, 1.0);
+    private final NumberSetting glowIntensity = new NumberSetting("Glow Intensity", 1.5, 0.3, 3.0, 0.1);
+    private final NumberSetting bracketSize = new NumberSetting("Bracket Size", 0.35, 0.1, 0.5, 0.05);
+    private final NumberSetting opacity = new NumberSetting("Opacity", 255, 50, 255, 5);
     private final BooleanSetting pulse = new BooleanSetting("Pulse Effect", true);
     private final NumberSetting pulseSpeed = new NumberSetting("Pulse Speed", 2.0, 0.5, 5.0, 0.1);
     private final BooleanSetting renderThroughWalls = new BooleanSetting("Through Walls", true);
@@ -51,6 +53,7 @@ public class TargetESP extends Module {
         super("TargetESP", "2D billboard glowing target box in front of players", Category.RENDER, 0);
         addSetting(colorMode);
         addSetting(baseColor);
+        addSetting(gradientColor);
         addSetting(rotationSpeed);
         addSetting(scale);
         addSetting(distance);
@@ -59,6 +62,7 @@ public class TargetESP extends Module {
         addSetting(glowLayers);
         addSetting(glowIntensity);
         addSetting(bracketSize);
+        addSetting(opacity);
         addSetting(pulse);
         addSetting(pulseSpeed);
         addSetting(renderThroughWalls);
@@ -169,31 +173,55 @@ public class TargetESP extends Module {
         float half = size / 2.0f;
         float bracketLen = size * bracketSize.getValue().floatValue();
 
-        drawThickLBracket(buffer, matrix, -half, half, 0, bracketLen, true, true, r, g, b, a, lineWidth);
-        drawThickLBracket(buffer, matrix, half, half, 0, bracketLen, false, true, r, g, b, a, lineWidth);
-        drawThickLBracket(buffer, matrix, half, -half, 0, bracketLen, false, false, r, g, b, a, lineWidth);
-        drawThickLBracket(buffer, matrix, -half, -half, 0, bracketLen, true, false, r, g, b, a, lineWidth);
+        // Gradient mode - her köşe farklı renk
+        if (colorMode.getValue().equals("Gradient")) {
+            // Top-Left (corner 0)
+            int color0 = getGradientColor(0);
+            drawThickLBracket(buffer, matrix, -half, half, 0, bracketLen, true, true, 
+                (color0 >> 16) & 0xFF, (color0 >> 8) & 0xFF, color0 & 0xFF, (color0 >> 24) & 0xFF, lineWidth);
+            
+            // Top-Right (corner 1)
+            int color1 = getGradientColor(1);
+            drawThickLBracket(buffer, matrix, half, half, 0, bracketLen, false, true, 
+                (color1 >> 16) & 0xFF, (color1 >> 8) & 0xFF, color1 & 0xFF, (color1 >> 24) & 0xFF, lineWidth);
+            
+            // Bottom-Right (corner 2)
+            int color2 = getGradientColor(2);
+            drawThickLBracket(buffer, matrix, half, -half, 0, bracketLen, false, false, 
+                (color2 >> 16) & 0xFF, (color2 >> 8) & 0xFF, color2 & 0xFF, (color2 >> 24) & 0xFF, lineWidth);
+            
+            // Bottom-Left (corner 3)
+            int color3 = getGradientColor(3);
+            drawThickLBracket(buffer, matrix, -half, -half, 0, bracketLen, true, false, 
+                (color3 >> 16) & 0xFF, (color3 >> 8) & 0xFF, color3 & 0xFF, (color3 >> 24) & 0xFF, lineWidth);
+        } else {
+            // Normal mode - tek renk
+            drawThickLBracket(buffer, matrix, -half, half, 0, bracketLen, true, true, r, g, b, a, lineWidth);
+            drawThickLBracket(buffer, matrix, half, half, 0, bracketLen, false, true, r, g, b, a, lineWidth);
+            drawThickLBracket(buffer, matrix, half, -half, 0, bracketLen, false, false, r, g, b, a, lineWidth);
+            drawThickLBracket(buffer, matrix, -half, -half, 0, bracketLen, true, false, r, g, b, a, lineWidth);
+        }
     }
 
     private void drawThickLBracket(VertexConsumer buffer, Matrix4f matrix, float x, float y, float z,
                                     float length, boolean leftSide, boolean topSide,
                                     int r, int g, int b, int a, float thickness) {
-        float halfThickness = thickness * 0.001f;
+        // Kalınlık için daha iyi ölçekleme
+        float thicknessScale = thickness * 0.002f; // Daha belirgin kalınlık
         float horizontalEndX = leftSide ? x + length : x - length;
 
-        drawLineVert(buffer, matrix, x, y, z, horizontalEndX, y, z, r, g, b, a);
-        for (int i = 1; i <= (int) thickness; i++) {
-            float offset = i * halfThickness;
+        // Horizontal arm - ana çizgi ve kalınlık katmanları
+        int thickLayers = Math.max(1, (int) (thickness * 2));
+        for (int i = 0; i < thickLayers; i++) {
+            float offset = (i - thickLayers / 2.0f) * thicknessScale;
             drawLineVert(buffer, matrix, x, y + offset, z, horizontalEndX, y + offset, z, r, g, b, a);
-            drawLineVert(buffer, matrix, x, y - offset, z, horizontalEndX, y - offset, z, r, g, b, a);
         }
 
+        // Vertical arm - ana çizgi ve kalınlık katmanları
         float verticalEndY = topSide ? y - length : y + length;
-        drawLineVert(buffer, matrix, x, y, z, x, verticalEndY, z, r, g, b, a);
-        for (int i = 1; i <= (int) thickness; i++) {
-            float offset = i * halfThickness;
+        for (int i = 0; i < thickLayers; i++) {
+            float offset = (i - thickLayers / 2.0f) * thicknessScale;
             drawLineVert(buffer, matrix, x + offset, y, z, x + offset, verticalEndY, z, r, g, b, a);
-            drawLineVert(buffer, matrix, x - offset, y, z, x - offset, verticalEndY, z, r, g, b, a);
         }
     }
 
@@ -210,30 +238,62 @@ public class TargetESP extends Module {
     private int getColorARGB(PlayerEntity player) {
         String mode = colorMode.getValue();
         int base = baseColor.getValue();
+        int opacityValue = opacity.getValue().intValue();
 
         switch (mode) {
             case "RGB Chroma": {
                 float hue = (System.currentTimeMillis() % 3600) / 3600.0f;
                 int rgb = java.awt.Color.HSBtoRGB(hue, 1.0f, 1.0f);
-                // Preserve alpha from base color
-                return ((base >> 24) & 0xFF) << 24 | (rgb & 0x00FFFFFF);
+                return (opacityValue << 24) | (rgb & 0x00FFFFFF);
             }
             case "Rainbow Pulse": {
                 float hue = (System.currentTimeMillis() % 3600) / 3600.0f;
                 float brightness = (float) (Math.sin(System.currentTimeMillis() / 500.0) * 0.3 + 0.7);
                 int rgb = java.awt.Color.HSBtoRGB(hue, 1.0f, brightness);
-                return ((base >> 24) & 0xFF) << 24 | (rgb & 0x00FFFFFF);
+                return (opacityValue << 24) | (rgb & 0x00FFFFFF);
             }
             case "Health Based": {
                 float hp = player.getHealth() / player.getMaxHealth();
                 hp = MathHelper.clamp(hp, 0.0f, 1.0f);
                 int red = (int) (255 * (1.0f - hp));
                 int green = (int) (255 * hp);
-                return ((base >> 24) & 0xFF) << 24 | (red << 16) | (green << 8);
+                return (opacityValue << 24) | (red << 16) | (green << 8);
+            }
+            case "Gradient": {
+                // Gradient mode - will be interpolated per corner
+                return (opacityValue << 24) | (base & 0x00FFFFFF);
             }
             default:
-                return base;
+                // Static mode
+                return (opacityValue << 24) | (base & 0x00FFFFFF);
         }
+    }
+    
+    /**
+     * Get gradient color for specific corner (0-3)
+     */
+    private int getGradientColor(int corner) {
+        int base = baseColor.getValue();
+        int gradient = gradientColor.getValue();
+        int opacityValue = opacity.getValue().intValue();
+        
+        // Extract RGB components
+        int r1 = (base >> 16) & 0xFF;
+        int g1 = (base >> 8) & 0xFF;
+        int b1 = base & 0xFF;
+        
+        int r2 = (gradient >> 16) & 0xFF;
+        int g2 = (gradient >> 8) & 0xFF;
+        int b2 = gradient & 0xFF;
+        
+        // Interpolate based on corner (0=top-left, 1=top-right, 2=bottom-right, 3=bottom-left)
+        float t = corner / 3.0f;
+        
+        int r = (int) (r1 + (r2 - r1) * t);
+        int g = (int) (g1 + (g2 - g1) * t);
+        int b = (int) (b1 + (b2 - b1) * t);
+        
+        return (opacityValue << 24) | (r << 16) | (g << 8) | b;
     }
 
     @Override

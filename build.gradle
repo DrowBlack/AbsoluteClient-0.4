@@ -202,6 +202,7 @@ exempt = [
 
     // 2. KRİTİK DÜZELTME: Sonu 'Mixin' ile biten HER ŞEYİ hariç tut.
     // Bu kural, çökme sorununu %100 çözecektir.
+<<<<<<< HEAD
     "class{.*Mixin}",
 
     // 3. Diğer özel sınıflar (inner class dahil)
@@ -227,6 +228,13 @@ exempt = [
     // 7. Client ve HUD Modülleri (AbsoluteClient içinde cast ediliyor veya doğrudan erişiliyor)
     "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/client\\\\/.*}",
     "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/hud\\\\/.*}"
+=======
+    "class{.*Mixin\$}",
+
+    // 3. Sizin eklediğiniz diğer özel sınıflar
+    "class{^com\\\\/absolute\\\\/client\\\\/AbsoluteClient\\\$}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/client\\\\/FontManagerModule\\\$}"
+>>>>>>> 643d3d1afe55fb906c845f88cfe3ef86357c38aa
 ]
 
 // Explicit list of libraries

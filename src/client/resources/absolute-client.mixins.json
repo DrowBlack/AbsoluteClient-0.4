@@ -11,7 +11,11 @@
     "XrayMixin",
     "MouseMixin",
     "ChatMixin",
-    "MixinChatInputSuggestor"
+    "MixinChatInputSuggestor",
+    "DimensionEffectsMixin",
+    "ClientWorldMixin",
+    "FogRendererMixin",
+    "HeldItemRendererMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"

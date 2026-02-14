@@ -4,6 +4,8 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
+import com.absolute.client.settings.ModeSetting;
+import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
@@ -19,18 +21,26 @@ import java.util.List;
 
 public class TargetFireflyFX extends Module {
 
+    private final ModeSetting symbol = new ModeSetting("Symbol", "Cube", "Cube", "Crystal", "Dot", "Star", "Plus");
     private final ColorSetting color = new ColorSetting("Color", 0xFFFFAA00);
     private final NumberSetting speed = new NumberSetting("Speed", 1.0, 0.1, 5.0, 0.1);
     private final NumberSetting size = new NumberSetting("Size", 0.1, 0.05, 0.5, 0.01);
+    private final NumberSetting count = new NumberSetting("Count", 20, 5, 50, 1);
+    private final NumberSetting opacity = new NumberSetting("Opacity", 255, 50, 255, 5);
+    private final BooleanSetting rainbow = new BooleanSetting("Rainbow", false);
 
     private LivingEntity lockedTarget = null;
     private final List<Firefly> fireflies = new ArrayList<>();
 
     public TargetFireflyFX() {
         super("TargetFireflyFX", "Renders fireflies around the target.", Category.RENDER, 0);
+        addSetting(symbol);
         addSetting(color);
         addSetting(speed);
         addSetting(size);
+        addSetting(count);
+        addSetting(opacity);
+        addSetting(rainbow);
     }
 
     @Override
@@ -76,21 +86,51 @@ public class TargetFireflyFX extends Module {
         VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
         VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
 
-        // Extract color once — no new Color()
+        // Extract color once
         int colInt = color.getRGB();
-        int r = (colInt >> 16) & 0xFF;
-        int g = (colInt >> 8) & 0xFF;
-        int b = colInt & 0xFF;
+        int baseR = (colInt >> 16) & 0xFF;
+        int baseG = (colInt >> 8) & 0xFF;
+        int baseB = colInt & 0xFF;
+        int alpha = opacity.getValue().intValue();
 
         float s = (float) (size.getValue() * 0.2);
+        String symbolType = symbol.getValue();
 
-        for (Firefly f : fireflies) {
+        for (int i = 0; i < fireflies.size(); i++) {
+            Firefly f = fireflies.get(i);
             float fx = (float) (entityX + f.x);
             float fy = (float) (entityY + f.y);
             float fz = (float) (entityZ + f.z);
 
-            // Draw small cube wireframe using batched RenderUtil
-            drawCubeLines(matrices, buffer, fx, fy, fz, s, r, g, b, 255);
+            // Rainbow mode
+            int r = baseR, g = baseG, b = baseB;
+            if (rainbow.getValue()) {
+                float hue = (System.currentTimeMillis() % 3600) / 3600.0f + (i / (float) fireflies.size());
+                if (hue > 1.0f) hue -= 1.0f;
+                int rgb = java.awt.Color.HSBtoRGB(hue, 1.0f, 1.0f);
+                r = (rgb >> 16) & 0xFF;
+                g = (rgb >> 8) & 0xFF;
+                b = rgb & 0xFF;
+            }
+
+            // Draw symbol based on selection
+            switch (symbolType) {
+                case "Crystal":
+                    drawCrystal(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                    break;
+                case "Dot":
+                    drawDot(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                    break;
+                case "Star":
+                    drawStar(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                    break;
+                case "Plus":
+                    drawPlus(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                    break;
+                default: // Cube
+                    drawCubeLines(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                    break;
+            }
         }
 
         // Single flush
@@ -118,6 +158,89 @@ public class TargetFireflyFX extends Module {
         RenderUtil.drawLine(matrices, buffer, x2, y1, z1, x2, y2, z1, r, g, b, a);
         RenderUtil.drawLine(matrices, buffer, x2, y1, z2, x2, y2, z2, r, g, b, a);
         RenderUtil.drawLine(matrices, buffer, x1, y1, z2, x1, y2, z2, r, g, b, a);
+    }
+
+    /**
+     * Kristal şekli - elmas/kristal görünümü
+     */
+    private void drawCrystal(MatrixStack matrices, VertexConsumer buffer,
+                            float cx, float cy, float cz, float s,
+                            int r, int g, int b, int a) {
+        float top = cy + s * 2;
+        float bottom = cy - s * 2;
+        float mid = cy;
+        
+        // Üst piramit (4 kenar)
+        RenderUtil.drawLine(matrices, buffer, cx + s, mid, cz, cx, top, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, mid, cz + s, cx, top, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx - s, mid, cz, cx, top, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, mid, cz - s, cx, top, cz, r, g, b, a);
+        
+        // Alt piramit (4 kenar)
+        RenderUtil.drawLine(matrices, buffer, cx + s, mid, cz, cx, bottom, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, mid, cz + s, cx, bottom, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx - s, mid, cz, cx, bottom, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, mid, cz - s, cx, bottom, cz, r, g, b, a);
+        
+        // Orta kare
+        RenderUtil.drawLine(matrices, buffer, cx + s, mid, cz, cx, mid, cz + s, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, mid, cz + s, cx - s, mid, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx - s, mid, cz, cx, mid, cz - s, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, mid, cz - s, cx + s, mid, cz, r, g, b, a);
+    }
+
+    /**
+     * Nokta - küçük X işareti
+     */
+    private void drawDot(MatrixStack matrices, VertexConsumer buffer,
+                        float cx, float cy, float cz, float s,
+                        int r, int g, int b, int a) {
+        // Çapraz çizgiler (X şekli)
+        RenderUtil.drawLine(matrices, buffer, cx - s, cy - s, cz - s, cx + s, cy + s, cz + s, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx + s, cy - s, cz - s, cx - s, cy + s, cz + s, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx - s, cy - s, cz + s, cx + s, cy + s, cz - s, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx + s, cy - s, cz + s, cx - s, cy + s, cz - s, r, g, b, a);
+    }
+
+    /**
+     * Yıldız - 3D yıldız şekli
+     */
+    private void drawStar(MatrixStack matrices, VertexConsumer buffer,
+                         float cx, float cy, float cz, float s,
+                         int r, int g, int b, int a) {
+        float outer = s * 2;
+        float inner = s * 0.7f;
+        
+        // 8 noktalı yıldız (4 ana yön + 4 çapraz)
+        // Ana yönler
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx + outer, cy, cz, r, g, b, a); // Sağ
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx - outer, cy, cz, r, g, b, a); // Sol
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx, cy + outer, cz, r, g, b, a); // Yukarı
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx, cy - outer, cz, r, g, b, a); // Aşağı
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx, cy, cz + outer, r, g, b, a); // İleri
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx, cy, cz - outer, r, g, b, a); // Geri
+        
+        // Çapraz yönler (daha kısa)
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx + inner, cy + inner, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx - inner, cy + inner, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx + inner, cy - inner, cz, r, g, b, a);
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx - inner, cy - inner, cz, r, g, b, a);
+    }
+
+    /**
+     * Plus - artı işareti (3 eksen)
+     */
+    private void drawPlus(MatrixStack matrices, VertexConsumer buffer,
+                         float cx, float cy, float cz, float s,
+                         int r, int g, int b, int a) {
+        float len = s * 2;
+        
+        // X ekseni
+        RenderUtil.drawLine(matrices, buffer, cx - len, cy, cz, cx + len, cy, cz, r, g, b, a);
+        // Y ekseni
+        RenderUtil.drawLine(matrices, buffer, cx, cy - len, cz, cx, cy + len, cz, r, g, b, a);
+        // Z ekseni
+        RenderUtil.drawLine(matrices, buffer, cx, cy, cz - len, cx, cy, cz + len, r, g, b, a);
     }
 
     private void updateFireflies() {
