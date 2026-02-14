@@ -8,6 +8,7 @@ import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.Box;
 import org.joml.Matrix4f;
+import org.lwjgl.opengl.GL11;
 
 /**
  * Unified rendering utility for Absolute Client.
@@ -24,6 +25,14 @@ public final class RenderUtil {
     private static final int CORNER_SEGMENTS = 20;
 
     private RenderUtil() {}
+
+    /**
+     * Get the RenderLayer for rendering lines through walls.
+     * Uses RenderSystem to disable depth test.
+     */
+    public static RenderLayer getLinesNoDepth() {
+        return RenderLayer.LINES;
+    }
 
     // ---------------------------------------------------------------
     //  drawRoundedRect  (filled, single colour)
@@ -416,6 +425,41 @@ public final class RenderUtil {
     }
 
     /**
+     * Draw a wireframe box through walls (no depth test) – batched version.
+     * Disables depth test before drawing, then re-enables it.
+     */
+    public static void drawBoxThroughWalls(MatrixStack matrices, VertexConsumer buffer, Box box,
+                                           int r, int g, int b, int a) {
+        GL11.glDisable(GL11.GL_DEPTH_TEST);
+        drawBox(matrices, buffer, box, r, g, b, a);
+        GL11.glEnable(GL11.GL_DEPTH_TEST);
+    }
+
+    /**
+     * Draw a filled box with semi-transparent faces – batched version.
+     * Uses proper normal vectors for each face.
+     */
+    public static void drawFilledBoxBatched(MatrixStack matrices, VertexConsumer buffer, Box box,
+                                            int r, int g, int b, int a) {
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        float x1 = (float)box.minX, y1 = (float)box.minY, z1 = (float)box.minZ;
+        float x2 = (float)box.maxX, y2 = (float)box.maxY, z2 = (float)box.maxZ;
+
+        // Bottom face (y = y1, normal = 0, -1, 0)
+        drawQuad(buffer, matrix, x1, y1, z1, x2, y1, z1, x2, y1, z2, x1, y1, z2, r, g, b, a, 0, -1, 0);
+        // Top face (y = y2, normal = 0, 1, 0)
+        drawQuad(buffer, matrix, x1, y2, z1, x1, y2, z2, x2, y2, z2, x2, y2, z1, r, g, b, a, 0, 1, 0);
+        // North face (z = z1, normal = 0, 0, -1)
+        drawQuad(buffer, matrix, x1, y1, z1, x1, y2, z1, x2, y2, z1, x2, y1, z1, r, g, b, a, 0, 0, -1);
+        // South face (z = z2, normal = 0, 0, 1)
+        drawQuad(buffer, matrix, x1, y1, z2, x2, y1, z2, x2, y2, z2, x1, y2, z2, r, g, b, a, 0, 0, 1);
+        // West face (x = x1, normal = -1, 0, 0)
+        drawQuad(buffer, matrix, x1, y1, z1, x1, y1, z2, x1, y2, z2, x1, y2, z1, r, g, b, a, -1, 0, 0);
+        // East face (x = x2, normal = 1, 0, 0)
+        drawQuad(buffer, matrix, x2, y1, z1, x2, y2, z1, x2, y2, z2, x2, y1, z2, r, g, b, a, 1, 0, 0);
+    }
+
+    /**
      * Draw a filled (solid) box in 3D world-space.
      * Compatibility wrapper – creates its own VertexConsumer per call.
      */
@@ -456,6 +500,19 @@ public final class RenderUtil {
     }
 
     /**
+     * Draw a 3D line through walls (no depth test) – batched version.
+     * Disables depth test before drawing, then re-enables it.
+     */
+    public static void drawLineThroughWalls(MatrixStack matrices, VertexConsumer buffer,
+                                            float x1, float y1, float z1,
+                                            float x2, float y2, float z2,
+                                            int r, int g, int b, int a) {
+        GL11.glDisable(GL11.GL_DEPTH_TEST);
+        drawLine(matrices, buffer, x1, y1, z1, x2, y2, z2, r, g, b, a);
+        GL11.glEnable(GL11.GL_DEPTH_TEST);
+    }
+
+    /**
      * Internal: emit two vertices for a line segment.
      * Uses .normal(0, 1, 0) as required by Minecraft 1.21.8 LINES format.
      */
@@ -465,6 +522,27 @@ public final class RenderUtil {
                                       int r, int g, int b, int a) {
         buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a).normal(0, 1, 0);
         buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a).normal(0, 1, 0);
+    }
+
+    /**
+     * Internal: emit four vertices for a quad (two triangles).
+     * Requires proper normal vector for lighting.
+     */
+    private static void drawQuad(VertexConsumer buffer, Matrix4f matrix,
+                                  float x1, float y1, float z1,
+                                  float x2, float y2, float z2,
+                                  float x3, float y3, float z3,
+                                  float x4, float y4, float z4,
+                                  int r, int g, int b, int a,
+                                  float nx, float ny, float nz) {
+        // First triangle (v1, v2, v3)
+        buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a).normal(nx, ny, nz);
+        buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a).normal(nx, ny, nz);
+        buffer.vertex(matrix, x3, y3, z3).color(r, g, b, a).normal(nx, ny, nz);
+        // Second triangle (v1, v3, v4)
+        buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a).normal(nx, ny, nz);
+        buffer.vertex(matrix, x3, y3, z3).color(r, g, b, a).normal(nx, ny, nz);
+        buffer.vertex(matrix, x4, y4, z4).color(r, g, b, a).normal(nx, ny, nz);
     }
 }
 

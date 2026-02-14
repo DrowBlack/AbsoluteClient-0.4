@@ -17,6 +17,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import org.lwjgl.opengl.GL11;
 
 public class EntityESP extends Module {
 
@@ -41,14 +42,15 @@ public class EntityESP extends Module {
     public void onRender3D(MatrixStack matrices) {
         if (mc.world == null || mc.player == null) return;
 
-        // Direct API — no reflection
         Vec3d cameraPos = mc.gameRenderer.getCamera().getPos();
 
-        // Single shared buffer for ALL entities — massive perf win
-        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
-        VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
+        // Disable depth test for wallhack effect
+        GL11.glDisable(GL11.GL_DEPTH_TEST);
 
-        // Extract ARGB once — no java.awt.Color allocation
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer buffer = immediate.getBuffer(RenderLayer.LINES);
+
+        // Extract ARGB
         int argb = color.getValue();
         int r = (argb >> 16) & 0xFF;
         int g = (argb >> 8) & 0xFF;
@@ -56,7 +58,7 @@ public class EntityESP extends Module {
         int a = (argb >> 24) & 0xFF;
         if (a == 0) a = 255;
 
-        // Tick delta for interpolation
+        // Tick delta for smooth interpolation
         float tickDelta = 1.0f;
 
         // Tracer start point
@@ -78,7 +80,7 @@ public class EntityESP extends Module {
 
             if (!shouldRender) continue;
 
-            // Interpolated position — direct field access, no reflection
+            // Interpolated position
             double interpX = MathHelper.lerp(tickDelta, entity.lastRenderX, entity.getX());
             double interpY = MathHelper.lerp(tickDelta, entity.lastRenderY, entity.getY());
             double interpZ = MathHelper.lerp(tickDelta, entity.lastRenderZ, entity.getZ());
@@ -104,7 +106,9 @@ public class EntityESP extends Module {
             }
         }
 
-        // Single flush for ALL entities
         immediate.draw();
+
+        // Re-enable depth test
+        GL11.glEnable(GL11.GL_DEPTH_TEST);
     }
 }
