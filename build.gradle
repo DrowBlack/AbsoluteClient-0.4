@@ -52,6 +52,9 @@ dependencies {
     
     // Core Lavaplayer dependencies (must be included explicitly for Fabric)
     implementation include("dev.arbjerg:lava-common:2.2.2")
+	
+	// YouTube plugin for LavaPlayer
+	implementation include("dev.lavalink.youtube:common:1.8.3")
     
     // Rhino JavaScript engine (required for LavaPlayer YouTube support)
     implementation include("org.mozilla:rhino:1.7.15")
@@ -60,8 +63,10 @@ dependencies {
 	
 	// YouTube source plugin for LavaPlayer (replaces deprecated built-in YouTube support)
 	implementation include("dev.lavalink.youtube:common:1.8.3")
-    
-    // Core Lavaplayer dependencies
+    	
+	// NanoJSON (required by YouTube plugin)
+	implementation include("com.grack:nanojson:1.8")
+	
     // Discord Game SDK (Pure Java)
     implementation include("com.github.JnCrMx:discord-game-sdk4j:v1.0.0")
 }
@@ -212,15 +217,14 @@ libraries = [
 // ── Control Flow Obfuscation ──
 flow {
     enabled = true
-    type = "STABLE"
 }
 
-// ── Anti-Debug & Native ── Temporarily disabled for stability
+// ── Anti-Debug & Native ── DO IT TRUE BEFORE BUILD
 antiDebug {
-    enabled = false
+    enabled = true
 }
 native {
-    enabled = false
+    enabled = true
 }
 
 // ── String Encryption ──
@@ -233,11 +237,15 @@ numberObfuscation {
     enabled = true
 }
 
+// ── Reference Obfuscation ──
+referenceObfuscation {
+    enabled = true
+}
+
 // ── Renamer ──
 renamer {
     enabled = true
 }
-
 """
     }
 }

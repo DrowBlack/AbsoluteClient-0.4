@@ -1,0 +1,146 @@
+╔═══════════════════════════════════════════════════════════════╗
+║           TargetESP - Visual Structure Reference             ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────┐
+│  L-SHAPED CORNER BRACKET STRUCTURE                          │
+└─────────────────────────────────────────────────────────────┘
+
+Single Frame View (Top-Down):
+═══════════════════════════════════════════════════════════════
+
+    ┏━━━━━━┓                    ┏━━━━━━┓
+    ┃      ┃                    ┃      ┃
+    ┃      ┃                    ┃      ┃
+    ┗━━    ┃                    ┃    ━━┛
+           ┃                    ┃
+           ┃                    ┃
+           ┃                    ┃
+           ┃       TARGET       ┃
+           ┃                    ┃
+           ┃                    ┃
+           ┃                    ┃
+    ┏━━    ┃                    ┃    ━━┓
+    ┃      ┃                    ┃      ┃
+    ┃      ┃                    ┃      ┃
+    ┗━━━━━━┛                    ┗━━━━━━┛
+
+Legend:
+  ┏━━┓  = L-shaped corner bracket
+  ━    = Horizontal line segment
+  ┃    = Vertical line segment
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  BLOOM/GLOW EFFECT (Multiple Layers)                        │
+└─────────────────────────────────────────────────────────────┘
+
+Layer 1 (Core):     ┏━━┓  ← Brightest, smallest
+Layer 2 (Glow):    ┏━━━┓  ← Medium brightness, larger
+Layer 3 (Aura):   ┏━━━━┓  ← Faintest, largest
+
+Combined Effect:
+   ░░░░░░░░░░░
+  ░░▒▒▒▒▒▒▒▒░░
+ ░░▒▒▓▓▓▓▓▓▒▒░░
+ ░▒▒▓▓████▓▓▒▒░  ← Creates soft glow
+ ░▒▓▓██████▓▓▒░
+ ░▒▓▓██████▓▓▒░
+ ░▒▒▓▓████▓▓▒▒░
+ ░░▒▒▓▓▓▓▓▓▒▒░░
+  ░░▒▒▒▒▒▒▒▒░░
+   ░░░░░░░░░░░
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  ROTATION ANIMATION (Y-Axis)                                │
+└─────────────────────────────────────────────────────────────┘
+
+Frame 1 (0°):          Frame 2 (45°):         Frame 3 (90°):
+    ┏━━┓  ┏━━┓            ╱━━╲  ╱━━╲              ━━━  ━━━
+    ┃    ┃                ╱    ╲                  │    │
+    ┃    ┃                │    │                  │    │
+    ┗━━  ━━┛              ╲    ╱                  ━━━  ━━━
+                          ╲━━╱  ╲━━╱
+
+Continuous smooth rotation creates dynamic targeting effect
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  BRACKET DIMENSIONS                                          │
+└─────────────────────────────────────────────────────────────┘
+
+    ← Bracket Length (30% of size) →
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                            ↑
+    ┃                            │
+    ┃                            │ Bracket
+    ┃                            │ Length
+    ┃                            ↓
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    ←────── Total Size ──────→
+
+Default Scale: 1.2x player hitbox
+Adjustable: 0.5x - 3.0x
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  COLOR MODES                                                 │
+└─────────────────────────────────────────────────────────────┘
+
+1. STATIC:
+   ┏━━┓  ← Single solid color (configurable)
+   
+2. RGB CHROMA:
+   ┏━━┓  ← Red
+   ┏━━┓  ← Orange
+   ┏━━┓  ← Yellow
+   ┏━━┓  ← Green
+   ┏━━┓  ← Cyan
+   ┏━━┓  ← Blue
+   ┏━━┓  ← Purple
+   (Cycles continuously)
+
+3. HEALTH BASED:
+   ┏━━┓  ← Green (100% health)
+   ┏━━┓  ← Yellow (50% health)
+   ┏━━┓  ← Red (0% health)
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  RENDERING POSITION                                          │
+└─────────────────────────────────────────────────────────────┘
+
+Side View:
+                    ┏━━┓
+         HEAD       ┃  ┃
+                    ┃  ┃
+    ═══════════════════════════  ← Render Position (Waist)
+         BODY       ┃  ┃
+                    ┃  ┃
+                    ┗━━┛
+         LEGS
+
+Centered at: entity.getHeight() / 2.0 (waist level)
+
+
+┌─────────────────────────────────────────────────────────────┐
+│  TECHNICAL SPECIFICATIONS                                    │
+└─────────────────────────────────────────────────────────────┘
+
+Render Type:        3D World Space (Billboard)
+Render Layer:       RenderLayer.getLines()
+Vertex Format:      Position + Color + Normal
+Lines per Bracket:  2 (L-shape)
+Total Lines:        8 per frame (4 brackets × 2 lines)
+Bloom Layers:       1-5 (configurable)
+Total Vertices:     16-80 per entity per frame
+
+Performance:        ~0.1ms per entity (optimized)
+Draw Calls:         1 per frame (batched)
+
+
+═══════════════════════════════════════════════════════════════
+                    END OF VISUAL REFERENCE
+═══════════════════════════════════════════════════════════════
