@@ -69,11 +69,11 @@ public class ParticleRenderer {
             if (type.equalsIgnoreCase("rain")) {
                 ctx.fill((int) p.x, (int) p.y, (int) p.x + 1, (int) p.y + p.size * 3, color);
             } else if (type.equalsIgnoreCase("autumn") || type.equalsIgnoreCase("sakura")) {
-                ctx.getMatrices().pushMatrix();
-                ctx.getMatrices().translate(p.x, p.y);
-                ctx.getMatrices().rotate((float) Math.toRadians(p.rotation));
+                ctx.getMatrices().push();
+                ctx.getMatrices().translate((float)p.x, (float)p.y, 0.0f);
+                ctx.getMatrices().multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Z.rotationDegrees(p.rotation));
                 ctx.fill(-p.size, -p.size, p.size, p.size, color);
-                ctx.getMatrices().popMatrix();
+                ctx.getMatrices().pop();
             } else if (type.equalsIgnoreCase("matrix")) {
                 String chr = String.valueOf((char) (33 + random.nextInt(94)));
                 ctx.drawText(net.minecraft.client.MinecraftClient.getInstance().textRenderer, chr, (int) p.x, (int) p.y,

@@ -25,14 +25,14 @@ public class TetrisRenderer {
     }
 
     public void render(DrawContext context, int x, int y, int width, int height) {
-        context.getMatrices().pushMatrix();
-        context.getMatrices().translate(x, y);
+        context.getMatrices().push();
+        context.getMatrices().translate((float)x, (float)y, 0.0f);
 
         renderBoard(context);
         renderCurrentPiece(context);
         renderUI(context, width, height);
 
-        context.getMatrices().popMatrix();
+        context.getMatrices().pop();
     }
 
     private void renderBoard(DrawContext context) {

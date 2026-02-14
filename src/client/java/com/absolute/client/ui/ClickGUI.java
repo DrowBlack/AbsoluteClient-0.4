@@ -125,8 +125,8 @@ public class ClickGUI extends Screen {
         if (mod.grain.getValue())
             renderGrain(ctx);
 
-        ctx.getMatrices().pushMatrix();
-        ctx.getMatrices().scale(sf, sf);
+        ctx.getMatrices().push();
+        ctx.getMatrices().scale(sf, sf, 1.0f);
 
         int sx = (int) (mouseX / sf);
         int sy = (int) (mouseY / sf);
@@ -145,7 +145,7 @@ public class ClickGUI extends Screen {
             themeMenu.render(ctx, sx, sy);
         }
 
-        ctx.getMatrices().popMatrix();
+        ctx.getMatrices().pop();
     }
 
     private void renderBloom(DrawContext ctx) {

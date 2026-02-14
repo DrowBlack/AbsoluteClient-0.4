@@ -35,8 +35,8 @@ public class HudEditorScreen extends Screen {
         // Dark overlay
         ctx.fill(0, 0, this.width, this.height, 0x88000000);
 
-        ctx.getMatrices().pushMatrix();
-        ctx.getMatrices().scale(sf, sf);
+        ctx.getMatrices().push();
+        ctx.getMatrices().scale(sf, sf, 1.0f);
 
         int sx = (int) (mouseX / sf);
         int sy = (int) (mouseY / sf);
@@ -73,7 +73,7 @@ public class HudEditorScreen extends Screen {
             ctx.fill(x + w, y - 1, x + w + 1, y + h + 1, 0xAAFFFFFF);
         }
 
-        ctx.getMatrices().popMatrix();
+        ctx.getMatrices().pop();
 
         ctx.drawCenteredTextWithShadow(this.textRenderer, "HUD Editor - Drag modules and use panel for settings",
                 this.width / 2, 8, 0xFFAAAAAA);

@@ -1,0 +1,325 @@
+﻿
+> Configure project :
+Fabric Loom: 1.10.1
+
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :compileClientJava
+.\gradlew.bat : C:\AbsoluteClient\src\c
+lient\java\com\absolute\client\game\tet
+ris\TetrisRenderer.java:28: error: 
+cannot find symbol
+At line:1 char:1
++ .\gradlew.bat compileClientJava 
+--continue > build_log_3.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpeci 
+   fied: (C:\AbsoluteClie...not find   
+  symbol:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCo 
+   mmandError
+ 
+        
+context.getMatrices().pushMatrix();
+                             ^
+  symbol:   method pushMatrix()
+  location: class MatrixStack
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\game\tetris\TetrisRender
+er.java:29: error: no suitable method 
+found for translate(float,float)
+        context.getMatrices().translate
+((float)x, (float)y);
+                             ^
+    method MatrixStack.translate(double
+,double,double) is not applicable
+      (actual and formal argument 
+lists differ in length)
+    method MatrixStack.translate(float,
+float,float) is not applicable
+      (actual and formal argument 
+lists differ in length)
+    method 
+MatrixStack.translate(Vec3d) is not 
+applicable
+      (actual and formal argument 
+lists differ in length)
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\game\tetris\TetrisRender
+er.java:35: error: cannot find symbol
+        
+context.getMatrices().popMatrix();
+                             ^
+  symbol:   method popMatrix()
+  location: class MatrixStack
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\hud\core\HudEditorScreen
+.java:38: error: cannot find symbol
+        ctx.getMatrices().pushMatrix();
+                         ^
+  symbol:   method pushMatrix()
+  location: class MatrixStack
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\hud\core\HudEditorScreen
+.java:39: error: method scale in class 
+MatrixStack cannot be applied to given 
+types;
+        ctx.getMatrices().scale(sf, 
+sf);
+                         ^
+  required: float,float,float
+  found:    float,float
+  reason: actual and formal argument 
+lists differ in length
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\hud\core\HudEditorScreen
+.java:76: error: cannot find symbol
+        ctx.getMatrices().popMatrix();
+                         ^
+  symbol:   method popMatrix()
+  location: class MatrixStack
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\ui\clickgui\ParticleRend
+erer.java:72: error: cannot find symbol
+                
+ctx.getMatrices().pushMatrix();
+                                 ^
+  symbol:   method pushMatrix()
+  location: class MatrixStack
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\ui\clickgui\ParticleRend
+erer.java:73: error: no suitable 
+method found for translate(float,float)
+                ctx.getMatrices().trans
+late((float)p.x, (float)p.y);
+                                 ^
+    method MatrixStack.translate(double
+,double,double) is not applicable
+      (actual and formal argument 
+lists differ in length)
+    method MatrixStack.translate(float,
+float,float) is not applicable
+      (actual and formal argument 
+lists differ in length)
+    method 
+MatrixStack.translate(Vec3d) is not 
+applicable
+      (actual and formal argument 
+lists differ in length)
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\ui\clickgui\ParticleRend
+erer.java:74: error: cannot find symbol
+                
+ctx.getMatrices().rotate((float) 
+Math.toRadians(p.rotation));
+                                 ^
+  symbol:   method rotate(float)
+  location: class MatrixStack
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\ui\clickgui\ParticleRend
+erer.java:76: error: cannot find symbol
+                
+ctx.getMatrices().popMatrix();
+                                 ^
+  symbol:   method popMatrix()
+  location: class MatrixStack
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\ui\ClickGUI.java:128: 
+error: cannot find symbol
+        ctx.getMatrices().pushMatrix();
+                         ^
+  symbol:   method pushMatrix()
+  location: class MatrixStack
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\ui\ClickGUI.java:129: 
+error: method scale in class 
+MatrixStack cannot be applied to given 
+types;
+        ctx.getMatrices().scale(sf, 
+sf);
+                         ^
+  required: float,float,float
+  found:    float,float
+  reason: actual and formal argument 
+lists differ in length
+C:\AbsoluteClient\src\client\java\com\a
+bsolute\client\ui\ClickGUI.java:148: 
+error: cannot find symbol
+        ctx.getMatrices().popMatrix();
+                         ^
+  symbol:   method popMatrix()
+  location: class MatrixStack
+Note: Some input files use or override 
+a deprecated API.
+Note: Recompile with 
+-Xlint:deprecation for details.
+13 errors
+
+> Task :compileClientJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/AbsoluteClient/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an 
+exception.
+
+* What went wrong:
+Execution failed for task 
+':compileClientJava'.
+> Compilation failed; see the compiler 
+output below.
+  Note: Recompile with 
+-Xlint:deprecation for details.C:\Absol
+uteClient\src\client\java\com\absolute\
+client\hud\core\HudEditorScreen.java:39
+: error: method scale in class 
+MatrixStack cannot be applied to given 
+types;
+          ctx.getMatrices().scale(sf, 
+sf);
+                           ^
+    required: float,float,float
+    found:    float,float
+    reason: actual and formal argument 
+lists differ in length
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\ui\ClickGUI.java:129: 
+error: method scale in class 
+MatrixStack cannot be applied to given 
+types;
+          ctx.getMatrices().scale(sf, 
+sf);
+                           ^
+    required: float,float,float
+    found:    float,float
+    reason: actual and formal argument 
+lists differ in lengthC:\AbsoluteClient
+\src\client\java\com\absolute\client\ga
+me\tetris\TetrisRenderer.java:29: 
+error: no suitable method found for 
+translate(float,float)
+          context.getMatrices().transla
+te((float)x, (float)y);
+                               ^
+      method MatrixStack.translate(doub
+le,double,double) is not applicable
+        (actual and formal argument 
+lists differ in length)
+      method MatrixStack.translate(floa
+t,float,float) is not applicable
+        (actual and formal argument 
+lists differ in length)
+      method 
+MatrixStack.translate(Vec3d) is not 
+applicable
+        (actual and formal argument 
+lists differ in length)
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\ui\clickgui\ParticleRe
+nderer.java:73: error: no suitable 
+method found for translate(float,float)
+                  ctx.getMatrices().tra
+nslate((float)p.x, (float)p.y);
+                                   ^
+      method MatrixStack.translate(doub
+le,double,double) is not applicable
+        (actual and formal argument 
+lists differ in length)
+      method MatrixStack.translate(floa
+t,float,float) is not applicable
+        (actual and formal argument 
+lists differ in length)
+      method 
+MatrixStack.translate(Vec3d) is not 
+applicable
+        (actual and formal argument 
+lists differ in length)C:\AbsoluteClien
+t\src\client\java\com\absolute\client\g
+ame\tetris\TetrisRenderer.java:28: 
+error: cannot find symbol
+          
+context.getMatrices().pushMatrix();
+                               ^
+    symbol:   method pushMatrix()
+    location: class MatrixStack
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\game\tetris\TetrisRend
+erer.java:35: error: cannot find symbol
+          
+context.getMatrices().popMatrix();
+                               ^
+    symbol:   method popMatrix()
+    location: class MatrixStack
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\hud\core\HudEditorScre
+en.java:38: error: cannot find symbol
+1 actionable task: 1 executed
+          
+ctx.getMatrices().pushMatrix();
+                           ^
+    symbol:   method pushMatrix()
+    location: class MatrixStack
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\hud\core\HudEditorScre
+en.java:76: error: cannot find symbol
+          
+ctx.getMatrices().popMatrix();
+                           ^
+    symbol:   method popMatrix()
+    location: class MatrixStack
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\ui\clickgui\ParticleRe
+nderer.java:72: error: cannot find 
+symbol
+                  
+ctx.getMatrices().pushMatrix();
+                                   ^
+    symbol:   method pushMatrix()
+    location: class MatrixStack
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\ui\clickgui\ParticleRe
+nderer.java:74: error: cannot find 
+symbol
+                  
+ctx.getMatrices().rotate((float) 
+Math.toRadians(p.rotation));
+                                   ^
+    symbol:   method rotate(float)
+    location: class MatrixStack
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\ui\clickgui\ParticleRe
+nderer.java:76: error: cannot find 
+symbol
+                  
+ctx.getMatrices().popMatrix();
+                                   ^
+    symbol:   method popMatrix()
+    location: class MatrixStack
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\ui\ClickGUI.java:128: 
+error: cannot find symbol
+          
+ctx.getMatrices().pushMatrix();
+                           ^
+    symbol:   method pushMatrix()
+    location: class MatrixStack
+  C:\AbsoluteClient\src\client\java\com
+\absolute\client\ui\ClickGUI.java:148: 
+error: cannot find symbol
+          
+ctx.getMatrices().popMatrix();
+                           ^
+    symbol:   method popMatrix()
+    location: class MatrixStackNote: 
+Some input files use or override a 
+deprecated API.
+  13 errors
+
+* Try:
+> Check your code and dependencies to 
+fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 7s
