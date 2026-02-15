@@ -1,5 +1,6 @@
 package com.absolute.client.mixin;
 
+import com.absolute.client.mixin.invoker.NativeImageInvoker; // Importu unutma!
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.module.impl.render.Fullbright;
 import net.minecraft.client.render.LightmapTextureManager;
@@ -15,11 +16,8 @@ public class LightmapTextureManagerMixin {
     private void onUpdate(CallbackInfo ci) {
         Fullbright fullbright = (Fullbright) ModuleManager.INSTANCE.getModule(Fullbright.class);
         if (fullbright != null && fullbright.isEnabled()) {
-            // Lightmap texture'ı maksimum parlaklıkla doldur
             LightmapTextureManager manager = (LightmapTextureManager) (Object) this;
-            // Tüm pikselleri beyaz (maksimum parlaklık) yap
             try {
-                // Reflection kullanarak texture'a erişim
                 java.lang.reflect.Field textureField = LightmapTextureManager.class.getDeclaredField("texture");
                 textureField.setAccessible(true);
                 Object texture = textureField.get(manager);
@@ -28,7 +26,7 @@ public class LightmapTextureManagerMixin {
                     NativeImage image = (NativeImage) texture;
                     for (int x = 0; x < image.getWidth(); x++) {
                         for (int y = 0; y < image.getHeight(); y++) {
-                            image.setColor(x, y, 0xFFFFFFFF); // Beyaz = maksimum parlaklık
+                            ((NativeImageInvoker) (Object) image).invokeSetColor(x, y, 0xFFFFFFFF);
                         }
                     }
                 }
@@ -37,4 +35,4 @@ public class LightmapTextureManagerMixin {
             }
         }
     }
-}
+} 

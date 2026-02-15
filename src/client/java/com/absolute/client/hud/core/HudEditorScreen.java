@@ -63,10 +63,10 @@ public class HudEditorScreen extends Screen {
 
         // Render Highlight for dragging
         if (draggingModule != null) {
-            int x = (int) callMethod(draggingModule, "getX", null, null);
-            int y = (int) callMethod(draggingModule, "getY", null, null);
-            int w = (int) callMethod(draggingModule, "getWidth", null, null);
-            int h = (int) callMethod(draggingModule, "getHeight", null, null);
+            int x = ((Number) callMethod(draggingModule, "getX", null, null)).intValue();
+            int y = ((Number) callMethod(draggingModule, "getY", null, null)).intValue();
+            int w = ((Number) callMethod(draggingModule, "getWidth", null, null)).intValue();
+            int h = ((Number) callMethod(draggingModule, "getHeight", null, null)).intValue();
             ctx.fill(x - 1, y - 1, x + w + 1, y, 0xAAFFFFFF);
             ctx.fill(x - 1, y + h, x + w + 1, y + h + 1, 0xAAFFFFFF);
             ctx.fill(x - 1, y - 1, x, y + h + 1, 0xAAFFFFFF);
@@ -108,8 +108,8 @@ public class HudEditorScreen extends Screen {
         if (sx >= rx && sx <= rx + 80 && sy >= ry && sy <= ry + 20) {
             List<Module> hudModules = ModuleManager.INSTANCE.getModulesByCategory(Category.HUD);
             for (Module m : hudModules) {
-                int dx = (int) callMethod(m, "getDefaultX", null, null);
-                int dy = (int) callMethod(m, "getDefaultY", null, null);
+                int dx = ((Number) callMethod(m, "getDefaultX", null, null)).intValue();
+                int dy = ((Number) callMethod(m, "getDefaultY", null, null)).intValue();
                 callMethod(m, "setPosition", new Object[] { dx, dy }, new Class[] { int.class, int.class });
             }
             return true;
@@ -119,10 +119,10 @@ public class HudEditorScreen extends Screen {
             List<Module> hudModules = ModuleManager.INSTANCE.getModulesByCategory(Category.HUD);
             for (Module m : hudModules) {
                 if (m.isEnabled()) {
-                    int x = (int) callMethod(m, "getX", null, null);
-                    int y = (int) callMethod(m, "getY", null, null);
-                    int w = (int) callMethod(m, "getWidth", null, null);
-                    int h = (int) callMethod(m, "getHeight", null, null);
+                    int x = ((Number) callMethod(m, "getX", null, null)).intValue();
+                    int y = ((Number) callMethod(m, "getY", null, null)).intValue();
+                    int w = ((Number) callMethod(m, "getWidth", null, null)).intValue();
+                    int h = ((Number) callMethod(m, "getHeight", null, null)).intValue();
                     if (sx >= x && sx <= x + w && sy >= y && sy <= y + h) {
                         draggingModule = m;
                         dragOffsetX = (int) (sx - x);

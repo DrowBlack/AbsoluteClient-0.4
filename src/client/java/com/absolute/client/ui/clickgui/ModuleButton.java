@@ -115,8 +115,8 @@ public class ModuleButton {
 
         // Keybind label - calculate first to know its width
         String bindStr = binding ? "..."
-                : (module.getKey() == 0 ? "" : org.lwjgl.glfw.GLFW.glfwGetKeyName(module.getKey(), 0));
-        if (bindStr == null && module.getKey() != 0)
+                : (module.getKey() == 0 || module.getKey() == -1 ? "" : org.lwjgl.glfw.GLFW.glfwGetKeyName(module.getKey(), 0));
+        if (bindStr == null && module.getKey() != 0 && module.getKey() != -1)
             bindStr = "KEY_" + module.getKey();
 
         int bindWidth = 0;

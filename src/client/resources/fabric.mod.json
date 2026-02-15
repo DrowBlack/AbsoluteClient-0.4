@@ -22,10 +22,10 @@
   "mixins": [
     "absolute-client.mixins.json"
   ],
-  "depends": {
+"depends": {
     "fabricloader": ">=0.14.21",
-    "minecraft": "~1.21.5",
+    "minecraft": "~1.21.4",
     "java": ">=21",
     "fabric-api": "*"
-  }
+}
 }

@@ -39,6 +39,11 @@ public class AbsoluteClient implements ClientModInitializer {
                 // Render HUD modules
                 for (com.absolute.client.module.Module module : ModuleManager.INSTANCE.getModulesByCategory(com.absolute.client.module.Category.HUD)) {
                     if (module.isEnabled()) {
+                        if (module instanceof com.absolute.client.module.HudElement) {
+                            ((com.absolute.client.module.HudElement) module).onRender2D(drawContext);
+                            continue;
+                        }
+
                         if (module instanceof com.absolute.client.module.impl.hud.PositionHudModule) {
                             ((com.absolute.client.module.impl.hud.PositionHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
@@ -103,11 +108,6 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.hud.SessionInfoHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
-
-                        } else if (module instanceof com.absolute.client.module.impl.hud.TargetHudModule) {
-                            ((com.absolute.client.module.impl.hud.TargetHudModule) module).render(
-                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
-                            );
                         } else if (module instanceof com.absolute.client.module.impl.hud.NowPlayingHudModule) {
                             ((com.absolute.client.module.impl.hud.NowPlayingHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
@@ -142,6 +142,10 @@ public class AbsoluteClient implements ClientModInitializer {
                             );
                         } else if (module instanceof com.absolute.client.module.impl.hud.CoordinatesHudModule) {
                             ((com.absolute.client.module.impl.hud.CoordinatesHudModule) module).render(
+                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                            );
+                        } else if (module instanceof com.absolute.client.module.impl.hud.TargetHudModule) {
+                            ((com.absolute.client.module.impl.hud.TargetHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
                         }
