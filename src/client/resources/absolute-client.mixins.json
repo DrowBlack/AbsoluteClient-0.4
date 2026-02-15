@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "package": "com.absolute.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "invoker.NativeImageInvoker",
+    "KeyboardMixin",
+    "ClientPlayerEntityMixin",
+    "ClientConnectionMixin",
+    "ClientPlayerInteractionManagerMixin",
+    "AbstractBlockStateMixin",
+    "XrayMixin",
+    "MouseMixin",
+    "ChatMixin",
+    "MixinChatInputSuggestor",
+    "DimensionEffectsMixin",
+    "ClientWorldMixin",
+    "HeldItemRendererMixin",
+    "ChamsMixin",
+    "EndCrystalChamsMixin",
+    "CapeRenderMixin"
+  ],
+  "client": [
+    "LightmapTextureManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

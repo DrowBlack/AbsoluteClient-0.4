@@ -1,0 +1,2717 @@
+{
+  "md5": "c06382a3fbd028f342577ab9ee0859cc",
+  "sha2": "8dfa0a87a5bc70b1aeed0d3b3f735e3a95994a7a",
+  "sha256": "1e5072bafd5f3f821a29cdfd59e5eed13b6a6b25b0e3dc512884f3d7a3c5b98a",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "registerGlobalReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload$Id;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler;)Z",
+            "sig": "<T::Lnet/minecraft/network/packet/CustomPayload;>(Lnet/minecraft/network/packet/CustomPayload$Id<TT;>;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler<TT;>;)Z"
+          },
+          {
+            "nme": "unregisterGlobalReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload$Id;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler;",
+            "sig": "(Lnet/minecraft/network/packet/CustomPayload$Id<*>;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler<*>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getGlobalReceivers",
+            "acc": 9,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Lnet/minecraft/util/Identifier;>;"
+          },
+          {
+            "nme": "registerReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload$Id;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler;)Z",
+            "sig": "<T::Lnet/minecraft/network/packet/CustomPayload;>(Lnet/minecraft/network/packet/CustomPayload$Id<TT;>;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler<TT;>;)Z"
+          },
+          {
+            "nme": "unregisterReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler;",
+            "sig": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler<*>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getReceived",
+            "acc": 9,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Lnet/minecraft/util/Identifier;>;",
+            "exs": [
+              "java/lang/IllegalStateException"
+            ]
+          },
+          {
+            "nme": "getSendable",
+            "acc": 9,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Lnet/minecraft/util/Identifier;>;",
+            "exs": [
+              "java/lang/IllegalStateException"
+            ]
+          },
+          {
+            "nme": "canSend",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Z",
+            "exs": [
+              "java/lang/IllegalArgumentException"
+            ]
+          },
+          {
+            "nme": "canSend",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload$Id;)Z",
+            "sig": "(Lnet/minecraft/network/packet/CustomPayload$Id<*>;)Z"
+          },
+          {
+            "nme": "getSender",
+            "acc": 9,
+            "dsc": "()Lnet/fabricmc/fabric/api/networking/v1/PacketSender;",
+            "exs": [
+              "java/lang/IllegalStateException"
+            ]
+          },
+          {
+            "nme": "send",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Register.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Register",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onChannelRegister",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List<Lnet/minecraft/util/Identifier;>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "registerGlobalReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking$LoginQueryRequestHandler;)Z"
+          },
+          {
+            "nme": "unregisterGlobalReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking$LoginQueryRequestHandler;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getGlobalReceivers",
+            "acc": 9,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Lnet/minecraft/util/Identifier;>;"
+          },
+          {
+            "nme": "registerReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking$LoginQueryRequestHandler;)Z",
+            "exs": [
+              "java/lang/IllegalStateException"
+            ]
+          },
+          {
+            "nme": "unregisterReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking$LoginQueryRequestHandler;",
+            "exs": [
+              "java/lang/IllegalStateException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon$ContextImpl.class": {
+        "ver": 65,
+        "acc": 65584,
+        "nme": "net/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon$ContextImpl",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "client",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "nme": "networkHandler",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;"
+          },
+          {
+            "nme": "responseSender",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/networking/v1/PacketSender;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "client",
+            "dsc": "Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "acc": 18,
+            "nme": "networkHandler",
+            "dsc": "Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;"
+          },
+          {
+            "acc": 18,
+            "nme": "responseSender",
+            "dsc": "Lnet/fabricmc/fabric/api/networking/v1/PacketSender;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/accessor/ConnectScreenAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/accessor/ConnectScreenAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getConnection",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/network/ClientConnection;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "connection"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/gui/screen/multiplayer/ConnectScreen"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/accessor/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/accessor/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/networking/client/ClientLoginNetworkAddon.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/networking/client/ClientLoginNetworkAddon",
+        "super": "net/fabricmc/fabric/impl/networking/AbstractNetworkAddon",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "invokeInitEvent",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "handlePacket",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/packet/s2c/login/LoginQueryRequestS2CPacket;)Z"
+          },
+          {
+            "nme": "handlePacket",
+            "acc": 2,
+            "dsc": "(ILnet/minecraft/util/Identifier;Lnet/minecraft/network/PacketByteBuf;)Z"
+          },
+          {
+            "nme": "handleRegistration",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/util/Identifier;)V"
+          },
+          {
+            "nme": "handleUnregistration",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/util/Identifier;)V"
+          },
+          {
+            "nme": "invokeDisconnectEvent",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "isReservedChannel",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Z"
+          },
+          {
+            "nme": "lambda$handlePacket$1",
+            "acc": 4098,
+            "dsc": "(ILjava/util/List;Lnet/minecraft/network/PacketByteBuf;)V"
+          },
+          {
+            "nme": "lambda$handlePacket$0",
+            "acc": 4106,
+            "dsc": "(Ljava/util/List;Lio/netty/channel/ChannelFuture;)V",
+            "exs": [
+              "java/lang/Exception"
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "handler",
+            "dsc": "Lnet/minecraft/client/network/ClientLoginNetworkHandler;"
+          },
+          {
+            "acc": 18,
+            "nme": "client",
+            "dsc": "Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "acc": 2,
+            "nme": "firstResponse",
+            "dsc": "Z"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "client",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "nme": "networkHandler",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;"
+          },
+          {
+            "nme": "responseSender",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/networking/v1/PacketSender;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/ClientConfigurationNetworkHandlerMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/ClientConfigurationNetworkHandlerMixin",
+        "super": "net/minecraft/client/network/ClientCommonNetworkHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/network/ClientConnection;Lnet/minecraft/client/network/ClientConnectionState;)V"
+          },
+          {
+            "nme": "initAddon",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/network/ClientConnection;Lnet/minecraft/client/network/ClientConnectionState;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "handleComplete",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/packet/s2c/config/ReadyS2CPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "onReady(Lnet/minecraft/network/packet/s2c/config/ReadyS2CPacket;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/network/ClientConnection;Lnet/minecraft/client/network/ClientConnectionState;)Lnet/minecraft/client/network/ClientPlayNetworkHandler;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "getAddon",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon;"
+          },
+          {
+            "nme": "getAddon",
+            "acc": 4161,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/AbstractNetworkAddon;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "addon",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientConfigurationNetworkHandler"
+                }
+              ],
+              "priority",
+              999
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/networking/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/networking/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Disconnect.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Disconnect",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onPlayDisconnect",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Init.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Init",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onConfigurationInit",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "receive",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$Context;)V",
+            "sig": "(TT;Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$Context;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon$ContextImpl.class": {
+        "ver": 65,
+        "acc": 65584,
+        "nme": "net/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon$ContextImpl",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/MinecraftClient;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;)V"
+          },
+          {
+            "nme": "player",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/network/ClientPlayerEntity;"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "client",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "nme": "responseSender",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/networking/v1/PacketSender;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "client",
+            "dsc": "Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "acc": 18,
+            "nme": "responseSender",
+            "dsc": "Lnet/fabricmc/fabric/api/networking/v1/PacketSender;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/networking/client/ClientNetworkingImpl.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/networking/client/ClientNetworkingImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getAddon",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;)Lnet/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon;"
+          },
+          {
+            "nme": "getAddon",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;)Lnet/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon;"
+          },
+          {
+            "nme": "getAddon",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/client/network/ClientLoginNetworkHandler;)Lnet/fabricmc/fabric/impl/networking/client/ClientLoginNetworkAddon;"
+          },
+          {
+            "nme": "createC2SPacket",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;)Lnet/minecraft/network/packet/Packet;",
+            "sig": "(Lnet/minecraft/network/packet/CustomPayload;)Lnet/minecraft/network/packet/Packet<Lnet/minecraft/network/listener/ServerCommonPacketListener;>;"
+          },
+          {
+            "nme": "getLoginConnection",
+            "acc": 9,
+            "dsc": "()Lnet/minecraft/network/ClientConnection;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getClientConfigurationAddon",
+            "acc": 9,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getClientPlayAddon",
+            "acc": 9,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "setClientPlayAddon",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon;)V"
+          },
+          {
+            "nme": "setClientConfigurationAddon",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon;)V"
+          },
+          {
+            "nme": "clientInit",
+            "acc": 9,
+            "dsc": "()V"
+          },
+          {
+            "nme": "handleVersionPacket",
+            "acc": 10,
+            "dsc": "(Lnet/fabricmc/fabric/impl/networking/CommonVersionPayload;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;)I"
+          },
+          {
+            "nme": "lambda$clientInit$3",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/impl/networking/CommonRegisterPayload;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context;)V"
+          },
+          {
+            "nme": "lambda$clientInit$2",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/impl/networking/CommonVersionPayload;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context;)V"
+          },
+          {
+            "nme": "lambda$clientInit$1",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$clientInit$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "LOGIN",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/GlobalReceiverRegistry;",
+            "sig": "Lnet/fabricmc/fabric/impl/networking/GlobalReceiverRegistry<Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking$LoginQueryRequestHandler;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "CONFIGURATION",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/GlobalReceiverRegistry;",
+            "sig": "Lnet/fabricmc/fabric/impl/networking/GlobalReceiverRegistry<Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler<*>;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "PLAY",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/GlobalReceiverRegistry;",
+            "sig": "Lnet/fabricmc/fabric/impl/networking/GlobalReceiverRegistry<Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler<*>;>;"
+          },
+          {
+            "acc": 10,
+            "nme": "currentPlayAddon",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon;"
+          },
+          {
+            "acc": 10,
+            "nme": "currentConfigurationAddon",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon;"
+          },
+          {
+            "acc": 4120,
+            "nme": "$assertionsDisabled",
+            "dsc": "Z"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$QueryStart.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$QueryStart",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onLoginQueryStart",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking$LoginQueryRequestHandler.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientLoginNetworking$LoginQueryRequestHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "receive",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/network/PacketByteBuf;Ljava/util/function/Consumer;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/network/PacketByteBuf;Ljava/util/function/Consumer<Lio/netty/channel/ChannelFutureListener;>;)Ljava/util/concurrent/CompletableFuture<Lnet/minecraft/network/PacketByteBuf;>;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Unregister.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Unregister",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onChannelUnregister",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List<Lnet/minecraft/util/Identifier;>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/ClientPlayNetworkHandlerMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/ClientPlayNetworkHandlerMixin",
+        "super": "net/minecraft/client/network/ClientCommonNetworkHandler",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/network/ClientConnection;Lnet/minecraft/client/network/ClientConnectionState;)V"
+          },
+          {
+            "nme": "initAddon",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/network/ClientConnection;Lnet/minecraft/client/network/ClientConnectionState;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "handleServerPlayReady",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/network/packet/s2c/play/GameJoinS2CPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "onGameJoin(Lnet/minecraft/network/packet/s2c/play/GameJoinS2CPacket;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "getAddon",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon;"
+          },
+          {
+            "nme": "getAddon",
+            "acc": 4161,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/AbstractNetworkAddon;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "addon",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientPlayNetworkHandler"
+                }
+              ],
+              "priority",
+              999
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/ClientLoginNetworkHandlerMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/ClientLoginNetworkHandlerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "initAddon",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/network/ClientConnection;Lnet/minecraft/client/MinecraftClient;Lnet/minecraft/client/network/ServerInfo;Lnet/minecraft/client/gui/screen/Screen;ZLjava/time/Duration;Ljava/util/function/Consumer;Lnet/minecraft/client/network/CookieStorage;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "handleQueryRequest",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/network/packet/s2c/login/LoginQueryRequestS2CPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "onQueryRequest(Lnet/minecraft/network/packet/s2c/login/LoginQueryRequestS2CPacket;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Ljava/util/function/Consumer;accept(Ljava/lang/Object;)V",
+                        "remap",
+                        false,
+                        "shift",
+                        [
+                          "Lorg/spongepowered/asm/mixin/injection/At$Shift;",
+                          "AFTER"
+                        ]
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "cancellable",
+                  true
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "getAddon",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/client/ClientLoginNetworkAddon;"
+          },
+          {
+            "nme": "getAddon",
+            "acc": 4161,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/AbstractNetworkAddon;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "client",
+            "dsc": "Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "acc": 2,
+            "nme": "connection",
+            "dsc": "Lnet/minecraft/network/ClientConnection;"
+          },
+          {
+            "acc": 2,
+            "nme": "addon",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/client/ClientLoginNetworkAddon;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientLoginNetworkHandler"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Disconnect.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Disconnect",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onConfigurationDisconnect",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$static$5",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Disconnect;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Disconnect;"
+          },
+          {
+            "nme": "lambda$static$4",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Disconnect;Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$static$3",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$QueryStart;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$QueryStart;"
+          },
+          {
+            "nme": "lambda$static$2",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$QueryStart;Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Init;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Init;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Init;Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "INIT",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Init;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "QUERY_START",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$QueryStart;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "DISCONNECT",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Disconnect;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "registerGlobalReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload$Id;Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler;)Z",
+            "sig": "<T::Lnet/minecraft/network/packet/CustomPayload;>(Lnet/minecraft/network/packet/CustomPayload$Id<TT;>;Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler<TT;>;)Z"
+          },
+          {
+            "nme": "unregisterGlobalReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler;",
+            "sig": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler<*>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getGlobalReceivers",
+            "acc": 9,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Lnet/minecraft/util/Identifier;>;"
+          },
+          {
+            "nme": "registerReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload$Id;Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler;)Z",
+            "sig": "<T::Lnet/minecraft/network/packet/CustomPayload;>(Lnet/minecraft/network/packet/CustomPayload$Id<TT;>;Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler<TT;>;)Z"
+          },
+          {
+            "nme": "unregisterReceiver",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler;",
+            "sig": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler<*>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getReceived",
+            "acc": 9,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Lnet/minecraft/util/Identifier;>;",
+            "exs": [
+              "java/lang/IllegalStateException"
+            ]
+          },
+          {
+            "nme": "getSendable",
+            "acc": 9,
+            "dsc": "()Ljava/util/Set;",
+            "sig": "()Ljava/util/Set<Lnet/minecraft/util/Identifier;>;",
+            "exs": [
+              "java/lang/IllegalStateException"
+            ]
+          },
+          {
+            "nme": "canSend",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Z",
+            "exs": [
+              "java/lang/IllegalArgumentException"
+            ]
+          },
+          {
+            "nme": "canSend",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload$Id;)Z",
+            "sig": "(Lnet/minecraft/network/packet/CustomPayload$Id<*>;)Z"
+          },
+          {
+            "nme": "createC2SPacket",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;)Lnet/minecraft/network/packet/Packet;",
+            "sig": "<T::Lnet/minecraft/network/packet/CustomPayload;>(TT;)Lnet/minecraft/network/packet/Packet<Lnet/minecraft/network/listener/ServerCommonPacketListener;>;"
+          },
+          {
+            "nme": "getSender",
+            "acc": 9,
+            "dsc": "()Lnet/fabricmc/fabric/api/networking/v1/PacketSender;",
+            "exs": [
+              "java/lang/IllegalStateException"
+            ]
+          },
+          {
+            "nme": "send",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Join.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Join",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onPlayReady",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Unregister.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Unregister",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onChannelUnregister",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List<Lnet/minecraft/util/Identifier;>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Init.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Init",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onPlayInit",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/ClientCommonNetworkHandlerMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/ClientCommonNetworkHandlerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onCustomPayload",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/packet/s2c/common/CustomPayloadS2CPacket;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "onCustomPayload(Lnet/minecraft/network/packet/s2c/common/CustomPayloadS2CPacket;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "HEAD"
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "cancellable",
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientCommonNetworkHandler"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "receive",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context;)V",
+            "sig": "(TT;Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$Context;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$static$5",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Disconnect;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Disconnect;"
+          },
+          {
+            "nme": "lambda$static$4",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Disconnect;Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$static$3",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Join;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Join;"
+          },
+          {
+            "nme": "lambda$static$2",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Join;Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Init;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Init;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Init;Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "INIT",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Init;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "JOIN",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Join;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "DISCONNECT",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Disconnect;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "client",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "nme": "player",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/network/ClientPlayerEntity;"
+          },
+          {
+            "nme": "responseSender",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/networking/v1/PacketSender;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/accessor/ClientCommonNetworkHandlerAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/accessor/ClientCommonNetworkHandlerAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getConnection",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/network/ClientConnection;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "connection"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientCommonNetworkHandler"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Complete.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Complete",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onConfigurationComplete",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Disconnect.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Disconnect",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onLoginDisconnect",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/accessor/MinecraftClientAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/accessor/MinecraftClientAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getConnection",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/network/ClientConnection;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "integratedServerConnection"
+                ]
+              }
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/MinecraftClient"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/accessor/ClientLoginNetworkHandlerAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/accessor/ClientLoginNetworkHandlerAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getConnection",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/network/ClientConnection;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "connection"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientLoginNetworkHandler"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Start.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Start",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onConfigurationStart",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon",
+        "super": "net/fabricmc/fabric/impl/networking/client/ClientCommonNetworkAddon",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "invokeInitEvent",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onServerReady",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "receive",
+            "acc": 4,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler;Lnet/minecraft/network/packet/CustomPayload;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler<*>;Lnet/minecraft/network/packet/CustomPayload;)V"
+          },
+          {
+            "nme": "createPacket",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;)Lnet/minecraft/network/packet/Packet;",
+            "sig": "(Lnet/minecraft/network/packet/CustomPayload;)Lnet/minecraft/network/packet/Packet<*>;"
+          },
+          {
+            "nme": "invokeRegisterEvent",
+            "acc": 4,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Lnet/minecraft/util/Identifier;>;)V"
+          },
+          {
+            "nme": "invokeUnregisterEvent",
+            "acc": 4,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Lnet/minecraft/util/Identifier;>;)V"
+          },
+          {
+            "nme": "invokeDisconnectEvent",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "receive",
+            "acc": 4164,
+            "dsc": "(Ljava/lang/Object;Lnet/minecraft/network/packet/CustomPayload;)V"
+          },
+          {
+            "nme": "lambda$receive$0",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler;Lnet/minecraft/network/packet/CustomPayload;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "context",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/client/ClientPlayNetworkAddon$ContextImpl;"
+          },
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/networking/client/ClientCommonNetworkAddon.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/impl/networking/client/ClientCommonNetworkAddon",
+        "super": "net/fabricmc/fabric/impl/networking/AbstractChanneledNetworkAddon",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lnet/fabricmc/fabric/impl/networking/GlobalReceiverRegistry;Lnet/minecraft/network/ClientConnection;Ljava/lang/String;Lnet/minecraft/client/network/ClientCommonNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V",
+            "sig": "(Lnet/fabricmc/fabric/impl/networking/GlobalReceiverRegistry<TH;>;Lnet/minecraft/network/ClientConnection;Ljava/lang/String;TT;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "onServerReady",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "handleRegistration",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/util/Identifier;)V"
+          },
+          {
+            "nme": "handleUnregistration",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/util/Identifier;)V"
+          },
+          {
+            "nme": "isReservedChannel",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Z"
+          },
+          {
+            "nme": "schedule",
+            "acc": 4,
+            "dsc": "(Ljava/lang/Runnable;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 20,
+            "nme": "handler",
+            "dsc": "Lnet/minecraft/client/network/ClientCommonNetworkHandler;",
+            "sig": "TT;"
+          },
+          {
+            "acc": 20,
+            "nme": "client",
+            "dsc": "Lnet/minecraft/client/MinecraftClient;"
+          },
+          {
+            "acc": 4,
+            "nme": "isServerReady",
+            "dsc": "Z"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/networking/client/accessor/ClientConfigurationNetworkHandlerAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/networking/client/accessor/ClientConfigurationNetworkHandlerAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getProfile",
+            "acc": 1025,
+            "dsc": "()Lcom/mojang/authlib/GameProfile;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "profile"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/network/ClientConfigurationNetworkHandler"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$static$9",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Ready;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Ready;"
+          },
+          {
+            "nme": "lambda$static$8",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Ready;Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$static$7",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Disconnect;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Disconnect;"
+          },
+          {
+            "nme": "lambda$static$6",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Disconnect;Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$static$5",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Complete;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Complete;"
+          },
+          {
+            "nme": "lambda$static$4",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Complete;Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$static$3",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Start;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Start;"
+          },
+          {
+            "nme": "lambda$static$2",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Start;Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Init;)Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Init;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Init;Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "INIT",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Init;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "START",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Start;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "COMPLETE",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Complete;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "DISCONNECT",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Disconnect;>;"
+          },
+          {
+            "acc": 131097,
+            "nme": "READY",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Ready;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon",
+        "super": "net/fabricmc/fabric/impl/networking/client/ClientCommonNetworkAddon",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          },
+          {
+            "nme": "invokeInitEvent",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onServerReady",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "receiveRegistration",
+            "acc": 4,
+            "dsc": "(ZLnet/fabricmc/fabric/impl/networking/RegistrationPayload;)V"
+          },
+          {
+            "nme": "handle",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;)Z"
+          },
+          {
+            "nme": "invokeStartEvent",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "receive",
+            "acc": 4,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler;Lnet/minecraft/network/packet/CustomPayload;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler<*>;Lnet/minecraft/network/packet/CustomPayload;)V"
+          },
+          {
+            "nme": "createPacket",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/network/packet/CustomPayload;)Lnet/minecraft/network/packet/Packet;",
+            "sig": "(Lnet/minecraft/network/packet/CustomPayload;)Lnet/minecraft/network/packet/Packet<*>;"
+          },
+          {
+            "nme": "invokeRegisterEvent",
+            "acc": 4,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Lnet/minecraft/util/Identifier;>;)V"
+          },
+          {
+            "nme": "invokeUnregisterEvent",
+            "acc": 4,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Lnet/minecraft/util/Identifier;>;)V"
+          },
+          {
+            "nme": "handleComplete",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "invokeDisconnectEvent",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getChannelInfoHolder",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/impl/networking/ChannelInfoHolder;"
+          },
+          {
+            "nme": "receive",
+            "acc": 4164,
+            "dsc": "(Ljava/lang/Object;Lnet/minecraft/network/packet/CustomPayload;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "context",
+            "dsc": "Lnet/fabricmc/fabric/impl/networking/client/ClientConfigurationNetworkAddon$ContextImpl;"
+          },
+          {
+            "acc": 2,
+            "nme": "sentInitialRegisterPacket",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "hasStarted",
+            "dsc": "Z"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$static$3",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Unregister;)Lnet/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Unregister;"
+          },
+          {
+            "nme": "lambda$static$2",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Unregister;Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List;)V"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Register;)Lnet/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Register;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Register;Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "REGISTER",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Register;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "UNREGISTER",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Unregister;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Register.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/C2SPlayChannelEvents$Register",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onChannelRegister",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/client/network/ClientPlayNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List<Lnet/minecraft/util/Identifier;>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Init.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientLoginConnectionEvents$Init",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onLoginStart",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientLoginNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Ready.class": {
+        "ver": 65,
+        "acc": 132609,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/ClientConfigurationConnectionEvents$Ready",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "onConfigurationReady",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/minecraft/client/MinecraftClient;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/Deprecated;"
+          },
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$static$3",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Unregister;)Lnet/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Unregister;"
+          },
+          {
+            "nme": "lambda$static$2",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Unregister;Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List;)V"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Register;)Lnet/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Register;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Register;Lnet/minecraft/client/network/ClientConfigurationNetworkHandler;Lnet/fabricmc/fabric/api/networking/v1/PacketSender;Lnet/minecraft/client/MinecraftClient;Ljava/util/List;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "REGISTER",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Register;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "UNREGISTER",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/networking/v1/C2SConfigurationChannelEvents$Unregister;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
