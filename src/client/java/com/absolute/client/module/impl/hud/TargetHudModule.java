@@ -6,9 +6,7 @@ import com.absolute.client.util.render.Render2DEngine;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.PlayerSkinDrawer;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
-import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.MathHelper;
 import org.lwjgl.glfw.GLFW;
@@ -96,14 +94,16 @@ public class TargetHudModule extends Module {
             int scissorH = (int)(h * sScale);
             
             RenderSystem.enableScissor(scissorX, scissorY, scissorW, scissorH);
-            if (lastTarget instanceof AbstractClientPlayerEntity player) {
-                int size = (int)portraitSize - 4;
-                int drawX = (int)portraitX + 2;
-                int drawY = (int)portraitY + 2;
-                PlayerSkinDrawer.draw(context, player.getSkinTextures(), drawX, drawY, size);
-            } else {
-                InventoryScreen.drawEntity(context, (int)portraitX + 5, (int)portraitY + 5, (int)portraitX + (int)portraitSize - 6, (int)portraitY + (int)portraitSize - 6, 17, 0.0625f, 0.0f, 0.0f, lastTarget);
-            }
+            
+            float mouseX = (float)mc.mouse.getX() * ((float)mc.getWindow().getScaledWidth() / mc.getWindow().getWidth());
+            float mouseY = (float)mc.mouse.getY() * ((float)mc.getWindow().getScaledHeight() / mc.getWindow().getHeight());
+            
+            float lookX = (x + 22) - mouseX;
+            float lookY = (y + 20) - mouseY;
+
+            // 1.21.4 İÇİN KESİN UYUMLU 10 PARAMETRELİ İMZA:
+            // context, x1, y1, x2, y2, size, mouseX, mouseY, headYaw, entity
+            InventoryScreen.drawEntity(context, (int)x + 5, (int)y + 5, (int)x + 40, (int)y + 38, 17, 0.0625f, lookX, lookY, lastTarget);
             
             RenderSystem.disableScissor();
         } catch (Exception ignored) {}
