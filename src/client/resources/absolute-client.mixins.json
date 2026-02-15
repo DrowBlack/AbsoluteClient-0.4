@@ -15,7 +15,10 @@
     "MixinChatInputSuggestor",
     "DimensionEffectsMixin",
     "ClientWorldMixin",
-    "HeldItemRendererMixin"
+    "HeldItemRendererMixin",
+    "ChamsMixin",
+    "EndCrystalChamsMixin",
+    "CapeRenderMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"

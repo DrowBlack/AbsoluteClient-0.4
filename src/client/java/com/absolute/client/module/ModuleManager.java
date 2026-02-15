@@ -52,6 +52,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.client.HudEditorModule());
         modules.add(new com.absolute.client.module.impl.client.TerminalModule());
         modules.add(new com.absolute.client.module.impl.client.FontManagerModule());
+        modules.add(new com.absolute.client.module.impl.client.CapeModule());
         
         // Combat
         modules.add(new com.absolute.client.module.impl.combat.KillAura());
