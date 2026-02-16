@@ -7,7 +7,6 @@ import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil;
-import com.absolute.client.util.SmoothFontRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -105,7 +104,7 @@ public class TotemCounterHudModule extends Module {
     }
     
     private void renderGlass(DrawContext context, int totemCount) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         float scale = panelScale.getValue().floatValue();
         int baseWidth = 100;
@@ -149,15 +148,15 @@ public class TotemCounterHudModule extends Module {
         int textY = y + (int)(12 * scale);
         int textCol = applyAlpha(textColor.getRGB(), fadeAnimation);
         
-        font.drawString(context, countText, textX, textY, textCol, true);
+        context.drawTextWithShadow(mc.textRenderer, countText, (int)textX, (int)textY, textCol);
         
         // Label
         String label = "Totems";
-        font.drawString(context, label, textX, textY + (int)(12 * scale), applyAlpha(0x88FFFFFF, fadeAnimation), false);
+        context.drawText(mc.textRenderer, label, textX, textY + (int)(12 * scale), applyAlpha(0x88FFFFFF, fadeAnimation), false);
     }
     
     private void renderModern(DrawContext context, int totemCount) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         float scale = panelScale.getValue().floatValue();
         int baseWidth = 120;
@@ -204,11 +203,11 @@ public class TotemCounterHudModule extends Module {
         int textY = y + (int)(10 * scale);
         int textCol = applyAlpha(accent, fadeAnimation);
         
-        font.drawString(context, countText, textX, textY, textCol, true);
+        context.drawTextWithShadow(mc.textRenderer, countText, (int)textX, (int)textY, textCol);
         
         // Label
         String label = "Totems";
-        font.drawString(context, label, textX, textY + (int)(14 * scale), applyAlpha(textColor.getRGB(), fadeAnimation * 0.7f), false);
+        context.drawText(mc.textRenderer, label, textX, textY + (int)(14 * scale), applyAlpha(textColor.getRGB(), fadeAnimation * 0.7f), false);
     }
     
     private void renderCompact(DrawContext context, int totemCount) {
@@ -239,9 +238,9 @@ public class TotemCounterHudModule extends Module {
     
     private void renderMinimal(DrawContext context, int totemCount) {
         String text = String.valueOf(totemCount);
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         int textCol = applyAlpha(getTotemColor(totemCount), fadeAnimation);
-        font.drawString(context, text, x, y, textCol, true);
+        context.drawTextWithShadow(mc.textRenderer, text, (int)x, (int)y, textCol);
     }
     
     private void renderClassic(DrawContext context, int totemCount) {

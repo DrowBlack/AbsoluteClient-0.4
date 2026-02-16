@@ -32,6 +32,15 @@ public abstract class Module {
         enabled = true;
         onEnable();
         
+        // Play enable sound
+        try {
+            com.absolute.client.module.impl.client.SoundsModule sounds = 
+                com.absolute.client.module.impl.client.SoundsModule.getInstance();
+            if (sounds != null) {
+                sounds.playEnableSound();
+            }
+        } catch (Exception ignored) {}
+        
         // Notify
         try {
             com.absolute.client.module.impl.client.NotificationsModule notif = com.absolute.client.module.impl.client.NotificationsModule.getInstance();
@@ -44,6 +53,15 @@ public abstract class Module {
     public void disable() {
         enabled = false;
         onDisable();
+        
+        // Play disable sound
+        try {
+            com.absolute.client.module.impl.client.SoundsModule sounds = 
+                com.absolute.client.module.impl.client.SoundsModule.getInstance();
+            if (sounds != null) {
+                sounds.playDisableSound();
+            }
+        } catch (Exception ignored) {}
         
         // Notify
         try {

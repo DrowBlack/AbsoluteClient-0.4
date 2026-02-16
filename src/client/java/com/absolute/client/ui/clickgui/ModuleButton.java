@@ -3,7 +3,6 @@ package com.absolute.client.ui.clickgui;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.Setting;
 import com.absolute.client.util.AnimationUtil;
-import com.absolute.client.util.GUIFontRenderer;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 
@@ -84,7 +83,7 @@ public class ModuleButton {
     }
 
     public void render(DrawContext ctx, int x, int y, int width, int mouseX, int mouseY) {
-        GUIFontRenderer guiFont = GUIFontRenderer.getInstance();
+        net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();
 
         // Animate
         expandAnimation = AnimationUtil.animate(expanded ? 1f : 0f, expandAnimation, 12f);
@@ -121,7 +120,7 @@ public class ModuleButton {
 
         int bindWidth = 0;
         if (bindStr != null && !bindStr.isEmpty()) {
-            bindWidth = (int) guiFont.getWidth(bindStr) + 4; // 4px spacing
+            bindWidth = (int) mc.textRenderer.getWidth(bindStr) + 4; // 4px spacing
         }
 
         // Module name - trim to fit available space
@@ -131,21 +130,21 @@ public class ModuleButton {
         String name = module.getName();
         if (binding)
             name = "> " + name + " <";
-        String trimmed = guiFont.trimToWidth(name, Math.max(20, availableNameWidth));
-        guiFont.drawString(ctx, trimmed, x + leftPadding, y + 2, textColor);
+        String trimmed = mc.textRenderer.trimToWidth(name, Math.max(20, availableNameWidth));
+        ctx.drawText(mc.textRenderer, trimmed, (int)x + leftPadding, (int)y + 2, textColor, false);
 
         // Keybind label - render if exists
         if (bindStr != null && !bindStr.isEmpty()) {
             int bindColor = binding ? COLOR_ACCENT : 0xFF888888;
             int bindX = x + width - rightPadding - arrowWidth - bindWidth + 2;
-            guiFont.drawString(ctx, bindStr, bindX, y + 2, bindColor);
+            ctx.drawText(mc.textRenderer, bindStr, (int)bindX, (int)y + 2, bindColor, false);
         }
 
         // Expand arrow (if has settings)
         if (!settingComponents.isEmpty()) {
             String arrow = expanded ? "v" : ">";
             int arrowX = x + width - rightPadding - 8;
-            guiFont.drawString(ctx, arrow, arrowX, y + 2, 0xFF888888);
+            ctx.drawText(mc.textRenderer, arrow, (int)arrowX, (int)y + 2, 0xFF888888, false);
         }
 
         // --- Settings area (scissored & animated) ---
@@ -207,17 +206,6 @@ public class ModuleButton {
                             .setScreen(new com.absolute.client.ui.terminal.TerminalScreen());
                     return true;
                 }
-                if (module instanceof com.absolute.client.module.impl.client.FontManagerModule) {
-                    try {
-                        net.minecraft.client.MinecraftClient.getInstance()
-                                .setScreen(new com.absolute.client.ui.FontSelectionScreen());
-                    } catch (Exception e) {
-                        System.err.println("Error opening Font Selection Screen: " + e.getMessage());
-                        e.printStackTrace();
-                    }
-                    return true;
-                }
-
                 if (!settingComponents.isEmpty()) {
                     expanded = !expanded;
                     return true;

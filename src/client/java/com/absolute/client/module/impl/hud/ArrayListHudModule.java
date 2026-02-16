@@ -8,7 +8,6 @@ import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil;
-import com.absolute.client.util.SmoothFontRenderer;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -98,15 +97,14 @@ public class ArrayListHudModule extends Module {
     }
     
     private void renderModern(DrawContext context, List<Module> modules, int startX, int startY) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
         float scale = panelScale.getValue().floatValue();
         int yOffset = 0;
         
         for (int i = 0; i < modules.size(); i++) {
             Module module = modules.get(i);
             String name = module.getName();
-            int textWidth = (int) (font.getStringWidth(name) * scale);
-            int textHeight = (int) (font.getFontHeight() * scale);
+            int textWidth = (int) (mc.textRenderer.getWidth(name) * scale);
+            int textHeight = (int) (mc.textRenderer.fontHeight * scale);
             
             int color = getColor(i, modules.size());
             
@@ -135,7 +133,7 @@ public class ArrayListHudModule extends Module {
             }
             
             // Text
-            font.drawString(context, name, moduleX + (int)(8 * scale), moduleY + (int)(4 * scale), color, true);
+            context.drawTextWithShadow(mc.textRenderer, name, (int)moduleX + (int)(8 * scale), (int)moduleY + (int)(4 * scale), color);
             
             yOffset += moduleHeight + (int)(2 * scale);
         }
@@ -161,7 +159,6 @@ public class ArrayListHudModule extends Module {
             if (showBackground.getValue()) {
                 int bgColor1 = 0xA0000000;
                 int bgColor2 = 0x50000000;
-                int bgWidth = textWidth + (int)(4 * scale);
                 int bgHeight = textHeight + (int)(4 * scale);
                 context.fillGradient(textX - (int)(2 * scale), startY + yOffset, startX, startY + yOffset + bgHeight, bgColor1, bgColor2);
             }
@@ -177,15 +174,14 @@ public class ArrayListHudModule extends Module {
     }
     
     private void renderMinimal(DrawContext context, List<Module> modules, int startX, int startY) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
         float scale = panelScale.getValue().floatValue();
         int yOffset = 0;
         
         for (int i = 0; i < modules.size(); i++) {
             Module module = modules.get(i);
             String name = module.getName();
-            int textWidth = (int) (font.getStringWidth(name) * scale);
-            int textHeight = (int) (font.getFontHeight() * scale);
+            int textWidth = (int) (mc.textRenderer.getWidth(name) * scale);
+            int textHeight = (int) (mc.textRenderer.fontHeight * scale);
             
             int color = getColor(i, modules.size());
             
@@ -193,7 +189,7 @@ public class ArrayListHudModule extends Module {
             int textX = startX - textWidth;
             int textY = startY + yOffset;
             
-            font.drawString(context, name, textX, textY, color, true);
+            context.drawTextWithShadow(mc.textRenderer, name, (int)textX, (int)textY, color);
             
             yOffset += textHeight + (int)(2 * scale);
         }

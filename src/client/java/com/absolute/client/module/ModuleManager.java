@@ -51,8 +51,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.client.MusicPlayerModule());
         modules.add(new com.absolute.client.module.impl.client.HudEditorModule());
         modules.add(new com.absolute.client.module.impl.client.TerminalModule());
-        modules.add(new com.absolute.client.module.impl.client.FontManagerModule());
         modules.add(new com.absolute.client.module.impl.client.CapeModule());
+        modules.add(new com.absolute.client.module.impl.client.SoundsModule());
         
         // Combat
         modules.add(new com.absolute.client.module.impl.combat.KillAura());
@@ -71,6 +71,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Speed());
         modules.add(new com.absolute.client.module.impl.movement.Flight());
         modules.add(new com.absolute.client.module.impl.movement.Step());
+        modules.add(new com.absolute.client.module.impl.movement.Scaffold());
         
         // Misc
         modules.add(new com.absolute.client.module.impl.misc.FakePlayer());

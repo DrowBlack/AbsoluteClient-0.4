@@ -7,7 +7,6 @@ import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil;
-import com.absolute.client.util.SmoothFontRenderer;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -153,7 +152,7 @@ public class CpsCounterHudModule extends Module {
     }
     
     private void renderGlass(DrawContext context, int leftCps, int rightCps) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         float scale = panelScale.getValue().floatValue();
         int baseWidth = 120;
@@ -209,24 +208,24 @@ public class CpsCounterHudModule extends Module {
         
         if (showBoth.getValue()) {
             // Title
-            font.drawString(context, "CPS", contentX, contentY, accent, true);
+            context.drawTextWithShadow(mc.textRenderer, "CPS", (int)contentX, (int)contentY, accent);
             
             // Left CPS
             String leftText = "L: " + leftCps;
-            font.drawString(context, leftText, contentX, contentY + (int)(14 * scale), textCol, false);
+            context.drawText(mc.textRenderer, leftText, (int)contentX, (int)contentY + (int)(14 * scale), textCol, false);
             
             // Right CPS
             String rightText = "R: " + rightCps;
-            font.drawString(context, rightText, contentX + (int)(50 * scale), contentY + (int)(14 * scale), textCol, false);
+            context.drawText(mc.textRenderer, rightText, (int)contentX + (int)(50 * scale), (int)contentY + (int)(14 * scale), textCol, false);
         } else {
             // Single line
             String text = "CPS: " + leftCps;
-            font.drawString(context, text, contentX, contentY, textCol, true);
+            context.drawTextWithShadow(mc.textRenderer, text, (int)contentX, (int)contentY, textCol);
         }
     }
     
     private void renderModern(DrawContext context, int leftCps, int rightCps) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         float scale = panelScale.getValue().floatValue();
         int baseWidth = 110;
@@ -264,11 +263,11 @@ public class CpsCounterHudModule extends Module {
         
         if (showBoth.getValue()) {
             // Title with accent color
-            font.drawString(context, "CPS", contentX, contentY, accent, true);
+            context.drawTextWithShadow(mc.textRenderer, "CPS", (int)contentX, (int)contentY, accent);
             
             // Left CPS with bar
             String leftText = "L: " + leftCps;
-            font.drawString(context, leftText, contentX, contentY + (int)(16 * scale), textCol, false);
+            context.drawText(mc.textRenderer, leftText, (int)contentX, (int)contentY + (int)(16 * scale), textCol, false);
             
             int barY = contentY + (int)(28 * scale);
             int barWidth = (int)(80 * scale);
@@ -284,27 +283,27 @@ public class CpsCounterHudModule extends Module {
             
             // Right CPS
             String rightText = "R: " + rightCps;
-            font.drawString(context, rightText, contentX, contentY + (int)(36 * scale), textCol, false);
+            context.drawText(mc.textRenderer, rightText, (int)contentX, (int)contentY + (int)(36 * scale), textCol, false);
         } else {
             // Single line display
             String text = "CPS: " + leftCps;
-            font.drawString(context, text, contentX, contentY, accent, true);
+            context.drawTextWithShadow(mc.textRenderer, text, (int)contentX, (int)contentY, accent);
             
             String value = String.valueOf(leftCps);
-            int valueX = x + width - (int)(10 * scale) - (int)font.getStringWidth(value);
-            font.drawString(context, value, valueX, contentY, textCol, false);
+            int valueX = x + width - (int)(10 * scale) - mc.textRenderer.getWidth(value);
+            context.drawText(mc.textRenderer, value, (int)valueX, (int)contentY, textCol, false);
         }
     }
     
     private void renderCompact(DrawContext context, int leftCps, int rightCps) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         String text = showBoth.getValue() ? 
             String.format("CPS %d | %d", leftCps, rightCps) : 
             String.format("CPS %d", leftCps);
         
         float scale = panelScale.getValue().floatValue();
-        int width = (int)((font.getStringWidth(text) + 16) * scale);
+        int width = (int)((mc.textRenderer.getWidth(text) + 16) * scale);
         int height = (int)(20 * scale);
         int radius = cornerRadius.getValue().intValue();
         
@@ -323,11 +322,11 @@ public class CpsCounterHudModule extends Module {
         // Text
         int textX = x + (int)(8 * scale);
         int textY = y + (int)(6 * scale);
-        font.drawString(context, text, textX, textY, textCol, false);
+        context.drawText(mc.textRenderer, text, (int)textX, (int)textY, textCol, false);
     }
     
     private void renderMinimal(DrawContext context, int leftCps, int rightCps) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         String text = showBoth.getValue() ? 
             String.format("CPS %d | %d", leftCps, rightCps) : 
@@ -336,7 +335,7 @@ public class CpsCounterHudModule extends Module {
         int textCol = applyAlpha(getCpsColor(leftCps), fadeAnimation);
         
         // Just text, no background
-        font.drawString(context, text, x, y, textCol, true);
+        context.drawTextWithShadow(mc.textRenderer, text, (int)x, (int)y, textCol);
     }
     
     private void renderClassic(DrawContext context, int leftCps, int rightCps) {

@@ -7,7 +7,6 @@ import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil;
-import com.absolute.client.util.SmoothFontRenderer;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -200,9 +199,8 @@ public class FpsHudModule extends Module {
         }
         
         // Text
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
         int textX = colorIndicator.getValue() ? x + (int)(18 * scale) : x + (int)(8 * scale);
-        font.drawString(context, text, textX, y + (int)(8 * scale), applyAlpha(textColor.getRGB(), fadeAnimation), true);
+        context.drawText(mc.textRenderer, text, textX, y + (int)(8 * scale), applyAlpha(textColor.getRGB(), fadeAnimation), true);
     }
     
     private void renderCompact(DrawContext context, String text, int fps) {
@@ -216,7 +214,7 @@ public class FpsHudModule extends Module {
     }
     
     private void renderMinimal(DrawContext context, String text, int fps) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         // FPS color
         int color;
@@ -228,7 +226,7 @@ public class FpsHudModule extends Module {
             color = 0xFFFF0000;
         }
         
-        font.drawString(context, text, x, y, color, true);
+        context.drawTextWithShadow(mc.textRenderer, text, (int)x, (int)y, color);
     }
     
     private void renderClassic(DrawContext context, String text, int fps) {

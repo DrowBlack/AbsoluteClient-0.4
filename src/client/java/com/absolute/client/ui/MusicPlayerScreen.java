@@ -6,7 +6,6 @@ import com.absolute.client.module.ModuleManager;
 import com.absolute.client.module.impl.client.ClickGuiModule;
 import com.absolute.client.module.impl.client.MusicPlayerModule;
 import com.absolute.client.util.AnimationUtil;
-import com.absolute.client.util.FontRenderer;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;

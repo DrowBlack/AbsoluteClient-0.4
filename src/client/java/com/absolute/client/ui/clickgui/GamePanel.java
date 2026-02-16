@@ -4,7 +4,6 @@ import com.absolute.client.AbsoluteClient;
 import com.absolute.client.module.Module;
 import com.absolute.client.module.impl.games.TetrisModule;
 import com.absolute.client.module.impl.games.SnakeModule;
-import com.absolute.client.util.FontRenderer;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 
@@ -45,23 +44,12 @@ public class GamePanel {
         RenderUtil.drawRoundedRect(ctx, x, y, width, HEADER_HEIGHT, 6, COLOR_HEADER);
 
         // Title
-        FontRenderer fr = AbsoluteClient.fontRenderer;
         String title = module.getName();
-        if (fr != null) {
-            fr.drawString(ctx, title, x + 5, y + 4, 0xFFFFFFFF);
-        } else {
-            ctx.drawText(net.minecraft.client.MinecraftClient.getInstance().textRenderer, title, x + 5, y + 5,
-                    0xFFFFFFFF, false);
-        }
+        ctx.drawText(net.minecraft.client.MinecraftClient.getInstance().textRenderer, title, x + 5, y + 5, 0xFFFFFFFF, false);
 
         // Close button
         int closeX = x + width - 15;
-        if (fr != null) {
-            fr.drawString(ctx, "x", closeX, y + 4, 0xFFFF4444);
-        } else {
-            ctx.drawText(net.minecraft.client.MinecraftClient.getInstance().textRenderer, "x", closeX, y + 5,
-                    0xFFFF4444, false);
-        }
+        ctx.drawText(net.minecraft.client.MinecraftClient.getInstance().textRenderer, "x", closeX, y + 5, 0xFFFF4444, false);
 
         // Game content
         int contentY = y + HEADER_HEIGHT;

@@ -7,7 +7,6 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.ui.Notification;
-import com.absolute.client.util.FontRenderer;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
@@ -261,19 +260,10 @@ public class NotificationsModule extends Module {
         RenderUtil.drawRoundedRect(context, x + 2, y + 4, 2, height - 8, 1, notifColor);
         
         // Title
-        FontRenderer fr = AbsoluteClient.fontRenderer;
-        if (fr != null) {
-            fr.drawStringWithShadow(context, notif.getTitle(), x + 10, y + 6, 0xFFFFFFFF);
-        } else {
-            context.drawText(mc.textRenderer, notif.getTitle(), x + 10, y + 6, 0xFFFFFFFF, true);
-        }
+        context.drawTextWithShadow(mc.textRenderer, notif.getTitle(), (int)x + 10, (int)y + 6, 0xFFFFFFFF);
         
         // Message
-        if (fr != null) {
-            fr.drawString(context, notif.getMessage(), x + 10, y + 18, 0xFFBBBBBB);
-        } else {
-            context.drawText(mc.textRenderer, notif.getMessage(), x + 10, y + 18, 0xFFBBBBBB, false);
-        }
+        context.drawText(mc.textRenderer, notif.getMessage(), (int)x + 10, (int)y + 18, 0xFFBBBBBB, false);
         
         // Progress bar
         float progress = notif.getProgress();
