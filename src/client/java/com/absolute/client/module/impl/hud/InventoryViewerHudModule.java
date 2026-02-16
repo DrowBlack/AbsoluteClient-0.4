@@ -3,12 +3,16 @@ package com.absolute.client.module.impl.hud;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
+import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
+import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
 
 public class InventoryViewerHudModule extends Module {
+    private final ColorSetting bgColor;
+    private final NumberSetting bgAlpha;
     private final BooleanSetting showBackground;
     private final NumberSetting scale;
     private int x = 5;
@@ -17,9 +21,13 @@ public class InventoryViewerHudModule extends Module {
     public InventoryViewerHudModule() {
         super("Inventory Viewer", "Shows your inventory", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
         
+        this.bgColor = new ColorSetting("Background Color", new java.awt.Color(10, 10, 10, 76).getRGB());
+        this.bgAlpha = new NumberSetting("Transparency", 76, 0, 255, 1);
         this.showBackground = new BooleanSetting("Show Background", true);
         this.scale = new NumberSetting("Scale", 1.0, 0.5, 2.0, 0.1);
         
+        addSetting(bgColor);
+        addSetting(bgAlpha);
         addSetting(showBackground);
         addSetting(scale);
     }
@@ -30,22 +38,32 @@ public class InventoryViewerHudModule extends Module {
         int slotSize = 18;
         int rows = 3;
         int cols = 9;
-        int width = cols * slotSize;
-        int height = rows * slotSize;
+        int padding = 8;
+        int titleHeight = 18;
+        int width = cols * slotSize + padding * 2;
+        int height = rows * slotSize + padding * 2 + titleHeight;
         
-        // Draw background
-        if (showBackground.getValue()) {
-            context.fill(x, y, x + width, y + height, 0xCC000000);
-            
-            // Draw border
-            int borderColor = com.absolute.client.ui.ThemeManager.getCurrentThemeColor();
-            context.fill(x, y, x + width, y + 1, borderColor);
-            context.fill(x, y + height - 1, x + width, y + height, borderColor);
-            context.fill(x, y, x + 1, y + height, borderColor);
-            context.fill(x + width - 1, y, x + width, y + height, borderColor);
+        // Glass panel background
+        int colorInt = bgColor.getRGB();
+        int alphaValue = (int)bgAlpha.getValue().doubleValue();
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(context, x, y, width, height, 8, 
+                finalColor, 8.0f, 1.0f);
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, 8, finalColor.getRGB());
         }
         
+        // Title
+        String title = "Inventory";
+        int titleX = x + padding;
+        int titleY = y + padding;
+        context.drawText(mc.textRenderer, title, titleX, titleY, 0xFF8B7FFF, true);
+        
         // Draw items (inventory slots 9-35, excluding hotbar)
+        int itemStartY = y + padding + titleHeight;
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 int slotIndex = 9 + row * 9 + col;
@@ -53,10 +71,13 @@ public class InventoryViewerHudModule extends Module {
                 if (slotIndex < mc.player.getInventory().size()) {
                     ItemStack stack = mc.player.getInventory().getStack(slotIndex);
                     
+                    int itemX = x + padding + col * slotSize;
+                    int itemY = itemStartY + row * slotSize;
+                    
+                    // Slot background
+                    RenderUtil.drawRoundedRect(context, itemX, itemY, 16, 16, 2, 0x30000000);
+                    
                     if (!stack.isEmpty()) {
-                        int itemX = x + col * slotSize + 1;
-                        int itemY = y + row * slotSize + 1;
-                        
                         context.drawItem(stack, itemX, itemY);
                         context.drawStackOverlay(mc.textRenderer, stack, itemX, itemY);
                     }
@@ -66,11 +87,11 @@ public class InventoryViewerHudModule extends Module {
     }
     
     public int getWidth() {
-        return 9 * 18;
+        return 180;
     }
     
     public int getHeight() {
-        return 3 * 18;
+        return 80;
     }
     
     public int getX() { return x; }

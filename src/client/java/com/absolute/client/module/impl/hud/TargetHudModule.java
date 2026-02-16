@@ -12,7 +12,6 @@ import net.minecraft.util.math.MathHelper;
 import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import org.lwjgl.opengl.GL11;
 
 public class TargetHudModule extends Module {
     private final ColorSetting bgColor = new ColorSetting("Background Color", new Color(10, 10, 10, 76).getRGB()); 

@@ -17,6 +17,8 @@ import java.util.Comparator;
 import java.util.List;
 
 public class ArrayListHudModule extends Module {
+    private final ColorSetting bgColor = new ColorSetting("Background Color", new java.awt.Color(10, 10, 10, 76).getRGB());
+    private final NumberSetting bgAlpha = new NumberSetting("Transparency", 76, 0, 255, 1);
     private final ColorSetting backgroundColor;
     private final ColorSetting accentColor;
     private final ColorSetting gradientStartColor;
@@ -44,6 +46,8 @@ public class ArrayListHudModule extends Module {
         this.displayMode = new ModeSetting("Display Mode", "Modern", "Modern", "Classic", "Minimal");
         this.panelScale = new NumberSetting("Panel Scale", 1.0, 0.5, 2.0, 0.1);
         
+        addSetting(bgColor);
+        addSetting(bgAlpha);
         addSetting(displayMode);
         addSetting(panelScale);
         addSetting(colorMode);
@@ -114,8 +118,20 @@ public class ArrayListHudModule extends Module {
             
             // TRUE Glass Morphism Background
             if (showBackground.getValue()) {
-                int bgColor = 0x2D000000; // Very translucent for glass
-                RenderUtil.drawGlassMorphismPanel(context, moduleX, moduleY, moduleWidth, moduleHeight, (int)(8 * scale), bgColor, color);
+                // Glass panel background
+                int colorInt = bgColor.getRGB();
+                int alphaValue = (int)bgAlpha.getValue().doubleValue();
+                java.awt.Color base = new java.awt.Color(colorInt);
+                java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+                
+                try {
+                    com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                        context, moduleX, moduleY, moduleWidth, moduleHeight, (int)(8 * scale), 
+                        finalColor, 8.0f, 1.0f
+                    );
+                } catch (Exception e) {
+                    RenderUtil.drawRoundedRect(context, moduleX, moduleY, moduleWidth, moduleHeight, (int)(8 * scale), finalColor.getRGB());
+                }
             }
             
             // Text

@@ -163,7 +163,11 @@ public class CpsCounterHudModule extends Module {
         int height = (int)(baseHeight * scale);
         int radius = cornerRadius.getValue().intValue();
         
-        int bgColor = applyAlpha(backgroundColor.getRGB(), fadeAnimation);
+        // Glass panel background
+        int colorInt = backgroundColor.getRGB();
+        int alphaValue = (colorInt >> 24) & 0xFF;
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
         int accent = applyAlpha(getCpsColor(leftCps), fadeAnimation);
         int textCol = applyAlpha(textColor.getRGB(), fadeAnimation);
         
@@ -174,8 +178,14 @@ public class CpsCounterHudModule extends Module {
             RenderUtil.drawGlow(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
         }
         
-        // Glass panel
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, radius, bgColor, accent);
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, radius, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+        }
         
         // Border outline (NO left vertical bar)
         if (enableBorder.getValue() && !borderStyle.getValue().equals("None")) {
@@ -226,12 +236,22 @@ public class CpsCounterHudModule extends Module {
         int height = (int)(baseHeight * scale);
         int radius = cornerRadius.getValue().intValue();
         
-        int bgColor = applyAlpha(backgroundColor.getRGB(), fadeAnimation);
+        // Glass panel background
+        int colorInt = backgroundColor.getRGB();
+        int alphaValue = (colorInt >> 24) & 0xFF;
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
         int accent = applyAlpha(getCpsColor(leftCps), fadeAnimation);
         int textCol = applyAlpha(textColor.getRGB(), fadeAnimation);
         
-        // Background panel
-        RenderUtil.drawRoundedRect(context, x, y, width, height, radius, bgColor);
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, radius, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+        }
         
         // Border
         if (enableBorder.getValue() && !borderStyle.getValue().equals("None")) {

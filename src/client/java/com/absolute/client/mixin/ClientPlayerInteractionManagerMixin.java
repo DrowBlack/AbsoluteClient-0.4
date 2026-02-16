@@ -31,14 +31,6 @@ public class ClientPlayerInteractionManagerMixin {
                     targetHud.setTarget(livingEntity);
                 }
                 
-                // Update Combo Counter
-                com.absolute.client.module.impl.hud.ComboCounterHudModule comboCounter = 
-                    (com.absolute.client.module.impl.hud.ComboCounterHudModule) ModuleManager.INSTANCE.getModule(
-                        com.absolute.client.module.impl.hud.ComboCounterHudModule.class);
-                if (comboCounter != null && comboCounter.isEnabled()) {
-                    comboCounter.onHit(livingEntity);
-                }
-                
                 // Update Reach Display
                 com.absolute.client.module.impl.hud.ReachDisplayHudModule reachDisplay = 
                     (com.absolute.client.module.impl.hud.ReachDisplayHudModule) ModuleManager.INSTANCE.getModule(

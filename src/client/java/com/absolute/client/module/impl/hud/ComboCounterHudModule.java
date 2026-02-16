@@ -108,7 +108,20 @@ public class ComboCounterHudModule extends Module {
             int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x44000000;
             RenderUtil.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
         }
-        RenderUtil.drawRoundedRect(context, renderX, renderY, width, height, 6, backgroundColor.getRGB());
+                // Glass panel background
+        int colorInt = backgroundColor.getRGB();
+        int alphaValue = (colorInt >> 24) & 0xFF;
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, renderX, renderY, width, height, 6, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, renderX, renderY, width, height, 6, backgroundColor.getRGB());
+        }
         
         // Border (thicker for high combos)
         int borderThickness = displayCombo > 10 ? 2 : 1;
