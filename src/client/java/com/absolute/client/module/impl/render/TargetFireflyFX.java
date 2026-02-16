@@ -21,7 +21,7 @@ import java.util.List;
 
 public class TargetFireflyFX extends Module {
 
-    private final ModeSetting symbol = new ModeSetting("Symbol", "Cube", "Cube", "Crystal", "Dot", "Star", "Plus");
+    private final ModeSetting symbol = new ModeSetting("Symbol", "Cube", "Cube", "Crystal", "Dot", "StarLine", "Plus", "Heart", "Star", "Firefly");
     private final ColorSetting color = new ColorSetting("Color", 0xFFFFAA00);
     private final NumberSetting speed = new NumberSetting("Speed", 1.0, 0.1, 5.0, 0.1);
     private final NumberSetting size = new NumberSetting("Size", 0.1, 0.05, 0.5, 0.01);
@@ -82,9 +82,16 @@ public class TargetFireflyFX extends Module {
         // Update fireflies
         updateFireflies();
 
-        // Single shared buffer
+        // Single shared buffer for lines (only used if not texture mode)
         VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
-        VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
+        VertexConsumer buffer = null;
+
+        String symbolType = symbol.getValue();
+        boolean isTextureMode = symbolType.equals("Heart") || symbolType.equals("Star") || symbolType.equals("Firefly");
+        
+        if (!isTextureMode) {
+             buffer = immediate.getBuffer(RenderLayer.getLines());
+        }
 
         // Extract color once
         int colInt = color.getRGB();
@@ -93,8 +100,7 @@ public class TargetFireflyFX extends Module {
         int baseB = colInt & 0xFF;
         int alpha = opacity.getValue().intValue();
 
-        float s = (float) (size.getValue() * 0.2);
-        String symbolType = symbol.getValue();
+        float s = (float) (size.getValue() * 1.0); // Size multiplier
 
         for (int i = 0; i < fireflies.size(); i++) {
             Firefly f = fireflies.get(i);
@@ -103,38 +109,92 @@ public class TargetFireflyFX extends Module {
             float fz = (float) (entityZ + f.z);
 
             // Rainbow mode
+            java.awt.Color c = new java.awt.Color(baseR, baseG, baseB, alpha);
             int r = baseR, g = baseG, b = baseB;
+            
             if (rainbow.getValue()) {
                 float hue = (System.currentTimeMillis() % 3600) / 3600.0f + (i / (float) fireflies.size());
                 if (hue > 1.0f) hue -= 1.0f;
                 int rgb = java.awt.Color.HSBtoRGB(hue, 1.0f, 1.0f);
-                r = (rgb >> 16) & 0xFF;
-                g = (rgb >> 8) & 0xFF;
-                b = rgb & 0xFF;
+                c = new java.awt.Color(rgb);
+                r = c.getRed();
+                g = c.getGreen();
+                b = c.getBlue();
             }
 
-            // Draw symbol based on selection
-            switch (symbolType) {
-                case "Crystal":
-                    drawCrystal(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
-                    break;
-                case "Dot":
-                    drawDot(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
-                    break;
-                case "Star":
-                    drawStar(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
-                    break;
-                case "Plus":
-                    drawPlus(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
-                    break;
-                default: // Cube
-                    drawCubeLines(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
-                    break;
+            matrices.push();
+            matrices.translate(fx, fy, fz);
+
+            if (isTextureMode) {
+                // Face camera
+                matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+                matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
+                
+                // Render texture
+                 if (symbolType.equals("Heart")) {
+                    com.absolute.client.util.render.ThunderHackRenderUtil.drawHeart(matrices, c, s * 0.5f);
+                } else if (symbolType.equals("Star")) {
+                    com.absolute.client.util.render.ThunderHackRenderUtil.drawStar(matrices, c, s * 0.5f);
+                } else if (symbolType.equals("Firefly")) {
+                    com.absolute.client.util.render.ThunderHackRenderUtil.drawBloom(matrices, c, s * 0.5f); // Reusing bloom/firefly texture
+                }
+            } else {
+                 // Geometric lines - need to translate back effectively or adjust draw methods?
+                 // Existing draw methods take absolute coordinates mostly, or relative to matrices?
+                 // The existing code calculated fx, fy, fz and passed them to draw...
+                 // But now I translated matrices to fx, fy, fz.
+                 // So I should pass 0,0,0 to draw methods if I want to use matrix translation?
+                 // OR revert matrix usage for lines. 
+                 
+                 // Existing draw methods like drawCubeLines use RenderUtil.drawLine passed matrices.
+                 // RenderUtil.drawLine usually uses matrices.peek().getPositionMatrix().
+                 // If I translated matrices, I can pass 0,0,0.
+                 
+                 // Let's look at drawCubeLines: it takes cx, cy, cz.
+                 // If I pass 0,0,0 it will draw around 0,0,0 which is now fx, fy, fz in world.
+                 // This seems correct and cleaner.
+                 matrices.pop(); // Pop before drawing lines because existing methods likely expect to handle pos?
+                 // Actually the existing code didn't push/pop per particle. 
+                 // It just looped and called draw...(fx, fy, fz...)
+                 
+                 // So for lines, I should NOT push/pop and just call existing methods with fx, fy, fz.
+                 // But wait, my code above pushes.
+                 
+                 // Let's restructure loop slightly.
+            }
+            
+            if (!isTextureMode) {
+                 drawSymbolGeometric(matrices, buffer, symbolType, fx, fy, fz, (float)(size.getValue() * 0.2), r, g, b, alpha);
+            } else {
+                 matrices.pop(); // Pop only if we pushed (for texture mode)
             }
         }
 
-        // Single flush
-        immediate.draw();
+        if (!isTextureMode) {
+             immediate.draw();
+        }
+    }
+
+
+
+    private void drawSymbolGeometric(MatrixStack matrices, VertexConsumer buffer, String symbolType, float fx, float fy, float fz, float s, int r, int g, int b, int alpha) {
+        switch (symbolType) {
+            case "Crystal":
+                drawCrystal(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                break;
+            case "Dot":
+                drawDot(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                break;
+            case "StarLine":
+                drawStar(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                break;
+            case "Plus":
+                drawPlus(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                break;
+            default: // Cube
+                drawCubeLines(matrices, buffer, fx, fy, fz, s, r, g, b, alpha);
+                break;
+        }
     }
 
     private void drawCubeLines(MatrixStack matrices, VertexConsumer buffer,

@@ -58,7 +58,20 @@ public class ReachDisplayHudModule extends Module {
             int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x33000000;
             RenderUtil.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 10, glowColor);
         }
-        RenderUtil.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
+                // Glass panel background
+        int colorInt = backgroundColor.getRGB();
+        int alphaValue = (colorInt >> 24) & 0xFF;
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, 6, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
+        }
         RenderUtil.drawRoundedRectOutline(context, x, y, width, height, 6, 1, 
             (accentColor.getRGB() & 0x00FFFFFF) | 0x88000000);
         

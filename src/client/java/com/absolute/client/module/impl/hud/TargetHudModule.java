@@ -11,8 +11,9 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.MathHelper;
 import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.util.Identifier;
 import java.awt.Color;
-import org.lwjgl.opengl.GL11;
 
 public class TargetHudModule extends Module {
     private final ColorSetting bgColor = new ColorSetting("Background Color", new Color(10, 10, 10, 76).getRGB()); 
@@ -39,6 +40,9 @@ public class TargetHudModule extends Module {
     }
 
     public void onRender(DrawContext context, float tickDelta) {
+        // STRICT SAFETY RESET START
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+
         // Auto target selection
         LivingEntity target = (targetEntity != null && !targetEntity.isRemoved() && targetEntity.getHealth() > 0) 
                              ? targetEntity : (mc.targetedEntity instanceof LivingEntity ? (LivingEntity) mc.targetedEntity : null);
@@ -156,7 +160,7 @@ public class TargetHudModule extends Module {
 
         context.getMatrices().pop();
         
-        // RESTORE RENDERING STATE (CRITICAL FOR BLACK SCREEN BUG)
+        // RESTORE RENDERING STATE (STRICT RESET FOR BLACK SCREEN BUG)
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();

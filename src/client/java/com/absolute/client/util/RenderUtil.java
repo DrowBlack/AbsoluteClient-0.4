@@ -9,6 +9,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.Box;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
+import com.mojang.blaze3d.systems.RenderSystem;
 
 /**
  * Unified rendering utility for Absolute Client.
@@ -383,6 +384,52 @@ public final class RenderUtil {
     // ===============================================================
     //  3D WORLD RENDERING  (direct VertexConsumer API – zero reflection)
     // ===============================================================
+
+    /**
+     * Draw a wireframe box using explicit Tessellator calls (Immediate Mode).
+     * This allows ensuring the depth state is honored (or ignored) without RenderLayer overrides.
+     */
+    public static void drawSimpleBox(MatrixStack matrices, Box box, float r, float g, float b, float a, boolean depthTest) {
+        if (!depthTest) {
+            RenderSystem.disableDepthTest();
+        } else {
+            RenderSystem.enableDepthTest();
+        }
+
+        RenderSystem.setShader(net.minecraft.client.gl.ShaderProgramKeys.POSITION_COLOR);
+        net.minecraft.client.render.BufferBuilder buffer = net.minecraft.client.render.Tessellator.getInstance().begin(net.minecraft.client.render.VertexFormat.DrawMode.DEBUG_LINES, net.minecraft.client.render.VertexFormats.POSITION_COLOR);
+        
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        float x1 = (float)box.minX, y1 = (float)box.minY, z1 = (float)box.minZ;
+        float x2 = (float)box.maxX, y2 = (float)box.maxY, z2 = (float)box.maxZ;
+        
+        // Helper to add vertex
+        addSimpleLine(buffer, matrix, x1, y1, z1, x2, y1, z1, r, g, b, a);
+        addSimpleLine(buffer, matrix, x2, y1, z1, x2, y1, z2, r, g, b, a);
+        addSimpleLine(buffer, matrix, x2, y1, z2, x1, y1, z2, r, g, b, a);
+        addSimpleLine(buffer, matrix, x1, y1, z2, x1, y1, z1, r, g, b, a);
+        
+        addSimpleLine(buffer, matrix, x1, y2, z1, x2, y2, z1, r, g, b, a);
+        addSimpleLine(buffer, matrix, x2, y2, z1, x2, y2, z2, r, g, b, a);
+        addSimpleLine(buffer, matrix, x2, y2, z2, x1, y2, z2, r, g, b, a);
+        addSimpleLine(buffer, matrix, x1, y2, z2, x1, y2, z1, r, g, b, a);
+        
+        addSimpleLine(buffer, matrix, x1, y1, z1, x1, y2, z1, r, g, b, a);
+        addSimpleLine(buffer, matrix, x2, y1, z1, x2, y2, z1, r, g, b, a);
+        addSimpleLine(buffer, matrix, x2, y1, z2, x2, y2, z2, r, g, b, a);
+        addSimpleLine(buffer, matrix, x1, y1, z2, x1, y2, z2, r, g, b, a);
+        
+        net.minecraft.client.render.BufferRenderer.drawWithGlobalProgram(buffer.end());
+        
+        if (!depthTest) {
+            RenderSystem.enableDepthTest();
+        }
+    }
+    
+    private static void addSimpleLine(net.minecraft.client.render.VertexConsumer buffer, Matrix4f matrix, float x1, float y1, float z1, float x2, float y2, float z2, float r, float g, float b, float a) {
+         buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a);
+         buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a);
+    }
 
     /**
      * Draw a wireframe box in 3D world-space using the game's shared buffer.

@@ -16,7 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HotkeysHudModule extends Module {
-    private final ColorSetting backgroundColor;
+    private final ColorSetting bgColor;
+    private final NumberSetting bgAlpha;
     private final ColorSetting textColor;
     private final ColorSetting accentColor;
     private final ColorSetting keyBackgroundColor;
@@ -27,14 +28,15 @@ public class HotkeysHudModule extends Module {
     private final NumberSetting maxEntries;
     private final NumberSetting panelScale;
     private final ModeSetting displayMode;
-    
+
     private int x = 10;
     private int y = 300;
     
     public HotkeysHudModule() {
         super("Hotkeys", "Shows module keybinds", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
         
-        this.backgroundColor = new ColorSetting("Background", 0x2D1A1A2E);
+        this.bgColor = new ColorSetting("Background Color", new java.awt.Color(10, 10, 10, 76).getRGB());
+        this.bgAlpha = new NumberSetting("Transparency", 76, 0, 255, 1);
         this.textColor = new ColorSetting("Text Color", 0xFFE0E0E0);
         this.accentColor = new ColorSetting("Accent Color", 0xFF8B7FFF);
         this.keyBackgroundColor = new ColorSetting("Key Background", 0xFF2A2A3E);
@@ -46,9 +48,10 @@ public class HotkeysHudModule extends Module {
         this.panelScale = new NumberSetting("Panel Scale", 1.0, 0.5, 1.5, 0.1);
         this.displayMode = new ModeSetting("Display Mode", "Glass", "Glass", "Modern", "Minimal", "Classic");
         
+        addSetting(bgColor);
+        addSetting(bgAlpha);
         addSetting(displayMode);
         addSetting(panelScale);
-        addSetting(backgroundColor);
         addSetting(textColor);
         addSetting(accentColor);
         addSetting(keyBackgroundColor);
@@ -132,33 +135,27 @@ public class HotkeysHudModule extends Module {
     }
     
     private void renderGlass(DrawContext context, List<Module> modules, int width, int height, int entryHeight, int padding, int titleHeight, float scale) {
-        // Draw glow effect
-        if (enableGlow.getValue()) {
-            int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x30000000;
-            RenderUtil.drawGlow(context, x - 3, y - 3, width + 6, height + 6, 15, glowColor);
-        }
+        // Glass panel background - Target HUD style
+        int colorInt = bgColor.getRGB();
+        int alphaValue = (int)bgAlpha.getValue().doubleValue();
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
         
-        // TRUE Glass Morphism Panel
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, 14, backgroundColor.getRGB(), accentColor.getRGB());
-        
-        // Border outline (NO left vertical bar)
-        if (enableBorder.getValue()) {
-            RenderUtil.drawRoundedRectOutline(context, x, y, width, height, 14, 1, applyAlpha(accentColor.getRGB(), 0.6f));
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(context, x, y, width, height, 8, 
+                finalColor, 8.0f, 1.0f);
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, 8, finalColor.getRGB());
         }
         
         // Draw title bar if enabled
         int contentY = y + padding;
         if (showTitle.getValue()) {
             // Title text
-            String title = "HOTKEYS";
+            String title = "Hotkeys";
             int titleX = x + padding + (int)(4 * scale);
-            int titleY = contentY + (int)(6 * scale);
-            context.drawText(mc.textRenderer, title, titleX, titleY, accentColor.getRGB(), false);
-            
-            // Keybind count
-            String count = String.valueOf(modules.size());
-            int countX = x + width - padding - mc.textRenderer.getWidth(count) - (int)(4 * scale);
-            context.drawText(mc.textRenderer, count, countX, titleY, textColor.getRGB() & 0x88FFFFFF, false);
+            int titleY = contentY + (int)(4 * scale);
+            context.drawText(mc.textRenderer, title, titleX, titleY, accentColor.getRGB(), true);
             
             contentY += titleHeight;
         }
@@ -178,32 +175,16 @@ public class HotkeysHudModule extends Module {
             int nameY = entryY + (int)(4 * scale);
             
             // Draw module name
-            int nameColor = module.isEnabled() ? accentColor.getRGB() : (textColor.getRGB() & 0xAAFFFFFF);
+            int nameColor = module.isEnabled() ? 0xFFFFFFFF : 0x88FFFFFF;
             context.drawText(mc.textRenderer, name, nameX, nameY, nameColor, false);
             
-            // Draw keybind box
+            // Draw keybind
             String keyName = getKeyName(module.getKey());
-            int keyWidth = mc.textRenderer.getWidth(keyName) + (int)(8 * scale);
-            int keyX = x + width - padding - keyWidth - (int)(3 * scale);
-            int keyY = entryY + (int)(2 * scale);
+            int keyX = x + width - padding - mc.textRenderer.getWidth(keyName) - (int)(3 * scale);
+            int keyY = entryY + (int)(4 * scale);
             
-            // Key background
-            int keyBg = module.isEnabled() ? 
-                ((accentColor.getRGB() & 0x00FFFFFF) | 0x30000000) : 
-                0x30000000;
-            RenderUtil.drawRoundedRect(context, keyX, keyY, keyWidth, (int)(14 * scale), (int)(4 * scale), keyBg);
-            
-            // Key border
-            if (module.isEnabled()) {
-                int keyBorderColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x80000000;
-                RenderUtil.drawRoundedRectOutline(context, keyX, keyY, keyWidth, (int)(14 * scale), (int)(4 * scale), 1, keyBorderColor);
-            }
-            
-            // Key text
-            int keyTextX = keyX + (int)(4 * scale);
-            int keyTextY = keyY + (int)(3 * scale);
-            int keyTextColor = module.isEnabled() ? 0xFFFFFFFF : 0x88FFFFFF;
-            context.drawText(mc.textRenderer, keyName, keyTextX, keyTextY, keyTextColor, false);
+            int keyTextColor = module.isEnabled() ? accentColor.getRGB() : 0x88FFFFFF;
+            context.drawText(mc.textRenderer, keyName, keyX, keyY, keyTextColor, false);
         }
     }
     

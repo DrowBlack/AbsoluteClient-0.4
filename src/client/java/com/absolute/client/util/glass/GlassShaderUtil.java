@@ -34,6 +34,12 @@ public class GlassShaderUtil {
             GL20.glAttachShader(programId, fragId);
             GL20.glLinkProgram(programId);
             
+            // Cleanup shaders after linking
+            GL20.glDetachShader(programId, vertId);
+            GL20.glDetachShader(programId, fragId);
+            GL20.glDeleteShader(vertId);
+            GL20.glDeleteShader(fragId);
+
             System.out.println("[OK] Shader basariyla yuklendi: " + name);
             return programId;
         } catch (Exception e) { e.printStackTrace(); return 0; }

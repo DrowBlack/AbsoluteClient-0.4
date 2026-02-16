@@ -1,0 +1,92 @@
+{
+  "enable": {
+    "sounds": [
+      "absolute:enable"
+    ]
+  },
+  "disable": {
+    "sounds": [
+      "absolute:disable"
+    ]
+  },
+  "skeet": {
+    "sounds": [
+      "absolute:skeet"
+    ]
+  },
+  "uwu": {
+    "sounds": [
+      "absolute:uwu"
+    ]
+  },
+  "cutie": {
+    "sounds": [
+      "absolute:cutie"
+    ]
+  },
+  "orthodox": {
+    "sounds": [
+      "absolute:orthodox"
+    ]
+  },
+  "rifk": {
+    "sounds": [
+      "absolute:rifk"
+    ]
+  },
+  "pmsound": {
+    "sounds": [
+      "absolute:pmsound"
+    ]
+  },
+  "moan1": {
+    "sounds": [
+      "absolute:moan1"
+    ]
+  },
+  "moan2": {
+    "sounds": [
+      "absolute:moan2"
+    ]
+  },
+  "moan3": {
+    "sounds": [
+      "absolute:moan3"
+    ]
+  },
+  "moan4": {
+    "sounds": [
+      "absolute:moan4"
+    ]
+  },
+  "boolean": {
+    "sounds": [
+      "absolute:boolean"
+    ]
+  },
+  "keypress": {
+    "sounds": [
+      "absolute:keypress"
+    ]
+  },
+  "keyrelease": {
+    "sounds": [
+      "absolute:keyrelease"
+    ]
+  },
+  "scroll": {
+    "sounds": [
+      "absolute:scroll"
+    ]
+  },
+  "swipein": {
+    "sounds": [
+      "absolute:swipein"
+    ]
+  },
+  "swipeout": {
+    "sounds": [
+      "absolute:swipeout"
+    ]
+  }
+}

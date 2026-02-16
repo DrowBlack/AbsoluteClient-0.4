@@ -8,7 +8,6 @@ import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil;
-import com.absolute.client.util.SmoothFontRenderer;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -17,6 +16,8 @@ import java.util.Comparator;
 import java.util.List;
 
 public class ArrayListHudModule extends Module {
+    private final ColorSetting bgColor = new ColorSetting("Background Color", new java.awt.Color(10, 10, 10, 76).getRGB());
+    private final NumberSetting bgAlpha = new NumberSetting("Transparency", 76, 0, 255, 1);
     private final ColorSetting backgroundColor;
     private final ColorSetting accentColor;
     private final ColorSetting gradientStartColor;
@@ -44,6 +45,8 @@ public class ArrayListHudModule extends Module {
         this.displayMode = new ModeSetting("Display Mode", "Modern", "Modern", "Classic", "Minimal");
         this.panelScale = new NumberSetting("Panel Scale", 1.0, 0.5, 2.0, 0.1);
         
+        addSetting(bgColor);
+        addSetting(bgAlpha);
         addSetting(displayMode);
         addSetting(panelScale);
         addSetting(colorMode);
@@ -58,6 +61,10 @@ public class ArrayListHudModule extends Module {
     
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled()) return;
+        
+        // STRICT SAFETY: Push matrix and reset color
+        context.getMatrices().push();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         
         // Get enabled modules (excluding HUD category)
         List<Module> enabledModules = new ArrayList<>();
@@ -91,18 +98,21 @@ public class ArrayListHudModule extends Module {
                 renderMinimal(context, enabledModules, startX, startY);
                 break;
         }
+        
+        // STRICT SAFETY: Restore state
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        context.getMatrices().pop();
     }
     
     private void renderModern(DrawContext context, List<Module> modules, int startX, int startY) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
         float scale = panelScale.getValue().floatValue();
         int yOffset = 0;
         
         for (int i = 0; i < modules.size(); i++) {
             Module module = modules.get(i);
             String name = module.getName();
-            int textWidth = (int) (font.getStringWidth(name) * scale);
-            int textHeight = (int) (font.getFontHeight() * scale);
+            int textWidth = (int) (mc.textRenderer.getWidth(name) * scale);
+            int textHeight = (int) (mc.textRenderer.fontHeight * scale);
             
             int color = getColor(i, modules.size());
             
@@ -114,12 +124,24 @@ public class ArrayListHudModule extends Module {
             
             // TRUE Glass Morphism Background
             if (showBackground.getValue()) {
-                int bgColor = 0x2D000000; // Very translucent for glass
-                RenderUtil.drawGlassMorphismPanel(context, moduleX, moduleY, moduleWidth, moduleHeight, (int)(8 * scale), bgColor, color);
+                // Glass panel background
+                int colorInt = bgColor.getRGB();
+                int alphaValue = (int)bgAlpha.getValue().doubleValue();
+                java.awt.Color base = new java.awt.Color(colorInt);
+                java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+                
+                try {
+                    com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                        context, moduleX, moduleY, moduleWidth, moduleHeight, (int)(8 * scale), 
+                        finalColor, 8.0f, 1.0f
+                    );
+                } catch (Exception e) {
+                    RenderUtil.drawRoundedRect(context, moduleX, moduleY, moduleWidth, moduleHeight, (int)(8 * scale), finalColor.getRGB());
+                }
             }
             
             // Text
-            font.drawString(context, name, moduleX + (int)(8 * scale), moduleY + (int)(4 * scale), color, true);
+            context.drawTextWithShadow(mc.textRenderer, name, (int)moduleX + (int)(8 * scale), (int)moduleY + (int)(4 * scale), color);
             
             yOffset += moduleHeight + (int)(2 * scale);
         }
@@ -145,7 +167,6 @@ public class ArrayListHudModule extends Module {
             if (showBackground.getValue()) {
                 int bgColor1 = 0xA0000000;
                 int bgColor2 = 0x50000000;
-                int bgWidth = textWidth + (int)(4 * scale);
                 int bgHeight = textHeight + (int)(4 * scale);
                 context.fillGradient(textX - (int)(2 * scale), startY + yOffset, startX, startY + yOffset + bgHeight, bgColor1, bgColor2);
             }
@@ -161,15 +182,14 @@ public class ArrayListHudModule extends Module {
     }
     
     private void renderMinimal(DrawContext context, List<Module> modules, int startX, int startY) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
         float scale = panelScale.getValue().floatValue();
         int yOffset = 0;
         
         for (int i = 0; i < modules.size(); i++) {
             Module module = modules.get(i);
             String name = module.getName();
-            int textWidth = (int) (font.getStringWidth(name) * scale);
-            int textHeight = (int) (font.getFontHeight() * scale);
+            int textWidth = (int) (mc.textRenderer.getWidth(name) * scale);
+            int textHeight = (int) (mc.textRenderer.fontHeight * scale);
             
             int color = getColor(i, modules.size());
             
@@ -177,7 +197,7 @@ public class ArrayListHudModule extends Module {
             int textX = startX - textWidth;
             int textY = startY + yOffset;
             
-            font.drawString(context, name, textX, textY, color, true);
+            context.drawTextWithShadow(mc.textRenderer, name, (int)textX, (int)textY, color);
             
             yOffset += textHeight + (int)(2 * scale);
         }

@@ -75,6 +75,10 @@ public class PotionEffectsHudModule extends Module {
         Collection<StatusEffectInstance> effects = mc.player.getStatusEffects();
         if (effects.isEmpty()) return;
         
+        // STRICT SAFETY: Push matrix and reset color
+        context.getMatrices().push();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        
         List<StatusEffectInstance> effectList = new ArrayList<>(effects);
         
         switch (displayMode.getValue()) {
@@ -97,6 +101,10 @@ public class PotionEffectsHudModule extends Module {
                 renderClassic(context, effectList);
                 break;
         }
+        
+        // STRICT SAFETY: Restore state
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        context.getMatrices().pop();
     }
     
     private int getPotionColor() {
@@ -275,7 +283,20 @@ public class PotionEffectsHudModule extends Module {
                 int glowColor = (color & 0x00FFFFFF) | 0x33000000;
                 RenderUtil.drawGlow(context, x - 2, y + yOffset - 2, width + 4, height + 4, 10, glowColor);
             }
+                    // Glass panel background
+        int colorInt = backgroundColor.getRGB();
+        int alphaValue = (colorInt >> 24) & 0xFF;
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y + yOffset, width, height, 6, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
             RenderUtil.drawRoundedRect(context, x, y + yOffset, width, height, 6, backgroundColor.getRGB());
+        }
             RenderUtil.drawRoundedRectOutline(context, x, y + yOffset, width, height, 6, 1, 
                 (color & 0x00FFFFFF) | 0x88000000);
             
@@ -301,7 +322,20 @@ public class PotionEffectsHudModule extends Module {
             
             int color = effect.getEffectType().value().getColor();
             
+                    // Glass panel background
+        int colorInt = backgroundColor.getRGB();
+        int alphaValue = (colorInt >> 24) & 0xFF;
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x + xOffset, y, width, height, 4, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
             RenderUtil.drawRoundedRect(context, x + xOffset, y, width, height, 4, backgroundColor.getRGB());
+        }
             RenderUtil.drawRoundedRectOutline(context, x + xOffset, y, width, height, 4, 1, 
                 (color & 0x00FFFFFF) | 0xAA000000);
             
@@ -316,7 +350,20 @@ public class PotionEffectsHudModule extends Module {
         int width = mc.textRenderer.getWidth(text) + 16;
         int height = 20;
         
-        RenderUtil.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
+                // Glass panel background
+        int colorInt = backgroundColor.getRGB();
+        int alphaValue = (colorInt >> 24) & 0xFF;
+        java.awt.Color base = new java.awt.Color(colorInt);
+        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, 6, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
+        }
         context.drawText(mc.textRenderer, text, x + 8, y + 6, textColor.getRGB(), true);
     }
     

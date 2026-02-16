@@ -10,7 +10,6 @@ import org.slf4j.LoggerFactory;
 
 public class AbsoluteClient implements ClientModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("absolute-client");
-    public static com.absolute.client.util.FontRenderer fontRenderer;
 
     @Override
     public void onInitializeClient() {
@@ -18,6 +17,9 @@ public class AbsoluteClient implements ClientModInitializer {
         // com.absolute.client.util.AntiTamper.init();
         
         LOGGER.info("Initializing Absolute Client...");
+        
+        // Initialize custom sounds
+        com.absolute.client.sound.CustomSounds.initialize();
         
         // Force initialization of Managers
         ModuleManager.INSTANCE.getClass();

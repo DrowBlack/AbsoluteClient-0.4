@@ -93,7 +93,7 @@ public class StorageESP extends Module {
                 double z = pos.getZ() - cameraPos.z;
 
                 Box box = new Box(x, y, z, x + 1, y + 1, z + 1);
-                RenderUtil.drawBox(matrices, buffer, box, r, g, b, a);
+                RenderUtil.drawSimpleBox(matrices, box, r / 255f, g / 255f, b / 255f, a / 255f, false);
 
                 if (tracer.getValue()) {
                     float cx = (float) (x + 0.5);

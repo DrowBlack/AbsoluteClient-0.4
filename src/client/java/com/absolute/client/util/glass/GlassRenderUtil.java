@@ -5,6 +5,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.*;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL30;
 import java.awt.Color;
 
@@ -25,6 +26,9 @@ public class GlassRenderUtil {
                                      float radius, Color color, float blurStrength, float brightness) {
         init();
         if (roundedRectShader == 0 || mc.getWindow() == null) return;
+
+        // CRITICAL SAFETY: Backup entire GL state
+        com.absolute.client.util.render.RenderStateDriver.backup();
 
         int screenWidth = mc.getWindow().getFramebufferWidth();
         int screenHeight = mc.getWindow().getFramebufferHeight();
@@ -50,6 +54,9 @@ public class GlassRenderUtil {
         // 2. Bulanıklaştırma (Kawase Blur)
         int blurredTexture = KawaseBlur.renderBlur(captureFramebuffer.getColorAttachmentId(), blurStrength);
 
+        // FIX: Switch back to Main Framebuffer and restore Viewport to screen size
+        mc.getFramebuffer().beginWrite(true);
+
         // 3. Shader ile Çizim
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -65,6 +72,7 @@ public class GlassRenderUtil {
         GlassShaderUtil.setUniform4f(roundedRectShader, "color", 
             color.getRed() / 255f, color.getGreen() / 255f, color.getBlue() / 255f, color.getAlpha() / 255f);
 
+        GL13.glActiveTexture(GL13.GL_TEXTURE0); // Ensure unit 0
         GL11.glBindTexture(GL11.GL_TEXTURE_2D, blurredTexture);
         
         // Quad çizimi
@@ -76,11 +84,11 @@ public class GlassRenderUtil {
         buffer.vertex(-1, 1, 0).texture(0, 1);
         BufferRenderer.draw(buffer.end());
 
-        GlassShaderUtil.stopProgram();
-        GL11.glBindTexture(GL11.GL_TEXTURE_2D, 0);
-        RenderSystem.disableBlend();
+        // CRITICAL SAFETY: Restore entire GL state
+        // This handles disabling shaders, resetting textures, blend, depth, etc.
+        com.absolute.client.util.render.RenderStateDriver.restore();
         
-        // Restore main framebuffer
-        mc.getFramebuffer().beginWrite(false);
+        // Restore main framebuffer writing (RenderStateDriver doesn't track FBO binding effectively usually, so we ensure MC's FBO is back)
+        mc.getFramebuffer().beginWrite(true);
     }
 }

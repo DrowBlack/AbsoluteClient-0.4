@@ -40,6 +40,9 @@ public class KawaseBlur {
         init();
         if (mc.getWindow() == null) return sourceTexture;
 
+        // CRITICAL SAFETY: Backup state locally
+        com.absolute.client.util.render.RenderStateDriver.backup();
+
         int screenWidth = mc.getWindow().getFramebufferWidth();
         int screenHeight = mc.getWindow().getFramebufferHeight();
         
@@ -47,8 +50,7 @@ public class KawaseBlur {
 
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         GL11.glDepthMask(false);
-        GL11.glEnable(GL11.GL_BLEND);
-        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+        GL11.glDisable(GL11.GL_BLEND);
 
         int currentTexture = sourceTexture;
 
@@ -92,12 +94,9 @@ public class KawaseBlur {
             currentTexture = targetFb.getColorAttachmentId();
         }
 
-        GL11.glDepthMask(true);
-        GL11.glEnable(GL11.GL_DEPTH_TEST);
+        // CRITICAL SAFETY: Restore state
+        com.absolute.client.util.render.RenderStateDriver.restore();
         
-        // Restore main framebuffer
-        mc.getFramebuffer().beginWrite(false);
-
         return currentTexture;
     }
 

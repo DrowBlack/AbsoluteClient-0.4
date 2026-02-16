@@ -4,8 +4,8 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.util.AnimationUtil;
-import com.absolute.client.util.GUIFontRenderer;
 import com.absolute.client.util.RenderUtil;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 
 import java.util.ArrayList;
@@ -210,13 +210,13 @@ public class Panel {
         RenderUtil.drawRoundedRectOutline(ctx, x, y, PANEL_WIDTH, totalH, 6, 1, 0x44FFFFFF);
 
         // --- Header text ---
-        GUIFontRenderer guiFont = GUIFontRenderer.getInstance();
-        float textX = x + (PANEL_WIDTH - guiFont.getWidth(category.name())) / 2f;
-        guiFont.drawStringWithShadow(ctx, category.name(), textX, y + 4, COLOR_HEADER_TEXT);
+        MinecraftClient mc = MinecraftClient.getInstance();
+        float textX = x + (PANEL_WIDTH - mc.textRenderer.getWidth(category.name())) / 2f;
+        ctx.drawTextWithShadow(mc.textRenderer, category.name(), (int)textX, (int)y + 4, COLOR_HEADER_TEXT);
 
         // --- Toggle arrow ---
         String arrow = open ? "v" : ">";
-        guiFont.drawString(ctx, arrow, x + PANEL_WIDTH - 14, y + 4, 0xAAFFFFFF);
+        ctx.drawText(mc.textRenderer, arrow, (int)x + PANEL_WIDTH - 14, (int)y + 4, 0xAAFFFFFF, false);
 
         // --- Module buttons (scissored) ---
         if (openAnimation > 0.01f) {

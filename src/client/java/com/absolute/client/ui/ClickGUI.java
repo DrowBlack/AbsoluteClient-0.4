@@ -95,6 +95,9 @@ public class ClickGUI extends Screen {
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
+        // STRICT SAFETY RESET START
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+
         AnimationUtil.updateDelta();
 
         ClickGuiModule mod = (ClickGuiModule) ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
@@ -146,6 +149,9 @@ public class ClickGUI extends Screen {
         }
 
         ctx.getMatrices().pop();
+        
+        // STRICT SAFETY RESET END
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
     }
 
     private void renderBloom(DrawContext ctx) {

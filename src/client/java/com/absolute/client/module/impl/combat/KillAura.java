@@ -38,9 +38,13 @@ public class KillAura extends Module {
     private Entity target;
     private int timer = 0;
 
+    private static KillAura INSTANCE;
+
     public KillAura() {
         super("KillAura", "Automatically attacks entities", Category.COMBAT, GLFW.GLFW_KEY_R);
+        INSTANCE = this;
         addSetting(range);
+// ... existing settings ...
         addSetting(delay);
         addSetting(autoDelay);
         addSetting(rotate);
@@ -175,5 +179,13 @@ public class KillAura extends Module {
                 mc.player.getYaw() + MathHelper.wrapDegrees(yaw - mc.player.getYaw()),
                 mc.player.getPitch() + MathHelper.wrapDegrees(pitch - mc.player.getPitch())
         };
+    }
+
+    public Entity getTarget() {
+        return target;
+    }
+
+    public static KillAura getInstance() {
+        return INSTANCE;
     }
 }

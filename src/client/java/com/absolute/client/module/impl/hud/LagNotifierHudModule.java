@@ -4,12 +4,16 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
+import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
+import java.awt.Color;
 
 public class LagNotifierHudModule extends Module {
-    private final ColorSetting warningColor;
-    private final NumberSetting threshold;
+    private final ColorSetting bgColor = new ColorSetting("Background Color", new Color(255, 0, 0, 200).getRGB());
+    private final NumberSetting bgAlpha = new NumberSetting("Transparency", 200, 0, 255, 1);
+    private final ColorSetting textColor = new ColorSetting("Text Color", 0xFFFF0000);
+
     private int x = 0;
     private int y = 0;
     
@@ -18,12 +22,9 @@ public class LagNotifierHudModule extends Module {
     
     public LagNotifierHudModule() {
         super("Lag Notifier", "Shows server lag warning", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
-        
-        this.warningColor = new ColorSetting("Warning Color", 0xFFFF0000);
-        this.threshold = new NumberSetting("Threshold (ms)", 2000, 1000, 10000, 100);
-        
-        addSetting(warningColor);
-        addSetting(threshold);
+        addSetting(bgColor);
+        addSetting(bgAlpha);
+        addSetting(textColor);
     }
     
     @Override
@@ -33,66 +34,50 @@ public class LagNotifierHudModule extends Module {
         long currentTime = System.currentTimeMillis();
         long timeSinceLastPacket = currentTime - lastPacketTime;
         
-        isLagging = timeSinceLastPacket > threshold.getValue();
-    }
-    
-    @Override
-    public void onPacketReceive(com.absolute.client.event.PacketEvent event) {
-        if (isEnabled()) {
-            lastPacketTime = System.currentTimeMillis();
-        }
+        isLagging = timeSinceLastPacket > 2000;
     }
     
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled() || !isLagging) return;
         
-        String text = "Server Not Responding!";
+        String text = "⚠ Server Not Responding!";
         int textWidth = mc.textRenderer.getWidth(text);
-        int textHeight = mc.textRenderer.fontHeight;
         
-        // Center of screen if x and y are 0
-        int renderX = x;
-        int renderY = y;
+        // Center of screen
+        int renderX = (screenWidth - textWidth) / 2;
+        int renderY = screenHeight / 2 - 50;
         
-        if (x == 0 && y == 0) {
-            renderX = (screenWidth - textWidth) / 2;
-            renderY = screenHeight / 2 - 50;
+        int width = textWidth + 20;
+        int height = 20;
+        
+        // Glass panel background
+        int colorInt = bgColor.getRGB();
+        int alphaValue = (int)bgAlpha.getValue().doubleValue();
+        Color base = new Color(colorInt);
+        Color finalColor = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, renderX - 10, renderY - 4, width, height, 8, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, renderX - 10, renderY - 4, width, height, 8, finalColor.getRGB());
         }
         
-        // Draw background
-        context.fill(renderX - 5, renderY - 3, renderX + textWidth + 5, renderY + textHeight + 3, 0xCC000000);
-        
-        // Draw border
-        int borderColor = warningColor.getRGB();
-        context.fill(renderX - 5, renderY - 3, renderX + textWidth + 5, renderY - 2, borderColor);
-        context.fill(renderX - 5, renderY + textHeight + 2, renderX + textWidth + 5, renderY + textHeight + 3, borderColor);
-        context.fill(renderX - 5, renderY - 3, renderX - 4, renderY + textHeight + 3, borderColor);
-        context.fill(renderX + textWidth + 4, renderY - 3, renderX + textWidth + 5, renderY + textHeight + 3, borderColor);
-        
-        // Draw text with pulsing effect
+        // Pulsing text
         float pulse = (float) Math.abs(Math.sin(System.currentTimeMillis() / 200.0));
         int alpha = (int) (155 + pulse * 100);
-        int color = (alpha << 24) | (warningColor.getRGB() & 0x00FFFFFF);
+        int color = (alpha << 24) | (textColor.getRGB() & 0x00FFFFFF);
         
         context.drawText(mc.textRenderer, text, renderX, renderY, color, true);
     }
     
-    public int getWidth() {
-        return mc.textRenderer.getWidth("Server Not Responding!");
-    }
-    
-    public int getHeight() {
-        return mc.textRenderer.fontHeight;
-    }
-    
+    public int getWidth() { return 200; }
+    public int getHeight() { return 20; }
     public int getX() { return x; }
     public int getY() { return y; }
-    
-    public void setPosition(int x, int y) {
-        this.x = x;
-        this.y = y;
-    }
-    
+    public void setPosition(int x, int y) { this.x = x; this.y = y; }
     public int getDefaultX() { return 0; }
     public int getDefaultY() { return 0; }
 }

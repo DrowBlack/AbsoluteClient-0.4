@@ -22,6 +22,14 @@ public class ClientConnectionMixin {
                 return;
             }
         }
+        
+        // General Packet Hook
+        com.absolute.client.event.PacketEvent event = new com.absolute.client.event.PacketEvent(packet, com.absolute.client.event.PacketEvent.Type.SEND);
+        com.absolute.client.module.ModuleManager.INSTANCE.onPacketSend(event);
+        if (event.isCancelled()) {
+            ci.cancel();
+            return;
+        }
 
         if (packet instanceof PlayerMoveC2SPacket && RotationUtils.isSilentUpdate()) {
             PlayerMoveC2SPacket movePacket = (PlayerMoveC2SPacket) packet;
@@ -38,6 +46,14 @@ public class ClientConnectionMixin {
                     e.printStackTrace();
                 }
             }
+        }
+    }
+    @Inject(method = "channelRead0", at = @At("HEAD"), cancellable = true)
+    private void onChannelRead0(io.netty.channel.ChannelHandlerContext channelHandlerContext, Packet<?> packet, CallbackInfo ci) {
+        com.absolute.client.event.PacketEvent event = new com.absolute.client.event.PacketEvent(packet, com.absolute.client.event.PacketEvent.Type.RECEIVE);
+        com.absolute.client.module.ModuleManager.INSTANCE.onPacketReceive(event);
+        if (event.isCancelled()) {
+            ci.cancel();
         }
     }
 }

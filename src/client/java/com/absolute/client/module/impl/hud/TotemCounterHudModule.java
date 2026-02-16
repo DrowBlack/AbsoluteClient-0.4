@@ -7,13 +7,15 @@ import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil;
-import com.absolute.client.util.SmoothFontRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import org.lwjgl.glfw.GLFW;
+import java.awt.Color;
 
 public class TotemCounterHudModule extends Module {
+    private final ColorSetting bgColor = new ColorSetting("Background Color", new Color(10, 10, 10, 76).getRGB());
+    private final NumberSetting bgAlpha = new NumberSetting("Transparency", 76, 0, 255, 1);
     private final ColorSetting backgroundColor;
     private final ColorSetting textColor;
     private final ColorSetting accentColor;
@@ -22,7 +24,6 @@ public class TotemCounterHudModule extends Module {
     private final BooleanSetting useThemeColor;
     private final BooleanSetting showIcon;
     private final BooleanSetting enableGlow;
-    private final BooleanSetting enableBorder;
     private final ModeSetting displayMode;
     private final ModeSetting colorMode;
     private final NumberSetting panelScale;
@@ -42,16 +43,16 @@ public class TotemCounterHudModule extends Module {
         this.useThemeColor = new BooleanSetting("Use Theme Color", false);
         this.showIcon = new BooleanSetting("Show Icon", true);
         this.enableGlow = new BooleanSetting("Enable Glow", false);
-        this.enableBorder = new BooleanSetting("Enable Border", true);
         this.displayMode = new ModeSetting("Display Mode", "Glass", "Glass", "Modern", "Compact", "Minimal", "Classic");
         this.colorMode = new ModeSetting("Color Mode", "Dynamic", "Dynamic", "Static", "Theme", "Gradient");
         this.panelScale = new NumberSetting("Panel Scale", 1.0, 0.5, 2.0, 0.1);
         
+        addSetting(bgColor);
+        addSetting(bgAlpha);
         addSetting(displayMode);
         addSetting(panelScale);
         addSetting(colorMode);
         addSetting(showIcon);
-        addSetting(enableBorder);
         addSetting(enableGlow);
         addSetting(useThemeColor);
         addSetting(backgroundColor);
@@ -103,7 +104,7 @@ public class TotemCounterHudModule extends Module {
     }
     
     private void renderGlass(DrawContext context, int totemCount) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         float scale = panelScale.getValue().floatValue();
         int baseWidth = 100;
@@ -113,7 +114,11 @@ public class TotemCounterHudModule extends Module {
         int height = (int)(baseHeight * scale);
         int radius = (int)(12 * scale);
         
-        int bgColor = applyAlpha(backgroundColor.getRGB(), fadeAnimation);
+        // Glass panel background
+        int colorInt = bgColor.getRGB();
+        int alphaValue = (int)bgAlpha.getValue().doubleValue();
+        Color base = new Color(colorInt);
+        Color finalColor = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
         int accent = applyAlpha(getTotemColor(totemCount), fadeAnimation);
         
         // Glow effect
@@ -122,18 +127,18 @@ public class TotemCounterHudModule extends Module {
             RenderUtil.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 15, glowColor);
         }
         
-        // Glass morphism panel
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, radius, bgColor, accent);
-        
-        // Border outline (NO left vertical bar)
-        if (enableBorder.getValue()) {
-            RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.6f));
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, radius, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
         }
         
         // Totem icon
         if (showIcon.getValue()) {
             ItemStack totemStack = new ItemStack(Items.TOTEM_OF_UNDYING);
-            int iconSize = (int)(16 * scale);
             context.drawItem(totemStack, x + (int)(8 * scale), y + (int)(12 * scale));
         }
         
@@ -143,15 +148,15 @@ public class TotemCounterHudModule extends Module {
         int textY = y + (int)(12 * scale);
         int textCol = applyAlpha(textColor.getRGB(), fadeAnimation);
         
-        font.drawString(context, countText, textX, textY, textCol, true);
+        context.drawTextWithShadow(mc.textRenderer, countText, (int)textX, (int)textY, textCol);
         
         // Label
         String label = "Totems";
-        font.drawString(context, label, textX, textY + (int)(12 * scale), applyAlpha(0x88FFFFFF, fadeAnimation), false);
+        context.drawText(mc.textRenderer, label, textX, textY + (int)(12 * scale), applyAlpha(0x88FFFFFF, fadeAnimation), false);
     }
     
     private void renderModern(DrawContext context, int totemCount) {
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         
         float scale = panelScale.getValue().floatValue();
         int baseWidth = 120;
@@ -161,7 +166,11 @@ public class TotemCounterHudModule extends Module {
         int height = (int)(baseHeight * scale);
         int radius = (int)(14 * scale);
         
-        int bgColor = applyAlpha(backgroundColor.getRGB(), fadeAnimation);
+        // Glass panel background
+        int colorInt = bgColor.getRGB();
+        int alphaValue = (int)bgAlpha.getValue().doubleValue();
+        Color base = new Color(colorInt);
+        Color finalColor = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
         int accent = applyAlpha(getTotemColor(totemCount), fadeAnimation);
         
         // Glow effect
@@ -170,8 +179,14 @@ public class TotemCounterHudModule extends Module {
             RenderUtil.drawGlow(context, x - 3, y - 3, width + 6, height + 6, 18, glowColor);
         }
         
-        // Glass morphism panel
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, radius, bgColor, accent);
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, radius, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+        }
         
         // Totem icon with background
         if (showIcon.getValue()) {
@@ -188,11 +203,11 @@ public class TotemCounterHudModule extends Module {
         int textY = y + (int)(10 * scale);
         int textCol = applyAlpha(accent, fadeAnimation);
         
-        font.drawString(context, countText, textX, textY, textCol, true);
+        context.drawTextWithShadow(mc.textRenderer, countText, (int)textX, (int)textY, textCol);
         
         // Label
         String label = "Totems";
-        font.drawString(context, label, textX, textY + (int)(14 * scale), applyAlpha(textColor.getRGB(), fadeAnimation * 0.7f), false);
+        context.drawText(mc.textRenderer, label, textX, textY + (int)(14 * scale), applyAlpha(textColor.getRGB(), fadeAnimation * 0.7f), false);
     }
     
     private void renderCompact(DrawContext context, int totemCount) {
@@ -202,18 +217,30 @@ public class TotemCounterHudModule extends Module {
         int height = 20;
         int radius = 8;
         
-        int bgColor = applyAlpha(backgroundColor.getRGB(), fadeAnimation);
+        // Glass panel background
+        int colorInt = bgColor.getRGB();
+        int alphaValue = (int)bgAlpha.getValue().doubleValue();
+        Color base = new Color(colorInt);
+        Color finalColor = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
         int textCol = applyAlpha(getTotemColor(totemCount), fadeAnimation);
         
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, radius, bgColor, textCol);
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, radius, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+        }
+        
         context.drawText(mc.textRenderer, text, x + 8, y + 6, textCol, true);
     }
     
     private void renderMinimal(DrawContext context, int totemCount) {
         String text = String.valueOf(totemCount);
-        SmoothFontRenderer font = SmoothFontRenderer.getInstance();
+        // Using mc.textRenderer
         int textCol = applyAlpha(getTotemColor(totemCount), fadeAnimation);
-        font.drawString(context, text, x, y, textCol, true);
+        context.drawTextWithShadow(mc.textRenderer, text, (int)x, (int)y, textCol);
     }
     
     private void renderClassic(DrawContext context, int totemCount) {

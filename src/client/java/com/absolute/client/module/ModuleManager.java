@@ -51,8 +51,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.client.MusicPlayerModule());
         modules.add(new com.absolute.client.module.impl.client.HudEditorModule());
         modules.add(new com.absolute.client.module.impl.client.TerminalModule());
-        modules.add(new com.absolute.client.module.impl.client.FontManagerModule());
         modules.add(new com.absolute.client.module.impl.client.CapeModule());
+        modules.add(new com.absolute.client.module.impl.client.SoundsModule());
         
         // Combat
         modules.add(new com.absolute.client.module.impl.combat.KillAura());
@@ -63,6 +63,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.combat.Surround());
         modules.add(new com.absolute.client.module.impl.combat.AutoPot());
         modules.add(new com.absolute.client.module.combat.CombatAimbotModule());
+        modules.add(new com.absolute.client.module.impl.combat.TriggerBot());
+        modules.add(new com.absolute.client.module.impl.combat.TargetStrafe());
 
         // Movement
         modules.add(new com.absolute.client.module.impl.movement.Sprint());
@@ -71,6 +73,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Speed());
         modules.add(new com.absolute.client.module.impl.movement.Flight());
         modules.add(new com.absolute.client.module.impl.movement.Step());
+        modules.add(new com.absolute.client.module.impl.movement.Scaffold());
         
         // Misc
         modules.add(new com.absolute.client.module.impl.misc.FakePlayer());
@@ -88,10 +91,14 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.ViewModel());
 
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
-        modules.add(new com.absolute.client.module.impl.render.JumpCircleFX());
+        modules.add(new com.absolute.client.module.impl.render.JumpCircle());
         modules.add(new com.absolute.client.module.impl.render.TargetSpinningCircleFX());
         modules.add(new com.absolute.client.module.impl.render.ChinaHatFX());
         modules.add(new com.absolute.client.module.impl.render.Nametags());
+        modules.add(new com.absolute.client.module.impl.render.Shaders());
+        modules.add(new com.absolute.client.module.impl.render.HitParticles());
+        modules.add(new com.absolute.client.module.impl.render.HitBubbles());
+        modules.add(new com.absolute.client.module.impl.render.KillEffect());
         
         // HUD Modules
         modules.add(new com.absolute.client.module.impl.render.ESP()); // Keep legacy logic if needed, or remove if fully replaced by EntityESP/StorageESP. User task said "Deleted ESP", but it's here. I'll comment it out or leave it if unsure. Task said "Deleted ESP".

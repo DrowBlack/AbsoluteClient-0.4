@@ -5,9 +5,7 @@ import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.util.RenderUtil;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.VertexConsumerProvider;
+
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.mob.Monster;
@@ -51,10 +49,6 @@ public class ESP extends Module {
 
         Vec3d cameraPos = mc.gameRenderer.getCamera().getPos();
 
-        // Single shared buffer for all entities
-        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
-        VertexConsumer buffer = immediate.getBuffer(RenderLayer.getLines());
-
         float tickDelta = 1.0f;
 
         for (Entity entity : mc.world.getEntities()) {
@@ -87,10 +81,10 @@ public class ESP extends Module {
                     .offset(-entity.getX(), -entity.getY(), -entity.getZ())
                     .offset(ix - cameraPos.x, iy - cameraPos.y, iz - cameraPos.z);
 
-            RenderUtil.drawBox(matrices, buffer, box, r, g, b, a);
+            RenderUtil.drawSimpleBox(matrices, box, r / 255f, g / 255f, b / 255f, a / 255f, false);
         }
 
-        // Single flush
-        immediate.draw();
+        // Single flush handled by immediate mode calls
+
     }
 }

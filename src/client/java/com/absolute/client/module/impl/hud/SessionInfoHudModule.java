@@ -3,9 +3,14 @@ package com.absolute.client.module.impl.hud;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
+import com.absolute.client.settings.NumberSetting;
+import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
+import java.awt.Color;
 
 public class SessionInfoHudModule extends Module {
+    private final ColorSetting bgColor = new ColorSetting("Background Color", new Color(10, 10, 10, 76).getRGB());
+    private final NumberSetting bgAlpha = new NumberSetting("Transparency", 76, 0, 255, 1);
     private final ColorSetting color = new ColorSetting("Color", 0xFFFFFFFF);
     private final com.absolute.client.settings.BooleanSetting useThemeColor = new com.absolute.client.settings.BooleanSetting("Use Theme Color", false);
     
@@ -20,6 +25,8 @@ public class SessionInfoHudModule extends Module {
     
     public SessionInfoHudModule() {
         super("SessionInfo", "Shows session statistics", Category.HUD, org.lwjgl.glfw.GLFW.GLFW_KEY_UNKNOWN);
+        addSetting(bgColor);
+        addSetting(bgAlpha);
         addSetting(useThemeColor);
         addSetting(color);
     }
@@ -49,21 +56,33 @@ public class SessionInfoHudModule extends Module {
         width = Math.max(
             Math.max(mc.textRenderer.getWidth(timeText), mc.textRenderer.getWidth(killsText)),
             Math.max(mc.textRenderer.getWidth(deathsText), mc.textRenderer.getWidth(kdText))
-        ) + 4;
-        height = 52;
+        ) + 20;
+        height = 60;
         
-        // Background
-        context.fill(x, y, x + width, y + height, 0x88000000);
+        // Glass panel background
+        int colorInt = bgColor.getRGB();
+        int alphaValue = (int)bgAlpha.getValue().doubleValue();
+        Color base = new Color(colorInt);
+        Color finalColor = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, 8, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, 8, finalColor.getRGB());
+        }
         
         // Title
         int titleColor = useThemeColor.getValue() ? com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : color.getRGB();
-        context.drawText(mc.textRenderer, "Session Info", x + 2, y + 2, titleColor, true);
+        context.drawText(mc.textRenderer, "Session Info", x + 10, y + 6, titleColor, true);
         
         // Stats
-        context.drawText(mc.textRenderer, timeText, x + 2, y + 13, 0xFFAAAAAA, true);
-        context.drawText(mc.textRenderer, killsText, x + 2, y + 23, 0xFF00FF00, true);
-        context.drawText(mc.textRenderer, deathsText, x + 2, y + 33, 0xFFFF0000, true);
-        context.drawText(mc.textRenderer, kdText, x + 2, y + 43, 0xFFFFFF00, true);
+        context.drawText(mc.textRenderer, timeText, x + 10, y + 18, 0xFFAAAAAA, true);
+        context.drawText(mc.textRenderer, killsText, x + 10, y + 29, 0xFF00FF00, true);
+        context.drawText(mc.textRenderer, deathsText, x + 10, y + 40, 0xFFFF0000, true);
+        context.drawText(mc.textRenderer, kdText, x + 10, y + 51, 0xFFFFFF00, true);
     }
     
     public void addKill() {

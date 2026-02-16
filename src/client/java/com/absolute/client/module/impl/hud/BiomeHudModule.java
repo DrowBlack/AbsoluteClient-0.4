@@ -4,37 +4,29 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
+import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.util.Identifier;
 import net.minecraft.world.biome.Biome;
 import org.lwjgl.glfw.GLFW;
+import java.awt.Color;
 
 public class BiomeHudModule extends Module {
-    private final ColorSetting backgroundColor;
-    private final ColorSetting textColor;
-    private final ColorSetting accentColor;
-    private final BooleanSetting showIcon;
-    private final BooleanSetting enableGlow;
-    
+    private final ColorSetting bgColor = new ColorSetting("Background Color", new Color(10, 10, 10, 76).getRGB());
+    private final NumberSetting bgAlpha = new NumberSetting("Transparency", 76, 0, 255, 1);
+    private final ColorSetting textColor = new ColorSetting("Text Color", 0xFFFFFFFF);
+    private final BooleanSetting useThemeColor = new BooleanSetting("Use Theme Color", false);
+
     private int x = 5;
     private int y = 225;
     
     public BiomeHudModule() {
-        super("Biome HUD", "Shows current biome", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
-        
-        this.backgroundColor = new ColorSetting("Background", 0xDD000000);
-        this.textColor = new ColorSetting("Text Color", 0xFFFFFFFF);
-        this.accentColor = new ColorSetting("Accent Color", 0xFF88FF00);
-        this.showIcon = new BooleanSetting("Show Icon", true);
-        this.enableGlow = new BooleanSetting("Enable Glow", false);
-        
-        addSetting(backgroundColor);
+        super("Biome", "Shows current biome", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
+        addSetting(bgColor);
+        addSetting(bgAlpha);
         addSetting(textColor);
-        addSetting(accentColor);
-        addSetting(showIcon);
-        addSetting(enableGlow);
+        addSetting(useThemeColor);
     }
     
     public void render(DrawContext context, int screenWidth, int screenHeight) {
@@ -52,26 +44,32 @@ public class BiomeHudModule extends Module {
         } catch (Exception e) {
             biomeName = "Unknown";
         }
-        
-        String icon = showIcon.getValue() ? "🌍 " : "";
-        String text = icon + biomeName;
-        
-        int width = mc.textRenderer.getWidth(text) + 16;
+
+        String text = "🌍 " + biomeName;
+        int width = mc.textRenderer.getWidth(text) + 20;
         int height = 20;
         
-        // Background with glow
-        if (enableGlow.getValue()) {
-            int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x33000000;
-            RenderUtil.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 10, glowColor);
+        // Glass panel background
+        int colorInt = bgColor.getRGB();
+        int alphaValue = (int)bgAlpha.getValue().doubleValue();
+        Color base = new Color(colorInt);
+        Color finalColor = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        
+        try {
+            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
+                context, x, y, width, height, 8, 
+                finalColor, 8.0f, 1.0f
+            );
+        } catch (Exception e) {
+            RenderUtil.drawRoundedRect(context, x, y, width, height, 8, finalColor.getRGB());
         }
-        RenderUtil.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
         
-        // Border
-        RenderUtil.drawRoundedRectOutline(context, x, y, width, height, 6, 1, 
-            (accentColor.getRGB() & 0x00FFFFFF) | 0x88000000);
+        // Text color
+        int displayColor = useThemeColor.getValue() ? 
+            com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : 
+            textColor.getRGB();
         
-        // Text
-        context.drawText(mc.textRenderer, text, x + 8, y + 6, textColor.getRGB(), true);
+        context.drawText(mc.textRenderer, text, x + 10, y + 6, displayColor, true);
     }
     
     private String capitalize(String str) {
