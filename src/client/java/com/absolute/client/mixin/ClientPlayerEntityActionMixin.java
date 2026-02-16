@@ -46,12 +46,9 @@ class ItemStackEatMixin {
     @Inject(method = "finishUsing", at = @At("HEAD"))
     private void onFinishUsing(World world, LivingEntity user, CallbackInfoReturnable<ItemStack> cir) {
         if (user instanceof ClientPlayerEntity) {
-            ItemStack stack = (ItemStack) (Object) this;
-            if (stack.getItem().isFood()) {
-                SoundsModule soundsModule = SoundsModule.getInstance();
-                if (soundsModule != null) {
-                    soundsModule.playEatSound();
-                }
+            SoundsModule soundsModule = SoundsModule.getInstance();
+            if (soundsModule != null) {
+                soundsModule.playEatSound();
             }
         }
     }

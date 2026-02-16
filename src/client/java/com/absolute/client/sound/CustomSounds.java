@@ -8,7 +8,9 @@ import net.minecraft.util.Identifier;
 public class CustomSounds {
     
     public static final SoundEvent ENABLE = registerSound("enable");
+    public static final SoundEvent ENABLE1 = registerSound("enable1");
     public static final SoundEvent DISABLE = registerSound("disable");
+    public static final SoundEvent DISABLE1 = registerSound("disable1");
     public static final SoundEvent SKEET = registerSound("skeet");
     public static final SoundEvent UWU = registerSound("uwu");
     public static final SoundEvent CUTIE = registerSound("cutie");
@@ -25,6 +27,19 @@ public class CustomSounds {
     public static final SoundEvent SCROLL = registerSound("scroll");
     public static final SoundEvent SWIPEIN = registerSound("swipein");
     public static final SoundEvent SWIPEOUT = registerSound("swipeout");
+    public static final SoundEvent AKROFF = registerSound("akroff");
+    public static final SoundEvent AKRON = registerSound("akron");
+    public static final SoundEvent BELL = registerSound("bell");
+    public static final SoundEvent BONK = registerSound("bonk");
+    public static final SoundEvent BUBBLE = registerSound("bubble");
+    public static final SoundEvent CSGO_HEADSHOT = registerSound("cs-go-headshot-sound");
+    public static final SoundEvent DEATH = registerSound("death");
+    public static final SoundEvent GW2_KILLPOP = registerSound("gw2_killpop");
+    public static final SoundEvent HIT = registerSound("hit");
+    public static final SoundEvent METALLIC = registerSound("metallic");
+    public static final SoundEvent NURON = registerSound("nuron");
+    public static final SoundEvent TF2 = registerSound("tf2");
+    public static final SoundEvent USE_TOTEM_FORTNITE = registerSound("use_totem_fortnite");
     
     private static SoundEvent registerSound(String id) {
         Identifier identifier = Identifier.of("absolute", id);
@@ -38,7 +53,9 @@ public class CustomSounds {
     public static SoundEvent getSound(String name) {
         return switch (name.toLowerCase()) {
             case "enable" -> ENABLE;
+            case "enable1" -> ENABLE1;
             case "disable" -> DISABLE;
+            case "disable1" -> DISABLE1;
             case "skeet" -> SKEET;
             case "uwu" -> UWU;
             case "cutie" -> CUTIE;
@@ -55,6 +72,19 @@ public class CustomSounds {
             case "scroll" -> SCROLL;
             case "swipein" -> SWIPEIN;
             case "swipeout" -> SWIPEOUT;
+            case "akroff" -> AKROFF;
+            case "akron" -> AKRON;
+            case "bell" -> BELL;
+            case "bonk" -> BONK;
+            case "bubble" -> BUBBLE;
+            case "cs-go-headshot-sound", "csgo", "headshot" -> CSGO_HEADSHOT;
+            case "death" -> DEATH;
+            case "gw2_killpop", "gw2", "killpop" -> GW2_KILLPOP;
+            case "hit" -> HIT;
+            case "metallic" -> METALLIC;
+            case "nuron" -> NURON;
+            case "tf2" -> TF2;
+            case "use_totem_fortnite", "fortnite", "totem_fortnite" -> USE_TOTEM_FORTNITE;
             default -> null;
         };
     }

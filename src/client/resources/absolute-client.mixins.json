@@ -12,6 +12,7 @@
     "ClientPlayerEntityActionMixin",
     "ClientConnectionMixin",
     "ClientPlayerInteractionManagerMixin",
+    "ClientPlayerInteractionManagerAttackMixin",
     "AbstractBlockStateMixin",
     "XrayMixin",
     "MouseMixin",
