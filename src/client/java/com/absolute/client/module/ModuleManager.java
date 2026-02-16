@@ -72,6 +72,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Flight());
         modules.add(new com.absolute.client.module.impl.movement.Step());
         modules.add(new com.absolute.client.module.impl.movement.Scaffold());
+        modules.add(new com.absolute.client.module.impl.movement.AutoWalk());
         
         // Misc
         modules.add(new com.absolute.client.module.impl.misc.FakePlayer());
@@ -87,6 +88,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.Tracers());
         modules.add(new com.absolute.client.module.impl.render.Skybox());
         modules.add(new com.absolute.client.module.impl.render.ViewModel());
+        modules.add(new com.absolute.client.module.impl.render.CustomCrosshair());
 
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
         modules.add(new com.absolute.client.module.impl.render.JumpCircleFX());
