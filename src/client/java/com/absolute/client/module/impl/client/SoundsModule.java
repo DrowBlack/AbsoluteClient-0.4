@@ -25,28 +25,28 @@ public class SoundsModule extends Module {
     // ========== Toggle Sounds ==========
     private final BooleanSetting toggleSounds = new BooleanSetting("Toggle Sounds", true);
     private final ModeSetting enableSound = new ModeSetting("Enable Sound", "enable",
-        "None", "enable", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound");
+        "None", "enable", "enable1", "akron", "bell", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound", "nuron");
     private final ModeSetting disableSound = new ModeSetting("Disable Sound", "disable",
-        "None", "disable", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound");
+        "None", "disable", "disable1", "akroff", "bell", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound", "nuron");
     
     // ========== Hit Sounds ==========
     private final BooleanSetting hitSounds = new BooleanSetting("Hit Sounds", true);
     private final ModeSetting hitSound = new ModeSetting("Hit Sound", "skeet",
-        "None", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound", "moan1", "moan2", "moan3", "moan4");
+        "None", "skeet", "hit", "bonk", "bell", "bubble", "cs-go-headshot-sound", "uwu", "cutie", "orthodox", "rifk", "pmsound", "moan1", "moan2", "moan3", "moan4", "metallic", "tf2");
     private final NumberSetting hitVolume = new NumberSetting("Hit Volume", 1.0, 0.0, 2.0, 0.1);
     private final NumberSetting hitPitch = new NumberSetting("Hit Pitch", 1.0, 0.5, 2.0, 0.1);
     
     // ========== Kill Sounds ==========
     private final BooleanSetting killSounds = new BooleanSetting("Kill Sounds", true);
     private final ModeSetting killSound = new ModeSetting("Kill Sound", "orthodox",
-        "None", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound", "moan1", "moan2", "moan3", "moan4");
+        "None", "orthodox", "gw2_killpop", "cs-go-headshot-sound", "tf2", "bell", "skeet", "uwu", "cutie", "rifk", "pmsound", "moan1", "moan2", "moan3", "moan4");
     private final NumberSetting killVolume = new NumberSetting("Kill Volume", 1.5, 0.0, 2.0, 0.1);
     private final NumberSetting killPitch = new NumberSetting("Kill Pitch", 1.0, 0.5, 2.0, 0.1);
     
     // ========== Death Sounds ==========
     private final BooleanSetting deathSounds = new BooleanSetting("Death Sounds", false);
-    private final ModeSetting deathSound = new ModeSetting("Death Sound", "moan1",
-        "None", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound", "moan1", "moan2", "moan3", "moan4");
+    private final ModeSetting deathSound = new ModeSetting("Death Sound", "death",
+        "None", "death", "moan1", "moan2", "moan3", "moan4", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound");
     private final NumberSetting deathVolume = new NumberSetting("Death Volume", 1.0, 0.0, 2.0, 0.1);
     
     // ========== UI Sounds ==========
@@ -58,7 +58,7 @@ public class SoundsModule extends Module {
     // ========== Block Place Sounds ==========
     private final BooleanSetting blockPlaceSounds = new BooleanSetting("Block Place Sounds", false);
     private final ModeSetting blockPlaceSound = new ModeSetting("Block Place Sound", "skeet",
-        "None", "skeet", "uwu", "cutie", "orthodox", "rifk", "pmsound");
+        "None", "skeet", "bonk", "bubble", "bell", "uwu", "cutie", "orthodox", "rifk", "pmsound");
     private final NumberSetting blockPlaceVolume = new NumberSetting("Block Place Volume", 0.5, 0.0, 2.0, 0.1);
     
     // ========== Projectile Throw Sounds ==========
@@ -72,6 +72,12 @@ public class SoundsModule extends Module {
     private final ModeSetting eatSound = new ModeSetting("Eat Sound", "moan1",
         "None", "moan1", "moan2", "moan3", "moan4", "uwu", "cutie");
     private final NumberSetting eatVolume = new NumberSetting("Eat Volume", 0.8, 0.0, 2.0, 0.1);
+    
+    // ========== Totem Pop Sounds ==========
+    private final BooleanSetting totemPopSounds = new BooleanSetting("Totem Pop Sounds", true);
+    private final ModeSetting totemPopSound = new ModeSetting("Totem Pop Sound", "orthodox",
+        "None", "orthodox", "use_totem_fortnite", "bell", "skeet", "uwu", "cutie", "rifk", "pmsound");
+    private final NumberSetting totemPopVolume = new NumberSetting("Totem Pop Volume", 1.5, 0.0, 2.0, 0.1);
     
     // ========== Advanced Settings ==========
     private final NumberSetting masterVolume = new NumberSetting("Master Volume", 1.0, 0.0, 2.0, 0.1);
@@ -123,6 +129,11 @@ public class SoundsModule extends Module {
         addSetting(eatSounds);
         addSetting(eatSound);
         addSetting(eatVolume);
+        
+        // Add totem pop sounds
+        addSetting(totemPopSounds);
+        addSetting(totemPopSound);
+        addSetting(totemPopVolume);
         
         // Add advanced settings
         addSetting(masterVolume);
@@ -274,6 +285,25 @@ public class SoundsModule extends Module {
         float volume = eatVolume.getValue().floatValue();
         
         playSound(sound, volume, 1.0f);
+    }
+    
+    /**
+     * Play totem pop sound
+     */
+    public void playTotemPopSound() {
+        if (!isEnabled() || !totemPopSounds.getValue()) return;
+        
+        String sound = totemPopSound.getValue();
+        if (sound.equals("None")) return;
+        
+        float volume = totemPopVolume.getValue().floatValue();
+        float pitch = 1.0f;
+        
+        if (randomizePitch.getValue()) {
+            pitch += (Math.random() - 0.5) * pitchVariation.getValue().floatValue() * 2;
+        }
+        
+        playSound(sound, volume, pitch);
     }
     
     /**

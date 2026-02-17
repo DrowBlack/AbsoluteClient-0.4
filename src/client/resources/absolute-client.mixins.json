@@ -12,6 +12,7 @@
     "ClientPlayerEntityActionMixin",
     "ClientConnectionMixin",
     "ClientPlayerInteractionManagerMixin",
+    "ClientPlayerInteractionManagerAttackMixin",
     "AbstractBlockStateMixin",
     "XrayMixin",
     "MouseMixin",
@@ -22,7 +23,8 @@
     "HeldItemRendererMixin",
     "ChamsMixin",
     "EndCrystalChamsMixin",
-    "CapeRenderMixin"
+    "CapeRenderMixin",
+    "InGameHudCrosshairMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"

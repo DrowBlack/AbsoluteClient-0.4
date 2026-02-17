@@ -4,9 +4,19 @@
       "absolute:enable"
     ]
   },
+  "enable1": {
+    "sounds": [
+      "absolute:enable1"
+    ]
+  },
   "disable": {
     "sounds": [
       "absolute:disable"
+    ]
+  },
+  "disable1": {
+    "sounds": [
+      "absolute:disable1"
     ]
   },
   "skeet": {
@@ -87,6 +97,71 @@
   "swipeout": {
     "sounds": [
       "absolute:swipeout"
+    ]
+  },
+  "akroff": {
+    "sounds": [
+      "absolute:akroff"
+    ]
+  },
+  "akron": {
+    "sounds": [
+      "absolute:akron"
+    ]
+  },
+  "bell": {
+    "sounds": [
+      "absolute:bell"
+    ]
+  },
+  "bonk": {
+    "sounds": [
+      "absolute:bonk"
+    ]
+  },
+  "bubble": {
+    "sounds": [
+      "absolute:bubble"
+    ]
+  },
+  "cs-go-headshot-sound": {
+    "sounds": [
+      "absolute:cs-go-headshot-sound"
+    ]
+  },
+  "death": {
+    "sounds": [
+      "absolute:death"
+    ]
+  },
+  "gw2_killpop": {
+    "sounds": [
+      "absolute:gw2_killpop"
+    ]
+  },
+  "hit": {
+    "sounds": [
+      "absolute:hit"
+    ]
+  },
+  "metallic": {
+    "sounds": [
+      "absolute:metallic"
+    ]
+  },
+  "nuron": {
+    "sounds": [
+      "absolute:nuron"
+    ]
+  },
+  "tf2": {
+    "sounds": [
+      "absolute:tf2"
+    ]
+  },
+  "use_totem_fortnite": {
+    "sounds": [
+      "absolute:use_totem_fortnite"
     ]
   }
 }
