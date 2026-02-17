@@ -66,7 +66,6 @@ public class InventoryViewerHudModule extends Module {
         int titleY = y + padding;
         context.drawText(mc.textRenderer, title, titleX, titleY, 0xFF8B7FFF, true);
         
-        // Draw items (inventory slots 9-35, excluding hotbar)
         // CRITICAL: Items require Depth Test, but Render2DEngine might have disabled it.
         com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
         
