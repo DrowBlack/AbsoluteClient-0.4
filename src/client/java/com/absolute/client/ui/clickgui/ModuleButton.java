@@ -96,18 +96,52 @@ public class ModuleButton {
                 && mouseY >= y && mouseY <= y + HEIGHT;
         hoverAnimation = AnimationUtil.animate(headerHovered ? 1f : 0f, hoverAnimation, 10f);
 
+        // Get toggle colors from ClickGuiModule
+        com.absolute.client.module.impl.client.ClickGuiModule guiMod = 
+            (com.absolute.client.module.impl.client.ClickGuiModule) com.absolute.client.module.ModuleManager.INSTANCE
+                .getModule(com.absolute.client.module.impl.client.ClickGuiModule.class);
+        
+        int toggleColor = COLOR_ENABLED;
+        int toggleHoverColor = COLOR_ENABLED_HOVER;
+        int dotColor = COLOR_DOT;
+        int disabledColor = COLOR_BG;
+        int disabledHoverColor = COLOR_BG_HOVER;
+        int disabledDotColor = COLOR_DOT;
+        
+        if (guiMod != null) {
+            // Use enabled toggle colors for enabled modules
+            if (guiMod.enabledToggleColor != null && guiMod.enabledToggleDot != null) {
+                toggleColor = guiMod.enabledToggleColor.getRGB();
+                dotColor = guiMod.enabledToggleDot.getRGB();
+            }
+            
+            // Disabled module colors
+            if (guiMod.disabledToggleColor != null && guiMod.disabledToggleDot != null) {
+                disabledColor = guiMod.disabledToggleColor.getRGB();
+                disabledDotColor = guiMod.disabledToggleDot.getRGB();
+            }
+            
+            toggleHoverColor = brightenColor(toggleColor, 1.2f);
+            disabledHoverColor = brightenColor(disabledColor, 1.2f);
+        }
+
         // --- Module header row ---
         int bgColor = lerpColor(
-                lerpColor(COLOR_BG, COLOR_BG_HOVER, hoverAnimation),
-                lerpColor(COLOR_ENABLED, COLOR_ENABLED_HOVER, hoverAnimation),
+                lerpColor(disabledColor, disabledHoverColor, hoverAnimation),
+                lerpColor(toggleColor, toggleHoverColor, hoverAnimation),
                 enableAnimation);
         RenderUtil.drawRoundedRect(ctx, x, y, width, HEIGHT, 3, bgColor);
 
-        // Enabled indicator dot
+        // Enabled indicator dot - use appropriate color based on enabled state
         if (enableAnimation > 0.05f) {
             int dotAlpha = (int) (255 * enableAnimation);
-            int dotColor = (dotAlpha << 24) | (COLOR_DOT & 0x00FFFFFF);
-            RenderUtil.drawCircle(ctx, x + 6, y + HEIGHT / 2f, 2, dotColor);
+            int finalDotColor = (dotAlpha << 24) | (dotColor & 0x00FFFFFF);
+            RenderUtil.drawCircle(ctx, x + 6, y + HEIGHT / 2f, 2, finalDotColor);
+        } else if (guiMod != null && guiMod.disabledToggleDot != null) {
+            // Show disabled dot even when module is off
+            int dotAlpha = (int) (255 * (1f - enableAnimation) * 0.3f); // Subtle dot for disabled
+            int finalDotColor = (dotAlpha << 24) | (disabledDotColor & 0x00FFFFFF);
+            RenderUtil.drawCircle(ctx, x + 6, y + HEIGHT / 2f, 2, finalDotColor);
         }
 
         // Calculate available widths to prevent overlap
@@ -266,7 +300,8 @@ public class ModuleButton {
                     && mouseY >= settingsY && mouseY <= settingsY + visibleH) {
                 int settingsH = getSettingsHeight();
                 if (settingsH > MAX_SETTINGS_HEIGHT) {
-                    scrollY += amount * 10; // Scroll speed
+                    // Smooth scroll with better speed
+                    scrollY += amount * 15; // Increased from 10 to 15
                     // Clamp
                     int maxScroll = MAX_SETTINGS_HEIGHT - settingsH - 4; // neg value
                     if (scrollY > 0)
@@ -315,9 +350,9 @@ public class ModuleButton {
     private void drawSettingsScrollbar(DrawContext ctx, int x, int settingsY, int width, int visibleH, int totalH) {
         if (totalH <= MAX_SETTINGS_HEIGHT) return;
         
-        // Scrollbar dimensions
-        int scrollbarWidth = 2;
-        int scrollbarX = x + width - scrollbarWidth - 2;
+        // Scrollbar dimensions - slightly wider for better visibility
+        int scrollbarWidth = 3;
+        int scrollbarX = x + width - scrollbarWidth - 3;
         
         // Calculate scrollbar height and position
         float scrollRatio = (float) MAX_SETTINGS_HEIGHT / totalH;
@@ -328,11 +363,14 @@ public class ModuleButton {
         float scrollProgress = maxScroll > 0 ? Math.abs(scrollY) / maxScroll : 0;
         int scrollbarY = settingsY + (int)((visibleH - scrollbarHeight) * scrollProgress);
         
-        // Draw scrollbar track (subtle)
+        // Draw scrollbar track (subtle background)
         RenderUtil.drawRoundedRect(ctx, scrollbarX, settingsY, scrollbarWidth, visibleH, 1, 0x22FFFFFF);
         
-        // Draw scrollbar thumb
-        RenderUtil.drawRoundedRect(ctx, scrollbarX, scrollbarY, scrollbarWidth, scrollbarHeight, 1, 0x88FFFFFF);
+        // Draw scrollbar thumb with better visibility
+        RenderUtil.drawRoundedRect(ctx, scrollbarX, scrollbarY, scrollbarWidth, scrollbarHeight, 1, 0xBBFFFFFF);
+        
+        // Add inner highlight for depth
+        RenderUtil.drawRoundedRect(ctx, scrollbarX + 1, scrollbarY + 1, scrollbarWidth - 2, Math.max(1, scrollbarHeight - 2), 1, 0x44FFFFFF);
     }
 
     private static int lerpColor(int c1, int c2, float t) {
@@ -340,6 +378,19 @@ public class ModuleButton {
         int a2 = (c2 >> 24) & 0xFF, r2 = (c2 >> 16) & 0xFF, g2 = (c2 >> 8) & 0xFF, b2 = c2 & 0xFF;
         int a = (int) (a1 + (a2 - a1) * t), r = (int) (r1 + (r2 - r1) * t);
         int g = (int) (g1 + (g2 - g1) * t), b = (int) (b1 + (b2 - b1) * t);
+        return (a << 24) | (r << 16) | (g << 8) | b;
+    }
+    
+    private static int brightenColor(int color, float factor) {
+        int a = (color >> 24) & 0xFF;
+        int r = (color >> 16) & 0xFF;
+        int g = (color >> 8) & 0xFF;
+        int b = color & 0xFF;
+        
+        r = Math.min(255, (int)(r * factor));
+        g = Math.min(255, (int)(g * factor));
+        b = Math.min(255, (int)(b * factor));
+        
         return (a << 24) | (r << 16) | (g << 8) | b;
     }
 }

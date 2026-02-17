@@ -36,8 +36,9 @@ public class GamePanel {
             y = mouseY - dragOffsetY;
         }
 
-        // Ensure clean render state
+        // Save current state
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        
         ctx.getMatrices().push();
 
         // Body
@@ -54,8 +55,16 @@ public class GamePanel {
         int closeX = x + width - 15;
         ctx.drawText(net.minecraft.client.MinecraftClient.getInstance().textRenderer, "x", closeX, y + 5, 0xFFFF4444, false);
 
-        // Game content
+        // Game content - with full state isolation
         int contentY = y + HEADER_HEIGHT;
+        
+        // Save all render states before game rendering
+        ctx.getMatrices().push();
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+        com.mojang.blaze3d.systems.RenderSystem.enableCull();
+        
         if (module instanceof TetrisModule) {
             TetrisModule tm = (TetrisModule) module;
             if (tm.getRenderer() != null) {
@@ -69,6 +78,15 @@ public class GamePanel {
                 renderSnake(ctx, sm.getGame(), x, contentY, width, height);
             }
         }
+        
+        // Restore all render states after game rendering
+        ctx.getMatrices().pop();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+        com.mojang.blaze3d.systems.RenderSystem.enableCull();
+        com.mojang.blaze3d.systems.RenderSystem.disableScissor();
 
         ctx.getMatrices().pop();
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);

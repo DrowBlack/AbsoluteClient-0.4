@@ -338,7 +338,9 @@ public class Panel {
             
             float maxScroll = getMaxScrollOffset();
             if (maxScroll > 0) {
-                scrollOffset -= (float)(amount * 10); // Scroll speed
+                // Smooth scroll with acceleration
+                float scrollAmount = (float)(amount * 15); // Increased from 10 to 15 for faster scroll
+                scrollOffset -= scrollAmount;
                 scrollOffset = Math.max(0, Math.min(scrollOffset, maxScroll));
                 return true;
             }
@@ -378,8 +380,8 @@ public class Panel {
         if (contentH <= MAX_VISIBLE_HEIGHT) return;
         
         // Scrollbar dimensions
-        int scrollbarWidth = 3;
-        int scrollbarX = x + PANEL_WIDTH - scrollbarWidth - 2;
+        int scrollbarWidth = 4;
+        int scrollbarX = x + PANEL_WIDTH - scrollbarWidth - 3;
         
         // Calculate scrollbar height and position
         float scrollRatio = (float) MAX_VISIBLE_HEIGHT / contentH;
@@ -388,10 +390,17 @@ public class Panel {
         float scrollProgress = scrollOffset / getMaxScrollOffset();
         int scrollbarY = bodyY + (int)((visibleH - scrollbarHeight) * scrollProgress);
         
-        // Draw scrollbar track (subtle)
-        RenderUtil.drawRoundedRect(ctx, scrollbarX, bodyY, scrollbarWidth, visibleH, 1, 0x33FFFFFF);
+        // Draw scrollbar track (subtle background)
+        RenderUtil.drawRoundedRect(ctx, scrollbarX, bodyY, scrollbarWidth, visibleH, 2, 0x22FFFFFF);
         
-        // Draw scrollbar thumb
-        RenderUtil.drawRoundedRect(ctx, scrollbarX, scrollbarY, scrollbarWidth, scrollbarHeight, 1, 0xAAFFFFFF);
+        // Draw scrollbar thumb with gradient effect
+        int thumbColor = 0xAAFFFFFF;
+        
+        // Add hover effect if mouse is near scrollbar
+        // (This would require mouse position, but we can add a subtle glow)
+        RenderUtil.drawRoundedRect(ctx, scrollbarX, scrollbarY, scrollbarWidth, scrollbarHeight, 2, thumbColor);
+        
+        // Add inner highlight for depth
+        RenderUtil.drawRoundedRect(ctx, scrollbarX + 1, scrollbarY + 1, scrollbarWidth - 2, scrollbarHeight - 2, 1, 0x33FFFFFF);
     }
 }

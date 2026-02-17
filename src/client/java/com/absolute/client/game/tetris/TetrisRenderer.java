@@ -34,8 +34,11 @@ public class TetrisRenderer {
 
         context.getMatrices().pop();
         
-        // Ensure clean state after rendering
+        // Ensure clean state after rendering - CRITICAL for ClickGUI stability
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        com.mojang.blaze3d.systems.RenderSystem.disableScissor();
     }
 
     private void renderBoard(DrawContext context) {

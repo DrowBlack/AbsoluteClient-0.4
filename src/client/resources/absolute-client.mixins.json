@@ -24,7 +24,9 @@
     "ChamsMixin",
     "EndCrystalChamsMixin",
     "CapeRenderMixin",
-    "InGameHudCrosshairMixin"
+    "InGameHudCrosshairMixin",
+    "GameRendererMixin",
+    "CameraMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"

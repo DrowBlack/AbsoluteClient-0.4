@@ -69,6 +69,18 @@ public class ClickGuiModule extends Module {
         public final ColorSetting accentColor = new ColorSetting(
                         "Accent Color", 0xFFB563FF);
 
+        public final ColorSetting enabledToggleColor = new ColorSetting(
+                        "Enabled Toggle Color", 0xFF6C63FF);
+
+        public final ColorSetting enabledToggleDot = new ColorSetting(
+                        "Enabled Toggle Dot", 0xFF6C63FF);
+
+        public final ColorSetting disabledToggleColor = new ColorSetting(
+                        "Disabled Toggle Color", 0xFF16162A);
+
+        public final ColorSetting disabledToggleDot = new ColorSetting(
+                        "Disabled Toggle Dot", 0xFF6C63FF);
+
         public ClickGuiModule() {
                 super("ClickGUI", "Opens the Click GUI", Category.CLIENT, GLFW.GLFW_KEY_RIGHT_SHIFT);
 
@@ -95,6 +107,10 @@ public class ClickGuiModule extends Module {
                 addSetting(headerColor);
                 addSetting(bodyColor);
                 addSetting(accentColor);
+                addSetting(enabledToggleColor);
+                addSetting(enabledToggleDot);
+                addSetting(disabledToggleColor);
+                addSetting(disabledToggleDot);
         }
 
         @Override

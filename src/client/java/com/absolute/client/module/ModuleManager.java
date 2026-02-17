@@ -90,7 +90,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.Skybox());
         modules.add(new com.absolute.client.module.impl.render.ViewModel());
         modules.add(new com.absolute.client.module.impl.render.CustomCrosshair());
-        modules.add(new com.absolute.client.module.impl.render.CustomFOV());
+        modules.add(new com.absolute.client.module.impl.render.AspectRatio());
+        modules.add(new com.absolute.client.module.impl.render.FreeCam());
 
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
         modules.add(new com.absolute.client.module.impl.render.JumpCircle());
