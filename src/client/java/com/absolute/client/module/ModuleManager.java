@@ -86,21 +86,25 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.BlockESP());
         modules.add(new com.absolute.client.module.impl.render.EntityESP());
         modules.add(new com.absolute.client.module.impl.render.StorageESP());
-        modules.add(new com.absolute.client.module.impl.render.TargetESP());
         modules.add(new com.absolute.client.module.impl.render.Tracers());
         modules.add(new com.absolute.client.module.impl.render.Skybox());
         modules.add(new com.absolute.client.module.impl.render.ViewModel());
         modules.add(new com.absolute.client.module.impl.render.CustomCrosshair());
+        modules.add(new com.absolute.client.module.impl.render.CustomFOV());
 
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
         modules.add(new com.absolute.client.module.impl.render.JumpCircle());
-        modules.add(new com.absolute.client.module.impl.render.TargetSpinningCircleFX());
         modules.add(new com.absolute.client.module.impl.render.ChinaHatFX());
         modules.add(new com.absolute.client.module.impl.render.Nametags());
         modules.add(new com.absolute.client.module.impl.render.Shaders());
         modules.add(new com.absolute.client.module.impl.render.HitParticles());
         modules.add(new com.absolute.client.module.impl.render.HitBubbles());
         modules.add(new com.absolute.client.module.impl.render.KillEffect());
+        
+        // Target ESP Modules (crosshair-based target tracking)
+        modules.add(new com.absolute.client.module.impl.render.TargetESP());
+        modules.add(new com.absolute.client.module.impl.render.TargetCircleFX());
+        modules.add(new com.absolute.client.module.impl.render.GhostParticlesESP());
         
         // HUD Modules
         modules.add(new com.absolute.client.module.impl.render.ESP()); // Keep legacy logic if needed, or remove if fully replaced by EntityESP/StorageESP. User task said "Deleted ESP", but it's here. I'll comment it out or leave it if unsure. Task said "Deleted ESP".
