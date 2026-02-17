@@ -8,7 +8,6 @@ import com.absolute.client.ui.clickgui.GamePanel;
 import com.absolute.client.module.impl.games.TetrisModule;
 import com.absolute.client.module.impl.games.SnakeModule;
 import com.absolute.client.util.AnimationUtil;
-import com.absolute.client.util.RenderUtil;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -134,13 +133,19 @@ public class ClickGUI extends Screen {
         int sx = (int) (mouseX / sf);
         int sy = (int) (mouseY / sf);
 
+        // Render panels
         for (Panel p : panels) {
             p.render(ctx, sx, sy);
         }
 
+        // Render game panels with extra safety (they use complex rendering)
         for (GamePanel gp : gamePanels) {
             if (gp.getModule() != null && gp.getModule().isEnabled()) {
+                ctx.getMatrices().push();
+                com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
                 gp.render(ctx, sx, sy);
+                ctx.getMatrices().pop();
+                com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             }
         }
 

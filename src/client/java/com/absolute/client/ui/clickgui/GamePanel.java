@@ -1,6 +1,5 @@
 package com.absolute.client.ui.clickgui;
 
-import com.absolute.client.AbsoluteClient;
 import com.absolute.client.module.Module;
 import com.absolute.client.module.impl.games.TetrisModule;
 import com.absolute.client.module.impl.games.SnakeModule;
@@ -37,6 +36,10 @@ public class GamePanel {
             y = mouseY - dragOffsetY;
         }
 
+        // Ensure clean render state
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        ctx.getMatrices().push();
+
         // Body
         RenderUtil.drawRoundedRect(ctx, x, y, width, height + HEADER_HEIGHT, 6, COLOR_BODY);
 
@@ -66,6 +69,9 @@ public class GamePanel {
                 renderSnake(ctx, sm.getGame(), x, contentY, width, height);
             }
         }
+
+        ctx.getMatrices().pop();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
     }
 
     private void renderSnake(DrawContext ctx, com.absolute.client.game.snake.SnakeGame game, int x, int y, int w,

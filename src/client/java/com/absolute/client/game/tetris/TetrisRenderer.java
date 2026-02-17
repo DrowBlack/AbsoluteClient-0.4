@@ -1,6 +1,5 @@
 package com.absolute.client.game.tetris;
 
-import com.absolute.client.game.tetris.Tetromino;
 import net.minecraft.client.gui.DrawContext;
 
 public class TetrisRenderer {
@@ -25,6 +24,7 @@ public class TetrisRenderer {
     }
 
     public void render(DrawContext context, int x, int y, int width, int height) {
+        // Don't push/pop here - GamePanel already handles it
         context.getMatrices().push();
         context.getMatrices().translate((float)x, (float)y, 0.0f);
 
@@ -33,6 +33,9 @@ public class TetrisRenderer {
         renderUI(context, width, height);
 
         context.getMatrices().pop();
+        
+        // Ensure clean state after rendering
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
     }
 
     private void renderBoard(DrawContext context) {

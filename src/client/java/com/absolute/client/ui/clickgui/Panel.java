@@ -35,6 +35,10 @@ public class Panel {
     private int dragOffsetX, dragOffsetY;
     private boolean open = true;
     private float openAnimation = 1f;
+    
+    // Scroll functionality
+    private float scrollOffset = 0f;
+    private static final int MAX_VISIBLE_HEIGHT = 300; // Maximum height before scrolling is needed
 
     // Per-category gradient colours
     private int headerColorL;
@@ -116,7 +120,22 @@ public class Panel {
     }
 
     public int getTotalHeight() {
-        return HEADER_HEIGHT + (int) (getContentHeight() * openAnimation);
+        int contentH = getContentHeight();
+        int visibleH = Math.min(contentH, MAX_VISIBLE_HEIGHT);
+        return HEADER_HEIGHT + (int) (visibleH * openAnimation);
+    }
+    
+    private int getVisibleContentHeight() {
+        int contentH = getContentHeight();
+        return Math.min(contentH, MAX_VISIBLE_HEIGHT);
+    }
+    
+    private float getMaxScrollOffset() {
+        int contentH = getContentHeight();
+        if (contentH <= MAX_VISIBLE_HEIGHT) {
+            return 0f;
+        }
+        return contentH - MAX_VISIBLE_HEIGHT;
     }
 
     // ---------------------------------------------------------------
@@ -124,6 +143,9 @@ public class Panel {
     // ---------------------------------------------------------------
 
     public void render(DrawContext ctx, int mouseX, int mouseY) {
+        // Ensure clean render state at start
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        
         // Update drag position
         if (dragging) {
             x = mouseX - dragOffsetX;
@@ -131,9 +153,8 @@ public class Panel {
         }
         openAnimation = AnimationUtil.animate(open ? 1f : 0f, openAnimation, 8f);
 
-        int contentH = getContentHeight();
-        int visibleH = (int) (contentH * openAnimation);
-        int totalH = HEADER_HEIGHT + visibleH;
+        int visibleH = getVisibleContentHeight();
+        int totalH = HEADER_HEIGHT + (int)(visibleH * openAnimation);
 
         // Fetch colors from module
         com.absolute.client.module.impl.client.ClickGuiModule mod = (com.absolute.client.module.impl.client.ClickGuiModule) ModuleManager.INSTANCE
@@ -221,9 +242,9 @@ public class Panel {
         // --- Module buttons (scissored) ---
         if (openAnimation > 0.01f) {
             int bodyY = y + HEADER_HEIGHT;
-            RenderUtil.scissor(ctx, x, bodyY, PANEL_WIDTH, visibleH);
+            RenderUtil.scissor(ctx, x, bodyY, PANEL_WIDTH, (int)(visibleH * openAnimation));
 
-            int by = bodyY + 2;
+            int by = bodyY + 2 - (int)scrollOffset;
             int bw = PANEL_WIDTH - 4;
             int bx = x + 2;
             for (ModuleButton btn : buttons) {
@@ -234,7 +255,15 @@ public class Panel {
             }
 
             RenderUtil.endScissor(ctx);
+            
+            // Draw scrollbar if needed
+            if (getContentHeight() > MAX_VISIBLE_HEIGHT) {
+                drawScrollbar(ctx, bodyY, (int)(visibleH * openAnimation));
+            }
         }
+        
+        // Ensure clean render state at end
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
     }
 
     // ---------------------------------------------------------------
@@ -247,6 +276,9 @@ public class Panel {
                 && mouseY >= y && mouseY <= y + HEADER_HEIGHT) {
             if (button == 1) {
                 open = !open;
+                if (!open) {
+                    scrollOffset = 0f; // Reset scroll when closing
+                }
                 return true;
             }
             if (button == 0) {
@@ -259,7 +291,7 @@ public class Panel {
 
         // Module buttons
         if (open && openAnimation > 0.5f) {
-            int by = y + HEADER_HEIGHT + 2;
+            int by = y + HEADER_HEIGHT + 2 - (int)scrollOffset;
             int bw = PANEL_WIDTH - 4;
             int bx = x + 2;
             for (ModuleButton btn : buttons) {
@@ -286,14 +318,32 @@ public class Panel {
     }
 
     public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
+        // First, try to scroll settings if any module button handles it
         if (open && openAnimation > 0.5f) {
+            int by = y + HEADER_HEIGHT + 2 - (int)scrollOffset;
+            int bw = PANEL_WIDTH - 4;
+            int bx = x + 2;
             for (ModuleButton btn : buttons) {
                 if (!isVisible(btn))
                     continue;
-                if (btn.mouseScrolled(mouseX, mouseY, amount))
+                if (btn.mouseScrolled(mouseX, mouseY, amount, bx, by, bw))
                     return true;
+                by += btn.getHeight() + GAP;
             }
         }
+        
+        // If no settings handled scroll, try panel scroll
+        if (mouseX >= x && mouseX <= x + PANEL_WIDTH
+                && mouseY >= y + HEADER_HEIGHT && mouseY <= y + getTotalHeight()) {
+            
+            float maxScroll = getMaxScrollOffset();
+            if (maxScroll > 0) {
+                scrollOffset -= (float)(amount * 10); // Scroll speed
+                scrollOffset = Math.max(0, Math.min(scrollOffset, maxScroll));
+                return true;
+            }
+        }
+        
         return false;
     }
 
@@ -321,5 +371,27 @@ public class Panel {
     public boolean isInBounds(double mouseX, double mouseY) {
         return mouseX >= x && mouseX <= x + PANEL_WIDTH
                 && mouseY >= y && mouseY <= y + getTotalHeight();
+    }
+    
+    private void drawScrollbar(DrawContext ctx, int bodyY, int visibleH) {
+        int contentH = getContentHeight();
+        if (contentH <= MAX_VISIBLE_HEIGHT) return;
+        
+        // Scrollbar dimensions
+        int scrollbarWidth = 3;
+        int scrollbarX = x + PANEL_WIDTH - scrollbarWidth - 2;
+        
+        // Calculate scrollbar height and position
+        float scrollRatio = (float) MAX_VISIBLE_HEIGHT / contentH;
+        int scrollbarHeight = Math.max(20, (int)(visibleH * scrollRatio));
+        
+        float scrollProgress = scrollOffset / getMaxScrollOffset();
+        int scrollbarY = bodyY + (int)((visibleH - scrollbarHeight) * scrollProgress);
+        
+        // Draw scrollbar track (subtle)
+        RenderUtil.drawRoundedRect(ctx, scrollbarX, bodyY, scrollbarWidth, visibleH, 1, 0x33FFFFFF);
+        
+        // Draw scrollbar thumb
+        RenderUtil.drawRoundedRect(ctx, scrollbarX, scrollbarY, scrollbarWidth, scrollbarHeight, 1, 0xAAFFFFFF);
     }
 }

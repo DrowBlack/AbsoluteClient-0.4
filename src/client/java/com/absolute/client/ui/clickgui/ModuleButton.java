@@ -83,6 +83,9 @@ public class ModuleButton {
     }
 
     public void render(DrawContext ctx, int x, int y, int width, int mouseX, int mouseY) {
+        // Ensure clean render state
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        
         net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();
 
         // Animate
@@ -174,7 +177,15 @@ public class ModuleButton {
             }
 
             RenderUtil.endScissor(ctx);
+            
+            // Draw scrollbar if needed
+            if (totalSettingsH > MAX_SETTINGS_HEIGHT) {
+                drawSettingsScrollbar(ctx, x, settingsY, width, visibleH, totalSettingsH);
+            }
         }
+        
+        // Ensure clean render state at end
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
     }
 
     // ---------------------------------------------------------------
@@ -208,6 +219,9 @@ public class ModuleButton {
                 }
                 if (!settingComponents.isEmpty()) {
                     expanded = !expanded;
+                    if (!expanded) {
+                        scrollY = 0; // Reset scroll when closing settings
+                    }
                     return true;
                 }
             }
@@ -241,23 +255,26 @@ public class ModuleButton {
         return false;
     }
 
-    public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double amount, int x, int y, int width) {
         if (expanded && expandAnimation > 0.9f) {
-            // Basic strict hover check would act funny with overlapping panels,
-            // checking just expanded state + propagation from Panel is simpler.
-            // But we should ideally check bounds.
-            // Panel calls this, so let's rely on Panel's hit testing or just check here.
-            // We do need to update scrollY.
-            int settingsH = getSettingsHeight();
-            if (settingsH > MAX_SETTINGS_HEIGHT) {
-                scrollY += amount * 15;
-                // Clamp
-                int maxScroll = MAX_SETTINGS_HEIGHT - settingsH - 4; // neg value
-                if (scrollY > 0)
-                    scrollY = 0;
-                if (scrollY < maxScroll)
-                    scrollY = maxScroll;
-                return true;
+            int settingsY = y + HEIGHT;
+            int totalSettingsH = getSettingsHeight();
+            int visibleH = (int) (Math.min(totalSettingsH, MAX_SETTINGS_HEIGHT) * expandAnimation);
+            
+            // Check if mouse is over settings area
+            if (mouseX >= x && mouseX <= x + width 
+                    && mouseY >= settingsY && mouseY <= settingsY + visibleH) {
+                int settingsH = getSettingsHeight();
+                if (settingsH > MAX_SETTINGS_HEIGHT) {
+                    scrollY += amount * 10; // Scroll speed
+                    // Clamp
+                    int maxScroll = MAX_SETTINGS_HEIGHT - settingsH - 4; // neg value
+                    if (scrollY > 0)
+                        scrollY = 0;
+                    if (scrollY < maxScroll)
+                        scrollY = maxScroll;
+                    return true;
+                }
             }
         }
         return false;
@@ -294,6 +311,29 @@ public class ModuleButton {
     // ---------------------------------------------------------------
     // Helpers
     // ---------------------------------------------------------------
+    
+    private void drawSettingsScrollbar(DrawContext ctx, int x, int settingsY, int width, int visibleH, int totalH) {
+        if (totalH <= MAX_SETTINGS_HEIGHT) return;
+        
+        // Scrollbar dimensions
+        int scrollbarWidth = 2;
+        int scrollbarX = x + width - scrollbarWidth - 2;
+        
+        // Calculate scrollbar height and position
+        float scrollRatio = (float) MAX_SETTINGS_HEIGHT / totalH;
+        int scrollbarHeight = Math.max(15, (int)(visibleH * scrollRatio));
+        
+        // Calculate scroll progress (scrollY is negative when scrolled down)
+        float maxScroll = Math.abs(MAX_SETTINGS_HEIGHT - totalH - 4);
+        float scrollProgress = maxScroll > 0 ? Math.abs(scrollY) / maxScroll : 0;
+        int scrollbarY = settingsY + (int)((visibleH - scrollbarHeight) * scrollProgress);
+        
+        // Draw scrollbar track (subtle)
+        RenderUtil.drawRoundedRect(ctx, scrollbarX, settingsY, scrollbarWidth, visibleH, 1, 0x22FFFFFF);
+        
+        // Draw scrollbar thumb
+        RenderUtil.drawRoundedRect(ctx, scrollbarX, scrollbarY, scrollbarWidth, scrollbarHeight, 1, 0x88FFFFFF);
+    }
 
     private static int lerpColor(int c1, int c2, float t) {
         int a1 = (c1 >> 24) & 0xFF, r1 = (c1 >> 16) & 0xFF, g1 = (c1 >> 8) & 0xFF, b1 = c1 & 0xFF;
