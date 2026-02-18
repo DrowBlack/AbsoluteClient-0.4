@@ -5,7 +5,7 @@ import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 import java.awt.Color;
@@ -58,7 +58,7 @@ public class CoordinatesHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, this.x, this.y, width, height, 8, finalColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, this.x, this.y, width, height, 8, finalColor.getRGB());
         }
         
         // Text color

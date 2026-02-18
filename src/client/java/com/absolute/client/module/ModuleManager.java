@@ -45,11 +45,26 @@ public class ModuleManager {
         }
     }
 
+    public void onUpdate() {
+        for (Module module : modules) {
+            if (module.isEnabled()) {
+                module.onTick(); 
+            }
+        }
+    }
+
+    public void onRender3D(net.minecraft.client.util.math.MatrixStack matrices) {
+        for (Module module : modules) {
+            if (module.isEnabled()) {
+                module.onRender3D(matrices);
+            }
+        }
+    }
+
     private void init() {
         modules.add(new ClickGuiModule()); // Already imported
         modules.add(new com.absolute.client.module.impl.client.NotificationsModule());
         modules.add(new com.absolute.client.module.impl.client.MusicPlayerModule());
-        modules.add(new com.absolute.client.module.impl.client.HudEditorModule());
         modules.add(new com.absolute.client.module.impl.client.TerminalModule());
         modules.add(new com.absolute.client.module.impl.client.CapeModule());
         modules.add(new com.absolute.client.module.impl.client.SoundsModule());
@@ -58,7 +73,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.combat.KillAura());
         modules.add(new com.absolute.client.module.impl.combat.CrystalAura());
         modules.add(new com.absolute.client.module.impl.combat.Criticals());
-        modules.add(new com.absolute.client.module.impl.combat.NoRotate());
+        // modules.add(new com.absolute.client.module.impl.combat.NoRotate()); // Replaced by NoServerRotate
         modules.add(new com.absolute.client.module.impl.combat.Offhand());
         modules.add(new com.absolute.client.module.impl.combat.Surround());
         modules.add(new com.absolute.client.module.impl.combat.AutoPot());
@@ -74,10 +89,21 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Flight());
         modules.add(new com.absolute.client.module.impl.movement.Step());
         modules.add(new com.absolute.client.module.impl.movement.Scaffold());
+        modules.add(new com.absolute.client.module.impl.movement.Scaffold());
         modules.add(new com.absolute.client.module.impl.movement.AutoWalk());
+        modules.add(new com.absolute.client.module.impl.movement.Strafe());
+        modules.add(new com.absolute.client.module.impl.movement.GuiMove());
+        modules.add(new com.absolute.client.module.impl.movement.Blink());
         
         // Misc
+        // Misc
         modules.add(new com.absolute.client.module.impl.misc.FakePlayer());
+        modules.add(new com.absolute.client.module.impl.misc.AutoEZ());
+        modules.add(new com.absolute.client.module.impl.misc.NameProtect());
+        
+        // Player
+        modules.add(new com.absolute.client.module.impl.player.NoServerRotate());
+        modules.add(new com.absolute.client.module.impl.player.NoServerSlot());
 
         // Render
         modules.add(new com.absolute.client.module.impl.render.Fullbright());
@@ -86,21 +112,29 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.BlockESP());
         modules.add(new com.absolute.client.module.impl.render.EntityESP());
         modules.add(new com.absolute.client.module.impl.render.StorageESP());
-        modules.add(new com.absolute.client.module.impl.render.TargetESP());
         modules.add(new com.absolute.client.module.impl.render.Tracers());
         modules.add(new com.absolute.client.module.impl.render.Skybox());
         modules.add(new com.absolute.client.module.impl.render.ViewModel());
         modules.add(new com.absolute.client.module.impl.render.CustomCrosshair());
+        modules.add(new com.absolute.client.module.impl.render.AspectRatio());
+        modules.add(new com.absolute.client.module.impl.render.FreeCam());
+        modules.add(new com.absolute.client.module.impl.render.Particles());
+        modules.add(new com.absolute.client.module.impl.render.Trails());
+        modules.add(new com.absolute.client.module.impl.render.TimeChanger());
 
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
         modules.add(new com.absolute.client.module.impl.render.JumpCircle());
-        modules.add(new com.absolute.client.module.impl.render.TargetSpinningCircleFX());
         modules.add(new com.absolute.client.module.impl.render.ChinaHatFX());
         modules.add(new com.absolute.client.module.impl.render.Nametags());
         modules.add(new com.absolute.client.module.impl.render.Shaders());
         modules.add(new com.absolute.client.module.impl.render.HitParticles());
         modules.add(new com.absolute.client.module.impl.render.HitBubbles());
         modules.add(new com.absolute.client.module.impl.render.KillEffect());
+        
+        // Target ESP Modules (crosshair-based target tracking)
+        modules.add(new com.absolute.client.module.impl.render.TargetESP());
+        modules.add(new com.absolute.client.module.impl.render.TargetCircleFX());
+        modules.add(new com.absolute.client.module.impl.render.GhostParticlesESP());
         
         // HUD Modules
         modules.add(new com.absolute.client.module.impl.render.ESP()); // Keep legacy logic if needed, or remove if fully replaced by EntityESP/StorageESP. User task said "Deleted ESP", but it's here. I'll comment it out or leave it if unsure. Task said "Deleted ESP".
@@ -124,14 +158,14 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.hud.TotemCounterHudModule());
         modules.add(new com.absolute.client.module.impl.hud.SessionInfoHudModule());
         modules.add(new com.absolute.client.module.impl.hud.TargetHudModule());
-        modules.add(new com.absolute.client.module.impl.hud.NowPlayingHudModule());
+        //modules.add(new com.absolute.client.module.impl.hud.NowPlayingHudModule());
         modules.add(new com.absolute.client.module.impl.hud.SpeedHudModule());
         modules.add(new com.absolute.client.module.impl.hud.BiomeHudModule());
         modules.add(new com.absolute.client.module.impl.hud.DirectionHudModule());
-        modules.add(new com.absolute.client.module.impl.hud.ComboCounterHudModule());
+        //modules.add(new com.absolute.client.module.impl.hud.ComboCounterHudModule());
         modules.add(new com.absolute.client.module.impl.hud.PotionEffectsHudModule());
         modules.add(new com.absolute.client.module.impl.hud.TpsHudModule());
-        modules.add(new com.absolute.client.module.impl.hud.ReachDisplayHudModule());
+        //modules.add(new com.absolute.client.module.impl.hud.ReachDisplayHudModule());
         modules.add(new com.absolute.client.module.impl.hud.CoordinatesHudModule());
         
         // Games Modules

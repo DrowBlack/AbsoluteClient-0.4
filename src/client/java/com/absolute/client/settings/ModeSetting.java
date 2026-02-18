@@ -6,7 +6,11 @@ import java.util.List;
 public class ModeSetting extends Setting<String> {
     private final List<String> modes;
     private int index;
-
+    
+    private boolean open = false;
+    public boolean isOpen() { return open; }
+    public void setOpen(boolean open) { this.open = open; }
+    
     public ModeSetting(String name, String defaultMode, String... modes) {
         super(name, defaultMode);
         this.modes = Arrays.asList(modes);

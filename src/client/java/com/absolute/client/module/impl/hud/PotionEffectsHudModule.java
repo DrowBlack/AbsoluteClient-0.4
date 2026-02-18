@@ -6,7 +6,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffectUtil;
@@ -143,7 +143,7 @@ public class PotionEffectsHudModule extends Module {
         
         // Glass morphism panel
         int accentColor = getPotionColor();
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, 12, backgroundColor.getRGB(), accentColor);
+        RenderUtil2.drawGlassMorphismPanel(context, x, y, width, height, 12, backgroundColor.getRGB(), accentColor);
         
         int contentY = y + padding;
         
@@ -166,7 +166,7 @@ public class PotionEffectsHudModule extends Module {
             
             // Effect color indicator (thin line)
             int effectColor = effect.getEffectType().value().getColor();
-            RenderUtil.drawRoundedRect(context, x + padding, entryY + 3, 2, 12, 1, effectColor);
+            RenderUtil2.drawRoundedRect(context, x + padding, entryY + 3, 2, 12, 1, effectColor);
             
             // Effect name - shortened
             String name = effect.getEffectType().value().getName().getString();
@@ -201,15 +201,15 @@ public class PotionEffectsHudModule extends Module {
         // Draw glow effect
         if (enableGlow.getValue()) {
             int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x30000000;
-            RenderUtil.drawGlow(context, x - 3, y - 3, width + 6, height + 6, 15, glowColor);
+            RenderUtil2.drawGlow(context, x - 3, y - 3, width + 6, height + 6, 15, glowColor);
         }
         
         // TRUE Glass Morphism Panel - Nursultan style
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, 14, 0x2D000000, getPotionColor());
+        RenderUtil2.drawGlassMorphismPanel(context, x, y, width, height, 14, 0x2D000000, getPotionColor());
         
         // Border outline (NO left vertical bar)
         if (enableBorder.getValue()) {
-            RenderUtil.drawRoundedRectOutline(context, x, y, width, height, 14, 1, applyAlpha(getPotionColor(), 0.6f));
+            RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, 14, 1, applyAlpha(getPotionColor(), 0.6f));
         }
         
         int contentY = y + padding;
@@ -219,7 +219,7 @@ public class PotionEffectsHudModule extends Module {
             // Title background gradient
             int titleBg1 = (accentColor.getRGB() & 0x00FFFFFF) | 0x40000000;
             int titleBg2 = (accentColor.getRGB() & 0x00FFFFFF) | 0x10000000;
-            RenderUtil.drawGradientRoundedRect(context, x + 4, contentY, width - 8, 20, 8, titleBg1, titleBg2);
+            RenderUtil2.drawGradientRoundedRect(context, x + 4, contentY, width - 8, 20, 8, titleBg1, titleBg2);
             
             String title = "POTIONS";
             context.drawText(mc.textRenderer, title, x + padding + 4, contentY + 6, accentColor.getRGB(), false);
@@ -238,7 +238,7 @@ public class PotionEffectsHudModule extends Module {
             
             // Effect color indicator - thin line
             int effectColor = effect.getEffectType().value().getColor();
-            RenderUtil.drawRoundedRect(context, x + padding, entryY + 2, 3, entryH - 4, 2, effectColor);
+            RenderUtil2.drawRoundedRect(context, x + padding, entryY + 2, 3, entryH - 4, 2, effectColor);
             
             // Effect name
             String name = effect.getEffectType().value().getName().getString();
@@ -281,7 +281,7 @@ public class PotionEffectsHudModule extends Module {
             
             if (enableGlow.getValue()) {
                 int glowColor = (color & 0x00FFFFFF) | 0x33000000;
-                RenderUtil.drawGlow(context, x - 2, y + yOffset - 2, width + 4, height + 4, 10, glowColor);
+                RenderUtil2.drawGlow(context, x - 2, y + yOffset - 2, width + 4, height + 4, 10, glowColor);
             }
                     // Glass panel background
         int colorInt = backgroundColor.getRGB();
@@ -295,9 +295,9 @@ public class PotionEffectsHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y + yOffset, width, height, 6, backgroundColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y + yOffset, width, height, 6, backgroundColor.getRGB());
         }
-            RenderUtil.drawRoundedRectOutline(context, x, y + yOffset, width, height, 6, 1, 
+            RenderUtil2.drawRoundedRectOutline(context, x, y + yOffset, width, height, 6, 1, 
                 (color & 0x00FFFFFF) | 0x88000000);
             
             context.drawText(mc.textRenderer, text, x + 8, y + yOffset + 6, textColor.getRGB(), true);
@@ -334,9 +334,9 @@ public class PotionEffectsHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x + xOffset, y, width, height, 4, backgroundColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x + xOffset, y, width, height, 4, backgroundColor.getRGB());
         }
-            RenderUtil.drawRoundedRectOutline(context, x + xOffset, y, width, height, 4, 1, 
+            RenderUtil2.drawRoundedRectOutline(context, x + xOffset, y, width, height, 4, 1, 
                 (color & 0x00FFFFFF) | 0xAA000000);
             
             context.drawText(mc.textRenderer, text, x + xOffset + 6, y + 5, textColor.getRGB(), false);
@@ -362,7 +362,7 @@ public class PotionEffectsHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
         }
         context.drawText(mc.textRenderer, text, x + 8, y + 6, textColor.getRGB(), true);
     }

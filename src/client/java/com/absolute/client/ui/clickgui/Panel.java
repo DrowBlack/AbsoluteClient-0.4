@@ -2,324 +2,262 @@ package com.absolute.client.ui.clickgui;
 
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
-import com.absolute.client.module.ModuleManager;
-import com.absolute.client.util.AnimationUtil;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.settings.*;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * A draggable category panel containing module buttons.
- * Gradient-coloured header, rounded body, scissored content.
- */
 public class Panel {
+    public Category category;
+    public float x, y, width, height;
+    public boolean open = true;
+    public boolean dragging = false;
+    public float dragX, dragY;
+    
+    public float currentHeight;
+    public float contentHeight;
+    public float scrollTarget;
+    public float scrollAnim;
 
-    private static final int HEADER_HEIGHT = 22;
-    private static final int PANEL_WIDTH = 120;
-    private static final int GAP = 1;
+    public List<Module> modules = new ArrayList<>();
 
-    // Colours
-    private static final int COLOR_BODY = 0xEE0E0E1E;
-    private static final int COLOR_HEADER_L = 0xFF6C63FF;
-    private static final int COLOR_HEADER_R = 0xFFB563FF;
-    private static final int COLOR_HEADER_TEXT = 0xFFFFFFFF;
-
-    private final Category category;
-    private final List<ModuleButton> buttons = new ArrayList<>();
-
-    public int x, y;
-    private boolean dragging = false;
-    private int dragOffsetX, dragOffsetY;
-    private boolean open = true;
-    private float openAnimation = 1f;
-
-    // Per-category gradient colours
-    private int headerColorL;
-    private int headerColorR;
-
-    public Panel(Category category, int x, int y) {
+    public Panel(Category category, float x, float y) {
         this.category = category;
         this.x = x;
         this.y = y;
-
-        // Assign unique gradient per category
-        switch (category) {
-            case COMBAT:
-                headerColorL = 0xFFFF4D4D;
-                headerColorR = 0xFFFF8C42;
-                break;
-            case RENDER:
-                headerColorL = 0xFF6C63FF;
-                headerColorR = 0xFFB563FF;
-                break;
-            case MOVEMENT:
-                headerColorL = 0xFF00C9FF;
-                headerColorR = 0xFF00FFC8;
-                break;
-            case MISC:
-                headerColorL = 0xFFFF6B6B;
-                headerColorR = 0xFFFFBB6B;
-                break;
-            case CLIENT:
-                headerColorL = 0xFF8E2DE2;
-                headerColorR = 0xFF4A00E0;
-                break;
-            case HUD:
-                headerColorL = 0xFF11998E;
-                headerColorR = 0xFF38EF7D;
-                break;
-            case GAMES:
-                headerColorL = 0xFFF953C6;
-                headerColorR = 0xFFB91D73;
-                break;
-            default:
-                headerColorL = COLOR_HEADER_L;
-                headerColorR = COLOR_HEADER_R;
-                break;
-        }
-
-        // Populate buttons
-        List<Module> modules = ModuleManager.INSTANCE.getModulesByCategory(category);
-        for (Module m : modules) {
-            buttons.add(new ModuleButton(m));
-        }
+        this.width = 115; 
+        this.height = 18; 
+        this.currentHeight = this.height;
     }
 
-    public Category getCategory() {
-        return category;
-    }
-
-    private String searchFilter = "";
-
-    public void setSearchFilter(String filter) {
-        this.searchFilter = filter.toLowerCase();
-    }
-
-    private boolean isVisible(ModuleButton btn) {
-        return searchFilter.isEmpty() || btn.getModule().getName().toLowerCase().contains(searchFilter);
-    }
-
-    // ---------------------------------------------------------------
-    // Dimensions
-    // ---------------------------------------------------------------
-
-    private int getContentHeight() {
-        int h = 0;
-        for (ModuleButton btn : buttons) {
-            if (isVisible(btn))
-                h += btn.getHeight() + GAP;
-        }
-        return h + 4; // bottom padding
-    }
-
-    public int getTotalHeight() {
-        return HEADER_HEIGHT + (int) (getContentHeight() * openAnimation);
-    }
-
-    // ---------------------------------------------------------------
-    // Render
-    // ---------------------------------------------------------------
-
-    public void render(DrawContext ctx, int mouseX, int mouseY) {
-        // Update drag position
-        if (dragging) {
-            x = mouseX - dragOffsetX;
-            y = mouseY - dragOffsetY;
-        }
-        openAnimation = AnimationUtil.animate(open ? 1f : 0f, openAnimation, 8f);
-
-        int contentH = getContentHeight();
-        int visibleH = (int) (contentH * openAnimation);
-        int totalH = HEADER_HEIGHT + visibleH;
-
-        // Fetch colors from module
-        com.absolute.client.module.impl.client.ClickGuiModule mod = (com.absolute.client.module.impl.client.ClickGuiModule) ModuleManager.INSTANCE
-                .getModule(com.absolute.client.module.impl.client.ClickGuiModule.class);
-
-        int bodyCol = COLOR_BODY;
-        int headL = headerColorL;
-        int headR = headerColorR;
-
-        if (mod != null) {
-            String currentTheme = mod.theme.getValue();
-            switch (currentTheme) {
-                case "Dark":
-                    bodyCol = 0xEE111111;
-                    headL = 0xFF222222;
-                    headR = 0xFF333333;
-                    break;
-                case "Ocean":
-                    bodyCol = 0xEE0B1B2B;
-                    headL = 0xFF2193B0;
-                    headR = 0xFF6DD5ED;
-                    break;
-                case "Forest":
-                    bodyCol = 0xEE0B210B;
-                    headL = 0xFF11998E;
-                    headR = 0xFF38EF7D;
-                    break;
-                case "Sunset":
-                    bodyCol = 0xEE2B0B1B;
-                    headL = 0xFFEE0979;
-                    headR = 0xFFFF6A00;
-                    break;
-                case "Valentine":
-                    bodyCol = 0xEE210B11;
-                    headL = 0xFFFF4E50;
-                    headR = 0xFFF9D423; // Actually a bit yellow-ish but looks nice with red
-                    break;
-                case "Custom":
-                    bodyCol = mod.bodyColor.getRGB();
-                    headL = mod.headerColor.getRGB();
-                    headR = mod.accentColor.getRGB();
-                    break;
-            }
-
-            if (mod.rainbowAccent.getValue()) {
-                float hue = (System.currentTimeMillis() % 4000) / 4000f;
-                headL = java.awt.Color.HSBtoRGB(hue, 0.7f, 1.0f);
-                headR = java.awt.Color.HSBtoRGB((hue + 0.1f) % 1.0f, 0.7f, 1.0f);
+    public void updateAnimation() {
+        contentHeight = height;
+        if (open) {
+            for (Module mod : modules) {
+                contentHeight += height;
+                float targetExpand = 0;
+                
+                if (mod.expanded) {
+                    for (Setting<?> set : mod.getSettings()) {
+                        if (!set.isVisible()) continue;
+                        
+                        float setH = 16;
+                        if (set instanceof NumberSetting) setH = 20;
+                        else if (set instanceof ColorSetting) {
+                            if (((ColorSetting) set).isOpen()) setH = 66; // 16 + 50
+                        } 
+                        else if (set instanceof ModeSetting) {
+                            ModeSetting modeSet = (ModeSetting) set;
+                            if (modeSet.isOpen()) setH = 16 + (modeSet.getModes().size() * 16);
+                        }
+                        
+                        targetExpand += setH;
+                    }
+                }
+                
+                mod.expandAnim += (targetExpand - mod.expandAnim) * 0.2f;
+                contentHeight += mod.expandAnim;
             }
         }
 
-        // --- Glow / Shadow ---
-        if (mod != null && mod.glowIntensity.getValue() > 0.01) {
-            float intensity = ((Double) mod.glowIntensity.getValue()).floatValue();
-            int gCol = mod.glowColor.getRGB();
-            int alpha = (int) (0x33 * intensity);
-            int glowCol = (alpha << 24) | (gCol & 0x00FFFFFF);
-            RenderUtil.drawGlow(ctx, x, y, PANEL_WIDTH, totalH, (int) (4 * intensity), glowCol);
-        }
+        float targetHeight = open ? Math.min(contentHeight, 280) : height;
+        currentHeight += (targetHeight - currentHeight) * 0.3f;
 
-        // --- Body background (Glassmorphism) ---
-        int finalBodyCol = bodyCol;
-        if (mod != null && mod.glassmorphism.getValue()) {
-            // Simulate glass by keeping it semi-translucent
-            finalBodyCol = (0x99 << 24) | (bodyCol & 0x00FFFFFF);
-        }
-        RenderUtil.drawRoundedRect(ctx, x, y, PANEL_WIDTH, totalH, 6, finalBodyCol);
+        float maxScroll = Math.max(0, contentHeight - 280);
+        
+        if (scrollTarget < 0) scrollTarget += (0 - scrollTarget) * 0.2f;
+        else if (scrollTarget > maxScroll) scrollTarget += (maxScroll - scrollTarget) * 0.2f;
+        
+        scrollAnim += (scrollTarget - scrollAnim) * 0.3f;
+    }
 
-        // --- Header gradient ---
-        RenderUtil.drawHorizontalGradientRoundedRect(ctx, x, y,
-                PANEL_WIDTH, HEADER_HEIGHT, 6, headL, headR);
-
-        // --- Border ---
-        RenderUtil.drawRoundedRectOutline(ctx, x, y, PANEL_WIDTH, totalH, 6, 1, 0x44FFFFFF);
-
-        // --- Header text ---
+    public void draw(DrawContext ctx, int mouseX, int mouseY, Color themeColor) {
         MinecraftClient mc = MinecraftClient.getInstance();
-        float textX = x + (PANEL_WIDTH - mc.textRenderer.getWidth(category.name())) / 2f;
-        ctx.drawTextWithShadow(mc.textRenderer, category.name(), (int)textX, (int)y + 4, COLOR_HEADER_TEXT);
 
-        // --- Toggle arrow ---
-        String arrow = open ? "v" : ">";
-        ctx.drawText(mc.textRenderer, arrow, (int)x + PANEL_WIDTH - 14, (int)y + 4, 0xAAFFFFFF, false);
+        // Fix Z-Ordering: Disable depth test to draw OVER world content
+        com.mojang.blaze3d.systems.RenderSystem.disableDepthTest();
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(0, 0, 100.0f); // Bring forward
 
-        // --- Module buttons (scissored) ---
-        if (openAnimation > 0.01f) {
-            int bodyY = y + HEADER_HEIGHT;
-            RenderUtil.scissor(ctx, x, bodyY, PANEL_WIDTH, visibleH);
+        // 1. GPU TABANLI GLOW EFEKTI (Java alternatifi)
+        Color glowColor = new Color(themeColor.getRed(), themeColor.getGreen(), themeColor.getBlue(), 120);
+        
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        // com.absolute.client.util.render.shaders.ShaderBridge.drawShaderGlow(ctx, x, y, width, currentHeight, 15f, glowColor);
+        com.absolute.client.util.RenderUtil2.drawGlow(ctx, x, y, width, currentHeight, 2f, glowColor.getRGB());
+        
+        // Standard Java rendering
+        float radius = 9f;
+        com.absolute.client.util.RenderUtil2.drawRoundedRect(ctx, x, y, width, currentHeight, radius, new Color(20, 25, 22, 230).getRGB());
+        com.absolute.client.util.RenderUtil2.drawRoundedRect(ctx, x, y, width, height, radius, themeColor.getRGB());
+        
+        // moved pop to end
+        // Keep depth disabled for children elements if they need it
+        // RenderSystem.enableDepthTest();
+        
+        // Baslik ile govde arasindaki cizgiyi kapatmak icin duzeltme - Bottom corners of header must be square to join body
+        ctx.fill((int)x, (int)(y + height - radius), (int)(x + width), (int)(y + height), themeColor.getRGB());
 
-            int by = bodyY + 2;
-            int bw = PANEL_WIDTH - 4;
-            int bx = x + 2;
-            for (ModuleButton btn : buttons) {
-                if (!isVisible(btn))
-                    continue;
-                btn.render(ctx, bx, by, bw, mouseX, mouseY);
-                by += btn.getHeight() + GAP;
+        ctx.drawTextWithShadow(mc.textRenderer, category.name(), (int)x + 10, (int)y + 5, Color.WHITE.getRGB());
+
+        if (currentHeight > height + 2) {
+            RenderUtil2.scissor(ctx, x, y + height, width, currentHeight - height);
+
+            float modY = y + height - scrollAnim;
+            
+            for (Module mod : modules) {
+                if (mod.isEnabled()) {
+                    // Acik moduller icin yari saydam tema rengi (Java)
+                    com.absolute.client.util.RenderUtil2.drawRoundedRect(ctx, x, modY, width, height, 0f, new Color(themeColor.getRed(), themeColor.getGreen(), themeColor.getBlue(), 100).getRGB());
+                }
+                
+                int modTextColor = mod.isEnabled() ? Color.WHITE.getRGB() : new Color(170, 170, 170).getRGB();
+                ctx.drawTextWithShadow(mc.textRenderer, mod.getName(), (int)x + 8, (int)modY + 5, modTextColor);
+                
+                String bindText = mod.binding ? "[...]" : "[" + mod.bind + "]";
+                int bindColor = mod.binding ? themeColor.getRGB() : new Color(100, 100, 100).getRGB();
+                int textWidth = mc.textRenderer.getWidth(bindText);
+                ctx.drawTextWithShadow(mc.textRenderer, bindText, (int)(x + width - textWidth - 6), (int)modY + 5, bindColor);
+
+                modY += height;
+
+                if (mod.expandAnim > 0.5f) {
+                    RenderUtil2.scissor(ctx, x, modY, width, mod.expandAnim);
+                    
+                    float setY = modY;
+                    for (Setting<?> set : mod.getSettings()) {
+                        if (!set.isVisible()) continue;
+
+                        // Ayar arkaplanlari (Java)
+                        com.absolute.client.util.RenderUtil2.drawRoundedRect(ctx, x, setY, width, 16, 0f, new Color(10, 12, 11, 200).getRGB());
+                        int setTextColor = new Color(200, 200, 200).getRGB();
+
+                        if (set instanceof ModeSetting) {
+                            ModeSetting modeSet = (ModeSetting) set;
+                            ctx.drawTextWithShadow(mc.textRenderer, modeSet.getName() + ": \u00A77" + modeSet.getValue(), (int)x + 12, (int)setY + 4, setTextColor);
+                            setY += 16;
+                            
+                            if (modeSet.isOpen()) {
+                                for (String mode : modeSet.getModes()) {
+                                    float modeH = 16;
+                                    boolean isSelected = mode.equals(modeSet.getValue());
+                                    int modeColor = isSelected ? themeColor.getRGB() : new Color(170, 170, 170).getRGB();
+                                    
+                                    // Highlight selected mode
+                                    if(isSelected) {
+                                        RenderUtil2.drawRoundedRect(ctx, x + 10, setY + 2, width - 20, modeH - 4, 3f, new Color(40, 45, 42, 150).getRGB());
+                                    }
+                                    
+                                    ctx.drawTextWithShadow(mc.textRenderer, mode, (int)x + 20, (int)setY + 4, modeColor);
+                                    setY += modeH;
+                                }
+                            }
+                        } else if (set instanceof BooleanSetting) {
+                            BooleanSetting boolSet = (BooleanSetting) set;
+                            ctx.drawTextWithShadow(mc.textRenderer, boolSet.getName(), (int)x + 12, (int)setY + 4, setTextColor);
+                            
+                            float boxSize = 10;
+                            float boxX = x + width - boxSize - 8;
+                            float boxY = setY + 3;
+                            
+                            // Checkbox cizimi (Java)
+                            com.absolute.client.util.RenderUtil2.drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 2f, new Color(30, 35, 32, 200).getRGB());
+                            if(boolSet.getValue()) {
+                                com.absolute.client.util.RenderUtil2.drawRoundedRect(ctx, boxX + 2, boxY + 2, boxSize - 4, boxSize - 4, 1.5f, themeColor.getRGB());
+                            }
+                            setY += 16;
+                            
+                        } else if (set instanceof ColorSetting) {
+                            ColorSetting colorSet = (ColorSetting) set;
+                            int rgb = colorSet.getRGB();
+                            
+                            ctx.drawTextWithShadow(mc.textRenderer, colorSet.getName() + " (R)", (int)x + 12, (int)setY + 4, setTextColor);
+                            RenderUtil2.drawRoundedRect(ctx, x + width - 18, setY + 3, 10, 10, 2f, rgb);
+                            setY += 16;
+                            
+                            if (colorSet.isOpen()) {
+                                RenderUtil2.drawRoundedRect(ctx, x, setY, width, 50, 0f, new Color(5, 7, 6, 230).getRGB());
+                                
+                                float[] hsb = Color.RGBtoHSB((rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF, null);
+                                float hue = hsb[0]; float sat = hsb[1]; float bri = hsb[2];
+                                
+                                for (int i = 0; i < width - 20; i++) {
+                                    int hColor = Color.HSBtoRGB(i / (float)(width - 20), 1f, 1f);
+                                    RenderUtil2.drawRoundedRect(ctx, x + 10 + i, setY + 5, 1, 8, 0f, hColor);
+                                }
+                                ctx.fill((int)(x + 10 + (hue * (width - 20)) - 1), (int)setY + 3, (int)(x + 10 + (hue * (width - 20)) + 2), (int)setY + 14, Color.WHITE.getRGB());
+                                
+                                for (int i = 0; i < width - 20; i++) {
+                                    int sColor = Color.HSBtoRGB(hue, i / (float)(width - 20), 1f);
+                                    RenderUtil2.drawRoundedRect(ctx, x + 10 + i, setY + 20, 1, 8, 0f, sColor);
+                                }
+                                ctx.fill((int)(x + 10 + (sat * (width - 20)) - 1), (int)setY + 18, (int)(x + 10 + (sat * (width - 20)) + 2), (int)setY + 29, Color.WHITE.getRGB());
+                                
+                                for (int i = 0; i < width - 20; i++) {
+                                    int bColor = Color.HSBtoRGB(hue, sat, i / (float)(width - 20));
+                                    RenderUtil2.drawRoundedRect(ctx, x + 10 + i, setY + 35, 1, 8, 0f, bColor);
+                                }
+                                ctx.fill((int)(x + 10 + (bri * (width - 20)) - 1), (int)setY + 33, (int)(x + 10 + (bri * (width - 20)) + 2), (int)setY + 44, Color.WHITE.getRGB());
+                                
+                                setY += 50;
+                            }
+
+                            
+                        } else if (set instanceof BooleanSetting) {
+                            BooleanSetting boolSet = (BooleanSetting) set;
+                            ctx.drawTextWithShadow(mc.textRenderer, boolSet.getName(), (int)x + 12, (int)setY + 4, setTextColor);
+                            
+                            float boxSize = 10;
+                            float boxX = x + width - boxSize - 8;
+                            float boxY = setY + 3;
+                            
+                            RenderUtil2.drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 2f, new Color(30, 35, 32, 200).getRGB());
+                            if(boolSet.getValue()) {
+                                RenderUtil2.drawRoundedRect(ctx, boxX + 2, boxY + 2, boxSize - 4, boxSize - 4, 1f, themeColor.getRGB());
+                            }
+                            setY += 16;
+                            
+                        } else if (set instanceof NumberSetting) {
+                            NumberSetting numSet = (NumberSetting) set;
+                            
+                            // Render slider background
+                            float sliderX = x + 10;
+                            float sliderY = setY + 12;
+                            float sliderW = width - 20;
+                            float sliderH = 2;
+                            
+                            RenderUtil2.drawRoundedRect(ctx, sliderX, sliderY, sliderW, sliderH, 2f, new Color(40, 45, 42, 200).getRGB());
+                            
+                            // Render slider fill
+                            float percent = (float)((numSet.getValue() - numSet.getMin()) / (numSet.getMax() - numSet.getMin()));
+                            float fillW = sliderW * percent;
+                            RenderUtil2.drawRoundedRect(ctx, sliderX, sliderY, fillW, sliderH, 2f, themeColor.getRGB());
+                            
+                            // Render text (Value)
+                            ctx.drawTextWithShadow(mc.textRenderer, numSet.getName() + ": " + numSet.getValue(), (int)x + 12, (int)setY + 2, setTextColor);
+                            
+                            setY += 20; // Increased height for slider
+                        }
+                    }
+                    RenderUtil2.endScissor(ctx);
+                    modY += mod.expandAnim;
+                }
             }
-
-            RenderUtil.endScissor(ctx);
+            RenderUtil2.endScissor(ctx);
         }
+        com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+        ctx.getMatrices().pop();
     }
 
-    // ---------------------------------------------------------------
-    // Mouse interaction
-    // ---------------------------------------------------------------
-
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        // Header click → toggle open or start drag
-        if (mouseX >= x && mouseX <= x + PANEL_WIDTH
-                && mouseY >= y && mouseY <= y + HEADER_HEIGHT) {
-            if (button == 1) {
-                open = !open;
-                return true;
-            }
-            if (button == 0) {
-                dragging = true;
-                dragOffsetX = (int) mouseX - x;
-                dragOffsetY = (int) mouseY - y;
-                return true;
-            }
+    public void updatePosition(int mouseX, int mouseY) {
+        if (dragging) {
+            x = mouseX - dragX;
+            y = mouseY - dragY;
         }
-
-        // Module buttons
-        if (open && openAnimation > 0.5f) {
-            int by = y + HEADER_HEIGHT + 2;
-            int bw = PANEL_WIDTH - 4;
-            int bx = x + 2;
-            for (ModuleButton btn : buttons) {
-                if (!isVisible(btn))
-                    continue;
-                if (btn.mouseClicked(mouseX, mouseY, button, bx, by, bw))
-                    return true;
-                by += btn.getHeight() + GAP;
-            }
-        }
-        return false;
-    }
-
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (open && openAnimation > 0.5f) {
-            for (ModuleButton btn : buttons) {
-                if (!isVisible(btn))
-                    continue;
-                if (btn.keyPressed(keyCode, scanCode, modifiers))
-                    return true;
-            }
-        }
-        return false;
-    }
-
-    public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
-        if (open && openAnimation > 0.5f) {
-            for (ModuleButton btn : buttons) {
-                if (!isVisible(btn))
-                    continue;
-                if (btn.mouseScrolled(mouseX, mouseY, amount))
-                    return true;
-            }
-        }
-        return false;
-    }
-
-    public void mouseReleased() {
-        dragging = false;
-        for (ModuleButton btn : buttons) {
-            if (!isVisible(btn))
-                continue;
-            btn.mouseReleased();
-        }
-    }
-
-    public boolean isDragging() {
-        if (dragging)
-            return true;
-        for (ModuleButton btn : buttons) {
-            if (!isVisible(btn))
-                continue;
-            if (btn.isDraggingSlider())
-                return true;
-        }
-        return false;
-    }
-
-    public boolean isInBounds(double mouseX, double mouseY) {
-        return mouseX >= x && mouseX <= x + PANEL_WIDTH
-                && mouseY >= y && mouseY <= y + getTotalHeight();
     }
 }

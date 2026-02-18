@@ -6,7 +6,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
@@ -112,7 +112,7 @@ public class ArmorHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, 8, finalColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, 8, finalColor.getRGB());
         }
         
         // Render items

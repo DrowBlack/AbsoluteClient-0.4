@@ -2,116 +2,64 @@ package com.absolute.client.module.impl.client;
 
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
-import com.absolute.client.settings.*;
-import com.absolute.client.ui.ClickGUI;
+import com.absolute.client.settings.BooleanSetting;
+import com.absolute.client.settings.ModeSetting;
+import com.absolute.client.settings.ColorSetting;
+import com.absolute.client.ui.clickgui.ClickGUI;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * Module that opens/closes the premium ClickGUI.
- */
 public class ClickGuiModule extends Module {
+    
+    // YENI CLICK GUI AYARLARI
+    public final ModeSetting theme = new ModeSetting("Theme", "Absolute", "Absolute", "Dark", "Blood", "Ocean", "Custom");
+    public final ColorSetting customColor = new ColorSetting("Custom Color", 0xFF50FF96);
+    
+    // HUD EDITOR BUTONU BURADA!
+    public final BooleanSetting hudEditor = new BooleanSetting("HUD Editor", false);
 
-        public final NumberSetting scale = new NumberSetting(
-                        "Scale", 1.0, 0.5, 1.5, 0.05);
+    public ClickGuiModule() {
+        super("ClickGUI", "Opens the Absolute Client GUI", Category.CLIENT, GLFW.GLFW_KEY_RIGHT_SHIFT);
 
-        public final ModeSetting theme = new ModeSetting(
-                        "Theme", "Absolute", "Absolute", "Dark", "Ocean", "Forest", "Sunset", "Valentine", "Custom");
+        // Eger tema Custom degilse, renk seciciyi gizle
+        customColor.setVisible(() -> theme.is("Custom"));
 
-        public final ModeSetting backgroundEffect = new ModeSetting(
-                        "Background Effect", "Snow", "None", "Snow", "Stars", "Bubbles", "Fireflies", "Rain", "Nebula",
-                        "Autumn", "Sakura", "Electric", "Snowstorm", "Matrix");
+        addSetting(theme);
+        addSetting(customColor);
+        addSetting(hudEditor);
+    }
 
-        public final BooleanSetting backgroundBlur = new BooleanSetting(
-                        "Background Blur", true);
-
-        public final NumberSetting blurIntensity = new NumberSetting(
-                        "Blur Intensity", 1.0, 0.1, 5.0, 0.1);
-
-        public final BooleanSetting grayscale = new BooleanSetting(
-                        "Grayscale", false);
-
-        public final BooleanSetting sepia = new BooleanSetting(
-                        "Sepia", false);
-
-        public final BooleanSetting grain = new BooleanSetting(
-                        "Grain", false);
-
-        public final BooleanSetting vignette = new BooleanSetting(
-                        "Vignette", true);
-
-        public final BooleanSetting scanlines = new BooleanSetting(
-                        "Scanlines", false);
-
-        public final BooleanSetting glassmorphism = new BooleanSetting(
-                        "Glassmorphism", true);
-
-        public final NumberSetting particleSpeed = new NumberSetting(
-                        "Particle Speed", 1.0, 0.1, 5.0, 0.1);
-
-        public final BooleanSetting bloom = new BooleanSetting(
-                        "Bloom", true);
-
-        public final NumberSetting glowIntensity = new NumberSetting(
-                        "Glow Intensity", 1.0, 0.0, 3.0, 0.1);
-
-        public final ColorSetting glowColor = new ColorSetting(
-                        "Glow Color", 0xFF6C63FF);
-
-        public final BooleanSetting rainbowAccent = new BooleanSetting(
-                        "Rainbow Accent", false);
-
-        public final ColorSetting headerColor = new ColorSetting(
-                        "Header Color", 0xFF6C63FF);
-
-        public final ColorSetting bodyColor = new ColorSetting(
-                        "Body Color", 0xEE0E0E1E);
-
-        public final ColorSetting accentColor = new ColorSetting(
-                        "Accent Color", 0xFFB563FF);
-
-        public ClickGuiModule() {
-                super("ClickGUI", "Opens the Click GUI", Category.CLIENT, GLFW.GLFW_KEY_RIGHT_SHIFT);
-
-                headerColor.setVisible(() -> theme.is("Custom"));
-                bodyColor.setVisible(() -> theme.is("Custom"));
-                accentColor.setVisible(() -> theme.is("Custom"));
-
-                addSetting(scale);
-                addSetting(theme);
-                addSetting(backgroundEffect);
-                addSetting(backgroundBlur);
-                addSetting(blurIntensity);
-                addSetting(grayscale);
-                addSetting(sepia);
-                addSetting(grain);
-                addSetting(vignette);
-                addSetting(scanlines);
-                addSetting(glassmorphism);
-                addSetting(particleSpeed);
-                addSetting(bloom);
-                addSetting(glowIntensity);
-                addSetting(glowColor);
-                addSetting(rainbowAccent);
-                addSetting(headerColor);
-                addSetting(bodyColor);
-                addSetting(accentColor);
+    @Override
+    public void onEnable() {
+        if (mc.player != null) {
+            // Client'i acarken yeni ClickGUI'yi cagiriyoruz.
+            ClickGUI gui = new ClickGUI();
+            // HudEditor ayari aciksa, menuyu direkt hud modunda baslat!
+            gui.hudEditorMode = hudEditor.getValue(); 
+            mc.setScreen(gui);
         }
+    }
 
-        @Override
-        public void onEnable() {
-                if (mc.player != null) {
-                        mc.setScreen(new ClickGUI());
-                }
+    public int getThemeColor() {
+        switch (theme.getValue()) {
+            case "Absolute":
+                return 0xFF50FF96;
+            case "Dark":
+                return 0xFF6C63FF;
+            case "Blood":
+                return 0xFFFF3333;
+            case "Ocean":
+                return 0xFF3399FF;
+            case "Custom":
+                return customColor.getRGB();
+            default:
+                return 0xFF50FF96;
         }
+    }
 
-        @Override
-        public void onDisable() {
-                if (mc.currentScreen instanceof ClickGUI) {
-                        mc.setScreen(null);
-                }
+    @Override
+    public void onDisable() {
+        if (mc.currentScreen instanceof ClickGUI) {
+            mc.setScreen(null);
         }
-
-        public NumberSetting getScaleSetting() {
-                return scale;
-        }
+    }
 }

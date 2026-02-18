@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LightmapTextureManager.class)
 public class LightmapTextureManagerMixin {
+    
     @Inject(method = "update", at = @At("TAIL"))
     private void onUpdate(CallbackInfo ci) {
         Fullbright fullbright = (Fullbright) ModuleManager.INSTANCE.getModule(Fullbright.class);

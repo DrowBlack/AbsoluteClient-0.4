@@ -6,7 +6,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -149,38 +149,38 @@ public class FpsHudModule extends Module {
                 float expand = i * 2.0f;
                 int blurAlpha = (int)(10 + i * 3);
                 int blurColor = (blurAlpha << 24) | 0x000000;
-                RenderUtil.drawRoundedRect(context, x - expand, y - expand, 
+                RenderUtil2.drawRoundedRect(context, x - expand, y - expand, 
                     width + expand * 2, height + expand * 2, radius + expand * 0.3f, blurColor);
             }
         }
         
         // Shadow
         if (enableShadow.getValue()) {
-            RenderUtil.drawRoundedRect(context, x + 2, y + 2, width, height, radius, 0x40000000);
+            RenderUtil2.drawRoundedRect(context, x + 2, y + 2, width, height, radius, 0x40000000);
         }
         
         // Glow
         if (enableGlow.getValue()) {
             int glowSize = glowIntensity.getValue().intValue();
             int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil.drawGlow(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
+            RenderUtil2.drawGlow(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
         }
         
         // Glass panel
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, radius, bgColor, accent);
+        RenderUtil2.drawGlassMorphismPanel(context, x, y, width, height, radius, bgColor, accent);
         
         // Border outline (NO left vertical bar)
         if (enableBorder.getValue() && !borderStyle.getValue().equals("None")) {
             switch (borderStyle.getValue()) {
                 case "Solid":
-                    RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 2, applyAlpha(accent, fadeAnimation * 0.8f));
+                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 2, applyAlpha(accent, fadeAnimation * 0.8f));
                     break;
                 case "Gradient":
-                    RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 2, applyAlpha(accent, fadeAnimation));
+                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 2, applyAlpha(accent, fadeAnimation));
                     break;
                 case "Glow":
-                    RenderUtil.drawRoundedRectOutline(context, x - 1, y - 1, width + 2, height + 2, radius + 1, 1, applyAlpha(accent, fadeAnimation * 0.6f));
-                    RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 2, accent);
+                    RenderUtil2.drawRoundedRectOutline(context, x - 1, y - 1, width + 2, height + 2, radius + 1, 1, applyAlpha(accent, fadeAnimation * 0.6f));
+                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 2, accent);
                     break;
             }
         }
@@ -195,7 +195,7 @@ public class FpsHudModule extends Module {
             } else {
                 indicatorColor = 0xFFFF0000;
             }
-            RenderUtil.drawCircle(context, x + (int)(10 * scale), y + height / 2f, (int)(4 * scale), indicatorColor);
+            RenderUtil2.drawCircle(context, x + (int)(10 * scale), y + height / 2f, (int)(4 * scale), indicatorColor);
         }
         
         // Text
@@ -209,7 +209,7 @@ public class FpsHudModule extends Module {
         int height = (int)(20 * scale);
         int radius = cornerRadius.getValue().intValue();
         
-        RenderUtil.drawGlassMorphismPanel(context, x, y, width, height, radius, backgroundColor.getRGB(), accentColor.getRGB());
+        RenderUtil2.drawGlassMorphismPanel(context, x, y, width, height, radius, backgroundColor.getRGB(), accentColor.getRGB());
         context.drawText(mc.textRenderer, text, x + (int)(8 * scale), y + (int)(6 * scale), textColor.getRGB(), true);
     }
     

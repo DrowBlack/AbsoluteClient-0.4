@@ -1,12 +1,12 @@
 package com.absolute.client.ui;
 
-import com.absolute.client.AbsoluteClient;
+
 import com.absolute.client.audio.AudioPlayerManager;
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.module.impl.client.ClickGuiModule;
 import com.absolute.client.module.impl.client.MusicPlayerModule;
 import com.absolute.client.util.AnimationUtil;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.TextFieldWidget;
@@ -59,13 +59,13 @@ public class MusicPlayerScreen extends Screen {
         int y = (this.height - h) / 2;
 
         ClickGuiModule guiMod = (ClickGuiModule) ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
-        int accent = (guiMod != null) ? guiMod.headerColor.getRGB() : 0xFF6C63FF;
+        int accent = (guiMod != null) ? guiMod.getThemeColor() : 0xFF6C63FF;
         int bodyCol = 0xEE111111;
 
         // Glow
-        RenderUtil.drawGlow(ctx, x, y, w, h, 10, (accent & 0x00FFFFFF) | 0x33000000);
-        RenderUtil.drawRoundedRect(ctx, x, y, w, h, 8, bodyCol);
-        RenderUtil.drawRoundedRectOutline(ctx, x, y, w, h, 8, 1, 0x44FFFFFF);
+        RenderUtil2.drawGlow(ctx, x, y, w, h, 10, (accent & 0x00FFFFFF) | 0x33000000);
+        RenderUtil2.drawRoundedRect(ctx, x, y, w, h, 8, bodyCol);
+        RenderUtil2.drawRoundedRectOutline(ctx, x, y, w, h, 8, 1, 0x44FFFFFF);
 
         // Title
         ctx.drawCenteredTextWithShadow(this.textRenderer, "Music Player Control", this.width / 2, y + 10, 0xFFFFFFFF);
@@ -116,7 +116,7 @@ public class MusicPlayerScreen extends Screen {
         int pw = 150;
         int ph = 140;
         ctx.drawText(this.textRenderer, "Playlist (" + audioManager.getPlaylistSize() + ")", px, py, 0xFFAAAAAA, false);
-        RenderUtil.drawRoundedRect(ctx, px, py + 12, pw, ph, 4, 0x33FFFFFF);
+        RenderUtil2.drawRoundedRect(ctx, px, py + 12, pw, ph, 4, 0x33FFFFFF);
 
         // Render playlist items (limited to 6)
         List<String> list = audioManager.getPlaylist();
@@ -149,10 +149,10 @@ public class MusicPlayerScreen extends Screen {
     }
 
     private void drawSlider(DrawContext ctx, int x, int y, int w, float progress, boolean active, int color) {
-        RenderUtil.drawRoundedRect(ctx, x, y, w, 4, 2, 0x44FFFFFF);
-        RenderUtil.drawRoundedRect(ctx, x, y, (int) (w * progress), 4, 2, color);
+        RenderUtil2.drawRoundedRect(ctx, x, y, w, 4, 2, 0x44FFFFFF);
+        RenderUtil2.drawRoundedRect(ctx, x, y, (int) (w * progress), 4, 2, color);
         int knobX = x + (int) (w * progress);
-        RenderUtil.drawRoundedRect(ctx, knobX - 2, y - 2, 4, 8, 1, 0xFFFFFFFF);
+        RenderUtil2.drawRoundedRect(ctx, knobX - 2, y - 2, 4, 8, 1, 0xFFFFFFFF);
     }
 
     private void drawButton(DrawContext ctx, int x, int y, int w, int h, String text, int mouseX, int mouseY) {
@@ -163,7 +163,7 @@ public class MusicPlayerScreen extends Screen {
             boolean active) {
         boolean hover = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
         int col = active ? 0xAA00FF00 : (hover ? 0xAA666666 : 0xAA444444);
-        RenderUtil.drawRoundedRect(ctx, x, y, w, h, 4, col);
+        RenderUtil2.drawRoundedRect(ctx, x, y, w, h, 4, col);
         ctx.drawCenteredTextWithShadow(this.textRenderer, text, x + w / 2, y + (h - 8) / 2, 0xFFFFFFFF);
     }
 

@@ -4,7 +4,7 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
@@ -60,7 +60,7 @@ public class Tracers extends Module {
             double z = MathHelper.lerp(tickDelta, entity.lastRenderZ, entity.getZ()) - cameraPos.z;
 
             // Batched draw — uses shared buffer
-            RenderUtil.drawLine(matrices, buffer,
+            RenderUtil2.drawLine(matrices, buffer,
                     startX, startY, startZ,
                     (float) x, (float) y, (float) z,
                     r, g, b, a);

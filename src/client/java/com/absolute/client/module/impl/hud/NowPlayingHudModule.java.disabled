@@ -7,7 +7,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrack;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.math.MathHelper;
@@ -176,12 +176,12 @@ public class NowPlayingHudModule extends Module {
         int glowColor = (accent & 0x00FFFFFF) | 0x33000000;
         
         if (enableGlow.getValue()) {
-            RenderUtil.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
+            RenderUtil2.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
         }
-        RenderUtil.drawRoundedRect(context, renderX, renderY, width, height, 8, bgColor);
+        RenderUtil2.drawRoundedRect(context, renderX, renderY, width, height, 8, bgColor);
         
         // Accent border
-        RenderUtil.drawRoundedRectOutline(context, renderX, renderY, width, height, 8, 2, 
+        RenderUtil2.drawRoundedRectOutline(context, renderX, renderY, width, height, 8, 2, 
             (accent & 0x00FFFFFF) | 0x88000000);
         
         // Music icon (♪)
@@ -225,28 +225,28 @@ public class NowPlayingHudModule extends Module {
             int barHeight = 4;
             
             // Background
-            RenderUtil.drawRoundedRect(context, barX, barY, barWidth, barHeight, 2, 0x33FFFFFF);
+            RenderUtil2.drawRoundedRect(context, barX, barY, barWidth, barHeight, 2, 0x33FFFFFF);
             
             // Progress with glow
             int progressWidth = (int) (barWidth * progressAnimation);
             if (progressWidth > 0) {
                 // Glow effect
                 if (enableGlow.getValue()) {
-                    RenderUtil.drawGlow(context, barX - 1, barY - 1, progressWidth + 2, barHeight + 2, 10, 
+                    RenderUtil2.drawGlow(context, barX - 1, barY - 1, progressWidth + 2, barHeight + 2, 10, 
                         (progressBarColor.getRGB() & 0x00FFFFFF) | 0x66000000);
                 }
                 
                 // Main progress bar
-                RenderUtil.drawRoundedRect(context, barX, barY, progressWidth, barHeight, 2, progressBarColor.getRGB());
+                RenderUtil2.drawRoundedRect(context, barX, barY, progressWidth, barHeight, 2, progressBarColor.getRGB());
                 
                 // Shine effect on top
                 int shineColor = (0xFFFFFFFF & 0x00FFFFFF) | 0x44000000;
-                RenderUtil.drawRoundedRect(context, barX + 1, barY, Math.max(0, progressWidth - 2), 1, 1, shineColor);
+                RenderUtil2.drawRoundedRect(context, barX + 1, barY, Math.max(0, progressWidth - 2), 1, 1, shineColor);
                 
                 // Animated pulse at the end
                 if (progressWidth > 4) {
                     int pulseColor = (progressBarColor.getRGB() & 0x00FFFFFF) | 0xAA000000;
-                    RenderUtil.drawRoundedRect(context, barX + progressWidth - 4, barY, 4, barHeight, 2, pulseColor);
+                    RenderUtil2.drawRoundedRect(context, barX + progressWidth - 4, barY, 4, barHeight, 2, pulseColor);
                 }
             }
         }
@@ -303,7 +303,7 @@ public class NowPlayingHudModule extends Module {
         int renderY = y;
         
         // Background
-        RenderUtil.drawRoundedRect(context, renderX, renderY, width, height, 6, backgroundColor.getRGB());
+        RenderUtil2.drawRoundedRect(context, renderX, renderY, width, height, 6, backgroundColor.getRGB());
         
         // Text
         context.drawText(mc.textRenderer, text, renderX + 8, renderY + 6, textColor.getRGB(), true);
@@ -311,7 +311,7 @@ public class NowPlayingHudModule extends Module {
         // Progress indicator (small bar)
         if (showProgressBar.getValue()) {
             int barWidth = (int) (width * progressAnimation);
-            RenderUtil.drawRoundedRect(context, renderX, renderY + height - 2, barWidth, 2, 1, progressBarColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, renderX, renderY + height - 2, barWidth, 2, 1, progressBarColor.getRGB());
         }
     }
     
@@ -323,8 +323,8 @@ public class NowPlayingHudModule extends Module {
         int renderY = y;
         
         // Background
-        RenderUtil.drawRoundedRect(context, renderX, renderY, width, height, 4, backgroundColor.getRGB());
-        RenderUtil.drawRoundedRectOutline(context, renderX, renderY, width, height, 4, 1, accentColor.getRGB());
+        RenderUtil2.drawRoundedRect(context, renderX, renderY, width, height, 4, backgroundColor.getRGB());
+        RenderUtil2.drawRoundedRectOutline(context, renderX, renderY, width, height, 4, 1, accentColor.getRGB());
         
         // Title
         String title = track.getInfo().title;
@@ -339,11 +339,11 @@ public class NowPlayingHudModule extends Module {
             int barWidth = width - 16;
             int barHeight = 6;
             
-            RenderUtil.drawRoundedRect(context, barX, barY, barWidth, barHeight, 3, 0x44FFFFFF);
+            RenderUtil2.drawRoundedRect(context, barX, barY, barWidth, barHeight, 3, 0x44FFFFFF);
             
             int progressWidth = (int) (barWidth * progressAnimation);
             if (progressWidth > 0) {
-                RenderUtil.drawRoundedRect(context, barX, barY, progressWidth, barHeight, 3, progressBarColor.getRGB());
+                RenderUtil2.drawRoundedRect(context, barX, barY, progressWidth, barHeight, 3, progressBarColor.getRGB());
             }
         }
         
@@ -378,9 +378,9 @@ public class NowPlayingHudModule extends Module {
                 int accent = getMusicColor();
                 int glowColor = (accent & 0x00FFFFFF) | 0x33000000;
                 
-                RenderUtil.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
-                RenderUtil.drawRoundedRect(context, renderX, renderY, width, height, 8, bgColor);
-                RenderUtil.drawRoundedRectOutline(context, renderX, renderY, width, height, 8, 2, 
+                RenderUtil2.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
+                RenderUtil2.drawRoundedRect(context, renderX, renderY, width, height, 8, bgColor);
+                RenderUtil2.drawRoundedRectOutline(context, renderX, renderY, width, height, 8, 2, 
                     (accent & 0x00FFFFFF) | 0x88000000);
                 
                 // Music icon
@@ -409,8 +409,8 @@ public class NowPlayingHudModule extends Module {
                     int barWidth = width - 16;
                     int barHeight = 4;
                     
-                    RenderUtil.drawRoundedRect(context, barX, barY, barWidth, barHeight, 2, 0x44FFFFFF);
-                    RenderUtil.drawRoundedRect(context, barX, barY, barWidth / 3, barHeight, 2, progressBarColor.getRGB());
+                    RenderUtil2.drawRoundedRect(context, barX, barY, barWidth, barHeight, 2, 0x44FFFFFF);
+                    RenderUtil2.drawRoundedRect(context, barX, barY, barWidth / 3, barHeight, 2, progressBarColor.getRGB());
                 }
                 break;
                 
@@ -419,11 +419,11 @@ public class NowPlayingHudModule extends Module {
                 int minWidth = mc.textRenderer.getWidth(text) + 16;
                 int minHeight = 20;
                 
-                RenderUtil.drawRoundedRect(context, renderX, renderY, minWidth, minHeight, 6, backgroundColor.getRGB());
+                RenderUtil2.drawRoundedRect(context, renderX, renderY, minWidth, minHeight, 6, backgroundColor.getRGB());
                 context.drawText(mc.textRenderer, text, renderX + 8, renderY + 6, textColor.getRGB(), true);
                 
                 if (showProgressBar.getValue()) {
-                    RenderUtil.drawRoundedRect(context, renderX, renderY + minHeight - 2, minWidth / 3, 2, 1, progressBarColor.getRGB());
+                    RenderUtil2.drawRoundedRect(context, renderX, renderY + minHeight - 2, minWidth / 3, 2, 1, progressBarColor.getRGB());
                 }
                 break;
                 

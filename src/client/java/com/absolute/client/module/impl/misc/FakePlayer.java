@@ -3,72 +3,58 @@ package com.absolute.client.module.impl.misc;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
+import com.absolute.client.settings.StringSetting;
+import com.mojang.authlib.GameProfile;
 import net.minecraft.client.network.OtherClientPlayerEntity;
-import java.util.UUID;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.util.Hand;
+import org.lwjgl.glfw.GLFW;
+
+import java.util.UUID;
 
 public class FakePlayer extends Module {
-
-    private final BooleanSetting freeze = new BooleanSetting("Freeze", true);
-    private final BooleanSetting infiniteTotem = new BooleanSetting("Infinite Totem", true);
-    private final com.absolute.client.settings.NumberSetting health = new com.absolute.client.settings.NumberSetting("Health", 20, 1, 36, 1);
-
+    private final StringSetting name = new StringSetting("Name", "Hell_Raider");
+    private final BooleanSetting copyInventory = new BooleanSetting("CopyInventory", false);
+    
     private OtherClientPlayerEntity fakePlayer;
 
     public FakePlayer() {
-        super("FakePlayer", "Spawns a fake player entity", Category.MISC, 0);
-        addSetting(freeze);
-        addSetting(infiniteTotem);
-        addSetting(health);
+        super("FakePlayer", "Spawns a fake player for testing", Category.MISC, GLFW.GLFW_KEY_UNKNOWN);
+        addSetting(name);
+        addSetting(copyInventory);
     }
 
     @Override
     public void onEnable() {
         if (mc.world == null || mc.player == null) {
-            this.toggle();
+            disable();
             return;
         }
 
-        fakePlayer = new OtherClientPlayerEntity(mc.world, mc.player.getGameProfile());
+        fakePlayer = new OtherClientPlayerEntity(mc.world, new GameProfile(UUID.randomUUID(), name.getValue()));
         fakePlayer.copyPositionAndRotation(mc.player);
         fakePlayer.setHeadYaw(mc.player.getHeadYaw());
-        fakePlayer.getInventory().clone(mc.player.getInventory());
-        fakePlayer.setId(-100);
-        fakePlayer.setUuid(UUID.randomUUID()); // Ensure unique ID for interaction
-        fakePlayer.noClip = false; // Enable collision/hitbox
-        fakePlayer.setHealth(health.getValue().floatValue());
+        fakePlayer.setBodyYaw(mc.player.getBodyYaw());
+
+        if (copyInventory.getValue()) {
+            fakePlayer.setStackInHand(Hand.MAIN_HAND, mc.player.getMainHandStack().copy());
+            fakePlayer.setStackInHand(Hand.OFF_HAND, mc.player.getOffHandStack().copy());
+            fakePlayer.getInventory().clone(mc.player.getInventory());
+        }
+
+        fakePlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 9999, 2));
+        fakePlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 9999, 4));
+        fakePlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 9999, 1));
         
         mc.world.addEntity(fakePlayer);
-        if (mc.player != null) {
-            mc.player.sendMessage(net.minecraft.text.Text.of("§aFakePlayer spawned!"), false);
-        }
-        
-        if (infiniteTotem.getValue()) {
-            fakePlayer.setStackInHand(Hand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
-        }
-    }
-
-    @Override
-    public void onTick() {
-        if (fakePlayer != null && freeze.getValue()) {
-            // Freeze logic: reset position/rotation if it drifts? 
-            // OtherClientPlayerEntity doesn't move on its own usually, 
-            // but we can force it to stay put just in case physics applies.
-            // Actually, best to just cancel velocity.
-            fakePlayer.setVelocity(0, 0, 0);
-        }
-        
-        if (fakePlayer != null && infiniteTotem.getValue() && fakePlayer.getOffHandStack().isEmpty()) {
-             fakePlayer.setStackInHand(Hand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
-        }
     }
 
     @Override
     public void onDisable() {
-        if (fakePlayer != null) {
-            fakePlayer.discard();
+        if (mc.world != null && fakePlayer != null) {
+            mc.world.removeEntity(fakePlayer.getId(), Entity.RemovalReason.DISCARDED);
             fakePlayer = null;
         }
     }

@@ -13,6 +13,12 @@ public class ClientPlayerEntitySneakMixin {
     
     @Inject(method = "isSneaking", at = @At("HEAD"), cancellable = true)
     private void onIsSneaking(CallbackInfoReturnable<Boolean> cir) {
+        // Only apply to local player
+        ClientPlayerEntity player = (ClientPlayerEntity) (Object) this;
+        if (player != net.minecraft.client.MinecraftClient.getInstance().player) {
+            return;
+        }
+        
         Scaffold scaffold = ModuleManager.INSTANCE.getModule(Scaffold.class);
         if (scaffold != null && scaffold.isEnabled() && scaffold.isSneakEnabled()) {
             cir.setReturnValue(true);

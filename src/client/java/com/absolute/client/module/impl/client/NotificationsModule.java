@@ -7,7 +7,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.ui.Notification;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
@@ -254,10 +254,10 @@ public class NotificationsModule extends Module {
         int notifColor = notif.getType().getColor();
         
         // Background with rounded corners
-        RenderUtil.drawRoundedRect(context, x, y, width, height, 4, 0xEE16162A);
+        RenderUtil2.drawRoundedRect(context, x, y, width, height, 4, 0xEE16162A);
         
         // Icon or Accent Bar
-        RenderUtil.drawRoundedRect(context, x + 2, y + 4, 2, height - 8, 1, notifColor);
+        RenderUtil2.drawRoundedRect(context, x + 2, y + 4, 2, height - 8, 1, notifColor);
         
         // Title
         context.drawTextWithShadow(mc.textRenderer, notif.getTitle(), (int)x + 10, (int)y + 6, 0xFFFFFFFF);
@@ -269,7 +269,7 @@ public class NotificationsModule extends Module {
         float progress = notif.getProgress();
         int barWidth = (int)((width - 12) * (1.0f - progress));
         if (barWidth > 0) {
-            RenderUtil.drawRoundedRect(context, x + 6, y + height - 4, barWidth, 2, 1, notifColor);
+            RenderUtil2.drawRoundedRect(context, x + 6, y + height - 4, barWidth, 2, 1, notifColor);
         }
     }
 }

@@ -5,7 +5,7 @@ import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.LivingEntity;
 import org.lwjgl.glfw.GLFW;
@@ -106,7 +106,7 @@ public class ComboCounterHudModule extends Module {
         // Background with glow
         if (enableGlow.getValue()) {
             int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x44000000;
-            RenderUtil.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
+            RenderUtil2.drawGlow(context, renderX - 2, renderY - 2, width + 4, height + 4, 12, glowColor);
         }
                 // Glass panel background
         int colorInt = backgroundColor.getRGB();
@@ -120,12 +120,12 @@ public class ComboCounterHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, renderX, renderY, width, height, 6, backgroundColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, renderX, renderY, width, height, 6, backgroundColor.getRGB());
         }
         
         // Border (thicker for high combos)
         int borderThickness = displayCombo > 10 ? 2 : 1;
-        RenderUtil.drawRoundedRectOutline(context, renderX, renderY, width, height, 6, borderThickness, 
+        RenderUtil2.drawRoundedRectOutline(context, renderX, renderY, width, height, 6, borderThickness, 
             (accentColor.getRGB() & 0x00FFFFFF) | 0xAA000000);
         
         // Text

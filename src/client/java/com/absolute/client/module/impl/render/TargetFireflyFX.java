@@ -6,7 +6,7 @@ import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.BooleanSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
@@ -204,20 +204,20 @@ public class TargetFireflyFX extends Module {
         float x2 = cx + s, y2 = cy + s, z2 = cz + s;
 
         // Bottom
-        RenderUtil.drawLine(matrices, buffer, x1, y1, z1, x2, y1, z1, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x2, y1, z1, x2, y1, z2, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x2, y1, z2, x1, y1, z2, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x1, y1, z2, x1, y1, z1, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x1, y1, z1, x2, y1, z1, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x2, y1, z1, x2, y1, z2, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x2, y1, z2, x1, y1, z2, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x1, y1, z2, x1, y1, z1, r, g, b, a);
         // Top
-        RenderUtil.drawLine(matrices, buffer, x1, y2, z1, x2, y2, z1, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x2, y2, z1, x2, y2, z2, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x2, y2, z2, x1, y2, z2, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x1, y2, z2, x1, y2, z1, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x1, y2, z1, x2, y2, z1, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x2, y2, z1, x2, y2, z2, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x2, y2, z2, x1, y2, z2, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x1, y2, z2, x1, y2, z1, r, g, b, a);
         // Vertical
-        RenderUtil.drawLine(matrices, buffer, x1, y1, z1, x1, y2, z1, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x2, y1, z1, x2, y2, z1, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x2, y1, z2, x2, y2, z2, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, x1, y1, z2, x1, y2, z2, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x1, y1, z1, x1, y2, z1, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x2, y1, z1, x2, y2, z1, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x2, y1, z2, x2, y2, z2, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, x1, y1, z2, x1, y2, z2, r, g, b, a);
     }
 
     /**
@@ -231,22 +231,22 @@ public class TargetFireflyFX extends Module {
         float mid = cy;
         
         // Üst piramit (4 kenar)
-        RenderUtil.drawLine(matrices, buffer, cx + s, mid, cz, cx, top, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, mid, cz + s, cx, top, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx - s, mid, cz, cx, top, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, mid, cz - s, cx, top, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx + s, mid, cz, cx, top, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, mid, cz + s, cx, top, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx - s, mid, cz, cx, top, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, mid, cz - s, cx, top, cz, r, g, b, a);
         
         // Alt piramit (4 kenar)
-        RenderUtil.drawLine(matrices, buffer, cx + s, mid, cz, cx, bottom, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, mid, cz + s, cx, bottom, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx - s, mid, cz, cx, bottom, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, mid, cz - s, cx, bottom, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx + s, mid, cz, cx, bottom, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, mid, cz + s, cx, bottom, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx - s, mid, cz, cx, bottom, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, mid, cz - s, cx, bottom, cz, r, g, b, a);
         
         // Orta kare
-        RenderUtil.drawLine(matrices, buffer, cx + s, mid, cz, cx, mid, cz + s, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, mid, cz + s, cx - s, mid, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx - s, mid, cz, cx, mid, cz - s, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, mid, cz - s, cx + s, mid, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx + s, mid, cz, cx, mid, cz + s, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, mid, cz + s, cx - s, mid, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx - s, mid, cz, cx, mid, cz - s, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, mid, cz - s, cx + s, mid, cz, r, g, b, a);
     }
 
     /**
@@ -256,10 +256,10 @@ public class TargetFireflyFX extends Module {
                         float cx, float cy, float cz, float s,
                         int r, int g, int b, int a) {
         // Çapraz çizgiler (X şekli)
-        RenderUtil.drawLine(matrices, buffer, cx - s, cy - s, cz - s, cx + s, cy + s, cz + s, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx + s, cy - s, cz - s, cx - s, cy + s, cz + s, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx - s, cy - s, cz + s, cx + s, cy + s, cz - s, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx + s, cy - s, cz + s, cx - s, cy + s, cz - s, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx - s, cy - s, cz - s, cx + s, cy + s, cz + s, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx + s, cy - s, cz - s, cx - s, cy + s, cz + s, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx - s, cy - s, cz + s, cx + s, cy + s, cz - s, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx + s, cy - s, cz + s, cx - s, cy + s, cz - s, r, g, b, a);
     }
 
     /**
@@ -273,18 +273,18 @@ public class TargetFireflyFX extends Module {
         
         // 8 noktalı yıldız (4 ana yön + 4 çapraz)
         // Ana yönler
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx + outer, cy, cz, r, g, b, a); // Sağ
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx - outer, cy, cz, r, g, b, a); // Sol
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx, cy + outer, cz, r, g, b, a); // Yukarı
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx, cy - outer, cz, r, g, b, a); // Aşağı
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx, cy, cz + outer, r, g, b, a); // İleri
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx, cy, cz - outer, r, g, b, a); // Geri
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx + outer, cy, cz, r, g, b, a); // Sağ
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx - outer, cy, cz, r, g, b, a); // Sol
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx, cy + outer, cz, r, g, b, a); // Yukarı
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx, cy - outer, cz, r, g, b, a); // Aşağı
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx, cy, cz + outer, r, g, b, a); // İleri
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx, cy, cz - outer, r, g, b, a); // Geri
         
         // Çapraz yönler (daha kısa)
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx + inner, cy + inner, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx - inner, cy + inner, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx + inner, cy - inner, cz, r, g, b, a);
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz, cx - inner, cy - inner, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx + inner, cy + inner, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx - inner, cy + inner, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx + inner, cy - inner, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz, cx - inner, cy - inner, cz, r, g, b, a);
     }
 
     /**
@@ -296,11 +296,11 @@ public class TargetFireflyFX extends Module {
         float len = s * 2;
         
         // X ekseni
-        RenderUtil.drawLine(matrices, buffer, cx - len, cy, cz, cx + len, cy, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx - len, cy, cz, cx + len, cy, cz, r, g, b, a);
         // Y ekseni
-        RenderUtil.drawLine(matrices, buffer, cx, cy - len, cz, cx, cy + len, cz, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, cy - len, cz, cx, cy + len, cz, r, g, b, a);
         // Z ekseni
-        RenderUtil.drawLine(matrices, buffer, cx, cy, cz - len, cx, cy, cz + len, r, g, b, a);
+        RenderUtil2.drawLine(matrices, buffer, cx, cy, cz - len, cx, cy, cz + len, r, g, b, a);
     }
 
     private void updateFireflies() {

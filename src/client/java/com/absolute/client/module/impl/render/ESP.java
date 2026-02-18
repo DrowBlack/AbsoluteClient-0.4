@@ -4,7 +4,7 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
@@ -81,7 +81,7 @@ public class ESP extends Module {
                     .offset(-entity.getX(), -entity.getY(), -entity.getZ())
                     .offset(ix - cameraPos.x, iy - cameraPos.y, iz - cameraPos.z);
 
-            RenderUtil.drawSimpleBox(matrices, box, r / 255f, g / 255f, b / 255f, a / 255f, false);
+            RenderUtil2.drawSimpleBox(matrices, box, r / 255f, g / 255f, b / 255f, a / 255f, false);
         }
 
         // Single flush handled by immediate mode calls

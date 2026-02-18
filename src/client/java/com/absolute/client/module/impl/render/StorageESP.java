@@ -4,7 +4,7 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.ChestBlockEntity;
 import net.minecraft.block.entity.EnderChestBlockEntity;
@@ -93,13 +93,13 @@ public class StorageESP extends Module {
                 double z = pos.getZ() - cameraPos.z;
 
                 Box box = new Box(x, y, z, x + 1, y + 1, z + 1);
-                RenderUtil.drawSimpleBox(matrices, box, r / 255f, g / 255f, b / 255f, a / 255f, false);
+                RenderUtil2.drawSimpleBox(matrices, box, r / 255f, g / 255f, b / 255f, a / 255f, false);
 
                 if (tracer.getValue()) {
                     float cx = (float) (x + 0.5);
                     float cy = (float) (y + 0.5);
                     float cz = (float) (z + 0.5);
-                    RenderUtil.drawLine(matrices, buffer,
+                    RenderUtil2.drawLine(matrices, buffer,
                             startX, startY, startZ,
                             cx, cy, cz, r, g, b, a);
                 }

@@ -20,12 +20,12 @@ import com.mojang.blaze3d.systems.RenderSystem;
  * <b>3D World:</b> wireframe and filled box drawing for ESP / overlays
  * using reflection-based Tessellator access for maximum compatibility.
  */
-public final class RenderUtil {
+public final class RenderUtil2 {
 
     /** Number of segments per 90-degree corner arc. Higher = smoother. */
     private static final int CORNER_SEGMENTS = 20;
 
-    private RenderUtil() {}
+    private RenderUtil2() {}
 
     /**
      * Get the RenderLayer for rendering lines through walls.
@@ -226,7 +226,28 @@ public final class RenderUtil {
             ctx.fill(ix + col, iy + topInset, ix + col + 1, iy + ih - bottomInset, lineColor);
         }
     }
+    // ---------------------------------------------------------------
+    //  drawDiagonalGradient
+    // ---------------------------------------------------------------
 
+    public static void drawDiagonalGradient(DrawContext ctx, float x, float y, float width, float height, int colorTL, int colorTR, int colorBR, int colorBL) {
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.setShader(net.minecraft.client.gl.ShaderProgramKeys.POSITION_COLOR);
+
+        net.minecraft.client.render.Tessellator tessellator = net.minecraft.client.render.Tessellator.getInstance();
+        net.minecraft.client.render.BufferBuilder buffer = tessellator.begin(net.minecraft.client.render.VertexFormat.DrawMode.QUADS, net.minecraft.client.render.VertexFormats.POSITION_COLOR);
+
+        Matrix4f matrix = ctx.getMatrices().peek().getPositionMatrix();
+
+        buffer.vertex(matrix, x, y + height, 0).color(colorBL);
+        buffer.vertex(matrix, x + width, y + height, 0).color(colorBR);
+        buffer.vertex(matrix, x + width, y, 0).color(colorTR);
+        buffer.vertex(matrix, x, y, 0).color(colorTL);
+
+        net.minecraft.client.render.BufferRenderer.drawWithGlobalProgram(buffer.end());
+        RenderSystem.disableBlend();
+    }
     // ---------------------------------------------------------------
     //  drawCircle  (filled)
     // ---------------------------------------------------------------

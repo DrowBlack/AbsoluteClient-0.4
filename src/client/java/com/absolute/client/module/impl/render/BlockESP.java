@@ -3,7 +3,7 @@ package com.absolute.client.module.impl.render;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.render.RenderLayer;
@@ -110,7 +110,7 @@ public class BlockESP extends Module {
             double z = pos.getZ() - cameraPos.z;
 
             Box renderBox = new Box(x, y, z, x + 1, y + 1, z + 1);
-            RenderUtil.drawBox(matrices, buffer, renderBox, r, g, b, 255);
+            RenderUtil2.drawBox(matrices, buffer, renderBox, r, g, b, 255);
         }
 
         // Single flush

@@ -4,7 +4,7 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
@@ -93,13 +93,13 @@ public class EntityESP extends Module {
                     .offset(-entity.getX(), -entity.getY(), -entity.getZ())
                     .offset(x, y, z);
 
-            RenderUtil.drawBox(matrices, buffer, box, r, g, b, a);
+            RenderUtil2.drawBox(matrices, buffer, box, r, g, b, a);
 
             if (tracers.getValue()) {
                 float centerX = (float) ((box.minX + box.maxX) / 2.0);
                 float centerY = (float) ((box.minY + box.maxY) / 2.0);
                 float centerZ = (float) ((box.minZ + box.maxZ) / 2.0);
-                RenderUtil.drawLine(matrices, buffer,
+                RenderUtil2.drawLine(matrices, buffer,
                         startX, startY, startZ,
                         centerX, centerY, centerZ,
                         r, g, b, a);

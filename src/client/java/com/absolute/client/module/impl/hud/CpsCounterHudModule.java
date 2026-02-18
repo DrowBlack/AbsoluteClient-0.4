@@ -6,7 +6,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -174,7 +174,7 @@ public class CpsCounterHudModule extends Module {
         if (enableGlow.getValue()) {
             int glowSize = glowIntensity.getValue().intValue();
             int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil.drawGlow(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
+            RenderUtil2.drawGlow(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
         }
         
         try {
@@ -183,21 +183,21 @@ public class CpsCounterHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
         }
         
         // Border outline (NO left vertical bar)
         if (enableBorder.getValue() && !borderStyle.getValue().equals("None")) {
             switch (borderStyle.getValue()) {
                 case "Solid":
-                    RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.6f));
+                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.6f));
                     break;
                 case "Gradient":
-                    RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.8f));
+                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.8f));
                     break;
                 case "Glow":
-                    RenderUtil.drawRoundedRectOutline(context, x - 1, y - 1, width + 2, height + 2, radius + 1, 1, applyAlpha(accent, 0.4f));
-                    RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.8f));
+                    RenderUtil2.drawRoundedRectOutline(context, x - 1, y - 1, width + 2, height + 2, radius + 1, 1, applyAlpha(accent, 0.4f));
+                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.8f));
                     break;
             }
         }
@@ -249,12 +249,12 @@ public class CpsCounterHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
         }
         
         // Border
         if (enableBorder.getValue() && !borderStyle.getValue().equals("None")) {
-            RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 2, applyAlpha(accent, 0.8f));
+            RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 2, applyAlpha(accent, 0.8f));
         }
         
         // Content
@@ -275,10 +275,10 @@ public class CpsCounterHudModule extends Module {
             int leftBarFill = (int)(barWidth * Math.min(leftCps / 20.0f, 1.0f));
             
             // Background bar
-            RenderUtil.drawRoundedRect(context, contentX, barY, barWidth, barHeight, 2, applyAlpha(0x33FFFFFF, fadeAnimation));
+            RenderUtil2.drawRoundedRect(context, contentX, barY, barWidth, barHeight, 2, applyAlpha(0x33FFFFFF, fadeAnimation));
             // Fill bar
             if (leftBarFill > 0) {
-                RenderUtil.drawRoundedRect(context, contentX, barY, leftBarFill, barHeight, 2, accent);
+                RenderUtil2.drawRoundedRect(context, contentX, barY, leftBarFill, barHeight, 2, accent);
             }
             
             // Right CPS
@@ -312,11 +312,11 @@ public class CpsCounterHudModule extends Module {
         int textCol = applyAlpha(textColor.getRGB(), fadeAnimation);
         
         // Simple rounded background
-        RenderUtil.drawRoundedRect(context, x, y, width, height, radius, bgColor);
+        RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, bgColor);
         
         // Optional border
         if (enableBorder.getValue() && !borderStyle.getValue().equals("None")) {
-            RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.6f));
+            RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 1, applyAlpha(accent, 0.6f));
         }
         
         // Text

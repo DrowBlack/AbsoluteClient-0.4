@@ -6,7 +6,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -64,15 +64,15 @@ public class KillEffect extends Module {
                     int a = c.getAlpha(); // Ignore alpha for line? RenderUtil expects 0-255 int usually
                     
                     // RenderUtil.drawLine takes int r.g.b.a
-                    RenderUtil.drawLine(stack, (float)pos.x, (float)pos.y + s, (float)pos.z, 
+                    RenderUtil2.drawLine(stack, (float)pos.x, (float)pos.y + s, (float)pos.z, 
                                         (float)pos.x, (float)pos.y + 3 + s, (float)pos.z, 
                                         r/255f, g/255f, b/255f, a/255f);
                                         
-                    RenderUtil.drawLine(stack, (float)pos.x + 1, (float)pos.y + 2.3f + s, (float)pos.z, 
+                    RenderUtil2.drawLine(stack, (float)pos.x + 1, (float)pos.y + 2.3f + s, (float)pos.z, 
                                         (float)pos.x - 1, (float)pos.y + 2.3f + s, (float)pos.z, 
                                         r/255f, g/255f, b/255f, a/255f);
                                         
-                    RenderUtil.drawLine(stack, (float)pos.x + 0.5f, (float)pos.y + 1.2f + s, (float)pos.z, 
+                    RenderUtil2.drawLine(stack, (float)pos.x + 0.5f, (float)pos.y + 1.2f + s, (float)pos.z, 
                                         (float)pos.x - 0.5f, (float)pos.y + 0.8f + s, (float)pos.z, 
                                         r/255f, g/255f, b/255f, a/255f);
                 }

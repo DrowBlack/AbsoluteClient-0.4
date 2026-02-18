@@ -4,7 +4,7 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -65,7 +65,7 @@ public class TpsHudModule extends Module {
         
         if (enableGlow.getValue()) {
             int glowColor = (color & 0x00FFFFFF) | 0x33000000;
-            RenderUtil.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 10, glowColor);
+            RenderUtil2.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 10, glowColor);
         }
                 // Glass panel background
         int colorInt = backgroundColor.getRGB();
@@ -79,9 +79,9 @@ public class TpsHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
         }
-        RenderUtil.drawRoundedRectOutline(context, x, y, width, height, 6, 1, (color & 0x00FFFFFF) | 0x88000000);
+        RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, 6, 1, (color & 0x00FFFFFF) | 0x88000000);
         
         context.drawText(mc.textRenderer, text, x + 8, y + 6, textColor.getRGB(), true);
     }

@@ -14,6 +14,11 @@ public abstract class Module {
     private boolean enabled;
     private final List<Setting<?>> settings = new ArrayList<>();
 
+    public boolean expanded;
+    public float expandAnim;
+    public boolean binding;
+    public String bind = "-";
+    
     public Module(String name, String description, Category category, int key) {
         this.name = name;
         this.description = description;

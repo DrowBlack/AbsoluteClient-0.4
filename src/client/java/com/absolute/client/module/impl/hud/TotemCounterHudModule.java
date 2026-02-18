@@ -6,7 +6,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -124,7 +124,7 @@ public class TotemCounterHudModule extends Module {
         // Glow effect
         if (enableGlow.getValue()) {
             int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 15, glowColor);
+            RenderUtil2.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 15, glowColor);
         }
         
         try {
@@ -133,7 +133,7 @@ public class TotemCounterHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
         }
         
         // Totem icon
@@ -176,7 +176,7 @@ public class TotemCounterHudModule extends Module {
         // Glow effect
         if (enableGlow.getValue()) {
             int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil.drawGlow(context, x - 3, y - 3, width + 6, height + 6, 18, glowColor);
+            RenderUtil2.drawGlow(context, x - 3, y - 3, width + 6, height + 6, 18, glowColor);
         }
         
         try {
@@ -185,13 +185,13 @@ public class TotemCounterHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
         }
         
         // Totem icon with background
         if (showIcon.getValue()) {
             int iconBg = applyAlpha(0xFF1a1a1a, fadeAnimation);
-            RenderUtil.drawRoundedRect(context, x + (int)(8 * scale), y + (int)(8 * scale), (int)(28 * scale), (int)(28 * scale), (int)(6 * scale), iconBg);
+            RenderUtil2.drawRoundedRect(context, x + (int)(8 * scale), y + (int)(8 * scale), (int)(28 * scale), (int)(28 * scale), (int)(6 * scale), iconBg);
             
             ItemStack totemStack = new ItemStack(Items.TOTEM_OF_UNDYING);
             context.drawItem(totemStack, x + (int)(14 * scale), y + (int)(14 * scale));
@@ -230,7 +230,7 @@ public class TotemCounterHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
         }
         
         context.drawText(mc.textRenderer, text, x + 8, y + 6, textCol, true);

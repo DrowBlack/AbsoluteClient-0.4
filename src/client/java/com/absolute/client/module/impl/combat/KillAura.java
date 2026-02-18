@@ -110,12 +110,12 @@ public class KillAura extends Module {
             float oG = ((outlineHex >> 8) & 0xFF) / 255.0f;
             float oB = (outlineHex & 0xFF) / 255.0f;
 
-            com.absolute.client.util.RenderUtil.drawFilledBox(matrices,
+            com.absolute.client.util.RenderUtil2.drawFilledBox(matrices,
                     target.getBoundingBox().offset(-mc.getEntityRenderDispatcher().camera.getPos().x,
                             -mc.getEntityRenderDispatcher().camera.getPos().y,
                             -mc.getEntityRenderDispatcher().camera.getPos().z),
                     r, g, b, a);
-            com.absolute.client.util.RenderUtil.drawBox(matrices,
+            com.absolute.client.util.RenderUtil2.drawBox(matrices,
                     target.getBoundingBox().offset(-mc.getEntityRenderDispatcher().camera.getPos().x,
                             -mc.getEntityRenderDispatcher().camera.getPos().y,
                             -mc.getEntityRenderDispatcher().camera.getPos().z),

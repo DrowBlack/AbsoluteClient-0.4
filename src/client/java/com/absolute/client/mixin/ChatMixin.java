@@ -14,7 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ChatMixin {
     @Inject(method = "sendChatMessage", at = @At("HEAD"), cancellable = true)
     private void onSendChatMessage(String message, CallbackInfo ci) {
-        if (message.startsWith(".music ")) {
+        if (message.startsWith(">")) {
+            ci.cancel();
+            com.absolute.client.command.ClientCommandManager.INSTANCE.execute(message.substring(1));
+        } else if (message.startsWith(".music ")) {
             ci.cancel();
             handleMusicCommand(message);
         } else if (message.equals(".music")) {

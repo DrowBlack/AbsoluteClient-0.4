@@ -79,6 +79,8 @@ public class GlShader {
             GL20.glAttachShader(program, fragmentShader);
 
             GL20.glBindAttribLocation(program, 0, "Position");
+            GL20.glBindAttribLocation(program, 1, "UV0");
+            GL20.glBindAttribLocation(program, 2, "Color");
 
             GL20.glLinkProgram(program);
             if (GL20.glGetProgrami(program, GL20.GL_LINK_STATUS) == GL20.GL_FALSE) {
@@ -94,11 +96,22 @@ public class GlShader {
 
     private int createShader(String filename, int shaderType) throws IOException {
         int shader = GL20.glCreateShader(shaderType);
-        Identifier id = Identifier.of("absoluteclient", "shaders/core/" + filename);
-        var resource = MinecraftClient.getInstance().getResourceManager().getResource(id);
         
+        // Try thunderhack first
+        Identifier id = Identifier.of("thunderhack", "shaders/core/" + filename);
+        if (MinecraftClient.getInstance().getResourceManager().getResource(id).isEmpty()) {
+            // Fallback to absolute
+            id = Identifier.of("absolute", "shaders/core/" + filename);
+            if (MinecraftClient.getInstance().getResourceManager().getResource(id).isEmpty()) {
+                 // Fallback to absoluteclient
+                 id = Identifier.of("absoluteclient", "shaders/core/" + filename);
+            }
+        }
+        
+        var resource = MinecraftClient.getInstance().getResourceManager().getResource(id);
+
         if (resource.isEmpty()) {
-             System.err.println("Shader not found: " + id);
+             System.err.println("Shader not found: " + filename);
              return 0;
         }
 

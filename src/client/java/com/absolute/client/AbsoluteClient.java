@@ -13,9 +13,22 @@ public class AbsoluteClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        // ── Anti-Tamper: must be the VERY FIRST call ──
-        // com.absolute.client.util.AntiTamper.init();
-        
+        // Debugging PlayerPositionLookS2CPacket structure immediately on startup
+        try {
+            LOGGER.info("DEBUG: Inspecting PlayerPositionLookS2CPacket class...");
+            Class<?> clazz = net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket.class;
+            LOGGER.info("Fields:");
+            for (java.lang.reflect.Field f : clazz.getDeclaredFields()) {
+                LOGGER.info("Field: " + f.getName() + " Type: " + f.getType().getName());
+            }
+            LOGGER.info("Methods:");
+            for (java.lang.reflect.Method m : clazz.getDeclaredMethods()) {
+                LOGGER.info("Method: " + m.getName());
+            }
+        } catch (Throwable t) {
+            LOGGER.error("Failed to inspect packet class", t);
+        }
+
         LOGGER.info("Initializing Absolute Client...");
         
         // Initialize custom sounds
@@ -28,24 +41,19 @@ public class AbsoluteClient implements ClientModInitializer {
         // Initialize HUD Manager
         HudManager.getInstance();
         
-        // Initialize custom font renderer (Disabled as per user request: "düz olsun")
-        // fontRenderer = new com.absolute.client.util.FontRenderer(
-        //     "/assets/absolute-client/fonts/comfortaa.ttf", 18f
-        // );
-        // LOGGER.info("Custom FontRenderer initialised.");
-        
         // Register HUD rendering callback
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient mc = MinecraftClient.getInstance();
-            if (mc.player != null && !(mc.currentScreen instanceof com.absolute.client.hud.core.HudEditorScreen)) {
+            
+            // YENI SISTEM KONTROLU: Eger ClickGUI aciksa ve hudEditorMode aktifse gercek HUD'lari cizme!
+            boolean isHudEditorOpen = mc.currentScreen instanceof com.absolute.client.ui.clickgui.ClickGUI 
+                && ((com.absolute.client.ui.clickgui.ClickGUI) mc.currentScreen).hudEditorMode;
+
+            if (mc.player != null && !isHudEditorOpen) {
                 // Render HUD modules
                 for (com.absolute.client.module.Module module : ModuleManager.INSTANCE.getModulesByCategory(com.absolute.client.module.Category.HUD)) {
                     if (module.isEnabled()) {
-                        if (module instanceof com.absolute.client.module.HudElement) {
-                            ((com.absolute.client.module.HudElement) module).onRender2D(drawContext);
-                            continue;
-                        }
-
+                        
                         if (module instanceof com.absolute.client.module.impl.hud.PositionHudModule) {
                             ((com.absolute.client.module.impl.hud.PositionHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
@@ -82,10 +90,6 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.hud.HotkeysHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
-                        } else if (module instanceof com.absolute.client.module.impl.hud.CpsCounterHudModule) {
-                            ((com.absolute.client.module.impl.hud.CpsCounterHudModule) module).render(
-                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
-                            );
                         } else if (module instanceof com.absolute.client.module.impl.hud.ArmorHudModule) {
                             ((com.absolute.client.module.impl.hud.ArmorHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
@@ -110,10 +114,6 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.hud.SessionInfoHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
-                        } else if (module instanceof com.absolute.client.module.impl.hud.NowPlayingHudModule) {
-                            ((com.absolute.client.module.impl.hud.NowPlayingHudModule) module).render(
-                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
-                            );
                         } else if (module instanceof com.absolute.client.module.impl.hud.SpeedHudModule) {
                             ((com.absolute.client.module.impl.hud.SpeedHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
@@ -126,20 +126,12 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.hud.DirectionHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
-                        } else if (module instanceof com.absolute.client.module.impl.hud.ComboCounterHudModule) {
-                            ((com.absolute.client.module.impl.hud.ComboCounterHudModule) module).render(
-                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
-                            );
                         } else if (module instanceof com.absolute.client.module.impl.hud.PotionEffectsHudModule) {
                             ((com.absolute.client.module.impl.hud.PotionEffectsHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
                         } else if (module instanceof com.absolute.client.module.impl.hud.TpsHudModule) {
                             ((com.absolute.client.module.impl.hud.TpsHudModule) module).render(
-                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
-                            );
-                        } else if (module instanceof com.absolute.client.module.impl.hud.ReachDisplayHudModule) {
-                            ((com.absolute.client.module.impl.hud.ReachDisplayHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
                         } else if (module instanceof com.absolute.client.module.impl.hud.CoordinatesHudModule) {

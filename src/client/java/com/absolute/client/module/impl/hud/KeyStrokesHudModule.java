@@ -6,7 +6,7 @@ import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
 import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import com.absolute.client.util.RenderUtil;
+import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
 import org.lwjgl.glfw.GLFW;
@@ -178,7 +178,7 @@ public class KeyStrokesHudModule extends Module {
                 finalColor, 8.0f, 1.0f
             );
         } catch (Exception e) {
-            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, finalColor.getRGB());
         }
         
         // Text
@@ -192,18 +192,18 @@ public class KeyStrokesHudModule extends Module {
         int bgColorInt = pressed ? pressedColor.getRGB() : backgroundColor.getRGB();
         
         // Solid background with glow effect
-        RenderUtil.drawRoundedRect(context, x, y, width, height, radius, bgColorInt);
+        RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, bgColorInt);
         
         // Glow when pressed
         if (pressed) {
             int glowColor = (pressedColor.getRGB() & 0x00FFFFFF) | 0x40000000;
-            RenderUtil.drawRoundedRect(context, x - 2, y - 2, width + 4, height + 4, radius + 2, glowColor);
-            RenderUtil.drawRoundedRect(context, x, y, width, height, radius, bgColorInt);
+            RenderUtil2.drawRoundedRect(context, x - 2, y - 2, width + 4, height + 4, radius + 2, glowColor);
+            RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, bgColorInt);
         }
         
         // Border
         int borderColor = pressed ? (pressedColor.getRGB() & 0x00FFFFFF) | 0xAA000000 : 0x44FFFFFF;
-        RenderUtil.drawRoundedRectOutline(context, x, y, width, height, radius, 2, borderColor);
+        RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 2, borderColor);
         
         // Text
         int textWidth = mc.textRenderer.getWidth(text);

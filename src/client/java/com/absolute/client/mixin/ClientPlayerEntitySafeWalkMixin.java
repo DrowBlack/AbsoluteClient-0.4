@@ -16,6 +16,15 @@ public class ClientPlayerEntitySafeWalkMixin {
     
     @Inject(method = "isInSneakingPose", at = @At("HEAD"), cancellable = true)
     private void onIsInSneakingPose(CallbackInfoReturnable<Boolean> cir) {
+        // Only apply to local player
+        Entity entity = (Entity) (Object) this;
+        if (!(entity instanceof net.minecraft.client.network.ClientPlayerEntity)) {
+            return;
+        }
+        if (entity != net.minecraft.client.MinecraftClient.getInstance().player) {
+            return;
+        }
+        
         // Check Scaffold safe walk
         Scaffold scaffold = ModuleManager.INSTANCE.getModule(Scaffold.class);
         if (scaffold != null && scaffold.isEnabled() && scaffold.isSafeWalkEnabled()) {
@@ -32,6 +41,15 @@ public class ClientPlayerEntitySafeWalkMixin {
     
     @Inject(method = "adjustMovementForSneaking", at = @At("HEAD"), cancellable = true)
     private void onAdjustMovementForSneaking(Vec3d movement, MovementType type, CallbackInfoReturnable<Vec3d> cir) {
+        // Only apply to local player
+        Entity entity = (Entity) (Object) this;
+        if (!(entity instanceof net.minecraft.client.network.ClientPlayerEntity)) {
+            return;
+        }
+        if (entity != net.minecraft.client.MinecraftClient.getInstance().player) {
+            return;
+        }
+        
         // Check Scaffold safe walk
         Scaffold scaffold = ModuleManager.INSTANCE.getModule(Scaffold.class);
         if (scaffold != null && scaffold.isEnabled() && scaffold.isSafeWalkEnabled()) {
