@@ -5,6 +5,9 @@ import com.absolute.client.module.Module;
 import com.absolute.client.module.impl.client.ClickGuiModule;
 import com.absolute.client.settings.*;
 import com.absolute.client.util.RenderUtil2;
+import com.absolute.client.util.render.shaders.FBOManager;
+import com.absolute.client.util.render.shaders.GlowProcessor;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -100,7 +103,6 @@ public class ClickGUI extends Screen {
 
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        // Eger clientin kendi blur shader'lari renderBackground metodunu kullaniyorsa calismasina izin ver.
         if (hudEditorMode) {
             super.renderBackground(context, mouseX, mouseY, delta);
         }
@@ -112,7 +114,7 @@ public class ClickGUI extends Screen {
         hudPanel.updateAnimation();
         
         ClickGuiModule guiMod = com.absolute.client.module.ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
-        Color themeColor = new Color(50, 255, 150); // Varsayilan
+        Color themeColor = new Color(50, 255, 150); 
         
         if (guiMod != null) {
             String t = guiMod.theme.getValue();
@@ -122,32 +124,20 @@ public class ClickGUI extends Screen {
             else if (t.equals("Custom")) themeColor = new Color(guiMod.customColor.getRGB());
         }
 
-        // ==========================================
-        // SADECE CLICK GUI ACIKKEN CIZILECEK EFEKTLER
-        // ==========================================
         if (!hudEditorMode) {
             for (Particle pt : particles) pt.update(this.width, this.height);
 
-            // Saydamligi artirilmis gradient arkaplan
-            // 1. Dark background to dim the world
             context.fill(0, 0, this.width, this.height, new Color(0, 0, 0, 100).getRGB());
 
-            // 2. Diagonal "Light Beam" Gradient (Theme Color, Bottom-Right to Top-Left)
             int r = themeColor.getRed();
             int g = themeColor.getGreen();
             int b = themeColor.getBlue();
             
-            // Bright corner (Bottom-Right) - ~40% opacity
             int colorBR = new Color(r, g, b, 100).getRGB();
-            // Fades to transparent/black at other corners
-            // We give noticeable fade to TR/BL to make it look like a beam, TL is 0
             int colorFade = new Color(r, g, b, 0).getRGB();
             
             RenderUtil2.drawDiagonalGradient(context, 0, 0, this.width, this.height, 
-                colorFade, // TL
-                colorFade, // TR
-                colorBR,   // BR
-                colorFade  // BL
+                colorFade, colorFade, colorBR, colorFade
             );
 
             for (int i = 0; i < particles.size(); i++) {
@@ -160,28 +150,40 @@ public class ClickGUI extends Screen {
                     if (dist < CONNECTION_DIST) {
                         float alpha = (1.0f - dist / CONNECTION_DIST) * (90f / 255f);
                         RenderUtil2.drawLine(
-                            context.getMatrices(), 
-                            p1.x, p1.y, 0f, 
-                            p2.x, p2.y, 0f, 
-                            themeColor.getRed() / 255f, 
-                            themeColor.getGreen() / 255f, 
-                            themeColor.getBlue() / 255f, 
-                            alpha
+                            context.getMatrices(), p1.x, p1.y, 0f, p2.x, p2.y, 0f, 
+                            themeColor.getRed() / 255f, themeColor.getGreen() / 255f, themeColor.getBlue() / 255f, alpha
                         );
                     }
                 }
             }
-        } 
-        // ==========================================
-        // HUD EDITOR ACIKKEN CIZILECEK SEYLER
-        // ==========================================
-        else {
-            // Ekrana cikis bilgisini yaz
+        } else {
             int textWidth = this.textRenderer.getWidth("HUD EDITOR - Geri donmek icin [ESC]");
             context.drawTextWithShadow(this.textRenderer, "HUD EDITOR - Geri donmek icin [ESC]", (this.width - textWidth) / 2, 10, Color.WHITE.getRGB());
         }
 
-        // Panelleri Ciz (Hangi moddaysa ona gore cizilecek)
+        // ==========================================
+        // FBO POST-PROCESSING (GLOW EFEKTI)
+        // ==========================================
+        
+        // 1. Görünmez tuvali hazırla ve yazmaya başla
+        FBOManager.checkSetup();
+        FBOManager.glowFBO.beginWrite(true);
+        FBOManager.glowFBO.setClearColor(0f, 0f, 0f, 0f);
+        FBOManager.glowFBO.clear();
+
+        // 2. Panelleri görünmez tuvale (FBO'ya) çiziyoruz (Bunlar parlamanın kaynağı olacak)
+        for (Panel p : getActivePanels()) {
+            p.draw(context, mouseX, mouseY, themeColor);
+        }
+
+        // 3. Ana Minecraft ekranına (Framebuffer'a) geri dönüyoruz
+        MinecraftClient.getInstance().getFramebuffer().beginWrite(false);
+
+        // 4. Görünmez tuvaldeki resmi al, Gaussian Blur ile dağıtıp ana ekrana (glow olarak) bas
+        // Radius: 15 (Ne kadar uzağa yayılacağı), Exposure: 1.2f (Parlaklık şiddeti)
+        GlowProcessor.renderGlow(15, 1.2f, themeColor);
+
+        // 5. Gerçek panelleri net bir şekilde parlamanın üzerine çiziyoruz
         for (Panel p : getActivePanels()) {
             p.draw(context, mouseX, mouseY, themeColor);
         }
@@ -256,11 +258,6 @@ public class ClickGUI extends Screen {
                                         BooleanSetting bs = (BooleanSetting) set;
                                         bs.setValue(!bs.getValue());
                                         
-                                        // HUD Editor senkronizasyonu
-                                        if (bs.getName().equals("HUD Editor")) {
-                                            this.hudEditorMode = bs.getValue();
-                                        }
-                                        // HUD Editor senkronizasyonu
                                         if (bs.getName().equals("HUD Editor")) {
                                             this.hudEditorMode = bs.getValue();
                                         }
@@ -348,18 +345,13 @@ public class ClickGUI extends Screen {
             }
         }
         
-        // ==========================================
-        // HUD EDITOR'DEN ESC İLE CIKIS
-        // ==========================================
         if (hudEditorMode && keyCode == GLFW.GLFW_KEY_ESCAPE) {
             this.hudEditorMode = false;
-            
-            // Ayari senkronize et ki tekrar ClickGUI'yi actiginda kapali kalsin
             ClickGuiModule guiMod = com.absolute.client.module.ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
             if (guiMod != null) {
                 guiMod.hudEditor.setValue(false);
             }
-            return true; // Return true diyerek ekranin komple kapanmasini engelliyoruz.
+            return true; 
         }
 
         return super.keyPressed(keyCode, scanCode, modifiers);
@@ -384,7 +376,6 @@ public class ClickGUI extends Screen {
         percent = Math.max(0, Math.min(1, percent));
         
         double val = dragNumSet.getMin() + (dragNumSet.getMax() - dragNumSet.getMin()) * percent;
-        // Round to display precision (usually 2 decimal places or dependent on inc)
         double inc = dragNumSet.getIncrement();
         val = Math.round(val / inc) * inc;
         dragNumSet.setValue(val);

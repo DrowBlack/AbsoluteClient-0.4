@@ -45,6 +45,11 @@ public class GlShader {
         if (loc != -1) GL20.glUniform2f(loc, x, y);
     }
 
+    public void setUniform3f(String name, float x, float y, float z) {
+        int loc = getUniform(name);
+        if (loc != -1) GL20.glUniform3f(loc, x, y, z);
+    }
+
     protected void setUniform4f(String name, float x, float y, float z, float w) {
         int loc = getUniform(name);
         if (loc != -1) GL20.glUniform4f(loc, x, y, z, w);

@@ -124,7 +124,7 @@ public class TotemCounterHudModule extends Module {
         // Glow effect
         if (enableGlow.getValue()) {
             int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil2.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 15, glowColor);
+            RenderUtil2.drawGlowAnimation(context, x - 2, y - 2, width + 4, height + 4, 15, glowColor);
         }
         
         try {
@@ -176,7 +176,7 @@ public class TotemCounterHudModule extends Module {
         // Glow effect
         if (enableGlow.getValue()) {
             int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil2.drawGlow(context, x - 3, y - 3, width + 6, height + 6, 18, glowColor);
+            RenderUtil2.drawGlowAnimation(context, x - 3, y - 3, width + 6, height + 6, 18, glowColor);
         }
         
         try {

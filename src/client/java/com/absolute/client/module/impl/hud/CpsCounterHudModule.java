@@ -174,7 +174,7 @@ public class CpsCounterHudModule extends Module {
         if (enableGlow.getValue()) {
             int glowSize = glowIntensity.getValue().intValue();
             int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil2.drawGlow(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
+            RenderUtil2.drawGlowAnimation(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
         }
         
         try {

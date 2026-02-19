@@ -63,7 +63,7 @@ public class MusicPlayerScreen extends Screen {
         int bodyCol = 0xEE111111;
 
         // Glow
-        RenderUtil2.drawGlow(ctx, x, y, w, h, 10, (accent & 0x00FFFFFF) | 0x33000000);
+        //RenderUtil2.drawGlow(ctx, x, y, w, h, 10, (accent & 0x00FFFFFF) | 0x33000000);
         RenderUtil2.drawRoundedRect(ctx, x, y, w, h, 8, bodyCol);
         RenderUtil2.drawRoundedRectOutline(ctx, x, y, w, h, 8, 1, 0x44FFFFFF);
 

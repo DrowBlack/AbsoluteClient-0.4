@@ -163,11 +163,11 @@ public class FpsHudModule extends Module {
         if (enableGlow.getValue()) {
             int glowSize = glowIntensity.getValue().intValue();
             int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil2.drawGlow(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
+            RenderUtil2.drawGlowAnimation(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
         }
         
         // Glass panel
-        RenderUtil2.drawGlassMorphismPanel(context, x, y, width, height, radius, bgColor, accent);
+        RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, bgColor);
         
         // Border outline (NO left vertical bar)
         if (enableBorder.getValue() && !borderStyle.getValue().equals("None")) {
@@ -195,7 +195,7 @@ public class FpsHudModule extends Module {
             } else {
                 indicatorColor = 0xFFFF0000;
             }
-            RenderUtil2.drawCircle(context, x + (int)(10 * scale), y + height / 2f, (int)(4 * scale), indicatorColor);
+            int r = (int)(4 * scale); RenderUtil2.drawRoundedRect(context, x + (int)(10 * scale) - r, (int)(y + height / 2f) - r, r * 2, r * 2, r, indicatorColor);
         }
         
         // Text
@@ -209,7 +209,7 @@ public class FpsHudModule extends Module {
         int height = (int)(20 * scale);
         int radius = cornerRadius.getValue().intValue();
         
-        RenderUtil2.drawGlassMorphismPanel(context, x, y, width, height, radius, backgroundColor.getRGB(), accentColor.getRGB());
+        RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, backgroundColor.getRGB());
         context.drawText(mc.textRenderer, text, x + (int)(8 * scale), y + (int)(6 * scale), textColor.getRGB(), true);
     }
     

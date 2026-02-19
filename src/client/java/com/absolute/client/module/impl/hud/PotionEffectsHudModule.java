@@ -143,7 +143,7 @@ public class PotionEffectsHudModule extends Module {
         
         // Glass morphism panel
         int accentColor = getPotionColor();
-        RenderUtil2.drawGlassMorphismPanel(context, x, y, width, height, 12, backgroundColor.getRGB(), accentColor);
+        RenderUtil2.drawRoundedRect(context, x, y, width, height, 12, backgroundColor.getRGB());
         
         int contentY = y + padding;
         
@@ -201,11 +201,11 @@ public class PotionEffectsHudModule extends Module {
         // Draw glow effect
         if (enableGlow.getValue()) {
             int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x30000000;
-            RenderUtil2.drawGlow(context, x - 3, y - 3, width + 6, height + 6, 15, glowColor);
+            RenderUtil2.drawGlowAnimation(context, x - 3, y - 3, width + 6, height + 6, 15, glowColor);
         }
         
         // TRUE Glass Morphism Panel - Nursultan style
-        RenderUtil2.drawGlassMorphismPanel(context, x, y, width, height, 14, 0x2D000000, getPotionColor());
+        RenderUtil2.drawRoundedRect(context, x, y, width, height, 14, 0x2D000000);
         
         // Border outline (NO left vertical bar)
         if (enableBorder.getValue()) {
@@ -281,7 +281,7 @@ public class PotionEffectsHudModule extends Module {
             
             if (enableGlow.getValue()) {
                 int glowColor = (color & 0x00FFFFFF) | 0x33000000;
-                RenderUtil2.drawGlow(context, x - 2, y + yOffset - 2, width + 4, height + 4, 10, glowColor);
+                RenderUtil2.drawGlowAnimation(context, x - 2, y + yOffset - 2, width + 4, height + 4, 10, glowColor);
             }
                     // Glass panel background
         int colorInt = backgroundColor.getRGB();

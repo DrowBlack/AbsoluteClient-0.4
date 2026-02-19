@@ -77,7 +77,7 @@ public class DirectionHudModule extends Module {
         // Background with glow
         if (enableGlow.getValue()) {
             int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x33000000;
-            RenderUtil2.drawGlow(context, x - 2, y - 2, width + 4, height + 4, 10, glowColor);
+            RenderUtil2.drawGlowAnimation(context, x - 2, y - 2, width + 4, height + 4, 10, glowColor);
         }
                 // Glass panel background
         int colorInt = backgroundColor.getRGB();
