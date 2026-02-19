@@ -121,44 +121,44 @@ public class Trails extends Module {
             return;
         }
 
-        // Using Tesselator for strip
+        com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.gl.ShaderProgramKeys.POSITION_COLOR);
+
         net.minecraft.client.render.Tessellator tessellator = net.minecraft.client.render.Tessellator.getInstance();
         net.minecraft.client.render.BufferBuilder buffer = tessellator.begin(net.minecraft.client.render.VertexFormat.DrawMode.LINES, net.minecraft.client.render.VertexFormats.POSITION_COLOR);
-        
-        com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.gl.ShaderProgramKeys.POSITION_COLOR);
-        
+
         org.joml.Matrix4f matrix = matrices.peek().getPositionMatrix();
-        
-        // We render each trail as a separate strip
-        // Note: Global buffer building like this for multiple strips is tricky with DEBUG_LINE_STRIP as it connects them.
-        // We should draw per entity.
-        
-        // Ideally reuse DrawContext or RenderUtil2 line batching, but for strips:
-        
+
+        boolean wroteAny = false;
         for (List<TrailPoint> points : trailMap.values()) {
-             if (points.size() < 2) continue;
-             
-             // To properly fade, we might need individual segments (LINES) instead of STRIP
-             // Let's use LINES for gradient alpha support
-             
-             for (int i = 0; i < points.size() - 1; i++) {
-                 TrailPoint p1 = points.get(i);
-                 TrailPoint p2 = points.get(i + 1);
-                 
-                 float age1 = (float)(System.currentTimeMillis() - p1.time) / lifeTime.getValue().floatValue();
-                 float age2 = (float)(System.currentTimeMillis() - p2.time) / lifeTime.getValue().floatValue();
-                 
-                 float alpha1 = Math.max(0, 1.0f - age1);
-                 float alpha2 = Math.max(0, 1.0f - age2);
-                 
-                 buffer.vertex(matrix, (float)p1.position.x, (float)p1.position.y + 0.1f, (float)p1.position.z).color(r, g, b, alpha1);
-                 buffer.vertex(matrix, (float)p2.position.x, (float)p2.position.y + 0.1f, (float)p2.position.z).color(r, g, b, alpha2);
-             }
+            if (points.size() < 2) continue;
+
+            for (int i = 0; i < points.size() - 1; i++) {
+                TrailPoint p1 = points.get(i);
+                TrailPoint p2 = points.get(i + 1);
+
+                float age1 = (float)(System.currentTimeMillis() - p1.time) / lifeTime.getValue().floatValue();
+                float age2 = (float)(System.currentTimeMillis() - p2.time) / lifeTime.getValue().floatValue();
+
+                float alpha1 = Math.max(0, 1.0f - age1);
+                float alpha2 = Math.max(0, 1.0f - age2);
+
+                buffer.vertex(matrix, (float)p1.position.x, (float)p1.position.y + 0.1f, (float)p1.position.z).color(r, g, b, alpha1);
+                buffer.vertex(matrix, (float)p2.position.x, (float)p2.position.y + 0.1f, (float)p2.position.z).color(r, g, b, alpha2);
+                wroteAny = true;
+            }
+        }
+
+        if (!wroteAny) {
+            // Restore render state even when nothing was drawn
+            com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+            com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+            matrices.pop();
+            return;
         }
 
         net.minecraft.client.render.BufferRenderer.drawWithGlobalProgram(buffer.end());
 
-        // com.mojang.blaze3d.systems.RenderSystem.enableTexture();
+        com.mojang.blaze3d.systems.RenderSystem.lineWidth(1.0f);
         com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
         com.mojang.blaze3d.systems.RenderSystem.disableBlend();
         matrices.pop();

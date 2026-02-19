@@ -14,5 +14,9 @@ public final class TextureStorage {
     
     // HUD textures
     public static final Identifier capture = Identifier.of("absolute", "textures/hud/elements/capture.png");
+    
+    // TargetESP textures
+    public static final Identifier quadstapple = Identifier.of("absoluteclient", "modules/targetesp/quadstapple.png");
+    public static final Identifier trianglestapple = Identifier.of("absoluteclient", "modules/targetesp/trianglestapple.png");
 }
 

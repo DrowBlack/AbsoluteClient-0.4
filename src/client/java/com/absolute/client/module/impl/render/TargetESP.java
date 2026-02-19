@@ -3,6 +3,7 @@ package com.absolute.client.module.impl.render;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.ColorSetting;
+import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.render.TextureStorage;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -24,6 +25,7 @@ import java.awt.Color;
  */
 public class TargetESP extends Module {
     
+    private final ModeSetting style = new ModeSetting("Style", "Both", "Both", "Quads", "Triangles");
     private final ColorSetting color = new ColorSetting("Color", 0xFF00FFFF);
     private final NumberSetting maxDistance = new NumberSetting("Max Distance", 9.0, 5.0, 20.0, 0.5);
     private final NumberSetting rotationSpeed = new NumberSetting("Rotation Speed", 1.0, 0.1, 5.0, 0.1);
@@ -37,6 +39,7 @@ public class TargetESP extends Module {
     
     public TargetESP() {
         super("TargetESP", "Rotating capture mark on crosshair target", Category.RENDER, 0);
+        addSetting(style);
         addSetting(color);
         addSetting(maxDistance);
         addSetting(rotationSpeed);
@@ -90,56 +93,71 @@ public class TargetESP extends Module {
         double tPosY = MathHelper.lerp(tickDelta, target.prevY, target.getY()) - cameraPos.y;
         double tPosZ = MathHelper.lerp(tickDelta, target.prevZ, target.getZ()) - cameraPos.z;
         
-        stack.push();
-        stack.translate(tPosX, tPosY + target.getEyeHeight(target.getPose()) / 2f, tPosZ);
-        
-        // Billboard rotation to face camera
-        stack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-camera.getYaw()));
-        stack.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
-        
-        // Apply spinning rotation
-        float interpolatedRotation = MathHelper.lerp(tickDelta, prevEspValue, espValue);
-        stack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(interpolatedRotation));
-        
         RenderSystem.disableDepthTest();
         RenderSystem.disableCull();
         RenderSystem.enableBlend();
+        // Additive blending: black pixels disappear, colored pixels glow
         RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
-        RenderSystem.setShaderTexture(0, TextureStorage.capture);
-        
-        float sizeValue = size.getValue().floatValue();
-        stack.translate(-sizeValue / 2, -sizeValue / 2, -0.01);
-        
-        Matrix4f matrix = stack.peek().getPositionMatrix();
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         
-        BufferBuilder buffer = Tessellator.getInstance().begin(
-            VertexFormat.DrawMode.QUADS, 
-            VertexFormats.POSITION_TEXTURE_COLOR
-        );
-        
+        float sizeValue = size.getValue().floatValue();
+        float interpolatedRotation = MathHelper.lerp(tickDelta, prevEspValue, espValue);
         long time = System.currentTimeMillis();
         
-        // Calculate colors for each corner with hue shift
-        int color1 = getColorWithHue(time, 90);
-        int color2 = getColorWithHue(time, 0);
-        int color3 = getColorWithHue(time, 180);
-        int color4 = getColorWithHue(time, 270);
+        // --- Draw quadstapple (rotates forward) ---
+        if (!style.getValue().equals("Triangles")) {
+            stack.push();
+            stack.translate(tPosX, tPosY + target.getEyeHeight(target.getPose()) / 2f, tPosZ);
+            stack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-camera.getYaw()));
+            stack.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
+            stack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(interpolatedRotation));
+            stack.translate(-sizeValue / 2, -sizeValue / 2, -0.01);
+            RenderSystem.setShaderTexture(0, TextureStorage.quadstapple);
+            drawTexturedQuad(stack, sizeValue, time, 0);
+            stack.pop();
+        }
         
-        buffer.vertex(matrix, 0, sizeValue, 0).texture(0f, 1f).color(color1);
-        buffer.vertex(matrix, sizeValue, sizeValue, 0).texture(1f, 1f).color(color2);
-        buffer.vertex(matrix, sizeValue, 0, 0).texture(1f, 0).color(color3);
-        buffer.vertex(matrix, 0, 0, 0).texture(0, 0).color(color4);
-        
-        BufferRenderer.drawWithGlobalProgram(buffer.end());
+        // --- Draw trianglestapple (rotates backward, slightly larger) ---
+        if (!style.getValue().equals("Quads")) {
+            stack.push();
+            stack.translate(tPosX, tPosY + target.getEyeHeight(target.getPose()) / 2f, tPosZ);
+            stack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-camera.getYaw()));
+            stack.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
+            stack.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-interpolatedRotation * 0.7f));
+            float trSize = sizeValue * 1.1f;
+            stack.translate(-trSize / 2, -trSize / 2, -0.005);
+            RenderSystem.setShaderTexture(0, TextureStorage.trianglestapple);
+            drawTexturedQuad(stack, trSize, time, 180);
+            stack.pop();
+        }
         
         RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
         RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.disableBlend();
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+    }
+    
+    /** Draws a textured quad with per-corner rainbow color shifting. */
+    private void drawTexturedQuad(MatrixStack stack, float sz, long time, int hueOffset) {
+        Matrix4f matrix = stack.peek().getPositionMatrix();
         
-        stack.pop();
+        int color1 = getColorWithHue(time, hueOffset + 90);
+        int color2 = getColorWithHue(time, hueOffset);
+        int color3 = getColorWithHue(time, hueOffset + 180);
+        int color4 = getColorWithHue(time, hueOffset + 270);
+        
+        BufferBuilder buffer = Tessellator.getInstance().begin(
+            VertexFormat.DrawMode.QUADS,
+            VertexFormats.POSITION_TEXTURE_COLOR
+        );
+        
+        buffer.vertex(matrix, 0,  sz, 0).texture(0f, 1f).color(color1);
+        buffer.vertex(matrix, sz, sz, 0).texture(1f, 1f).color(color2);
+        buffer.vertex(matrix, sz, 0,  0).texture(1f, 0f).color(color3);
+        buffer.vertex(matrix, 0,  0,  0).texture(0f, 0f).color(color4);
+        
+        BufferRenderer.drawWithGlobalProgram(buffer.end());
     }
     
     private int getColorWithHue(long time, int offset) {
