@@ -48,13 +48,4 @@ public abstract class GameRendererMixin {
             cir.setReturnValue(matrixStack.peek().getPositionMatrix());
         }
     }
-
-    // İŞTE BURADAKİ SHIFT=AFTER KISMINI SİLDİK!
-    @Inject(method = "renderWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;renderHand(Lnet/minecraft/client/render/Camera;FLorg/joml/Matrix4f;)V"))
-    public void postRender3dHook(net.minecraft.client.render.RenderTickCounter tickCounter, CallbackInfo ci) {
-        if (net.minecraft.client.MinecraftClient.getInstance().player == null) return;
-        
-        MatrixStack matrixStack = new MatrixStack();
-        ModuleManager.INSTANCE.onRender3D(matrixStack);
-    }
 }
