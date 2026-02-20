@@ -12,11 +12,23 @@ public class ModuleManager {
     public ModuleManager() {
         init();
         net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> {
+            if (net.minecraft.client.MinecraftClient.getInstance().player == null) return;
             for (Module module : modules) {
                 if (module.isEnabled()) {
+                    // Call the WorldRenderContext overload (used by ChinaHatFX etc.)
                     module.onRender3D(context);
+                    // Call the MatrixStack overload (used by most other 3D modules)
+                    // context.matrixStack() is the true world-space matrix stack.
                     module.onRender3D(context.matrixStack());
                 }
+            }
+        });
+
+        // ShaderESP post-processing: runs AFTER all world rendering
+        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.LAST.register(context -> {
+            com.absolute.client.module.impl.render.ShaderESP esp = com.absolute.client.module.impl.render.ShaderESP.INSTANCE;
+            if (esp != null && esp.isEnabled()) {
+                esp.onRenderLast(context);
             }
         });
 
@@ -68,11 +80,13 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.client.TerminalModule());
         modules.add(new com.absolute.client.module.impl.client.CapeModule());
         modules.add(new com.absolute.client.module.impl.client.SoundsModule());
+        modules.add(new com.absolute.client.module.impl.misc.PaintModule());
         
         // Combat
         modules.add(new com.absolute.client.module.impl.combat.KillAura());
         modules.add(new com.absolute.client.module.impl.combat.CrystalAura());
         modules.add(new com.absolute.client.module.impl.combat.Criticals());
+        modules.add(new com.absolute.client.module.impl.combat.Hitboxes());
         // modules.add(new com.absolute.client.module.impl.combat.NoRotate()); // Replaced by NoServerRotate
         modules.add(new com.absolute.client.module.impl.combat.Offhand());
         modules.add(new com.absolute.client.module.impl.combat.Surround());
@@ -89,12 +103,14 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Flight());
         modules.add(new com.absolute.client.module.impl.movement.Step());
         modules.add(new com.absolute.client.module.impl.movement.Scaffold());
-        modules.add(new com.absolute.client.module.impl.movement.Scaffold());
         modules.add(new com.absolute.client.module.impl.movement.AutoWalk());
         modules.add(new com.absolute.client.module.impl.movement.Strafe());
+        modules.add(new com.absolute.client.module.impl.movement.Bhop());
+        modules.add(new com.absolute.client.module.impl.movement.Timer());
         modules.add(new com.absolute.client.module.impl.movement.GuiMove());
         modules.add(new com.absolute.client.module.impl.movement.Blink());
-        
+        modules.add(new com.absolute.client.module.impl.movement.WTap());
+
         // Misc
         // Misc
         modules.add(new com.absolute.client.module.impl.misc.FakePlayer());
@@ -126,7 +142,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.JumpCircle());
         modules.add(new com.absolute.client.module.impl.render.ChinaHatFX());
         modules.add(new com.absolute.client.module.impl.render.Nametags());
-        modules.add(new com.absolute.client.module.impl.render.Shaders());
+        modules.add(new com.absolute.client.module.impl.render.ShaderESP());
         modules.add(new com.absolute.client.module.impl.render.HitParticles());
         modules.add(new com.absolute.client.module.impl.render.HitBubbles());
         modules.add(new com.absolute.client.module.impl.render.KillEffect());

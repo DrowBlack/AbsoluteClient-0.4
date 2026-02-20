@@ -160,6 +160,11 @@ public class ClickGUI extends Screen {
             int textWidth = this.textRenderer.getWidth("HUD EDITOR - Geri donmek icin [ESC]");
             context.drawTextWithShadow(this.textRenderer, "HUD EDITOR - Geri donmek icin [ESC]", (this.width - textWidth) / 2, 10, Color.WHITE.getRGB());
         }
+        
+        // GUI Switch Buttons (Top Right Corner)
+        if (!hudEditorMode) {
+            renderModernGuiButton(context, mouseX, mouseY, themeColor);
+        }
 
         // ==========================================
         // FBO POST-PROCESSING (GLOW EFEKTI)
@@ -193,6 +198,16 @@ public class ClickGUI extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        // Check Modern GUI button click
+        if (!hudEditorMode && button == 0) {
+            if (mouseX >= modernGuiButtonX && mouseX <= modernGuiButtonX + modernGuiButtonWidth &&
+                mouseY >= modernGuiButtonY && mouseY <= modernGuiButtonY + modernGuiButtonHeight) {
+                // Switch to Modern GUI
+                MinecraftClient.getInstance().setScreen(new com.absolute.client.ui.modernclickgui.ModernClickGUI());
+                return true;
+            }
+        }
+        
         for (Panel p : getActivePanels()) {
             if (mouseX >= p.x && mouseX <= p.x + p.width && mouseY >= p.y && mouseY <= p.y + p.height) {
                 if (button == 0) {
@@ -384,5 +399,28 @@ public class ClickGUI extends Screen {
     @Override
     public boolean shouldPause() {
         return false;
+    }
+    
+    // GUI Switch Buttons
+    private int modernGuiButtonX, modernGuiButtonY, modernGuiButtonWidth, modernGuiButtonHeight;
+    
+    private void renderModernGuiButton(DrawContext context, int mouseX, int mouseY, Color themeColor) {
+        String buttonText = "Modern GUI";
+        modernGuiButtonWidth = this.textRenderer.getWidth(buttonText) + 20;
+        modernGuiButtonHeight = 24;
+        modernGuiButtonX = this.width - modernGuiButtonWidth - 10;
+        modernGuiButtonY = 10;
+        
+        boolean isHovered = mouseX >= modernGuiButtonX && mouseX <= modernGuiButtonX + modernGuiButtonWidth &&
+                           mouseY >= modernGuiButtonY && mouseY <= modernGuiButtonY + modernGuiButtonHeight;
+        
+        // Button background
+        int buttonColor = isHovered ? themeColor.brighter().getRGB() : themeColor.getRGB();
+        RenderUtil2.drawRoundedRect(context, modernGuiButtonX, modernGuiButtonY, modernGuiButtonWidth, modernGuiButtonHeight, 6, buttonColor);
+        
+        // Button text
+        int textX = modernGuiButtonX + (modernGuiButtonWidth - this.textRenderer.getWidth(buttonText)) / 2;
+        int textY = modernGuiButtonY + (modernGuiButtonHeight - 8) / 2;
+        context.drawText(this.textRenderer, buttonText, textX, textY, 0xFFFFFFFF, true);
     }
 }

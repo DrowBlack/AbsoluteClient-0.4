@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GameRenderer.class)
@@ -49,19 +48,4 @@ public abstract class GameRendererMixin {
         }
     }
 
-    @Inject(method = "renderWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;renderHand(Lnet/minecraft/client/render/Camera;FLorg/joml/Matrix4f;)V", shift = At.Shift.AFTER))
-    public void postRender3dHook(net.minecraft.client.render.RenderTickCounter tickCounter, CallbackInfo ci) {
-        if (net.minecraft.client.MinecraftClient.getInstance().player == null) return;
-        
-        // Setup MatrixStack for 3D rendering
-        net.minecraft.client.render.Camera camera = net.minecraft.client.MinecraftClient.getInstance().gameRenderer.getCamera();
-        MatrixStack matrixStack = new MatrixStack();
-        
-        // We typically render using the raw world coordinates in onRender3D
-        // The modules will handle camera translation themselves or we pass a matrix that is already set up?
-        // Usually modules expect a MatrixStack that is Identity (or View).
-        // For simplicity, we pass a fresh stack. Modules rendering in world space subtract camera pos.
-        
-        ModuleManager.INSTANCE.onRender3D(matrixStack);
-    }
 }

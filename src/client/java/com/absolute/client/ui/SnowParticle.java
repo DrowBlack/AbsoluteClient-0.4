@@ -24,8 +24,8 @@ public class SnowParticle {
         // Very slow downward movement - more stable
         this.vy = random.nextDouble() * 0.2 + 0.08; // Slower falling speed
         
-        // Small snowflake size - exactly 2 pixels
-        this.size = 2.0f;
+        // Small snowflake size - exactly 1 pixel
+        this.size = 1.0f;
         
         // Longer lifetime for slower falling
         this.maxLifetime = (float)((screenWidth / 0.2) * 0.016f + random.nextFloat() * 3);

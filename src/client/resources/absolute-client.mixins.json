@@ -27,7 +27,13 @@
     "InGameHudCrosshairMixin",
     "GameRendererMixin",
     "CameraMixin",
-    "TimeChangerMixin"
+    "TimeChangerMixin",
+    "TitleScreenMixin",
+    "MinecraftClientAccessor",
+    "ScreenMixin",
+    "ShaderESPMixin",
+    "InteractionManagerMixin",
+    "TimerMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"

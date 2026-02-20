@@ -20,10 +20,6 @@ import org.joml.Matrix4f;
 
 import java.awt.Color;
 
-/**
- * Ghost Particles ESP - Floating firefly particles
- * Shows on crosshair target, disappears when target moves away
- */
 public class GhostParticlesESP extends Module {
     
     private final ColorSetting color = new ColorSetting("Color", 0xFF00FFFF);
@@ -59,7 +55,6 @@ public class GhostParticlesESP extends Module {
     public void onRender3D(MatrixStack stack) {
         if (mc.world == null || mc.player == null) return;
         
-        // Target logic - same as TargetSpinningCircleFX
         if (mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity le) {
             lockedTarget = le;
         }
@@ -71,10 +66,10 @@ public class GhostParticlesESP extends Module {
         if (lockedTarget == null) return;
         
         Vec3d cameraPos = mc.gameRenderer.getCamera().getPos();
-        renderGhosts(lockedTarget, cameraPos);
+        renderGhosts(stack, lockedTarget, cameraPos);
     }
     
-    private void renderGhosts(Entity target, Vec3d cameraPos) {
+    private void renderGhosts(MatrixStack matrices, Entity target, Vec3d cameraPos) {
         Camera camera = mc.gameRenderer.getCamera();
         float tickDelta = mc.getRenderTickCounter().getTickDelta(true);
         
@@ -88,19 +83,13 @@ public class GhostParticlesESP extends Module {
         RenderSystem.setShaderTexture(0, TextureStorage.firefly);
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthMask(false);
+        
         BufferBuilder buffer = Tessellator.getInstance().begin(
             VertexFormat.DrawMode.QUADS, 
             VertexFormats.POSITION_TEXTURE_COLOR
         );
-        
-        boolean canSee = mc.player.canSee(target);
-        
-        if (canSee) {
-            RenderSystem.enableDepthTest();
-            RenderSystem.depthMask(false);
-        } else {
-            RenderSystem.disableDepthTest();
-        }
         
         int length = (int) particleCount.getValue().doubleValue();
         int factor = (int) spiralFactor.getValue().doubleValue();
@@ -113,7 +102,6 @@ public class GhostParticlesESP extends Module {
         int baseG = (baseColor >> 8) & 0xFF;
         int baseB = baseColor & 0xFF;
         
-        // Three spirals with 120° offset
         for (int j = 0; j < 3; j++) {
             for (int i = 0; i <= length; i++) {
                 double radians = Math.toRadians((((float) i / 1.5f + iAge) * factor + (j * 120)) % (factor * 360));
@@ -121,24 +109,20 @@ public class GhostParticlesESP extends Module {
                 
                 float offset = ((float) i / length);
                 
-                // Calculate position in world space
                 double particleX = tPosX + Math.cos(radians) * target.getWidth();
                 double particleY = tPosY + 1 + sinQuad;
                 double particleZ = tPosZ + Math.sin(radians) * target.getWidth();
                 
-                // Create billboard matrix for this particle
-                MatrixStack matrices = new MatrixStack();
+                matrices.push();
                 matrices.translate(particleX, particleY, particleZ);
                 matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-camera.getYaw()));
                 matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
                 
                 Matrix4f matrix = matrices.peek().getPositionMatrix();
                 
-                // Use base color with slight hue variation
                 float hueShift = (offset * 0.3f + (time / 5000f)) % 1.0f * 0.2f;
                 Color shiftedColor = Color.getHSBColor(hueShift, 0.5f, 1.0f);
                 
-                // Blend with base color
                 int r = (baseR + shiftedColor.getRed()) / 2;
                 int g = (baseG + shiftedColor.getGreen()) / 2;
                 int b = (baseB + shiftedColor.getBlue()) / 2;
@@ -151,18 +135,14 @@ public class GhostParticlesESP extends Module {
                 buffer.vertex(matrix, scale, scale, 0).texture(1f, 1f).color(colorValue);
                 buffer.vertex(matrix, scale, -scale, 0).texture(1f, 0).color(colorValue);
                 buffer.vertex(matrix, -scale, -scale, 0).texture(0, 0).color(colorValue);
+                
+                matrices.pop();
             }
         }
         
         BufferRenderer.drawWithGlobalProgram(buffer.end());
         
-        if (canSee) {
-            RenderSystem.depthMask(true);
-            RenderSystem.disableDepthTest();
-        } else {
-            RenderSystem.enableDepthTest();
-        }
-        
+        RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
     }
 }
