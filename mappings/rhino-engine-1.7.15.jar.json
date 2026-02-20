@@ -1,0 +1,528 @@
+{
+  "md5": "a47b4aea2f6b40090316c413972f5faa",
+  "sha2": "7bd21acc82129fa4a9d229250c74d238710b53ca",
+  "sha256": "b7bbb6724812a8ba6c650cf4a1e655a24af4d73a321add5a64a54c2d5963ce00",
+  "contents": {
+    "classes": {
+      "org/mozilla/javascript/engine/BindingsObject.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "org/mozilla/javascript/engine/BindingsObject",
+        "super": "org/mozilla/javascript/ScriptableObject",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljavax/script/Bindings;)V"
+          },
+          {
+            "nme": "getClassName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "get",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Lorg/mozilla/javascript/Scriptable;)Ljava/lang/Object;"
+          },
+          {
+            "nme": "put",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Lorg/mozilla/javascript/Scriptable;Ljava/lang/Object;)V"
+          },
+          {
+            "nme": "delete",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "has",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Lorg/mozilla/javascript/Scriptable;)Z"
+          },
+          {
+            "nme": "getIds",
+            "acc": 1,
+            "dsc": "()[Ljava/lang/Object;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "bindings",
+            "dsc": "Ljavax/script/Bindings;"
+          }
+        ]
+      },
+      "org/mozilla/javascript/engine/RhinoCompiledScript.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "org/mozilla/javascript/engine/RhinoCompiledScript",
+        "super": "javax/script/CompiledScript",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lorg/mozilla/javascript/engine/RhinoScriptEngine;Lorg/mozilla/javascript/Script;)V"
+          },
+          {
+            "nme": "eval",
+            "acc": 1,
+            "dsc": "(Ljavax/script/ScriptContext;)Ljava/lang/Object;",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "getEngine",
+            "acc": 1,
+            "dsc": "()Ljavax/script/ScriptEngine;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "engine",
+            "dsc": "Lorg/mozilla/javascript/engine/RhinoScriptEngine;"
+          },
+          {
+            "acc": 18,
+            "nme": "script",
+            "dsc": "Lorg/mozilla/javascript/Script;"
+          }
+        ]
+      },
+      "org/mozilla/javascript/engine/RhinoScriptEngine$1.class": {
+        "ver": 52,
+        "acc": 4128,
+        "nme": "org/mozilla/javascript/engine/RhinoScriptEngine$1",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "org/mozilla/javascript/engine/RhinoScriptEngine$CtxFactory.class": {
+        "ver": 52,
+        "acc": 48,
+        "nme": "org/mozilla/javascript/engine/RhinoScriptEngine$CtxFactory",
+        "super": "org/mozilla/javascript/ContextFactory",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "hasFeature",
+            "acc": 4,
+            "dsc": "(Lorg/mozilla/javascript/Context;I)Z"
+          },
+          {
+            "nme": "onContextCreated",
+            "acc": 4,
+            "dsc": "(Lorg/mozilla/javascript/Context;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4096,
+            "dsc": "(Lorg/mozilla/javascript/engine/RhinoScriptEngine$1;)V"
+          }
+        ],
+        "flds": []
+      },
+      "org/mozilla/javascript/engine/RhinoInvocationHandler.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "org/mozilla/javascript/engine/RhinoInvocationHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lorg/mozilla/javascript/engine/RhinoScriptEngine;Ljava/lang/Object;)V"
+          },
+          {
+            "nme": "invoke",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Object;Ljava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "exs": [
+              "java/lang/Throwable"
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "thiz",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 18,
+            "nme": "engine",
+            "dsc": "Lorg/mozilla/javascript/engine/RhinoScriptEngine;"
+          }
+        ]
+      },
+      "org/mozilla/javascript/engine/Builtins.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "org/mozilla/javascript/engine/Builtins",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "register",
+            "acc": 0,
+            "dsc": "(Lorg/mozilla/javascript/Context;Lorg/mozilla/javascript/ScriptableObject;Ljavax/script/ScriptContext;)V"
+          },
+          {
+            "nme": "print",
+            "acc": 9,
+            "dsc": "(Lorg/mozilla/javascript/Context;Lorg/mozilla/javascript/Scriptable;[Ljava/lang/Object;Lorg/mozilla/javascript/Function;)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "getSelf",
+            "acc": 10,
+            "dsc": "(Lorg/mozilla/javascript/Scriptable;)Lorg/mozilla/javascript/engine/Builtins;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 24,
+            "nme": "BUILTIN_KEY",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 2,
+            "nme": "stdout",
+            "dsc": "Ljava/io/Writer;"
+          }
+        ]
+      },
+      "org/mozilla/javascript/engine/RhinoScriptEngineFactory.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "org/mozilla/javascript/engine/RhinoScriptEngineFactory",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getEngineName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getEngineVersion",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getExtensions",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "nme": "getMimeTypes",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "nme": "getNames",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "nme": "getLanguageName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLanguageVersion",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getParameter",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/Object;"
+          },
+          {
+            "nme": "getMethodCallSyntax",
+            "acc": 129,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "getOutputStatement",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "getProgram",
+            "acc": 129,
+            "dsc": "([Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "getScriptEngine",
+            "acc": 1,
+            "dsc": "()Ljavax/script/ScriptEngine;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "NAME",
+            "dsc": "Ljava/lang/String;",
+            "val": "rhino"
+          },
+          {
+            "acc": 26,
+            "nme": "LANGUAGE",
+            "dsc": "Ljava/lang/String;",
+            "val": "javascript"
+          },
+          {
+            "acc": 26,
+            "nme": "NAMES",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "EXTENSIONS",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "MIME_TYPES",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "LANGUAGE_VERSION",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "org/mozilla/javascript/engine/RhinoScriptEngine.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "org/mozilla/javascript/engine/RhinoScriptEngine",
+        "super": "javax/script/AbstractScriptEngine",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lorg/mozilla/javascript/engine/RhinoScriptEngineFactory;)V"
+          },
+          {
+            "nme": "initScope",
+            "acc": 2,
+            "dsc": "(Lorg/mozilla/javascript/Context;Ljavax/script/ScriptContext;)Lorg/mozilla/javascript/Scriptable;",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "eval",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljavax/script/ScriptContext;)Ljava/lang/Object;",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "eval",
+            "acc": 1,
+            "dsc": "(Ljava/io/Reader;Ljavax/script/ScriptContext;)Ljava/lang/Object;",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "compile",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljavax/script/CompiledScript;",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "compile",
+            "acc": 1,
+            "dsc": "(Ljava/io/Reader;)Ljavax/script/CompiledScript;",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "eval",
+            "acc": 0,
+            "dsc": "(Lorg/mozilla/javascript/Script;Ljavax/script/ScriptContext;)Ljava/lang/Object;",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "invokeFunction",
+            "acc": 129,
+            "dsc": "(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "exs": [
+              "javax/script/ScriptException",
+              "java/lang/NoSuchMethodException"
+            ]
+          },
+          {
+            "nme": "invokeMethod",
+            "acc": 129,
+            "dsc": "(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "exs": [
+              "javax/script/ScriptException",
+              "java/lang/NoSuchMethodException"
+            ]
+          },
+          {
+            "nme": "invokeMethodRaw",
+            "acc": 128,
+            "dsc": "(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "sig": "(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class<*>;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "exs": [
+              "javax/script/ScriptException",
+              "java/lang/NoSuchMethodException"
+            ]
+          },
+          {
+            "nme": "getInterface",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Class;)Ljava/lang/Object;",
+            "sig": "<T:Ljava/lang/Object;>(Ljava/lang/Class<TT;>;)TT;"
+          },
+          {
+            "nme": "getInterface",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;",
+            "sig": "<T:Ljava/lang/Object;>(Ljava/lang/Object;Ljava/lang/Class<TT;>;)TT;"
+          },
+          {
+            "nme": "createBindings",
+            "acc": 1,
+            "dsc": "()Ljavax/script/Bindings;"
+          },
+          {
+            "nme": "getFactory",
+            "acc": 1,
+            "dsc": "()Ljavax/script/ScriptEngineFactory;"
+          },
+          {
+            "nme": "configureContext",
+            "acc": 2,
+            "dsc": "(Lorg/mozilla/javascript/Context;)V",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "parseInteger",
+            "acc": 10,
+            "dsc": "(Ljava/lang/Object;)I",
+            "exs": [
+              "javax/script/ScriptException"
+            ]
+          },
+          {
+            "nme": "getFilename",
+            "acc": 2,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "methodsMissing",
+            "acc": 10,
+            "dsc": "(Lorg/mozilla/javascript/Scriptable;Ljava/lang/Class;)Z",
+            "sig": "(Lorg/mozilla/javascript/Scriptable;Ljava/lang/Class<*>;)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "OPTIMIZATION_LEVEL",
+            "dsc": "Ljava/lang/String;",
+            "val": "org.mozilla.javascript.optimization_level"
+          },
+          {
+            "acc": 24,
+            "nme": "DEFAULT_LANGUAGE_VERSION",
+            "dsc": "I",
+            "val": 200
+          },
+          {
+            "acc": 26,
+            "nme": "DEFAULT_OPT",
+            "dsc": "I",
+            "val": 9
+          },
+          {
+            "acc": 26,
+            "nme": "DEFAULT_DEBUG",
+            "dsc": "Z",
+            "val": 1
+          },
+          {
+            "acc": 26,
+            "nme": "DEFAULT_FILENAME",
+            "dsc": "Ljava/lang/String;",
+            "val": "eval"
+          },
+          {
+            "acc": 26,
+            "nme": "ctxFactory",
+            "dsc": "Lorg/mozilla/javascript/engine/RhinoScriptEngine$CtxFactory;"
+          },
+          {
+            "acc": 18,
+            "nme": "factory",
+            "dsc": "Lorg/mozilla/javascript/engine/RhinoScriptEngineFactory;"
+          },
+          {
+            "acc": 18,
+            "nme": "builtins",
+            "dsc": "Lorg/mozilla/javascript/engine/Builtins;"
+          },
+          {
+            "acc": 2,
+            "nme": "topLevelScope",
+            "dsc": "Lorg/mozilla/javascript/ScriptableObject;"
+          }
+        ]
+      }
+    }
+  }
+}

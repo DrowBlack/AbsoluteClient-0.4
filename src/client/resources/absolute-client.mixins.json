@@ -1,0 +1,41 @@
+{
+  "required": true,
+  "package": "com.absolute.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "invoker.NativeImageInvoker",
+    "KeyboardMixin",
+    "ClientPlayerEntityMixin",
+    "ClientPlayerEntitySafeWalkMixin",
+    "ClientPlayerEntitySneakMixin",
+    "ClientPlayerEntitySoundsMixin",
+    "ClientPlayerEntityActionMixin",
+    "ClientConnectionMixin",
+    "ClientPlayerInteractionManagerMixin",
+    "ClientPlayerInteractionManagerAttackMixin",
+    "AbstractBlockStateMixin",
+    "XrayMixin",
+    "MouseMixin",
+    "ChatMixin",
+    "MixinChatInputSuggestor",
+    "DimensionEffectsMixin",
+    "ClientWorldMixin",
+    "HeldItemRendererMixin",
+    "ChamsMixin",
+    "EndCrystalChamsMixin",
+    "CapeRenderMixin",
+    "InGameHudCrosshairMixin",
+    "GameRendererMixin",
+    "CameraMixin",
+    "TimeChangerMixin",
+    "TitleScreenMixin",
+    "MinecraftClientAccessor",
+    "ScreenMixin"
+  ],
+  "client": [
+    "LightmapTextureManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

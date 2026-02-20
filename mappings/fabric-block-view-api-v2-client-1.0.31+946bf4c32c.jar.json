@@ -1,0 +1,283 @@
+{
+  "md5": "38c28fdca39dbf2e850a571478d5d8b9",
+  "sha2": "43c70bb56fee2daa23c9349b7bac345c2ba8f696",
+  "sha256": "2e0d0266df4b31665ae2be04d0eaa593fcff4479b0428e53546ab605768517b4",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/impl/blockview/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/blockview/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/blockview/client/RenderDataMapConsumer.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/impl/blockview/client/RenderDataMapConsumer",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_acceptRenderDataMap",
+            "acc": 1025,
+            "dsc": "(Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;)V",
+            "sig": "(Lit/unimi/dsi/fastutil/longs/Long2ObjectMap<Ljava/lang/Object;>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/blockview/client/ChunkRendererRegionBuilderMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/blockview/client/ChunkRendererRegionBuilderMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "copyDataForChunk",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/world/World;JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;III)V",
+            "sig": "(Lnet/minecraft/world/World;JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/client/render/chunk/ChunkRendererRegion;>;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap<Ljava/lang/Object;>;>;III)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "build(Lnet/minecraft/world/World;J)Lnet/minecraft/client/render/chunk/ChunkRendererRegion;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/render/chunk/ChunkRendererRegionBuilder;getRenderedChunk(Lnet/minecraft/world/World;III)Lnet/minecraft/client/render/chunk/RenderedChunk;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "createDataMap",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/world/World;JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef;)V",
+            "sig": "(Lnet/minecraft/world/World;JLorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Lnet/minecraft/client/render/chunk/ChunkRendererRegion;>;Lcom/llamalad7/mixinextras/sugar/ref/LocalRef<Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap<Ljava/lang/Object;>;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "build(Lnet/minecraft/world/World;J)Lnet/minecraft/client/render/chunk/ChunkRendererRegion;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "mapChunk",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/world/chunk/WorldChunk;Lnet/minecraft/util/math/ChunkSectionPos;Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;)Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;",
+            "sig": "(Lnet/minecraft/world/chunk/WorldChunk;Lnet/minecraft/util/math/ChunkSectionPos;Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap<Ljava/lang/Object;>;)Lit/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap<Ljava/lang/Object;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Unique;"
+              }
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "ERROR_COUNTER",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicInteger;"
+          },
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/chunk/ChunkRendererRegionBuilder"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/blockview/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/blockview/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/blockview/client/ChunkRendererRegionMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/blockview/client/ChunkRendererRegionMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getBlockEntityRenderData",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/BlockPos;)Ljava/lang/Object;"
+          },
+          {
+            "nme": "fabric_acceptRenderDataMap",
+            "acc": 1,
+            "dsc": "(Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;)V",
+            "sig": "(Lit/unimi/dsi/fastutil/longs/Long2ObjectMap<Ljava/lang/Object;>;)V"
+          },
+          {
+            "nme": "hasBiomes",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getBiomeFabric",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/registry/entry/RegistryEntry;",
+            "sig": "(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/registry/entry/RegistryEntry<Lnet/minecraft/world/biome/Biome;>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4,
+            "nme": "world",
+            "dsc": "Lnet/minecraft/world/World;"
+          },
+          {
+            "acc": 2,
+            "nme": "fabric_renderDataMap",
+            "dsc": "Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;",
+            "sig": "Lit/unimi/dsi/fastutil/longs/Long2ObjectMap<Ljava/lang/Object;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/chunk/ChunkRendererRegion"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

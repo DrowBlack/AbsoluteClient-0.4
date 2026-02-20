@@ -1,0 +1,450 @@
+{
+  "md5": "9cc91586cd041f184b271c7e70257fc1",
+  "sha2": "69c0080661fdca26e81c88a08e291aa0da5a098a",
+  "sha256": "2a7871cb7e5b96a587c83fbe23d0ae34e04fe3b42f892b8bd3db6dcbf207ce54",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/impl/gamerule/widget/DoubleRuleWidget.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/gamerule/widget/DoubleRuleWidget",
+        "super": "net/minecraft/client/gui/screen/world/EditGameRulesScreen$NamedRuleWidget",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen;Lnet/minecraft/text/Text;Ljava/util/List;Ljava/lang/String;Lnet/fabricmc/fabric/api/gamerule/v1/rule/DoubleRule;)V",
+            "sig": "(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen;Lnet/minecraft/text/Text;Ljava/util/List<Lnet/minecraft/text/OrderedText;>;Ljava/lang/String;Lnet/fabricmc/fabric/api/gamerule/v1/rule/DoubleRule;)V"
+          },
+          {
+            "nme": "render",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/gui/DrawContext;IIIIIIIZF)V"
+          },
+          {
+            "nme": "lambda$new$0",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/fabric/api/gamerule/v1/rule/DoubleRule;Lnet/fabricmc/fabric/mixin/gamerule/client/EditGameRulesScreenAccessor;Ljava/lang/String;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "textFieldWidget",
+            "dsc": "Lnet/minecraft/client/gui/widget/TextFieldWidget;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/gamerule/widget/EnumRuleWidget.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/gamerule/widget/EnumRuleWidget",
+        "super": "net/minecraft/client/gui/screen/world/EditGameRulesScreen$NamedRuleWidget",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen;Lnet/minecraft/text/Text;Ljava/util/List;Ljava/lang/String;Lnet/fabricmc/fabric/api/gamerule/v1/rule/EnumRule;Ljava/lang/String;)V",
+            "sig": "(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen;Lnet/minecraft/text/Text;Ljava/util/List<Lnet/minecraft/text/OrderedText;>;Ljava/lang/String;Lnet/fabricmc/fabric/api/gamerule/v1/rule/EnumRule<TE;>;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getValueText",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Enum;)Lnet/minecraft/text/Text;",
+            "sig": "(TE;)Lnet/minecraft/text/Text;"
+          },
+          {
+            "nme": "render",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/gui/DrawContext;IIIIIIIZF)V"
+          },
+          {
+            "nme": "lambda$new$0",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/fabric/api/gamerule/v1/rule/EnumRule;Lnet/minecraft/client/gui/widget/ButtonWidget;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "buttonWidget",
+            "dsc": "Lnet/minecraft/client/gui/widget/ButtonWidget;"
+          },
+          {
+            "acc": 18,
+            "nme": "rootTranslationKey",
+            "dsc": "Ljava/lang/String;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gamerule/client/EditGameRulesScreenRuleListWidgetMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/gamerule/client/EditGameRulesScreenRuleListWidgetMixin",
+        "super": "net/minecraft/client/gui/widget/EntryListWidget",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/MinecraftClient;IIII)V"
+          },
+          {
+            "nme": "initializeFabricGameruleCategories",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen;Lnet/minecraft/world/GameRules;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen;Lnet/minecraft/world/GameRules;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "TAIL"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "ignoreKeysWithCustomCategories",
+            "acc": 2,
+            "dsc": "(Ljava/util/Map$Entry;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "sig": "(Ljava/util/Map$Entry<Lnet/minecraft/world/GameRules$Key<*>;Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$AbstractRuleWidget;>;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "method_27638(Ljava/util/Map$Entry;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "HEAD"
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "cancellable",
+                  true
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "getFocused",
+            "acc": 4161,
+            "dsc": "()Lnet/minecraft/client/gui/Element;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "lambda$ignoreKeysWithCustomCategories$2",
+            "acc": 4098,
+            "dsc": "(Ljava/util/Map$Entry;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/fabricmc/fabric/api/gamerule/v1/CustomGameRuleCategory;)V"
+          },
+          {
+            "nme": "lambda$ignoreKeysWithCustomCategories$1",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/api/gamerule/v1/CustomGameRuleCategory;)Ljava/util/List;"
+          },
+          {
+            "nme": "lambda$initializeFabricGameruleCategories$0",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen;Lnet/fabricmc/fabric/api/gamerule/v1/CustomGameRuleCategory;Ljava/util/List;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "fabricCategories",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/fabricmc/fabric/api/gamerule/v1/CustomGameRuleCategory;Ljava/util/List<Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$AbstractRuleWidget;>;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/gui/screen/world/EditGameRulesScreen$RuleListWidget"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gamerule/client/RuleListWidgetVisitorMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/gamerule/client/RuleListWidgetVisitorMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "createRuleWidget",
+            "acc": 1028,
+            "dsc": "(Lnet/minecraft/world/GameRules$Key;Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$RuleWidgetFactory;)V",
+            "sig": "<T:Lnet/minecraft/world/GameRules$Rule<TT;>;>(Lnet/minecraft/world/GameRules$Key<TT;>;Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$RuleWidgetFactory<TT;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Shadow;"
+              }
+            ]
+          },
+          {
+            "nme": "visitDouble",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/GameRules$Key;Lnet/minecraft/world/GameRules$Type;)V",
+            "sig": "(Lnet/minecraft/world/GameRules$Key<Lnet/fabricmc/fabric/api/gamerule/v1/rule/DoubleRule;>;Lnet/minecraft/world/GameRules$Type<Lnet/fabricmc/fabric/api/gamerule/v1/rule/DoubleRule;>;)V"
+          },
+          {
+            "nme": "visitEnum",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/GameRules$Key;Lnet/minecraft/world/GameRules$Type;)V",
+            "sig": "<E:Ljava/lang/Enum<TE;>;>(Lnet/minecraft/world/GameRules$Key<Lnet/fabricmc/fabric/api/gamerule/v1/rule/EnumRule<TE;>;>;Lnet/minecraft/world/GameRules$Type<Lnet/fabricmc/fabric/api/gamerule/v1/rule/EnumRule<TE;>;>;)V"
+          },
+          {
+            "nme": "displayProperEnumName",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/world/GameRules$Rule;Lnet/minecraft/world/GameRules$Key;Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$RuleWidgetFactory;)Ljava/lang/String;",
+            "sig": "<T:Lnet/minecraft/world/GameRules$Rule<TT;>;>(Lnet/minecraft/world/GameRules$Rule<TT;>;Lnet/minecraft/world/GameRules$Key<TT;>;Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$RuleWidgetFactory<TT;>;)Ljava/lang/String;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/world/GameRules$Rule;serialize()Ljava/lang/String;"
+                    ],
+                    "api": 589824
+                  },
+                  "method",
+                  [
+                    "Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$RuleListWidget$1;createRuleWidget(Lnet/minecraft/world/GameRules$Key;Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$RuleWidgetFactory;)V"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$visitEnum$1",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/world/GameRules$Key;Lnet/minecraft/text/Text;Ljava/util/List;Ljava/lang/String;Lnet/fabricmc/fabric/api/gamerule/v1/rule/EnumRule;)Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$AbstractRuleWidget;"
+          },
+          {
+            "nme": "lambda$visitDouble$0",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/text/Text;Ljava/util/List;Ljava/lang/String;Lnet/fabricmc/fabric/api/gamerule/v1/rule/DoubleRule;)Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$AbstractRuleWidget;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "field_24314",
+            "dsc": "Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "targets",
+              [
+                "net/minecraft/client/gui/screen/world/EditGameRulesScreen$RuleListWidget$1"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/gamerule/widget/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/gamerule/widget/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gamerule/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/gamerule/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/gamerule/client/EditGameRulesScreenAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/gamerule/client/EditGameRulesScreenAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "callMarkValid",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$AbstractRuleWidget;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Invoker;",
+                "vals": [
+                  "value",
+                  "markValid"
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "callMarkInvalid",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/gui/screen/world/EditGameRulesScreen$AbstractRuleWidget;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Invoker;",
+                "vals": [
+                  "value",
+                  "markInvalid"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/gui/screen/world/EditGameRulesScreen"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

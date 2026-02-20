@@ -1,0 +1,342 @@
+plugins {
+	id 'fabric-loom' version '1.10.1'
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	mavenCentral()
+	maven {
+		name = "Lavalink"
+		url = "https://maven.lavalink.dev/releases"
+	}
+	maven {
+		name = "Jitpack"
+		url = "https://jitpack.io"
+	}
+	maven {
+		name = "Lavalink Snapshots"
+		url = "https://maven.lavalink.dev/snapshots"
+	}
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "absolute-client" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// LavaPlayer for audio streaming - using latest snapshot for YouTube fix
+	implementation include("dev.arbjerg:lavaplayer:2.2.2")
+	
+	// YouTube plugin for LavaPlayer
+	implementation include("dev.lavalink.youtube:common:1.7.2")
+    
+    // Core Lavaplayer dependencies (must be included explicitly for Fabric)
+    implementation include("dev.arbjerg:lava-common:2.2.2")
+	
+	// YouTube plugin for LavaPlayer
+	implementation include("dev.lavalink.youtube:common:1.8.3")
+    
+    // Rhino JavaScript engine (required for LavaPlayer YouTube support)
+    implementation include("org.mozilla:rhino:1.7.15")
+    implementation include("org.mozilla:rhino-engine:1.7.15")
+	// LavaPlayer for audio streaming
+	
+	// YouTube source plugin for LavaPlayer (replaces deprecated built-in YouTube support)
+	implementation include("dev.lavalink.youtube:common:1.8.3")
+    	
+	// NanoJSON (required by YouTube plugin)
+	implementation include("com.grack:nanojson:1.8")
+	
+    // Discord Game SDK (Pure Java)
+    implementation include("com.github.JnCrMx:discord-game-sdk4j:v1.0.0")
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": inputs.properties.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+	
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${base.archivesName.get()}"}
+	}
+}
+
+// ============================================================================
+// Skidfuscator — Maximum Aggressive Obfuscation
+// ============================================================================
+// Pipeline:
+// 1. jar (Named Mappings) -> collectDependencies -> generateSkidConfig -> obfuscate -> remapObfuscatedJar
+// ============================================================================
+
+def skidDir = file("${buildDir}/skidfuscator")
+def skidJarDir = file("${projectDir}/.skidfuscator")
+def skidConfFile = file("${skidDir}/skidfuscator.conf")
+def depsDir = file("${skidDir}/dependencies")
+
+// Task: Download Skidfuscator CLI JAR
+tasks.register('downloadSkidfuscator') {
+    group = 'obfuscation'
+    doLast {
+        skidJarDir.mkdirs()
+        try {
+             def apiUrl = new URL("https://api.github.com/repos/skidfuscatordev/skidfuscator-java-obfuscator/releases/latest")
+             def conn = apiUrl.openConnection()
+             conn.setRequestProperty("Accept", "application/vnd.github.v3+json")
+             def json = conn.inputStream.text
+             def matcher = json =~ /"tag_name"\s*:\s*"([^"]+)"/
+             if (matcher.find()) {
+                 def tag = matcher.group(1)
+                 def version = tag.startsWith("v") ? tag.substring(1) : tag
+                 logger.lifecycle("Resolved Skidfuscator version: ${version}")
+                 ext.resolvedVersion = version
+                 def skidJar = file("${skidJarDir}/skidfuscator-${version}.jar")
+                 if (!skidJar.exists()) {
+                     logger.lifecycle("Downloading Skidfuscator ${version}...")
+                     def downloadUrl = "https://github.com/skidfuscatordev/skidfuscator-java-obfuscator/releases/download/${tag}/skidfuscator.jar"
+                     new URL(downloadUrl).withInputStream { is -> skidJar.withOutputStream { os -> os << is } }
+                     logger.lifecycle("Downloaded to ${skidJar.absolutePath}")
+                 }
+             }
+        } catch (Exception e) {
+             logger.warn("Failed to check for updates: " + e.message)
+             if (!skidJarDir.listFiles()?.any { it.name.startsWith("skidfuscator-") }) {
+                 throw new GradleException("No Skidfuscator JAR found and download failed", e)
+             }
+        }
+    }
+}
+
+// Task: Collect all dependencies (including Minecraft)
+tasks.register('collectDependencies') {
+    group = 'obfuscation'
+    doLast {
+        depsDir.mkdirs()
+        depsDir.listFiles()?.each { it.delete() }
+        
+        // Collect all JARs from compileClasspath AND clientCompileClasspath (files, not just artifacts)
+        def configs = [configurations.compileClasspath]
+        try {
+            configs.add(configurations.getByName("clientCompileClasspath"))
+        } catch (UnknownConfigurationException e) {
+            logger.info("clientCompileClasspath not found, skipping")
+        }
+
+        configs.each { config ->
+            config.files.findAll { it.name.endsWith(".jar") }.each { file ->
+                try {
+                    java.nio.file.Files.copy(
+                        file.toPath(),
+                        new File(depsDir, file.name).toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                    )
+                } catch (Exception e) {
+                    logger.warn("Failed to copy dependency: ${file.name}")
+                }
+            }
+        }
+        logger.lifecycle("Collected ${depsDir.listFiles().length} dependencies to ${depsDir}")
+    }
+}
+
+// Task: Generate HOCON config with EXPLICIT library paths
+tasks.register('generateSkidConfig') {
+    group = 'obfuscation'
+    dependsOn 'collectDependencies'
+
+    doLast {
+        skidDir.mkdirs()
+        
+        // Build the list of libraries for HOCON
+        def libList = depsDir.listFiles()?.collect { '"' + it.absolutePath.replace('\\', '/') + '"' }?.join(",\n    ") ?: ""
+
+        skidConfFile.text = """\
+// ============================================================================
+// Skidfuscator HOCON Config — Absolute Client
+// Auto-generated by Gradle. Do NOT edit manually.
+// ============================================================================
+
+// TÜM HARİÇ TUTMA KURALLARI BURADA BİRLEŞTİRİLDİ
+exempt = [
+    // 1. Mixin Paketleri (Tekil ve Çoğul ihtimaline karşı)
+    "class{^com\\\\/absolute\\\\/client\\\\/mixin\\\\/.*}",
+    "class{^com\\\\/absolute\\\\/client\\\\/mixins\\\\/.*}",
+
+    // 2. KRİTİK DÜZELTME: Sonu 'Mixin' ile biten HER ŞEYİ hariç tut.
+    // Bu kural, çökme sorununu %100 çözecektir.
+<<<<<<< HEAD
+    "class{.*Mixin}",
+
+    // 3. Diğer özel sınıflar (inner class dahil)
+    "class{^com\\\\/absolute\\\\/client\\\\/AbsoluteClient.*}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/client\\\\/FontManagerModule.*}",
+
+    // 4. Modül Sistemi Temel Sınıfları (Inheritance/Reference hatasını çözmek için)
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/Module}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/ModuleManager}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/Category}",
+
+    // 5. Font Renderers
+    "class{^com\\\\/absolute\\\\/client\\\\/util\\\\/CustomFontRenderer}",
+    "class{^com\\\\/absolute\\\\/client\\\\/util\\\\/FontRenderer}",
+    "class{^com\\\\/absolute\\\\/client\\\\/util\\\\/GUIFontRenderer}",
+    "class{^com\\\\/absolute\\\\/client\\\\/util\\\\/SmoothFontRenderer}",
+
+    // 6. Managers (AbsoluteClient tarafından statik olarak çağrılıyor)
+    "class{^com\\\\/absolute\\\\/client\\\\/discord\\\\/DiscordRPCManager}",
+    "class{^com\\\\/absolute\\\\/client\\\\/command\\\\/CommandManager}",
+    "class{^com\\\\/absolute\\\\/client\\\\/hud\\\\/HudManager}",
+
+    // 7. Client ve HUD Modülleri (AbsoluteClient içinde cast ediliyor veya doğrudan erişiliyor)
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/client\\\\/.*}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/hud\\\\/.*}"
+=======
+    "class{.*Mixin\$}",
+
+    // 3. Sizin eklediğiniz diğer özel sınıflar
+    "class{^com\\\\/absolute\\\\/client\\\\/AbsoluteClient\\\$}",
+    "class{^com\\\\/absolute\\\\/client\\\\/module\\\\/impl\\\\/client\\\\/FontManagerModule\\\$}"
+>>>>>>> 643d3d1afe55fb906c845f88cfe3ef86357c38aa
+]
+
+// Explicit list of libraries
+libraries = [
+    ${libList}
+]
+
+// ── Control Flow Obfuscation ──
+flow {
+    enabled = true
+}
+
+// ── Anti-Debug & Native ── DO IT TRUE BEFORE BUILD
+antiDebug {
+    enabled = true
+}
+native {
+    enabled = true
+}
+
+// ── String Encryption ──
+stringEncryption {
+    enabled = true
+}
+
+// ── Number Obfuscation ──
+numberObfuscation {
+    enabled = true
+}
+
+// ── Reference Obfuscation ──
+referenceObfuscation {
+    enabled = true
+}
+
+// ── Renamer ──
+renamer {
+    enabled = true
+}
+"""
+    }
+}
+
+// Task: Run Skidfuscator on the Named JAR
+tasks.register('obfuscate') {
+    group = 'obfuscation'
+    dependsOn 'jar', 'downloadSkidfuscator', 'generateSkidConfig'
+
+    doLast {
+        def skidJars = skidJarDir.listFiles()?.findAll { it.name.startsWith("skidfuscator-") && it.name.endsWith(".jar") }
+        def skidJar = skidJars.sort { it.lastModified() }.last()
+        
+        // Input: Named Jar
+        def inputJar = tasks.jar.archiveFile.get().asFile
+        if (!inputJar.exists()) throw new GradleException("Input JAR not found")
+        
+        // Output: Obfuscated Named Jar
+        def outputJar = file("${buildDir}/skidfuscator/dev-obf.jar")
+
+        logger.lifecycle("="*70)
+        logger.lifecycle("  Skidfuscator — Maximum Aggressive Obfuscation")
+        logger.lifecycle("="*70)
+        logger.lifecycle("  Input:  ${inputJar.absolutePath}")
+        logger.lifecycle("  Output: ${outputJar.absolutePath}")
+        logger.lifecycle("="*70)
+
+        def cliArgs = [
+            "obfuscate",
+            "-cfg", skidConfFile.absolutePath,
+            "-o", outputJar.absolutePath,
+            "-ph", 
+            "--debug"
+        ]
+        
+        // NO -li argument here, libraries are in the config file
+
+        cliArgs.add(inputJar.absolutePath)
+
+        exec {
+            executable "java"
+            args(["-jar", skidJar.absolutePath] + cliArgs)
+            ignoreExitValue = false
+        }
+    }
+}
+
+// Task: Remap obfuscated JAR
+def remapTaskType = tasks.remapJar.class
+
+tasks.register('remapObfuscatedJar', remapTaskType) {
+    group = 'obfuscation'
+    dependsOn 'obfuscate'
+    inputFile = file("${buildDir}/skidfuscator/dev-obf.jar")
+    archiveFileName = "${base.archivesName.get()}-${version}-obf.jar"
+    destinationDirectory = file("${buildDir}/libs")
+    inputs.file(inputFile)
+}
+
+tasks.register('obfuscateBuild') {
+    group = 'obfuscation'
+    dependsOn 'remapObfuscatedJar'
+    doLast {
+        logger.lifecycle("Obfuscated build complete: build/libs/${base.archivesName.get()}-${version}-obf.jar")
+    }
+}
