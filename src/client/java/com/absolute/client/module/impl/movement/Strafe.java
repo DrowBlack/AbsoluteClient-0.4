@@ -3,152 +3,183 @@ package com.absolute.client.module.impl.movement;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
-import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
-import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.mob.Monster;
+import net.minecraft.entity.passive.AnimalEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import org.lwjgl.glfw.GLFW;
 
-import static java.lang.Math.*;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 public class Strafe extends Module {
-    private final ModeSetting boost = new ModeSetting("Boost", "None", "None", "Elytra", "Damage");
-    private final NumberSetting speed = new NumberSetting("Speed", 1.3, 0.0, 2.0, 0.1); // v -> boost.getValue() == Boost.Elytra
-    // private final NumberSetting velReduction = new NumberSetting("Reduction", 6.0, 0.1, 10.0, 0.1); // v -> boost.getValue() == Boost.Damage
-    // private final NumberSetting maxVelocitySpeed = new NumberSetting("MaxVelocity", 0.8, 0.1, 2.0, 0.1); // v -> boost.getValue() == Boost.Damage
-    private final BooleanSetting sunrise = new BooleanSetting("Sunrise", true); // v -> boost.getValue() == Boost.Elytra
-    private final BooleanSetting rotateOnArrows = new BooleanSetting("RotateOnArrows", false);
-    private final BooleanSetting pauseInLiquids = new BooleanSetting("PauseInLiquids", true);
-    private final BooleanSetting pauseWhileSneaking = new BooleanSetting("PauseWhileSneaking", true);
+    private final NumberSetting range = new NumberSetting("Range", 4.0, 1.0, 6.0, 0.1);
+    private final NumberSetting distance = new NumberSetting("Distance", 3.3, 0.1, 6.0, 0.1);
+    private final NumberSetting speed = new NumberSetting("Speed", 0.5, 0.1, 1.0, 0.1);
+    private final NumberSetting targetMinAngle = new NumberSetting("Target Min Angle", 120.0, 1.0, 360.0, 1.0);
+    private final NumberSetting selfMinAngle = new NumberSetting("Self Min Angle", 90.0, 1.0, 360.0, 1.0);
+    
+    private final BooleanSetting players = new BooleanSetting("Players", true);
+    private final BooleanSetting mobs = new BooleanSetting("Mobs", true);
+    private final BooleanSetting animals = new BooleanSetting("Animals", false);
 
-    public static double oldSpeed, contextFriction;
-    public static boolean needSwap, needSprintState, disabled;
-    public static int noSlowTicks;
-    static long disableTime;
+    private boolean wasSprinting = false;
+    private LivingEntity target = null;
 
     public Strafe() {
-        super("Strafe", "Better movement control", Category.MOVEMENT, GLFW.GLFW_KEY_UNKNOWN);
-        addSetting(boost);
+        super("Strafe", "Simple strafe movement around targets", Category.MOVEMENT, GLFW.GLFW_KEY_UNKNOWN);
+        addSetting(range);
+        addSetting(distance);
         addSetting(speed);
-        // addSetting(velReduction);
-        // addSetting(maxVelocitySpeed);
-        addSetting(sunrise);
-        addSetting(rotateOnArrows); // Added based on instruction
-        addSetting(pauseInLiquids); // Added based on instruction
-        addSetting(pauseWhileSneaking); // Added based on instruction
+        addSetting(targetMinAngle);
+        addSetting(selfMinAngle);
+        addSetting(players);
+        addSetting(mobs);
+        addSetting(animals);
     }
 
     @Override
     public void onEnable() {
-        // stage = 1;
-        // ticks = 0;
-        // baseSpeed = 0.2873D;
-        // prevSlot = -1;
+        wasSprinting = false;
+        target = null;
     }
+
     @Override
     public void onTick() {
-        if (mc.player == null || mc.world == null) return;
+        if (mc.player == null || mc.world == null || mc.currentScreen != null) {
+            return;
+        }
+
+        // Reset sprint state if needed
+        if (wasSprinting) {
+            mc.player.setSprinting(false);
+            wasSprinting = false;
+        }
+
+        // Find closest target
+        target = getClosestTarget();
+        if (target == null) {
+            return;
+        }
+
+        // Find closest target
+        target = getClosestTarget();
+        if (target == null) {
+            return;
+        }
+
+        // Check angles
+        boolean targetLookingAtPlayer = isLookingAt(target, mc.player, targetMinAngle.getValue() / 2.0);
+        boolean playerLookingAtTarget = isLookingAt(mc.player, target, selfMinAngle.getValue() / 2.0);
+
+        if (!targetLookingAtPlayer || !playerLookingAtTarget) {
+            return;
+        }
+
+        // Check distance and conditions
+        double dist = mc.player.distanceTo(target);
+        if (dist >= distance.getValue()) {
+            return;
+        }
+
+        if (mc.player.isTouchingWater() || mc.player.isInLava() || 
+            mc.player.horizontalCollision || mc.player.isClimbing() || 
+            !mc.player.isOnGround() || mc.player.isUsingItem()) {
+            return;
+        }
+
+        // Apply strafe movement
+        double speedMultiplier = speed.getValue() / 5.0 * 0.1;
         
-        // Simplified port due to lack of EventMove
-        // Use direct velocity manipulation
-        
-        if (isMoving()) {
-            double speedVal = calculateSpeed();
-            setMoveSpeed(speedVal);
-        } else {
-            mc.player.setVelocity(0, mc.player.getVelocity().y, 0);
+        double targetX = target.getX();
+        double targetZ = target.getZ();
+        double playerX = mc.player.getX();
+        double playerZ = mc.player.getZ();
+
+        double motionX = mc.player.getVelocity().x;
+        double motionZ = mc.player.getVelocity().z;
+
+        if (playerX - targetX > 0.5) {
+            motionX += speedMultiplier;
         }
-    }
-
-    public double calculateSpeed() {
-        float speedAttributes = getAIMoveSpeed();
-        final float frictionFactor = mc.world.getBlockState(new BlockPos.Mutable().set(mc.player.getX(), mc.player.getBoundingBox().getMin(Direction.Axis.Y) - 1.0, mc.player.getZ())).getBlock().getSlipperiness() * 0.91F;
-        float n6 = mc.player.hasStatusEffect(StatusEffects.JUMP_BOOST) && mc.player.isUsingItem() ? 0.88f : (float) (oldSpeed > 0.32 && mc.player.isUsingItem() ? 0.88 : 0.91F);
-        if (mc.player.isOnGround())
-            n6 = frictionFactor;
-
-        float n7 = (float) (0.1631f / Math.pow(n6, 3.0f));
-        float n8;
-        if (mc.player.isOnGround()) {
-            n8 = speedAttributes * n7;
-            if (rotateOnArrows.getValue()) {
-                 // Simplified logic as we don't have full inventory util here yet
-                 n8 += 0.2f; 
-            }
-            disabled = false;
-        } else n8 = 0.0255f;
-
-        boolean noslow = false;
-        double max2 = oldSpeed + n8;
-        double max = 0.0;
-
-        if (mc.player.isUsingItem() && !sunrise.getValue()) {
-             double n10 = oldSpeed + n8 * 0.25;
-            if (max2 > (max = Math.max(0.043, n10))) {
-                noslow = true;
-                ++noSlowTicks;
-            } else {
-                noSlowTicks = Math.max(noSlowTicks - 1, 0);
-            }
-        } else {
-            noSlowTicks = 0;
+        if (playerX - targetX < -0.5) {
+            motionX -= speedMultiplier;
+        }
+        if (playerZ - targetZ > 0.5) {
+            motionZ += speedMultiplier;
+        }
+        if (playerZ - targetZ < -0.5) {
+            motionZ -= speedMultiplier;
         }
 
-        if (noSlowTicks > 3) max2 = max - 0.019;
-        else max2 = Math.max(noslow ? 0 : 0.25, max2) - (mc.player.age % 2 == 0 ? 0.001 : 0.002);
+        mc.player.setVelocity(motionX, mc.player.getVelocity().y, motionZ);
+        wasSprinting = true;
+    }
 
-        contextFriction = n6;
-        if ((mc.player.isInFluid() && pauseInLiquids.getValue()) || (mc.player.isSneaking() && pauseWhileSneaking.getValue())) {
-           // ThunderHack logic variables
-    // private double baseSpeed;
-    // private int stage, ticks, prevSlot;
-        } else {
-            needSprintState = !mc.player.isSprinting(); // Correct logic from TH? TH: !mc.player.lastSprinting
-            needSwap = true;
+    private LivingEntity getClosestTarget() {
+        if (mc.player == null || mc.world == null) {
+            return null;
         }
-        
-        oldSpeed = max2;
-        return max2;
-    }
 
-    public float getAIMoveSpeed() {
-        return mc.player.getMovementSpeed() * 1.3f; // Simplified logic
-    }
+        List<Entity> targets = StreamSupport.stream(mc.world.getEntities().spliterator(), false)
+                .filter(entity -> entity instanceof LivingEntity)
+                .filter(entity -> entity != mc.player)
+                .filter(entity -> mc.player.distanceTo(entity) <= range.getValue())
+                .filter(entity -> !entity.isRemoved())
+                .filter(entity -> ((LivingEntity) entity).getHealth() > 0)
+                .filter(this::isValidTarget)
+                .sorted(Comparator.comparingDouble(entity -> mc.player.distanceTo(entity)))
+                .collect(Collectors.toList());
 
-    private boolean isMoving() {
-        return mc.player.input.movementForward != 0 || mc.player.input.movementSideways != 0;
-    }
-
-    private void setMoveSpeed(double speed) {
-        double forward = mc.player.input.movementForward;
-        double strafe = mc.player.input.movementSideways;
-        float yaw = mc.player.getYaw();
-
-        if (forward == 0.0 && strafe == 0.0) {
-            mc.player.setVelocity(0, mc.player.getVelocity().y, 0);
-        } else {
-            if (forward != 0.0) {
-                if (strafe > 0.0) {
-                    yaw += (float) (forward > 0.0 ? -45 : 45);
-                } else if (strafe < 0.0) {
-                    yaw += (float) (forward > 0.0 ? 45 : -45);
-                }
-                strafe = 0.0;
-                if (forward > 0.0) {
-                    forward = 1.0;
-                } else if (forward < 0.0) {
-                    forward = -1.0;
-                }
-            }
-            double rad = Math.toRadians(yaw);
-            double sin = Math.sin(rad);
-            double cos = Math.cos(rad);
-
-            mc.player.setVelocity(
-                    (forward * speed * -sin) + (strafe * speed * cos),
-                    mc.player.getVelocity().y,
-                    (forward * speed * cos) - (strafe * speed * -sin));
+        if (targets.isEmpty()) {
+            return null;
         }
+        return (LivingEntity) targets.get(0);
+    }
+
+    private boolean isValidTarget(Entity entity) {
+        if (entity instanceof PlayerEntity) {
+            return players.getValue() && entity != mc.player;
+        }
+        if (entity instanceof Monster) {
+            return mobs.getValue();
+        }
+        if (entity instanceof AnimalEntity) {
+            return animals.getValue();
+        }
+        return false;
+    }
+
+    private boolean isLookingAt(Entity looker, Entity target, double maxAngle) {
+        if (looker == null || target == null) {
+            return false;
+        }
+
+        // Calculate direction vector from looker to target
+        double dx = target.getX() - looker.getX();
+        double dz = target.getZ() - looker.getZ();
+        double targetYaw = Math.toDegrees(Math.atan2(dz, dx)) - 90.0;
+
+        // Get looker's yaw
+        float lookerYaw = looker.getYaw();
+
+        // Calculate angle difference
+        double angleDiff = Math.abs(wrapDegrees(targetYaw - lookerYaw));
+
+        return angleDiff <= maxAngle;
+    }
+
+    private double wrapDegrees(double degrees) {
+        double wrapped = degrees % 360.0;
+        if (wrapped > 180.0) {
+            wrapped -= 360.0;
+        } else if (wrapped < -180.0) {
+            wrapped += 360.0;
+        }
+        return wrapped;
     }
 }

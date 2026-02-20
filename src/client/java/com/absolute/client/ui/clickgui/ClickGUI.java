@@ -33,6 +33,9 @@ public class ClickGUI extends Screen {
     public NumberSetting dragNumSet = null;
     public float dragNumX = 0;
     public float dragNumW = 0;
+    
+    public StringSetting editingStringSetting = null;
+    public String stringEditBuffer = "";
 
     private List<Particle> particles = new ArrayList<>();
     private final int PARTICLE_COUNT = 80; 
@@ -161,10 +164,8 @@ public class ClickGUI extends Screen {
             context.drawTextWithShadow(this.textRenderer, "HUD EDITOR - Geri donmek icin [ESC]", (this.width - textWidth) / 2, 10, Color.WHITE.getRGB());
         }
         
-        // GUI Switch Buttons (Top Right Corner)
-        if (!hudEditorMode) {
-            renderModernGuiButton(context, mouseX, mouseY, themeColor);
-        }
+        // GUI Switch Buttons (Top Right Corner) - REMOVED
+        // Modern GUI button removed
 
         // ==========================================
         // FBO POST-PROCESSING (GLOW EFEKTI)
@@ -198,15 +199,7 @@ public class ClickGUI extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        // Check Modern GUI button click
-        if (!hudEditorMode && button == 0) {
-            if (mouseX >= modernGuiButtonX && mouseX <= modernGuiButtonX + modernGuiButtonWidth &&
-                mouseY >= modernGuiButtonY && mouseY <= modernGuiButtonY + modernGuiButtonHeight) {
-                // Switch to Modern GUI
-                MinecraftClient.getInstance().setScreen(new com.absolute.client.ui.modernclickgui.ModernClickGUI());
-                return true;
-            }
-        }
+        // Modern GUI button removed
         
         for (Panel p : getActivePanels()) {
             if (mouseX >= p.x && mouseX <= p.x + p.width && mouseY >= p.y && mouseY <= p.y + p.height) {
@@ -276,6 +269,16 @@ public class ClickGUI extends Screen {
                                         if (bs.getName().equals("HUD Editor")) {
                                             this.hudEditorMode = bs.getValue();
                                         }
+                                    } else if (set instanceof StringSetting) {
+                                        StringSetting strSet = (StringSetting) set;
+                                        if (editingStringSetting == strSet) {
+                                            strSet.setValue(stringEditBuffer);
+                                            editingStringSetting = null;
+                                            stringEditBuffer = "";
+                                        } else {
+                                            editingStringSetting = strSet;
+                                            stringEditBuffer = strSet.getValue();
+                                        }
                                     } else if (set instanceof NumberSetting) {
                                         NumberSetting numSet = (NumberSetting) set;
                                         dragNumSet = numSet;
@@ -344,6 +347,24 @@ public class ClickGUI extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        // Handle StringSetting editing first
+        if (editingStringSetting != null) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                editingStringSetting = null;
+                stringEditBuffer = "";
+                return true;
+            } else if (keyCode == GLFW.GLFW_KEY_BACKSPACE && !stringEditBuffer.isEmpty()) {
+                stringEditBuffer = stringEditBuffer.substring(0, stringEditBuffer.length() - 1);
+                return true;
+            } else if (keyCode == GLFW.GLFW_KEY_ENTER) {
+                editingStringSetting.setValue(stringEditBuffer);
+                editingStringSetting = null;
+                stringEditBuffer = "";
+                return true;
+            }
+            return true;
+        }
+        
         for (Panel p : getActivePanels()) {
             for (Module mod : p.modules) {
                 if (mod.binding) {
@@ -370,6 +391,17 @@ public class ClickGUI extends Screen {
         }
 
         return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+    
+    @Override
+    public boolean charTyped(char chr, int modifiers) {
+        if (editingStringSetting != null) {
+            if (Character.isLetterOrDigit(chr) || chr == ' ' || chr == '_' || chr == '-' || chr == '&') {
+                stringEditBuffer += chr;
+                return true;
+            }
+        }
+        return super.charTyped(chr, modifiers);
     }
 
     private void updateColorDrag(float mouseX) {

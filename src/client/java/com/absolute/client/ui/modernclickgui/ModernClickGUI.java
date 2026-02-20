@@ -67,6 +67,8 @@ public class ModernClickGUI extends Screen {
     // Module settings
     private Module expandedModule = null;  // Module with settings shown
     private com.absolute.client.settings.Setting<?> draggingSetting = null;  // Currently dragging setting
+    private com.absolute.client.settings.StringSetting editingStringSetting = null;  // Currently editing string
+    private String stringEditBuffer = "";  // Buffer for string editing
     
     // GUI Scale
     private static final float GUI_SCALE = 0.85f;  // 85% of original size
@@ -434,6 +436,8 @@ public class ModernClickGUI extends Screen {
                     } else if (setting instanceof com.absolute.client.settings.ModeSetting) {
                         com.absolute.client.settings.ModeSetting modeSet = (com.absolute.client.settings.ModeSetting) setting;
                         cardHeight += modeSet.isOpen() ? 20 + (modeSet.getModes().size() * 18) : 20;
+                    } else if (setting instanceof com.absolute.client.settings.StringSetting) {
+                        cardHeight += 20;
                     } else {
                         cardHeight += 20; // BooleanSetting and others
                     }
@@ -747,6 +751,23 @@ public class ModernClickGUI extends Screen {
             }
             
             return currentY;
+            
+        } else if (setting instanceof com.absolute.client.settings.StringSetting) {
+            com.absolute.client.settings.StringSetting strSet = (com.absolute.client.settings.StringSetting) setting;
+            
+            boolean isEditing = (editingStringSetting == strSet);
+            String displayValue = isEditing ? stringEditBuffer + "_" : strSet.getValue();
+            
+            // Setting name and value
+            String text = strSet.getName() + ": " + displayValue;
+            int textColor = isEditing ? getThemeColor() : TEXT_GREY;
+            context.drawTextWithShadow(this.textRenderer, text, x + 16, y + 6, textColor);
+            
+            // Edit icon
+            String icon = isEditing ? "✓" : "✎";
+            context.drawTextWithShadow(this.textRenderer, icon, x + width - 24, y + 6, getThemeColor());
+            
+            return y + settingHeight;
             
         } else if (setting instanceof com.absolute.client.settings.ColorSetting) {
             com.absolute.client.settings.ColorSetting colorSet = (com.absolute.client.settings.ColorSetting) setting;
@@ -1120,6 +1141,28 @@ public class ModernClickGUI extends Screen {
                     }
                 }
                 
+            } else if (setting instanceof com.absolute.client.settings.StringSetting) {
+                com.absolute.client.settings.StringSetting strSet = (com.absolute.client.settings.StringSetting) setting;
+                
+                // Check if clicking on string setting
+                if (mouseY >= settingY && mouseY <= settingY + settingHeight &&
+                    mouseX >= settingX && mouseX <= settingX + settingWidth) {
+                    
+                    if (editingStringSetting == strSet) {
+                        // Save and stop editing
+                        strSet.setValue(stringEditBuffer);
+                        editingStringSetting = null;
+                        stringEditBuffer = "";
+                    } else {
+                        // Start editing
+                        editingStringSetting = strSet;
+                        stringEditBuffer = strSet.getValue();
+                    }
+                    return true;
+                }
+                
+                settingY += settingHeight;
+                
             } else if (setting instanceof com.absolute.client.settings.ColorSetting) {
                 com.absolute.client.settings.ColorSetting colorSet = (com.absolute.client.settings.ColorSetting) setting;
                 
@@ -1220,6 +1263,21 @@ public class ModernClickGUI extends Screen {
                 searchFocused = false;
                 return true;
             }
+        } else if (editingStringSetting != null) {
+            // Handle StringSetting editing
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                editingStringSetting = null;
+                stringEditBuffer = "";
+                return true;
+            } else if (keyCode == GLFW.GLFW_KEY_BACKSPACE && !stringEditBuffer.isEmpty()) {
+                stringEditBuffer = stringEditBuffer.substring(0, stringEditBuffer.length() - 1);
+                return true;
+            } else if (keyCode == GLFW.GLFW_KEY_ENTER) {
+                editingStringSetting.setValue(stringEditBuffer);
+                editingStringSetting = null;
+                stringEditBuffer = "";
+                return true;
+            }
         }
         
         if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
@@ -1240,6 +1298,12 @@ public class ModernClickGUI extends Screen {
         } else if (searchFocused) {
             if (Character.isLetterOrDigit(chr) || chr == ' ') {
                 searchQuery += chr;
+                return true;
+            }
+        } else if (editingStringSetting != null) {
+            // Allow letters, digits, spaces, underscores, hyphens, and & for color codes
+            if (Character.isLetterOrDigit(chr) || chr == ' ' || chr == '_' || chr == '-' || chr == '&') {
+                stringEditBuffer += chr;
                 return true;
             }
         }

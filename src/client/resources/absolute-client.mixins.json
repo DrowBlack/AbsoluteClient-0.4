@@ -30,7 +30,12 @@
     "TimeChangerMixin",
     "TitleScreenMixin",
     "MinecraftClientAccessor",
-    "ScreenMixin"
+    "ScreenMixin",
+    "NameProtectMixin",
+    "TextNameProtectMixin",
+    "ChatHudNameProtectMixin",
+    "PlayerListHudNameProtectMixin",
+    "ScoreboardNameProtectMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"

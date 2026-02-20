@@ -97,6 +97,9 @@ public abstract class Module {
     
     public void onRender3D(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext context) {
     }
+    
+    public void onRender2D(net.minecraft.client.gui.DrawContext context, float tickDelta) {
+    }
 
     public String getName() {
         return name;

@@ -49,6 +49,7 @@ public class Panel {
                         
                         float setH = 16;
                         if (set instanceof NumberSetting) setH = 20;
+                        else if (set instanceof StringSetting) setH = 16;
                         else if (set instanceof ColorSetting) {
                             if (((ColorSetting) set).isOpen()) setH = 66; // 16 + 50
                         } 
@@ -177,6 +178,15 @@ public class Panel {
                             if(boolSet.getValue()) {
                                 RenderUtil2.drawRoundedRect(ctx, boxX + 2, boxY + 2, boxSize - 4, boxSize - 4, 1.5f, themeColor.getRGB());
                             }
+                            setY += 16;
+                        } else if (set instanceof StringSetting) {
+                            StringSetting strSet = (StringSetting) set;
+                            ClickGUI gui = (ClickGUI) mc.currentScreen;
+                            boolean isEditing = (gui != null && gui.editingStringSetting == strSet);
+                            String displayValue = isEditing ? gui.stringEditBuffer + "_" : strSet.getValue();
+                            
+                            ctx.drawTextWithShadow(mc.textRenderer, strSet.getName() + ": §7" + displayValue, (int)x + 12, (int)setY + 4, setTextColor);
+                            
                             setY += 16;
                         } else if (set instanceof ColorSetting) {
                             ColorSetting colorSet = (ColorSetting) set;

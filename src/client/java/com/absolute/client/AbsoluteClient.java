@@ -159,6 +159,9 @@ public class AbsoluteClient implements ClientModInitializer {
                 if (paintModule != null && paintModule.isEnabled() && !(mc.currentScreen instanceof com.absolute.client.ui.paint.PaintScreen)) {
                     paintModule.renderOnHud(drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
                 }
+                
+                // Render all modules with onRender2D
+                ModuleManager.INSTANCE.onRender2D(drawContext, tickCounter.getTickDelta(true));
             }
         });
         

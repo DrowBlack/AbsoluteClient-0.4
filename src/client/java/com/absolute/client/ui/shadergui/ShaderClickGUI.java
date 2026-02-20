@@ -59,6 +59,10 @@ public class ShaderClickGUI extends Screen {
     private ColorSetting editingColor = null;
     private boolean showColorPicker = false;
     
+    // StringSetting editing
+    private StringSetting editingStringSetting = null;
+    private String stringEditBuffer = "";
+    
     public ShaderClickGUI() {
         super(Text.literal("Absolute Client"));
     }
@@ -159,12 +163,41 @@ public class ShaderClickGUI extends Screen {
     
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        // Handle StringSetting editing
+        if (editingStringSetting != null) {
+            if (keyCode == 256) { // ESC
+                editingStringSetting = null;
+                stringEditBuffer = "";
+                return true;
+            } else if (keyCode == 259 && !stringEditBuffer.isEmpty()) { // BACKSPACE
+                stringEditBuffer = stringEditBuffer.substring(0, stringEditBuffer.length() - 1);
+                return true;
+            } else if (keyCode == 257) { // ENTER
+                editingStringSetting.setValue(stringEditBuffer);
+                editingStringSetting = null;
+                stringEditBuffer = "";
+                return true;
+            }
+            return true;
+        }
+        
         // ESC to close GUI with animation
         if (keyCode == 256) { // ESC key
             this.close();
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+    
+    @Override
+    public boolean charTyped(char chr, int modifiers) {
+        if (editingStringSetting != null) {
+            if (Character.isLetterOrDigit(chr) || chr == ' ' || chr == '_' || chr == '-' || chr == '&') {
+                stringEditBuffer += chr;
+                return true;
+            }
+        }
+        return super.charTyped(chr, modifiers);
     }
     
     private void renderColorPicker(DrawContext context, int mouseX, int mouseY) {
@@ -748,6 +781,19 @@ public class ShaderClickGUI extends Screen {
                 RenderUtil2.drawRoundedRect(context, modeX, modeY, modeWidth, 16, PILL_RADIUS, PILL_ACTIVE.getRGB());
                 context.drawTextWithShadow(textRenderer, currentMode, (int)(modeX + 6), (int)(modeY + 4), TEXT_WHITE.getRGB());
                 
+            } else if (setting instanceof StringSetting) {
+                StringSetting str = (StringSetting) setting;
+                boolean isEditing = (editingStringSetting == str);
+                String displayValue = isEditing ? stringEditBuffer + "_" : str.getValue();
+                
+                // Setting name
+                context.drawTextWithShadow(textRenderer, setting.getName(), (int)(x + PADDING + 15), (int)(y + 5), TEXT_GRAY.getRGB());
+                
+                // Value
+                int valueWidth = textRenderer.getWidth(displayValue);
+                int valueColor = isEditing ? ELECTRIC_PURPLE.getRGB() : TEXT_WHITE.getRGB();
+                context.drawTextWithShadow(textRenderer, "§7" + displayValue, (int)(x + width - valueWidth - PADDING - 5), (int)(y + 5), valueColor);
+                
             } else if (setting instanceof ColorSetting) {
                 ColorSetting color = (ColorSetting) setting;
                 
@@ -807,6 +853,16 @@ public class ShaderClickGUI extends Screen {
                                     ((BooleanSetting) setting).toggle();
                                 } else if (setting instanceof ModeSetting) {
                                     ((ModeSetting) setting).cycle();
+                                } else if (setting instanceof StringSetting) {
+                                    StringSetting strSet = (StringSetting) setting;
+                                    if (editingStringSetting == strSet) {
+                                        strSet.setValue(stringEditBuffer);
+                                        editingStringSetting = null;
+                                        stringEditBuffer = "";
+                                    } else {
+                                        editingStringSetting = strSet;
+                                        stringEditBuffer = strSet.getValue();
+                                    }
                                 } else if (setting instanceof NumberSetting) {
                                     // Start dragging slider
                                     draggingSlider = (NumberSetting) setting;

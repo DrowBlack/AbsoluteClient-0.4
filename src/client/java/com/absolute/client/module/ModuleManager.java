@@ -60,6 +60,14 @@ public class ModuleManager {
             }
         }
     }
+    
+    public void onRender2D(net.minecraft.client.gui.DrawContext context, float tickDelta) {
+        for (Module module : modules) {
+            if (module.isEnabled()) {
+                module.onRender2D(context, tickDelta);
+            }
+        }
+    }
 
     private void init() {
         modules.add(new ClickGuiModule()); // Already imported
@@ -87,20 +95,23 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Velocity());
         modules.add(new com.absolute.client.module.impl.movement.FakeLag());
         modules.add(new com.absolute.client.module.impl.movement.Speed());
-        modules.add(new com.absolute.client.module.impl.movement.Flight());
+        modules.add(new com.absolute.client.module.impl.movement.Flight()); // Basic flight modes
+        modules.add(new com.absolute.client.module.impl.movement.Fly()); // Advanced bypass modes
         modules.add(new com.absolute.client.module.impl.movement.Step());
-        modules.add(new com.absolute.client.module.impl.movement.Scaffold());
         modules.add(new com.absolute.client.module.impl.movement.Scaffold());
         modules.add(new com.absolute.client.module.impl.movement.AutoWalk());
         modules.add(new com.absolute.client.module.impl.movement.Strafe());
         modules.add(new com.absolute.client.module.impl.movement.GuiMove());
         modules.add(new com.absolute.client.module.impl.movement.Blink());
+        modules.add(new com.absolute.client.module.impl.movement.LongJump());
+        modules.add(new com.absolute.client.module.impl.movement.HighJump());
         
         // Misc
         // Misc
         modules.add(new com.absolute.client.module.impl.misc.FakePlayer());
         modules.add(new com.absolute.client.module.impl.misc.AutoEZ());
         modules.add(new com.absolute.client.module.impl.misc.NameProtect());
+        modules.add(new com.absolute.client.module.impl.misc.MapArtCollectModule());
         
         // Player
         modules.add(new com.absolute.client.module.impl.player.NoServerRotate());
