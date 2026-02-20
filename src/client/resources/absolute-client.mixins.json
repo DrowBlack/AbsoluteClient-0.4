@@ -33,7 +33,12 @@
     "ScreenMixin",
     "ShaderESPMixin",
     "InteractionManagerMixin",
-    "TimerMixin"
+    "TimerMixin",
+    "NameProtectMixin",
+    "TextNameProtectMixin",
+    "ChatHudNameProtectMixin",
+    "PlayerListHudNameProtectMixin",
+    "ScoreboardNameProtectMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"

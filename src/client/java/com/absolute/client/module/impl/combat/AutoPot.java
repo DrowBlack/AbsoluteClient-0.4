@@ -1,91 +1,43 @@
 package com.absolute.client.module.impl.combat;
 
-import com.absolute.client.mixin.PlayerInventoryAccessor;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
-import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
+import net.minecraft.client.network.PendingUpdateManager;
+import net.minecraft.client.network.SequencedPacketCreator;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.PotionContentsComponent;
+import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
+import net.minecraft.item.SplashPotionItem;
+import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
+import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Hand;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.stream.StreamSupport;
-
 public class AutoPot extends Module {
-    // Health Settings
+    private final BooleanSetting strength = new BooleanSetting("Strength", true);
+    private final BooleanSetting speed = new BooleanSetting("Speed", true);
+    private final BooleanSetting fireRes = new BooleanSetting("Fire Resistance", true);
+    private final BooleanSetting heal = new BooleanSetting("Instant Healing", true);
     private final NumberSetting health = new NumberSetting("Health", 14.0, 1.0, 20.0, 0.5);
-    private final BooleanSetting absorption = new BooleanSetting("Count Absorption", true);
+    private final BooleanSetting onlyGround = new BooleanSetting("Only On Ground", true);
     
-    // Potion Settings
-    private final ModeSetting potionType = new ModeSetting("Potion Type", "Health", "Health", "Health II", "Regen", "Speed", "Strength");
-    private final BooleanSetting onlyInCombat = new BooleanSetting("Only In Combat", false);
-    private final NumberSetting combatRange = new NumberSetting("Combat Range", 10.0, 5.0, 20.0, 1.0);
-    
-    // Throw Settings
-    private final ModeSetting throwMode = new ModeSetting("Throw Mode", "Normal", "Normal", "Silent", "Legit");
-    private final NumberSetting throwDelay = new NumberSetting("Throw Delay", 0, 0, 20, 1);
-    private final BooleanSetting lookDown = new BooleanSetting("Look Down", true);
-    private final NumberSetting pitch = new NumberSetting("Pitch", 90.0, 45.0, 90.0, 1.0);
-    
-    // Switch Settings
-    private final BooleanSetting autoSwitch = new BooleanSetting("Auto Switch", true);
-    private final BooleanSetting switchBack = new BooleanSetting("Switch Back", true);
-    private final NumberSetting switchDelay = new NumberSetting("Switch Delay", 0, 0, 10, 1);
-    
-    // Safety Settings
-    private final BooleanSetting groundCheck = new BooleanSetting("Ground Check", false);
-    private final BooleanSetting pauseInInventory = new BooleanSetting("Pause In Inventory", false);
-    private final BooleanSetting pauseEating = new BooleanSetting("Pause Eating", true);
-    
-    // Bypass Settings
-    private final BooleanSetting bypassMode = new BooleanSetting("Bypass Mode", false);
-    private final BooleanSetting rotateBack = new BooleanSetting("Rotate Back", true);
-    private final BooleanSetting checkEffects = new BooleanSetting("Check Effects", true);
-    
-    private int throwTimer = 0;
-    private int switchTimer = 0;
-    private int previousSlot = -1;
-    private float prevYaw = 0;
+    private boolean spoofed = false;
     private float prevPitch = 0;
-    private boolean shouldRotateBack = false;
+    private long lastThrow = 0;
 
     public AutoPot() {
-        super("AutoPot", "Automatically throws healing potions", Category.COMBAT, GLFW.GLFW_KEY_UNKNOWN);
-        
-        // Health
+        super("AutoPot", "Automatically throws potions", Category.COMBAT, GLFW.GLFW_KEY_UNKNOWN);
+        addSetting(strength);
+        addSetting(speed);
+        addSetting(fireRes);
+        addSetting(heal);
         addSetting(health);
-        addSetting(absorption);
-        
-        // Potion
-        addSetting(potionType);
-        addSetting(onlyInCombat);
-        addSetting(combatRange);
-        
-        // Throw
-        addSetting(throwMode);
-        addSetting(throwDelay);
-        addSetting(lookDown);
-        addSetting(pitch);
-        
-        // Switch
-        addSetting(autoSwitch);
-        addSetting(switchBack);
-        addSetting(switchDelay);
-        
-        // Safety
-        addSetting(groundCheck);
-        addSetting(pauseInInventory);
-        addSetting(pauseEating);
-        
-        // Bypass
-        addSetting(bypassMode);
-        addSetting(rotateBack);
-        addSetting(checkEffects);
+        addSetting(onlyGround);
     }
 
     @Override
@@ -93,197 +45,205 @@ public class AutoPot extends Module {
         if (mc.player == null || mc.world == null)
             return;
 
-        // Rotate back if needed
-        if (shouldRotateBack && rotateBack.getValue()) {
-            mc.player.setYaw(prevYaw);
+        // Check ground
+        if (onlyGround.getValue() && !mc.player.isOnGround())
+            return;
+
+        // Check age (wait for player to spawn)
+        if (mc.player.age < 80)
+            return;
+
+        // Check delay
+        if (System.currentTimeMillis() - lastThrow < 1000)
+            return;
+
+        // Set pitch if should throw
+        if (shouldThrow() && !spoofed) {
+            prevPitch = mc.player.getPitch();
+            mc.player.setPitch(90.0f);
+            spoofed = true;
+        }
+
+        // Throw potions
+        if (spoofed && shouldThrow()) {
+            throwPotions();
+            
+            // Reset pitch
             mc.player.setPitch(prevPitch);
-            shouldRotateBack = false;
-        }
-
-        // Switch back if needed
-        if (switchTimer > 0) {
-            switchTimer--;
-            if (switchTimer == 0 && previousSlot != -1 && switchBack.getValue()) {
-                PlayerInventoryAccessor accessor = (PlayerInventoryAccessor) mc.player.getInventory();
-                accessor.setSelectedSlot(previousSlot);
-                previousSlot = -1;
-            }
-            return;
-        }
-
-        // Pause checks
-        if (pauseInInventory.getValue() && mc.currentScreen != null)
-            return;
-        
-        if (pauseEating.getValue() && mc.player.isUsingItem())
-            return;
-
-        if (groundCheck.getValue() && !mc.player.isOnGround())
-            return;
-
-        // Combat check
-        if (onlyInCombat.getValue() && !isInCombat())
-            return;
-
-        // Health check
-        float currentHealth = mc.player.getHealth();
-        if (absorption.getValue()) {
-            currentHealth += mc.player.getAbsorptionAmount();
-        }
-
-        if (currentHealth > health.getValue())
-            return;
-
-        // Effect check
-        if (checkEffects.getValue() && hasEffect())
-            return;
-
-        // Throw delay
-        if (throwTimer > 0) {
-            throwTimer--;
-            return;
-        }
-
-        // Find potion
-        int potionSlot = findPotion();
-        if (potionSlot == -1)
-            return;
-
-        // Throw potion
-        throwPotion(potionSlot);
-        throwTimer = throwDelay.getValue().intValue();
-    }
-
-    private void throwPotion(int slot) {
-        if (mc.player == null || mc.interactionManager == null)
-            return;
-
-        // Save current state
-        prevYaw = mc.player.getYaw();
-        prevPitch = mc.player.getPitch();
-        
-        PlayerInventoryAccessor accessor = (PlayerInventoryAccessor) mc.player.getInventory();
-
-        if (throwMode.getValue().equals("Silent")) {
-            // Silent mode - minimal visual changes
-            if (lookDown.getValue()) {
-                mc.player.setPitch(pitch.getValue().floatValue());
-            }
-
-            // Switch to potion
-            if (autoSwitch.getValue() && accessor.getSelectedSlot() != slot) {
-                previousSlot = accessor.getSelectedSlot();
-                accessor.setSelectedSlot(slot);
-            }
-
-            // Use item
-            mc.interactionManager.interactItem(mc.player, Hand.MAIN_HAND);
-
-            // Rotate back
-            if (lookDown.getValue() && rotateBack.getValue()) {
-                mc.player.setPitch(prevPitch);
-            }
-
-            if (switchBack.getValue() && previousSlot != -1) {
-                switchTimer = switchDelay.getValue().intValue();
-            }
-
-        } else if (throwMode.getValue().equals("Legit")) {
-            // Legit mode - smooth rotation
-            if (lookDown.getValue()) {
-                mc.player.setPitch(pitch.getValue().floatValue());
-                shouldRotateBack = true;
-            }
-
-            if (autoSwitch.getValue() && accessor.getSelectedSlot() != slot) {
-                previousSlot = accessor.getSelectedSlot();
-                accessor.setSelectedSlot(slot);
-            }
-
-            mc.interactionManager.interactItem(mc.player, Hand.MAIN_HAND);
-
-            if (switchBack.getValue() && previousSlot != -1) {
-                switchTimer = switchDelay.getValue().intValue();
-            }
-
-        } else {
-            // Normal mode
-            if (lookDown.getValue()) {
-                mc.player.setPitch(pitch.getValue().floatValue());
-            }
-
-            if (autoSwitch.getValue() && accessor.getSelectedSlot() != slot) {
-                previousSlot = accessor.getSelectedSlot();
-                accessor.setSelectedSlot(slot);
-            }
-
-            mc.interactionManager.interactItem(mc.player, Hand.MAIN_HAND);
-
-            if (switchBack.getValue() && previousSlot != -1) {
-                switchTimer = switchDelay.getValue().intValue();
-            }
+            spoofed = false;
+            lastThrow = System.currentTimeMillis();
         }
     }
 
-    private int findPotion() {
+    private boolean shouldThrow() {
+        if (mc.player == null)
+            return false;
+
+        // Check strength
+        if (strength.getValue() && !mc.player.hasStatusEffect(StatusEffects.STRENGTH)) {
+            if (isPotionOnHotBar(Potions.STRENGTH))
+                return true;
+        }
+
+        // Check speed
+        if (speed.getValue() && !mc.player.hasStatusEffect(StatusEffects.SPEED)) {
+            if (isPotionOnHotBar(Potions.SPEED))
+                return true;
+        }
+
+        // Check fire resistance
+        if (fireRes.getValue() && !mc.player.hasStatusEffect(StatusEffects.FIRE_RESISTANCE)) {
+            if (isPotionOnHotBar(Potions.FIRE_RES))
+                return true;
+        }
+
+        // Check health
+        if (heal.getValue()) {
+            float currentHealth = mc.player.getHealth() + mc.player.getAbsorptionAmount();
+            if (currentHealth < health.getValue() && isPotionOnHotBar(Potions.HEAL))
+                return true;
+        }
+
+        return false;
+    }
+
+    private void throwPotions() {
+        if (mc.player == null || mc.player.networkHandler == null)
+            return;
+
+        try {
+            // Throw strength
+            if (strength.getValue() && !mc.player.hasStatusEffect(StatusEffects.STRENGTH)) {
+                if (isPotionOnHotBar(Potions.STRENGTH))
+                    throwPotion(Potions.STRENGTH);
+            }
+
+            // Throw speed
+            if (speed.getValue() && !mc.player.hasStatusEffect(StatusEffects.SPEED)) {
+                if (isPotionOnHotBar(Potions.SPEED))
+                    throwPotion(Potions.SPEED);
+            }
+
+            // Throw fire resistance
+            if (fireRes.getValue() && !mc.player.hasStatusEffect(StatusEffects.FIRE_RESISTANCE)) {
+                if (isPotionOnHotBar(Potions.FIRE_RES))
+                    throwPotion(Potions.FIRE_RES);
+            }
+
+            // Throw health
+            if (heal.getValue()) {
+                float currentHealth = mc.player.getHealth() + mc.player.getAbsorptionAmount();
+                if (currentHealth < health.getValue() && isPotionOnHotBar(Potions.HEAL))
+                    throwPotion(Potions.HEAL);
+            }
+
+            // Switch back to original slot
+            mc.player.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(mc.player.getInventory().selectedSlot));
+        } catch (Exception e) {
+            // Ignore errors
+        }
+    }
+
+    private void throwPotion(Potions potion) {
+        if (mc.player == null || mc.player.networkHandler == null)
+            return;
+
+        try {
+            int slot = getPotionSlot(potion);
+            if (slot == -1)
+                return;
+
+            // Switch to potion slot
+            mc.player.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(slot));
+
+            // Throw potion using sequenced packet
+            sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(
+                Hand.MAIN_HAND, 
+                id, 
+                mc.player.getYaw(), 
+                mc.player.getPitch()
+            ));
+        } catch (Exception e) {
+            // Ignore errors
+        }
+    }
+
+    private void sendSequencedPacket(SequencedPacketCreator packetCreator) {
+        if (mc.player == null || mc.player.networkHandler == null || mc.world == null)
+            return;
+
+        try {
+            // Use reflection to access PendingUpdateManager
+            try {
+                var method = mc.world.getClass().getMethod("getPendingUpdateManager");
+                method.setAccessible(true);
+                PendingUpdateManager manager = (PendingUpdateManager) method.invoke(mc.world);
+                PendingUpdateManager pendingUpdateManager = manager.incrementSequence();
+                try {
+                    int sequence = pendingUpdateManager.getSequence();
+                    mc.player.networkHandler.sendPacket(packetCreator.predict(sequence));
+                } finally {
+                    if (pendingUpdateManager != null) {
+                        pendingUpdateManager.close();
+                    }
+                }
+            } catch (Exception e) {
+                // Fallback: send with sequence 0
+                mc.player.networkHandler.sendPacket(packetCreator.predict(0));
+            }
+        } catch (Exception e) {
+            // Ignore errors
+        }
+    }
+
+    private boolean isPotionOnHotBar(Potions potion) {
+        return getPotionSlot(potion) != -1;
+    }
+
+    private int getPotionSlot(Potions potion) {
         if (mc.player == null)
             return -1;
 
         for (int i = 0; i < 9; i++) {
-            ItemStack stack = mc.player.getInventory().getStack(i);
-            if (stack.getItem() != Items.SPLASH_POTION)
-                continue;
-
-            if (isCorrectPotion(stack)) {
+            if (isStackPotion(mc.player.getInventory().getStack(i), potion))
                 return i;
-            }
         }
         return -1;
     }
 
-    private boolean isCorrectPotion(ItemStack stack) {
-        String type = potionType.getValue();
-        
-        PotionContentsComponent potionContents = stack.get(DataComponentTypes.POTION_CONTENTS);
-        if (potionContents == null)
+    private boolean isStackPotion(ItemStack stack, Potions potion) {
+        if (stack == null || stack.isEmpty())
             return false;
-        
-        return switch (type) {
-            case "Health" -> StreamSupport.stream(potionContents.getEffects().spliterator(), false)
-                    .anyMatch(effect -> effect.getEffectType() == StatusEffects.INSTANT_HEALTH);
-            case "Health II" -> StreamSupport.stream(potionContents.getEffects().spliterator(), false)
-                    .anyMatch(effect -> effect.getEffectType() == StatusEffects.INSTANT_HEALTH && effect.getAmplifier() >= 1);
-            case "Regen" -> StreamSupport.stream(potionContents.getEffects().spliterator(), false)
-                    .anyMatch(effect -> effect.getEffectType() == StatusEffects.REGENERATION);
-            case "Speed" -> StreamSupport.stream(potionContents.getEffects().spliterator(), false)
-                    .anyMatch(effect -> effect.getEffectType() == StatusEffects.SPEED);
-            case "Strength" -> StreamSupport.stream(potionContents.getEffects().spliterator(), false)
-                    .anyMatch(effect -> effect.getEffectType() == StatusEffects.STRENGTH);
-            default -> false;
+
+        if (!(stack.getItem() instanceof SplashPotionItem))
+            return false;
+
+        PotionContentsComponent contents = stack.getOrDefault(
+            DataComponentTypes.POTION_CONTENTS, 
+            PotionContentsComponent.DEFAULT
+        );
+
+        RegistryEntry<StatusEffect> targetEffect = switch (potion) {
+            case STRENGTH -> StatusEffects.STRENGTH;
+            case SPEED -> StatusEffects.SPEED;
+            case FIRE_RES -> StatusEffects.FIRE_RESISTANCE;
+            case HEAL -> StatusEffects.INSTANT_HEALTH;
         };
+
+        for (var effect : contents.getEffects()) {
+            if (effect.getEffectType() == targetEffect)
+                return true;
+        }
+
+        return false;
     }
 
-    private boolean hasEffect() {
-        if (mc.player == null)
-            return false;
-
-        String type = potionType.getValue();
-        
-        return switch (type) {
-            case "Health", "Health II" -> false; // Instant health doesn't give effects
-            case "Regen" -> mc.player.hasStatusEffect(StatusEffects.REGENERATION);
-            case "Speed" -> mc.player.hasStatusEffect(StatusEffects.SPEED);
-            case "Strength" -> mc.player.hasStatusEffect(StatusEffects.STRENGTH);
-            default -> false;
-        };
+    @Override
+    public void onDisable() {
+        spoofed = false;
     }
 
-    private boolean isInCombat() {
-        if (mc.player == null || mc.world == null)
-            return false;
-
-        return mc.world.getPlayers().stream()
-                .filter(player -> player != mc.player)
-                .anyMatch(player -> mc.player.distanceTo(player) <= combatRange.getValue());
+    private enum Potions {
+        STRENGTH, SPEED, FIRE_RES, HEAL
     }
 }

@@ -24,14 +24,6 @@ public class ModuleManager {
             }
         });
 
-        // ShaderESP post-processing: runs AFTER all world rendering
-        net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.LAST.register(context -> {
-            com.absolute.client.module.impl.render.ShaderESP esp = com.absolute.client.module.impl.render.ShaderESP.INSTANCE;
-            if (esp != null && esp.isEnabled()) {
-                esp.onRenderLast(context);
-            }
-        });
-
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
             for (Module module : modules) {
                 if (module.isEnabled()) {
@@ -100,7 +92,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.Velocity());
         modules.add(new com.absolute.client.module.impl.movement.FakeLag());
         modules.add(new com.absolute.client.module.impl.movement.Speed());
-        modules.add(new com.absolute.client.module.impl.movement.Flight());
+        modules.add(new com.absolute.client.module.impl.movement.Flight()); // Basic flight modes
+        modules.add(new com.absolute.client.module.impl.movement.Fly()); // Advanced bypass modes
         modules.add(new com.absolute.client.module.impl.movement.Step());
         modules.add(new com.absolute.client.module.impl.movement.Scaffold());
         modules.add(new com.absolute.client.module.impl.movement.AutoWalk());
@@ -110,12 +103,14 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.GuiMove());
         modules.add(new com.absolute.client.module.impl.movement.Blink());
         modules.add(new com.absolute.client.module.impl.movement.WTap());
-
-        // Misc
+        modules.add(new com.absolute.client.module.impl.movement.LongJump());
+        modules.add(new com.absolute.client.module.impl.movement.HighJump());
+        
         // Misc
         modules.add(new com.absolute.client.module.impl.misc.FakePlayer());
         modules.add(new com.absolute.client.module.impl.misc.AutoEZ());
         modules.add(new com.absolute.client.module.impl.misc.NameProtect());
+        modules.add(new com.absolute.client.module.impl.misc.MapArtCollectModule());
         
         // Player
         modules.add(new com.absolute.client.module.impl.player.NoServerRotate());
@@ -143,6 +138,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.ChinaHatFX());
         modules.add(new com.absolute.client.module.impl.render.Nametags());
         modules.add(new com.absolute.client.module.impl.render.ShaderESP());
+        modules.add(new com.absolute.client.module.impl.render.Shaders());
         modules.add(new com.absolute.client.module.impl.render.HitParticles());
         modules.add(new com.absolute.client.module.impl.render.HitBubbles());
         modules.add(new com.absolute.client.module.impl.render.KillEffect());
