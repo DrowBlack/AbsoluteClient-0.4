@@ -12,11 +12,14 @@ import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.SplashPotionItem;
+import net.minecraft.network.packet.c2s.play.ClickSlotC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.Hand;
 import org.lwjgl.glfw.GLFW;
+import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 
 public class AutoPot extends Module {
     private final BooleanSetting strength = new BooleanSetting("Strength", true);
@@ -25,13 +28,11 @@ public class AutoPot extends Module {
     private final BooleanSetting heal = new BooleanSetting("Instant Healing", true);
     private final NumberSetting health = new NumberSetting("Health", 14.0, 1.0, 20.0, 0.5);
     private final BooleanSetting onlyGround = new BooleanSetting("Only On Ground", true);
-    private final BooleanSetting useInventory = new BooleanSetting("Use Inventory", true);
-    private final NumberSetting invDelay = new NumberSetting("Inv Delay", 5, 1, 20, 1);
     
     private boolean spoofed = false;
     private float prevPitch = 0;
     private long lastThrow = 0;
-    private long lastInvMove = 0;
+    private long lastRefillCheck = 0;
 
     public AutoPot() {
         super("AutoPot", "Automatically throws potions", Category.COMBAT, GLFW.GLFW_KEY_UNKNOWN);
@@ -41,14 +42,18 @@ public class AutoPot extends Module {
         addSetting(heal);
         addSetting(health);
         addSetting(onlyGround);
-        addSetting(useInventory);
-        addSetting(invDelay);
     }
 
     @Override
     public void onTick() {
         if (mc.player == null || mc.world == null)
             return;
+
+        // Check for refill every 500ms
+        if (System.currentTimeMillis() - lastRefillCheck > 500) {
+            refillHotbarPotions();
+            lastRefillCheck = System.currentTimeMillis();
+        }
 
         // Check ground
         if (onlyGround.getValue() && !mc.player.isOnGround())
@@ -77,6 +82,73 @@ public class AutoPot extends Module {
             mc.player.setPitch(prevPitch);
             spoofed = false;
             lastThrow = System.currentTimeMillis();
+        }
+    }
+
+    private void refillHotbarPotions() {
+        if (mc.player == null || mc.player.networkHandler == null)
+            return;
+
+        // Check each potion type
+        if (heal.getValue()) {
+            refillPotionType(Potions.HEAL);
+        }
+        if (strength.getValue()) {
+            refillPotionType(Potions.STRENGTH);
+        }
+        if (speed.getValue()) {
+            refillPotionType(Potions.SPEED);
+        }
+        if (fireRes.getValue()) {
+            refillPotionType(Potions.FIRE_RES);
+        }
+    }
+
+    private void refillPotionType(Potions potion) {
+        if (mc.player == null || mc.player.networkHandler == null)
+            return;
+
+        // Check if hotbar has this potion
+        boolean hasInHotbar = false;
+        for (int i = 0; i < 9; i++) {
+            if (isStackPotion(mc.player.getInventory().getStack(i), potion)) {
+                hasInHotbar = true;
+                break;
+            }
+        }
+
+        // If no potion in hotbar, move all from inventory
+        if (!hasInHotbar) {
+            moveAllPotionsToHotbar(potion);
+        }
+    }
+
+    private void moveAllPotionsToHotbar(Potions potion) {
+        if (mc.player == null || mc.player.networkHandler == null)
+            return;
+
+        try {
+            int syncId = mc.player.currentScreenHandler.syncId;
+            
+            // Find all potions in inventory (slots 9-35)
+            for (int i = 9; i < 36; i++) {
+                if (isStackPotion(mc.player.getInventory().getStack(i), potion)) {
+                    // Find empty hotbar slot
+                    int targetSlot = findEmptyHotbarSlot();
+                    if (targetSlot == -1)
+                        break; // No more space in hotbar
+                    
+                    // Quick swap using QUICK_MOVE
+                    mc.player.networkHandler.sendPacket(new ClickSlotC2SPacket(
+                        syncId, 0, i, 0,
+                        SlotActionType.QUICK_MOVE,
+                        mc.player.getInventory().getStack(i).copy(),
+                        new Int2ObjectArrayMap<>()
+                    ));
+                }
+            }
+        } catch (Exception e) {
+            // Ignore errors
         }
     }
 
@@ -138,8 +210,11 @@ public class AutoPot extends Module {
             // Throw health
             if (heal.getValue()) {
                 float currentHealth = mc.player.getHealth() + mc.player.getAbsorptionAmount();
-                if (currentHealth < health.getValue() && isPotionOnHotBar(Potions.HEAL))
+                if (currentHealth < health.getValue() && isPotionOnHotBar(Potions.HEAL)) {
                     throwPotion(Potions.HEAL);
+                    // Only refill instant health
+                    refillPotionType(Potions.HEAL);
+                }
             }
 
             // Switch back to original slot
@@ -202,108 +277,32 @@ public class AutoPot extends Module {
     }
 
     private boolean isPotionOnHotBar(Potions potion) {
-        if (mc.player == null)
-            return false;
-            
-        // Hotbar'da kontrol et (PlayerScreenHandler: 36-44)
-        for (int i = 36; i <= 44; i++) {
-            if (isStackPotion(mc.player.playerScreenHandler.getSlot(i).getStack(), potion))
-                return true;
-        }
-        
-        // useInventory açıksa envanteri de kontrol et
-        if (useInventory.getValue()) {
-            for (int i = 9; i <= 35; i++) {
-                if (isStackPotion(mc.player.playerScreenHandler.getSlot(i).getStack(), potion))
-                    return true;
-            }
-        }
-        
-        return false;
+        return getPotionSlot(potion) != -1;
     }
 
     private int getPotionSlot(Potions potion) {
         if (mc.player == null)
             return -1;
 
-        // Önce hotbar'da ara (PlayerScreenHandler: 36-44)
-        for (int i = 36; i <= 44; i++) {
-            if (isStackPotion(mc.player.playerScreenHandler.getSlot(i).getStack(), potion)) {
-                return i - 36; // Hotbar inventory index'e çevir (0-8)
-            }
-        }
-        
-        // Hotbar'da yoksa ve useInventory açıksa envanteri tara
-        if (useInventory.getValue()) {
-            // Cooldown kontrolü - çok sık taşıma yapma
-            long currentTime = System.currentTimeMillis();
-            if (currentTime - lastInvMove < invDelay.getValue().longValue() * 50) {
-                return -1; // Henüz cooldown bitmedi
-            }
-            
-            // Envanterden tüm potları hotbar'a taşı
-            int targetSlot = refillHotbarFromInventory(potion);
-            if (targetSlot != -1) {
-                lastInvMove = currentTime;
-                return targetSlot;
-            }
+        // Only check hotbar (0-8)
+        for (int i = 0; i < 9; i++) {
+            if (isStackPotion(mc.player.getInventory().getStack(i), potion))
+                return i;
         }
         
         return -1;
     }
-    
-    private int refillHotbarFromInventory(Potions potion) {
-        if (mc.player == null || mc.interactionManager == null)
+
+    private int findEmptyHotbarSlot() {
+        if (mc.player == null)
             return -1;
         
-        try {
-            // İlk boş hotbar slotunu bul (PlayerScreenHandler: 36-44)
-            int targetHotbarSlot = -1;
-            for (int i = 36; i <= 44; i++) {
-                if (mc.player.playerScreenHandler.getSlot(i).getStack().isEmpty()) {
-                    targetHotbarSlot = i;
-                    break;
-                }
-            }
-            
-            // Boş slot yoksa son slotu kullan (üzerine yaz)
-            if (targetHotbarSlot == -1) {
-                targetHotbarSlot = 44; // Son hotbar slotu
-            }
-            
-            // Envanterden TÜM aynı tip potları bu slota taşı
-            for (int invSlot = 9; invSlot <= 35; invSlot++) {
-                ItemStack stack = mc.player.playerScreenHandler.getSlot(invSlot).getStack();
-                if (isStackPotion(stack, potion)) {
-                    // Shift+Click ile hotbar'a taşı - otomatik stack yapar
-                    mc.interactionManager.clickSlot(
-                        mc.player.playerScreenHandler.syncId,
-                        invSlot,
-                        0,
-                        net.minecraft.screen.slot.SlotActionType.QUICK_MOVE,
-                        mc.player
-                    );
-                    
-                    // Kısa bekleme - sunucu senkronizasyonu için
-                    try {
-                        Thread.sleep(10);
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                }
-            }
-            
-            // Taşınan potların olduğu hotbar slotunu bul ve döndür
-            for (int i = 36; i <= 44; i++) {
-                if (isStackPotion(mc.player.playerScreenHandler.getSlot(i).getStack(), potion)) {
-                    return i - 36; // Hotbar inventory index (0-8)
-                }
-            }
-            
-            return -1;
-        } catch (Exception e) {
-            return -1;
+        for (int i = 0; i < 9; i++) {
+            ItemStack stack = mc.player.getInventory().getStack(i);
+            if (stack == null || stack.isEmpty())
+                return i;
         }
+        return -1;
     }
 
     private boolean isStackPotion(ItemStack stack, Potions potion) {

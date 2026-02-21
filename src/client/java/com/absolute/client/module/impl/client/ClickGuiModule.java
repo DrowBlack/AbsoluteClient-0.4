@@ -11,39 +11,12 @@ import org.lwjgl.glfw.GLFW;
 
 public class ClickGuiModule extends Module {
     
-    // GUI STYLE AYARI
-    public final ModeSetting guiStyle = new ModeSetting("GUI Style", "Classic", "Classic", "Modern", "Shader");
-    
     // THEME AYARLARI
     public final ModeSetting theme = new ModeSetting("Theme", "Absolute", "Absolute", "Dark", "Blood", "Ocean", "Custom");
     public final ColorSetting customColor = new ColorSetting("Custom Color", 0xFF50FF96);
     
     // HUD EDITOR BUTONU
     public final BooleanSetting hudEditor = new BooleanSetting("HUD Editor", false);
-    
-    // ========== SHADER GUI AYARLARI (Sadece Shader GUI'de görünür) ==========
-    
-    // Panel Rengi
-    public final ColorSetting shaderPanelColor = new ColorSetting("Panel Color", 0xFF121216); // rgba(18, 18, 22, 255)
-    
-    // Panel Siyahlığı (Darkness) - REMOVED, using color picker instead
-    // public final NumberSetting shaderDarkness = new NumberSetting("Panel Darkness", 18, 5, 50, 1);
-    
-    // Panel Şeffaflığı (Transparency)
-    public final NumberSetting shaderAlpha = new NumberSetting("Panel Alpha", 235, 150, 255, 5);
-    
-    // Blur Efekti
-    public final BooleanSetting shaderBlur = new BooleanSetting("Background Blur", false);
-    public final NumberSetting shaderBlurAmount = new NumberSetting("Blur Amount", 10, 5, 30, 1);
-    
-    // Animasyonlar
-    public final BooleanSetting shaderAnimations = new BooleanSetting("Animations", false);
-    
-    // Border Kalınlığı
-    public final NumberSetting shaderBorderWidth = new NumberSetting("Border Width", 1, 0, 3, 0.5);
-    
-    // Gölge Yoğunluğu
-    public final NumberSetting shaderShadowStrength = new NumberSetting("Shadow Strength", 100, 0, 150, 10);
     
     // Singleton instance for easy access
     private static ClickGuiModule instance;
@@ -59,45 +32,18 @@ public class ClickGuiModule extends Module {
 
         // Eger tema Custom degilse, renk seciciyi gizle
         customColor.setVisible(() -> theme.is("Custom"));
-        
-        // Shader GUI ayarlarını sadece Shader GUI seçiliyse göster
-        shaderPanelColor.setVisible(() -> guiStyle.is("Shader"));
-        shaderAlpha.setVisible(() -> guiStyle.is("Shader"));
-        shaderBlur.setVisible(() -> guiStyle.is("Shader"));
-        shaderBlurAmount.setVisible(() -> guiStyle.is("Shader") && shaderBlur.getValue());
-        shaderAnimations.setVisible(() -> guiStyle.is("Shader"));
-        shaderBorderWidth.setVisible(() -> guiStyle.is("Shader"));
-        shaderShadowStrength.setVisible(() -> guiStyle.is("Shader"));
-
-        addSetting(guiStyle);
         addSetting(theme);
         addSetting(customColor);
         addSetting(hudEditor);
-        
-        // Shader GUI ayarları
-        addSetting(shaderPanelColor);
-        addSetting(shaderAlpha);
-        addSetting(shaderBlur);
-        addSetting(shaderBlurAmount);
-        addSetting(shaderAnimations);
-        addSetting(shaderBorderWidth);
-        addSetting(shaderShadowStrength);
     }
 
     @Override
     public void onEnable() {
         if (mc.player != null) {
-            // GUI Style'a gore GUI ac
-            if (guiStyle.is("Shader")) {
-                mc.setScreen(new com.absolute.client.ui.shadergui.ShaderClickGUI());
-            } else if (guiStyle.is("Modern")) {
-                mc.setScreen(new com.absolute.client.ui.modernclickgui.ModernClickGUI());
-            } else {
-                ClickGUI gui = new ClickGUI();
-                // HudEditor ayari aciksa, menuyu direkt hud modunda baslat!
-                gui.hudEditorMode = hudEditor.getValue(); 
-                mc.setScreen(gui);
-            }
+            ClickGUI gui = new ClickGUI();
+            // HudEditor ayari aciksa, menuyu direkt hud modunda baslat!
+            gui.hudEditorMode = hudEditor.getValue(); 
+            mc.setScreen(gui);
         }
     }
 
@@ -120,9 +66,7 @@ public class ClickGuiModule extends Module {
 
     @Override
     public void onDisable() {
-        if (mc.currentScreen instanceof ClickGUI || 
-            mc.currentScreen instanceof com.absolute.client.ui.modernclickgui.ModernClickGUI ||
-            mc.currentScreen instanceof com.absolute.client.ui.shadergui.ShaderClickGUI) {
+        if (mc.currentScreen instanceof ClickGUI) {
             mc.setScreen(null);
         }
     }

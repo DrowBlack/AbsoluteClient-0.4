@@ -20,12 +20,16 @@ public class MusicPlayerScreen extends Screen {
     private final AudioPlayerManager audioManager;
     private final MusicPlayerModule module;
     private TextFieldWidget urlField;
+    private TextFieldWidget playlistNameField;
 
     // Sliders
     private float volumePos = 0.5f;
     private float seekPos = 0f;
     private boolean draggingVolume = false;
     private boolean draggingSeek = false;
+    
+    // UI State
+    private boolean isPlaying = false;
 
     public MusicPlayerScreen() {
         super(Text.of("Music Player"));
@@ -44,17 +48,20 @@ public class MusicPlayerScreen extends Screen {
         urlField = new TextFieldWidget(this.textRenderer, x, y, fieldW, fieldH, Text.of("URL"));
         urlField.setMaxLength(256);
         this.addSelectableChild(urlField);
+        
+        playlistNameField = new TextFieldWidget(this.textRenderer, x, y + 30, fieldW, fieldH, Text.of("Playlist Name"));
+        playlistNameField.setMaxLength(256);
+        this.addSelectableChild(playlistNameField);
     }
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         AnimationUtil.updateDelta();
-        // renderBackground causes "Can only blur once per frame" crash in 1.21+
         ctx.fill(0, 0, this.width, this.height, 0xAA000000);
 
         // Main Panel
-        int w = 400;
-        int h = 250;
+        int w = 500;
+        int h = 350;
         int x = (this.width - w) / 2;
         int y = (this.height - h) / 2;
 
@@ -62,87 +69,101 @@ public class MusicPlayerScreen extends Screen {
         int accent = (guiMod != null) ? guiMod.getThemeColor() : 0xFF6C63FF;
         int bodyCol = 0xEE111111;
 
-        // Glow
-        //RenderUtil2.drawGlow(ctx, x, y, w, h, 10, (accent & 0x00FFFFFF) | 0x33000000);
         RenderUtil2.drawRoundedRect(ctx, x, y, w, h, 8, bodyCol);
         RenderUtil2.drawRoundedRectOutline(ctx, x, y, w, h, 8, 1, 0x44FFFFFF);
 
         // Title
-        ctx.drawCenteredTextWithShadow(this.textRenderer, "Music Player Control", this.width / 2, y + 10, 0xFFFFFFFF);
+        ctx.drawCenteredTextWithShadow(this.textRenderer, "Music Player", this.width / 2, y + 10, 0xFFFFFFFF);
 
-        // --- VOLUME ---
+        // --- CURRENT TRACK INFO ---
+        com.sedmelluq.discord.lavaplayer.track.AudioTrack track = audioManager.getCurrentTrack();
+        String trackInfo = "No track playing";
+        if (track != null) {
+            isPlaying = !audioManager.isPaused();
+            String status = isPlaying ? "▶" : "⏸";
+            trackInfo = status + " " + track.getInfo().title + " [" + formatTime(track.getPosition()) + "/" + formatTime(track.getDuration()) + "]";
+        }
+        ctx.drawText(this.textRenderer, trackInfo, x + 20, y + 35, 0xFFFFCC00, false);
+
+        // --- VOLUME CONTROL ---
         int vx = x + 20;
-        int vy = y + 40;
+        int vy = y + 55;
         ctx.drawText(this.textRenderer, "Volume: " + (int) (volumePos * 100) + "%", vx, vy, 0xFFAAAAAA, false);
         drawSlider(ctx, vx, vy + 12, 180, volumePos, draggingVolume, accent);
 
-        // --- SEEK ---
+        // --- SEEK CONTROL ---
         int sx = x + 20;
-        int sy = y + 75;
-        com.sedmelluq.discord.lavaplayer.track.AudioTrack track = audioManager.getCurrentTrack();
+        int sy = y + 90;
         String timeInfo = "Seek: 0:00 / 0:00";
         if (track != null) {
             seekPos = (float) track.getPosition() / track.getDuration();
             timeInfo = "Seek: " + formatTime(track.getPosition()) + " / " + formatTime(track.getDuration());
         }
         ctx.drawText(this.textRenderer, timeInfo, sx, sy, 0xFFAAAAAA, false);
-        drawSlider(ctx, sx, sy + 12, 180, seekPos, draggingSeek, 0xFFFFCC00); // Orange for seek
+        drawSlider(ctx, sx, sy + 12, 180, seekPos, draggingSeek, 0xFFFFCC00);
 
-        // --- URL FIELD ---
-        ctx.drawText(this.textRenderer, "URL:", x + 20, y + 110, 0xFFAAAAAA, false);
+        // --- URL INPUT ---
+        ctx.drawText(this.textRenderer, "Add URL:", x + 20, y + 125, 0xFFAAAAAA, false);
         urlField.setX(x + 20);
-        urlField.setY(y + 122);
+        urlField.setY(y + 137);
         urlField.render(ctx, mouseX, mouseY, delta);
 
-        // --- BUTTONS ---
-        int btnW = 60;
-        int btnH = 20;
-        int gap = 5;
+        // --- CONTROL BUTTONS ---
+        int btnW = 45;
+        int btnH = 18;
+        int gap = 3;
         int bx = x + 20;
-        int by = y + 155;
+        int by = y + 165;
 
-        drawButton(ctx, bx, by, btnW, btnH, "Pause", mouseX, mouseY);
-        drawButton(ctx, bx + (btnW + gap), by, btnW, btnH, "Play", mouseX, mouseY);
+        drawButton(ctx, bx, by, btnW, btnH, "Play", mouseX, mouseY);
+        drawButton(ctx, bx + (btnW + gap), by, btnW, btnH, "Pause", mouseX, mouseY);
         drawButton(ctx, bx + (btnW + gap) * 2, by, btnW, btnH, "Stop", mouseX, mouseY);
+        drawButton(ctx, bx + (btnW + gap) * 3, by, btnW, btnH, "Prev", mouseX, mouseY);
+        drawButton(ctx, bx + (btnW + gap) * 4, by, btnW, btnH, "Next", mouseX, mouseY);
 
-        drawButton(ctx, bx, by + (btnH + gap), btnW, btnH, "Prev", mouseX, mouseY);
-        drawButton(ctx, bx + (btnW + gap), by + (btnH + gap), btnW, btnH, "Next", mouseX, mouseY);
-        drawButton(ctx, bx + (btnW + gap) * 2, by + (btnH + gap), btnW, btnH, "Auto", mouseX, mouseY,
-                audioManager.isAutoPlay());
+        // --- AUTO PLAYLIST TOGGLE ---
+        boolean autoPlayEnabled = audioManager.isAutoPlay();
+        drawButton(ctx, bx, by + (btnH + gap), btnW * 2 + gap, btnH, 
+                   autoPlayEnabled ? "Auto: ON" : "Auto: OFF", mouseX, mouseY, autoPlayEnabled);
 
-        // --- PLAYLIST ---
-        int px = x + 230;
-        int py = y + 40;
-        int pw = 150;
-        int ph = 140;
+        // --- PLAYLIST SECTION ---
+        int px = x + 280;
+        int py = y + 35;
+        int pw = 200;
+        int ph = 150;
+        
         ctx.drawText(this.textRenderer, "Playlist (" + audioManager.getPlaylistSize() + ")", px, py, 0xFFAAAAAA, false);
         RenderUtil2.drawRoundedRect(ctx, px, py + 12, pw, ph, 4, 0x33FFFFFF);
 
-        // Render playlist items (limited to 6)
+        // Render playlist items
         List<String> list = audioManager.getPlaylist();
-        for (int i = 0; i < Math.min(list.size(), 6); i++) {
+        int itemsToShow = Math.min(list.size(), 8);
+        for (int i = 0; i < itemsToShow; i++) {
             String s = list.get(i);
-            if (s.length() > 20)
-                s = s.substring(0, 18) + "...";
-            ctx.drawText(this.textRenderer, (i + 1) + ". " + s, px + 5, py + 25 + (i * 12), 0xFFDDDDDD, false);
+            if (s.length() > 25)
+                s = s.substring(0, 23) + "...";
+            int itemColor = i == audioManager.getCurrentTrackIndex() ? 0xFFFFCC00 : 0xFFDDDDDD;
+            ctx.drawText(this.textRenderer, (i + 1) + ". " + s, px + 5, py + 25 + (i * 14), itemColor, false);
         }
 
+        // --- PLAYLIST BUTTONS ---
         int pbx = px;
         int pby = py + 12 + ph + 5;
-        drawButton(ctx, pbx, pby, 70, 18, "Add URL", mouseX, mouseY);
-        drawButton(ctx, pbx + 80, pby, 70, 18, "Clear", mouseX, mouseY);
+        drawButton(ctx, pbx, pby, 95, 18, "Add to Playlist", mouseX, mouseY);
+        drawButton(ctx, pbx + 100, pby, 95, 18, "Clear Playlist", mouseX, mouseY);
         drawButton(ctx, px, pby + 23, pw, 18, "Play Playlist", mouseX, mouseY);
 
+        // --- HELP TEXT ---
         ctx.drawCenteredTextWithShadow(this.textRenderer, "ESC: Close", this.width / 2, y + h - 15, 0xFF777777);
 
         // Handle dragging
         if (draggingVolume) {
-            volumePos = (float) (mouseX - (vx)) / 180;
+            volumePos = (float) (mouseX - vx) / 180;
             volumePos = Math.max(0, Math.min(1, volumePos));
             audioManager.setVolume(volumePos);
         }
         if (draggingSeek && track != null) {
-            float p = (float) (mouseX - (sx)) / 180;
+            float p = (float) (mouseX - sx) / 180;
             p = Math.max(0, Math.min(1, p));
             seekPos = p;
         }
@@ -174,76 +195,79 @@ public class MusicPlayerScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        int w = 400;
-        int h = 250;
+        int w = 500;
+        int h = 350;
         int x = (this.width - w) / 2;
         int y = (this.height - h) / 2;
 
         // Volume Slider
-        if (mouseX >= x + 20 && mouseX <= x + 200 && mouseY >= y + 52 && mouseY <= y + 56) {
+        if (mouseX >= x + 20 && mouseX <= x + 200 && mouseY >= y + 67 && mouseY <= y + 71) {
             draggingVolume = true;
             return true;
         }
         // Seek Slider
-        if (mouseX >= x + 20 && mouseX <= x + 200 && mouseY >= y + 87 && mouseY <= y + 91) {
+        if (mouseX >= x + 20 && mouseX <= x + 200 && mouseY >= y + 102 && mouseY <= y + 106) {
             draggingSeek = true;
             return true;
         }
 
-        // Buttons
+        // Control Buttons
         int bx = x + 20;
-        int by = y + 155;
-        int btnW = 60;
-        int btnH = 20;
-        int gap = 5;
+        int by = y + 165;
+        int btnW = 45;
+        int btnH = 18;
+        int gap = 3;
 
-        if (isHovered(mouseX, mouseY, bx, by, btnW, btnH)) { // Pause
-            audioManager.pause();
+        if (isHovered(mouseX, mouseY, bx, by, btnW, btnH)) { // Play
+            if (!urlField.getText().isEmpty()) {
+                audioManager.loadAndPlay(urlField.getText());
+            } else {
+                audioManager.pause(); // Resume if paused
+            }
             return true;
         }
-        if (isHovered(mouseX, mouseY, bx + (btnW + gap), by, btnW, btnH)) { // Play
-            if (!urlField.getText().isEmpty())
-                audioManager.loadAndPlay(urlField.getText());
-            else
-                audioManager.pause(); // Resume if paused
+        if (isHovered(mouseX, mouseY, bx + (btnW + gap), by, btnW, btnH)) { // Pause
+            audioManager.pause();
             return true;
         }
         if (isHovered(mouseX, mouseY, bx + (btnW + gap) * 2, by, btnW, btnH)) { // Stop
             audioManager.stop();
             return true;
         }
-        if (isHovered(mouseX, mouseY, bx, by + (btnH + gap), btnW, btnH)) { // Prev
+        if (isHovered(mouseX, mouseY, bx + (btnW + gap) * 3, by, btnW, btnH)) { // Prev
             audioManager.playPrevious();
             return true;
         }
-        if (isHovered(mouseX, mouseY, bx + (btnW + gap), by + (btnH + gap), btnW, btnH)) { // Next
+        if (isHovered(mouseX, mouseY, bx + (btnW + gap) * 4, by, btnW, btnH)) { // Next
             audioManager.playNext();
             return true;
         }
-        if (isHovered(mouseX, mouseY, bx + (btnW + gap) * 2, by + (btnH + gap), btnW, btnH)) { // Auto
+
+        // Auto Playlist Toggle
+        if (isHovered(mouseX, mouseY, bx, by + (btnH + gap), btnW * 2 + gap, btnH)) {
             audioManager.setAutoPlay(!audioManager.isAutoPlay());
             return true;
         }
 
         // Playlist Buttons
-        int px = x + 230;
-        int py = y + 40;
-        int ph = 140;
+        int px = x + 280;
+        int py = y + 35;
+        int ph = 150;
         int pbx = px;
         int pby = py + 12 + ph + 5;
 
-        if (isHovered(mouseX, mouseY, pbx, pby, 70, 18)) { // Add URL
+        if (isHovered(mouseX, mouseY, pbx, pby, 95, 18)) { // Add to Playlist
             if (!urlField.getText().isEmpty()) {
                 audioManager.addToPlaylist(urlField.getText());
                 urlField.setText("");
             }
             return true;
         }
-        if (isHovered(mouseX, mouseY, pbx + 80, pby, 70, 18)) { // Clear
+        if (isHovered(mouseX, mouseY, pbx + 100, pby, 95, 18)) { // Clear Playlist
             audioManager.clearPlaylist();
             return true;
         }
-        if (isHovered(mouseX, mouseY, px, pby + 23, 150, 18)) { // Play Playlist
+        if (isHovered(mouseX, mouseY, px, pby + 23, 200, 18)) { // Play Playlist
             audioManager.playPlaylist();
             return true;
         }

@@ -220,7 +220,12 @@ public class ClickGUI extends Screen {
                         if (button == 0) {
                             mod.toggle();
                         } else if (button == 1) {
-                            mod.expanded = !mod.expanded;
+                            // Special handling for MusicPlayer
+                            if (mod instanceof com.absolute.client.module.impl.client.MusicPlayerModule) {
+                                this.client.execute(() -> this.client.setScreen(new com.absolute.client.ui.MusicPlayerScreen()));
+                            } else {
+                                mod.expanded = !mod.expanded;
+                            }
                         } else if (button == 2) {
                             mod.binding = true;
                             mod.bind = "...";

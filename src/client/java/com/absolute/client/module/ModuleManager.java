@@ -147,6 +147,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.HitParticles());
         modules.add(new com.absolute.client.module.impl.render.HitBubbles());
         modules.add(new com.absolute.client.module.impl.render.KillEffect());
+        modules.add(new com.absolute.client.module.impl.render.ParticleTrail());
         
         // Target ESP Modules (crosshair-based target tracking)
         modules.add(new com.absolute.client.module.impl.render.TargetESP());
@@ -175,7 +176,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.hud.TotemCounterHudModule());
         modules.add(new com.absolute.client.module.impl.hud.SessionInfoHudModule());
         modules.add(new com.absolute.client.module.impl.hud.TargetHudModule());
-        //modules.add(new com.absolute.client.module.impl.hud.NowPlayingHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.NowPlayingHudModule());
         modules.add(new com.absolute.client.module.impl.hud.SpeedHudModule());
         modules.add(new com.absolute.client.module.impl.hud.BiomeHudModule());
         modules.add(new com.absolute.client.module.impl.hud.DirectionHudModule());
