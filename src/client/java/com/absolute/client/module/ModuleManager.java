@@ -79,6 +79,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.combat.CrystalAura());
         modules.add(new com.absolute.client.module.impl.combat.Criticals());
         modules.add(new com.absolute.client.module.impl.combat.Hitboxes());
+        modules.add(new com.absolute.client.module.impl.misc.Reach());
         // modules.add(new com.absolute.client.module.impl.combat.NoRotate()); // Replaced by NoServerRotate
         modules.add(new com.absolute.client.module.impl.combat.Offhand());
         modules.add(new com.absolute.client.module.impl.combat.Surround());
@@ -118,13 +119,13 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.misc.NameProtect());
         modules.add(new com.absolute.client.module.impl.misc.MapArtCollectModule());
         modules.add(new com.absolute.client.module.impl.misc.Reach());
-        
-        
+                
         // Player
         modules.add(new com.absolute.client.module.impl.player.NoServerRotate());
         modules.add(new com.absolute.client.module.impl.player.NoServerSlot());
 
         // Render
+        modules.add(new com.absolute.client.module.impl.render.NoRender());
         modules.add(new com.absolute.client.module.impl.render.Fullbright());
         modules.add(new com.absolute.client.module.impl.render.Xray());
         modules.add(new com.absolute.client.module.impl.render.Chams());
@@ -150,6 +151,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.HitParticles());
         modules.add(new com.absolute.client.module.impl.render.HitBubbles());
         modules.add(new com.absolute.client.module.impl.render.KillEffect());
+        modules.add(new com.absolute.client.module.impl.render.ParticleTrail());
         
         // Target ESP Modules (crosshair-based target tracking)
         modules.add(new com.absolute.client.module.impl.render.TargetESP());
@@ -179,6 +181,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.hud.SessionInfoHudModule());
         modules.add(new com.absolute.client.module.impl.hud.TargetHudModule());
         //modules.add(new com.absolute.client.module.impl.hud.NowPlayingHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.NowPlayingHudModule());
         modules.add(new com.absolute.client.module.impl.hud.SpeedHudModule());
         modules.add(new com.absolute.client.module.impl.hud.BiomeHudModule());
         modules.add(new com.absolute.client.module.impl.hud.DirectionHudModule());

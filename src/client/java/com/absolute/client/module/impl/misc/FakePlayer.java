@@ -17,7 +17,7 @@ import org.lwjgl.glfw.GLFW;
 import java.util.UUID;
 
 public class FakePlayer extends Module {
-    private final StringSetting name = new StringSetting("Name", "Hell_Raider");
+    private final StringSetting name = new StringSetting("Name", "absoluteplayer");
     private final BooleanSetting copyInventory = new BooleanSetting("CopyInventory", false);
     private final BooleanSetting autoTotem = new BooleanSetting("AutoTotem", true);
     private final BooleanSetting totemSound = new BooleanSetting("Totem Sound", false);

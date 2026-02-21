@@ -220,7 +220,12 @@ public class ClickGUI extends Screen {
                         if (button == 0) {
                             mod.toggle();
                         } else if (button == 1) {
-                            mod.expanded = !mod.expanded;
+                            // Special handling for MusicPlayer
+                            if (mod instanceof com.absolute.client.module.impl.client.MusicPlayerModule) {
+                                this.client.execute(() -> this.client.setScreen(new com.absolute.client.ui.MusicPlayerScreen()));
+                            } else {
+                                mod.expanded = !mod.expanded;
+                            }
                         } else if (button == 2) {
                             mod.binding = true;
                             mod.bind = "...";
@@ -431,28 +436,5 @@ public class ClickGUI extends Screen {
     @Override
     public boolean shouldPause() {
         return false;
-    }
-    
-    // GUI Switch Buttons
-    private int modernGuiButtonX, modernGuiButtonY, modernGuiButtonWidth, modernGuiButtonHeight;
-    
-    private void renderModernGuiButton(DrawContext context, int mouseX, int mouseY, Color themeColor) {
-        String buttonText = "Modern GUI";
-        modernGuiButtonWidth = this.textRenderer.getWidth(buttonText) + 20;
-        modernGuiButtonHeight = 24;
-        modernGuiButtonX = this.width - modernGuiButtonWidth - 10;
-        modernGuiButtonY = 10;
-        
-        boolean isHovered = mouseX >= modernGuiButtonX && mouseX <= modernGuiButtonX + modernGuiButtonWidth &&
-                           mouseY >= modernGuiButtonY && mouseY <= modernGuiButtonY + modernGuiButtonHeight;
-        
-        // Button background
-        int buttonColor = isHovered ? themeColor.brighter().getRGB() : themeColor.getRGB();
-        RenderUtil2.drawRoundedRect(context, modernGuiButtonX, modernGuiButtonY, modernGuiButtonWidth, modernGuiButtonHeight, 6, buttonColor);
-        
-        // Button text
-        int textX = modernGuiButtonX + (modernGuiButtonWidth - this.textRenderer.getWidth(buttonText)) / 2;
-        int textY = modernGuiButtonY + (modernGuiButtonHeight - 8) / 2;
-        context.drawText(this.textRenderer, buttonText, textX, textY, 0xFFFFFFFF, true);
     }
 }
