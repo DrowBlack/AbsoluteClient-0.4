@@ -16,8 +16,8 @@ import java.awt.Color;
 public class ScreenMixin {
     private SnowParticleSystem snowSystem;
     
-    @Inject(method = "renderDarkening(Lnet/minecraft/client/gui/DrawContext;II)V", at = @At("HEAD"), cancellable = true)
-    public void onRenderDarkening(DrawContext context, int x, int y, CallbackInfo ci) {
+    @Inject(method = "renderDarkening", at = @At("HEAD"), cancellable = true)
+    public void onRenderDarkening(DrawContext context, CallbackInfo ci) {
         NoRender noRender = NoRender.getInstance();
         if (noRender != null && noRender.isEnabled() && noRender.background.getValue() && MinecraftClient.getInstance().world != null) {
             ci.cancel();

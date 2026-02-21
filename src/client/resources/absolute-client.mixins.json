@@ -40,7 +40,10 @@
     "ChatHudNameProtectMixin",
     "PlayerListHudNameProtectMixin",
     "ScoreboardNameProtectMixin",
-    "PlayerEntityMixin"
+    "PlayerEntityMixin",
+    "EntityRendererMixin",
+    "InGameOverlayRendererMixin",
+    "ParticleManagerMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"
