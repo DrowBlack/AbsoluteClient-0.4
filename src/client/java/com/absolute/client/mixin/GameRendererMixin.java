@@ -2,6 +2,8 @@ package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.module.impl.render.AspectRatio;
+import com.absolute.client.module.impl.render.NoRender;
+
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import org.joml.Matrix4f;
@@ -14,6 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
+    @Inject(method = "tiltViewWhenHurt", at = @At("HEAD"), cancellable = true)
+    public void onTiltViewWhenHurt(MatrixStack matrices, float tickDelta, CallbackInfo ci) {
+        NoRender noRender = NoRender.getInstance();
+        if (noRender != null && noRender.isEnabled() && noRender.hurtcam.getValue()) {
+            ci.cancel();
+        }
+    }
 
     @Shadow
     private float zoom;

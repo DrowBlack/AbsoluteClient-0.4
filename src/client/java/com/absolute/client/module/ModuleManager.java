@@ -86,6 +86,9 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.combat.CombatAimbotModule());
         modules.add(new com.absolute.client.module.impl.combat.TriggerBot());
         modules.add(new com.absolute.client.module.impl.combat.TargetStrafe());
+        modules.add(new com.absolute.client.module.impl.combat.AnchorExploder());
+        modules.add(new com.absolute.client.module.impl.combat.AnchorPlacer());
+        modules.add(new com.absolute.client.module.impl.combat.AutoTotem());
 
         // Movement
         modules.add(new com.absolute.client.module.impl.movement.Sprint());
@@ -111,6 +114,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.misc.AutoEZ());
         modules.add(new com.absolute.client.module.impl.misc.NameProtect());
         modules.add(new com.absolute.client.module.impl.misc.MapArtCollectModule());
+        modules.add(new com.absolute.client.module.impl.misc.Reach());
         
         // Player
         modules.add(new com.absolute.client.module.impl.player.NoServerRotate());

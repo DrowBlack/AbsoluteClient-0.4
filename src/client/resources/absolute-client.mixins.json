@@ -32,13 +32,15 @@
     "MinecraftClientAccessor",
     "ScreenMixin",
     "ShaderESPMixin",
+    "EntityGlowWorldMixin",
     "InteractionManagerMixin",
     "TimerMixin",
     "NameProtectMixin",
     "TextNameProtectMixin",
     "ChatHudNameProtectMixin",
     "PlayerListHudNameProtectMixin",
-    "ScoreboardNameProtectMixin"
+    "ScoreboardNameProtectMixin",
+    "PlayerEntityMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"
