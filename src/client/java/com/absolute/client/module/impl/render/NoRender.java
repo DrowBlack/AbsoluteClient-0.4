@@ -3,6 +3,8 @@ package com.absolute.client.module.impl.render;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 
 public class NoRender extends Module {
 
@@ -13,8 +15,6 @@ public class NoRender extends Module {
     public final BooleanSetting fullbright = new BooleanSetting("Full Bright", false);
 
     private static NoRender instance;
-    private double oldGamma = 1.0;
-    private boolean gammaChanged = false;
 
     public NoRender() {
         super("NoRender", "Removes certain visuals from your screen", Category.RENDER, 0);
@@ -31,33 +31,24 @@ public class NoRender extends Module {
     }
 
     @Override
-    public void onEnable() {
-        if (mc.options != null) {
-            oldGamma = mc.options.getGamma().getValue();
-        }
-    }
-
-    @Override
     public void onDisable() {
-        if (gammaChanged && mc.options != null) {
-            mc.options.getGamma().setValue(oldGamma);
-            gammaChanged = false;
+        // Modül kapanınca veya Fullbright kapanınca gece görüşünü sil
+        if (mc.player != null) {
+            mc.player.removeStatusEffect(StatusEffects.NIGHT_VISION);
         }
     }
 
     @Override
     public void onTick() {
-        if (mc.options == null) return;
+        if (mc.player == null) return;
 
+        // Gamma'yı bozmak yerine oyuncuya parçacıksız, sınırsız Gece Görüşü veriyoruz
         if (fullbright.getValue()) {
-            if (!gammaChanged) {
-                oldGamma = mc.options.getGamma().getValue();
-                gammaChanged = true;
+            mc.player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 400, 0, false, false, false));
+        } else {
+            if (mc.player.hasStatusEffect(StatusEffects.NIGHT_VISION)) {
+                mc.player.removeStatusEffect(StatusEffects.NIGHT_VISION);
             }
-            mc.options.getGamma().setValue(1000.0);
-        } else if (gammaChanged) {
-            mc.options.getGamma().setValue(oldGamma);
-            gammaChanged = false;
         }
     }
 }
