@@ -89,6 +89,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.combat.AnchorExploder());
         modules.add(new com.absolute.client.module.impl.combat.AnchorPlacer());
         modules.add(new com.absolute.client.module.impl.combat.AutoTotem());
+        modules.add(new com.absolute.client.module.impl.combat.Aura());
 
         // Movement
         modules.add(new com.absolute.client.module.impl.movement.Sprint());
@@ -108,6 +109,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.movement.WTap());
         modules.add(new com.absolute.client.module.impl.movement.LongJump());
         modules.add(new com.absolute.client.module.impl.movement.HighJump());
+        modules.add(new com.absolute.client.module.impl.movement.SpeedBypass());
+        modules.add(new com.absolute.client.module.impl.movement.NoSlowDown());
         
         // Misc
         modules.add(new com.absolute.client.module.impl.misc.FakePlayer());
@@ -115,6 +118,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.misc.NameProtect());
         modules.add(new com.absolute.client.module.impl.misc.MapArtCollectModule());
         modules.add(new com.absolute.client.module.impl.misc.Reach());
+        
         
         // Player
         modules.add(new com.absolute.client.module.impl.player.NoServerRotate());

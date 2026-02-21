@@ -1,37 +1,59 @@
 package com.absolute.client.mixin;
 
-import com.absolute.client.module.ModuleManager;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.AbstractClientPlayerEntity;
+// Senin sistemine uygun doğru importlar!
+import com.absolute.client.event.Player.EventMotion;
+import com.absolute.client.module.impl.combat.Aura;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.world.ClientWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.mojang.authlib.GameProfile;
 
 @Mixin(ClientPlayerEntity.class)
-public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity {
+public class ClientPlayerEntityMixin {
 
-    public ClientPlayerEntityMixin(ClientWorld world, GameProfile profile) {
-        super(world, profile);
+    // Gerçek kamera açılarını hafızada tutmak için değişkenler
+    private float realYaw;
+    private float realPitch;
+
+    @Inject(method = "sendMovementPackets", at = @At("HEAD"))
+    private void onSendMovementPacketsPre(CallbackInfo ci) {
+        ClientPlayerEntity player = (ClientPlayerEntity) (Object) this;
+        
+        // 1. Gerçek kameranın (mouse'un) baktığı yeri kaydet
+        this.realYaw = player.getYaw();
+        this.realPitch = player.getPitch();
+        
+        // Event'i çağır, Aura açıksa rotasyonları event üzerinden değiştirecek
+        EventMotion event = new EventMotion(this.realYaw, this.realPitch, player.isOnGround(), true);
+        
+        if (Aura.INSTANCE != null && Aura.INSTANCE.isEnabled()) {
+            Aura.INSTANCE.onMotion(event);
+        }
+
+        // 2. Sunucuya yollanacak paket için kamerayı anlık olarak (gizlice) hedefe çevir
+        player.setYaw(event.getYaw());
+        player.setPitch(event.getPitch());
+        player.setOnGround(event.isOnGround());
+
+        // 3. F5 modundayken karakterin kafasının hedefe döndüğünü görmek için render açılarını ayarla
+        if (event.getYaw() != this.realYaw) {
+            player.headYaw = event.getYaw();
+            player.bodyYaw = event.getYaw(); // Karakterin vücudunu da hedefe döndürür
+        }
     }
 
-    @Inject(method = "tick", at = @At("HEAD"))
-    public void tickHook(CallbackInfo info) {
-        if (MinecraftClient.getInstance().player == null) return;
-        // Post Update Event or use MinecraftClientMixin for general updates
-    }
-
-    @Inject(method = "sendMovementPackets", at = @At("HEAD"), cancellable = true)
-    private void sendMovementPacketsHook(CallbackInfo info) {
-        // Essential for rotation spoofing
-        // ModuleManager.INSTANCE.onUpdateWalkingPlayer();
-    }
-    
-    @Inject(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/AbstractClientPlayerEntity;move(Lnet/minecraft/entity/MovementType;Lnet/minecraft/util/math/Vec3d;)V"), cancellable = true)
-    public void onMoveHook(net.minecraft.entity.MovementType movementType, net.minecraft.util.math.Vec3d movement, CallbackInfo ci) {
-        // EventMove logic would go here
+    @Inject(method = "sendMovementPackets", at = @At("TAIL"))
+    private void onSendMovementPacketsPost(CallbackInfo ci) {
+        ClientPlayerEntity player = (ClientPlayerEntity) (Object) this;
+        
+        // 4. Paket sunucuya BİTTİĞİ AN kamerayı gerçek mouse yerine geri döndür! (Kamera hiç titremez)
+        player.setYaw(this.realYaw);
+        player.setPitch(this.realPitch);
+        
+        EventMotion event = new EventMotion(this.realYaw, this.realPitch, player.isOnGround(), false);
+        if (Aura.INSTANCE != null && Aura.INSTANCE.isEnabled()) {
+            Aura.INSTANCE.onMotion(event);
+        }
     }
 }

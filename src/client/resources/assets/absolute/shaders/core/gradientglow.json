@@ -4,21 +4,21 @@
     "srcrgb": "srcalpha",
     "dstrgb": "1-srcalpha"
   },
-  "vertex": "position",
-  "fragment": "prestige:gradientglow",
-  "attributes": [],
+  "vertex": "absolute:core/entityglow",
+  "fragment": "absolute:core/entityglow",
+  "attributes": [
+    "Position",
+    "UV0"
+  ],
   "samplers": [
+    { "name": "Sampler0" },
+    { "name": "u_texture" }
   ],
   "uniforms": [
-    { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
-    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
-    { "name": "color1", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
-    { "name": "color2", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
-    { "name": "color3", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
-    { "name": "color4", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
-    { "name": "uSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
-    { "name": "uLocation", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
-    { "name": "radius", "type": "float", "count": 1, "values": [ 1.0] },
-    { "name": "softness", "type": "float", "count": 1, "values": [ 1.0] }
+    { "name": "texelSize", "type": "float", "count": 2, "values": [0.0, 0.0] },
+    { "name": "color",       "type": "float", "count": 3, "values": [1.0, 1.0, 1.0] },
+    { "name": "radius",      "type": "float", "count": 1, "values": [5.0] },
+    { "name": "divider",     "type": "float", "count": 1, "values": [2.5] },
+    { "name": "maxSample",   "type": "float", "count": 1, "values": [10.0] }
   ]
 }
