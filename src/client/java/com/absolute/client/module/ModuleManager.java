@@ -79,7 +79,6 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.combat.CrystalAura());
         modules.add(new com.absolute.client.module.impl.combat.Criticals());
         modules.add(new com.absolute.client.module.impl.combat.Hitboxes());
-        modules.add(new com.absolute.client.module.impl.misc.Reach());
         // modules.add(new com.absolute.client.module.impl.combat.NoRotate()); // Replaced by NoServerRotate
         modules.add(new com.absolute.client.module.impl.combat.Offhand());
         modules.add(new com.absolute.client.module.impl.combat.Surround());
