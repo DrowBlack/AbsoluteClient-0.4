@@ -1,0 +1,65 @@
+
+> Configure project :
+Fabric Loom: 1.10.1
+
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :compileClientJava FAILED
+/home/musa/AbsoluteClient/src/client/java/com/absolute/client/mixin/NameProtectMixin.java:61: warning: Unable to determine descriptor for @Inject target method
+    @Inject(method = "getName", at = @At("RETURN"), cancellable = true)
+    ^
+/home/musa/AbsoluteClient/src/client/java/com/absolute/client/module/impl/client/FontModule.java:41: error: cannot find symbol
+                return FontRenderers.comfortaa;
+                                    ^
+  symbol:   variable comfortaa
+  location: class FontRenderers
+/home/musa/AbsoluteClient/src/client/java/com/absolute/client/module/impl/client/FontModule.java:51: error: cannot find symbol
+                return FontRenderers.glitched;
+                                    ^
+  symbol:   variable glitched
+  location: class FontRenderers
+/home/musa/AbsoluteClient/src/client/java/com/absolute/client/module/impl/client/FontModule.java:53: error: cannot find symbol
+                return FontRenderers.comfortaa;
+                                    ^
+  symbol:   variable comfortaa
+  location: class FontRenderers
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 errors
+1 warning
+
+[Incubating] Problems report is available at: file:///home/musa/AbsoluteClient/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileClientJava'.
+> Compilation failed; see the compiler output below.
+  Note: Recompile with -Xlint:deprecation for details./home/musa/AbsoluteClient/src/client/java/com/absolute/client/module/impl/client/FontModule.java:41: error: cannot find symbol
+                  return FontRenderers.comfortaa;
+                                      ^
+    symbol:   variable comfortaa
+    location: class FontRenderers
+  /home/musa/AbsoluteClient/src/client/java/com/absolute/client/module/impl/client/FontModule.java:51: error: cannot find symbol
+                  return FontRenderers.glitched;
+                                      ^
+    symbol:   variable glitched
+    location: class FontRenderers
+  /home/musa/AbsoluteClient/src/client/java/com/absolute/client/module/impl/client/FontModule.java:53: error: cannot find symbol
+                  return FontRenderers.comfortaa;
+                                      ^
+    symbol:   variable comfortaa
+    location: class FontRenderers/home/musa/AbsoluteClient/src/client/java/com/absolute/client/mixin/NameProtectMixin.java:61: warning: Unable to determine descriptor for @Inject target method
+      @Inject(method = "getName", at = @At("RETURN"), cancellable = true)
+      ^Note: Some input files use or override a deprecated API.
+  3 errors
+  1 warning
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1s
+1 actionable task: 1 executed
