@@ -37,6 +37,19 @@ public class ClickGUI extends Screen {
     public StringSetting editingStringSetting = null;
     public String stringEditBuffer = "";
 
+    // HUD Dragging
+    private com.absolute.client.module.Module draggingHud = null;
+    private float hudDragOffsetX = 0;
+    private float hudDragOffsetY = 0;
+
+    // Global scroll (tüm panelleri birlikte kaydırır)
+    private float globalScrollY = 0;
+    private float globalScrollTargetY = 0;
+
+    // Açılış/Kapanış animasyonu
+    private float animProgress = 0;
+    private boolean closing = false;
+
     private List<Particle> particles = new ArrayList<>();
     private final int PARTICLE_COUNT = 80; 
     private final int CONNECTION_DIST = 90;
@@ -63,6 +76,11 @@ public class ClickGUI extends Screen {
 
     @Override
     protected void init() {
+        animProgress = 0; 
+        closing = false;
+        globalScrollY = 0;
+        globalScrollTargetY = 0;
+        
         if (!panels.isEmpty()) return;
 
         particles.clear();
@@ -81,7 +99,7 @@ public class ClickGUI extends Screen {
         for (Category category : Category.values()) {
             if (category == Category.HUD) continue; 
             
-            Panel panel = new Panel(category, startX + (panelIndex * (panelWidth + spacing)), 30);
+            Panel panel = new Panel(category, startX + (panelIndex * (panelWidth + spacing)), 10);
             
             List<Module> categoryModules = com.absolute.client.module.ModuleManager.INSTANCE.getModulesByCategory(category);
             for (Module mod : categoryModules) {
@@ -92,7 +110,7 @@ public class ClickGUI extends Screen {
             panelIndex++;
         }
 
-        hudPanel = new Panel(Category.HUD, this.width / 2f - (panelWidth / 2f), 30);
+        hudPanel = new Panel(Category.HUD, this.width / 2f - (panelWidth / 2f), 10);
         List<Module> hudModules = com.absolute.client.module.ModuleManager.INSTANCE.getModulesByCategory(Category.HUD);
         for (Module mod : hudModules) {
             hudPanel.modules.add(mod);
@@ -106,15 +124,56 @@ public class ClickGUI extends Screen {
 
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        if (hudEditorMode) {
-            super.renderBackground(context, mouseX, mouseY, delta);
-        }
+        // Hud editor de olsa normal de olsa arka planı biz render metodunda kendimiz çiziyoruz
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        // Animasyon ilerlemesi (Açılış/Kapanış) - Hızlandırıldı
+        float targetAnim = closing ? 0f : 1.0f;
+        animProgress += (targetAnim - animProgress) * 0.22f;
+
+        // Kapanış animasyonu bittiyse ekranı gerçekten kapat
+        if (closing && animProgress < 0.02f) {
+            super.close();
+            return;
+        }
+
+        // Global scroll animasyonu
+        globalScrollY += (globalScrollTargetY - globalScrollY) * 0.3f;
+
         for (Panel p : panels) p.updateAnimation();
         hudPanel.updateAnimation();
+
+        // Scroll sınırı: panellerin en üstü ve en altını bul
+        float minPanelY = Float.MAX_VALUE;
+        float maxPanelBottom = Float.MIN_VALUE;
+        for (Panel p : getActivePanels()) {
+            if (p.y < minPanelY) minPanelY = p.y;
+            float bottom = p.y + p.currentHeight;
+            if (bottom > maxPanelBottom) maxPanelBottom = bottom;
+        }
+
+        // Scroll sınırı: Ekrana sığmadığında veya çok dışarı çıktığında sınırla
+        float margin = 100f;
+        float minPanelYWithScroll = minPanelY + globalScrollTargetY;
+        float maxPanelBottomWithScroll = maxPanelBottom + globalScrollTargetY;
+
+        // Yukarı taşma sınırı (En üst panel ekranın 100px üstünü geçmesin)
+        if (minPanelYWithScroll < -margin) {
+            globalScrollTargetY = -margin - minPanelY;
+        }
+        // Aşağı taşma sınırı (En alt panel ekranın 100px altından yukarı çıkmasın, eğer sığmıyorsa)
+        if (maxPanelBottom - minPanelY > this.height - margin * 2) {
+            if (maxPanelBottomWithScroll < this.height - margin) {
+                globalScrollTargetY = (this.height - margin) - maxPanelBottom;
+            }
+        } else {
+            // Küçükse sadece çok yukarı kaçmasını engelle
+            if (maxPanelBottomWithScroll < margin) {
+                globalScrollTargetY = margin - maxPanelBottom;
+            }
+        }
         
         ClickGuiModule guiMod = com.absolute.client.module.ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
         Color themeColor = new Color(50, 255, 150); 
@@ -130,17 +189,25 @@ public class ClickGUI extends Screen {
         if (!hudEditorMode) {
             for (Particle pt : particles) pt.update(this.width, this.height);
 
-            context.fill(0, 0, this.width, this.height, new Color(0, 0, 0, 100).getRGB());
+            // Koyu şeffaf siyah arkaplan (arkası belirgin şekilde kararsın)
+            context.fill(0, 0, this.width, this.height, new Color(0, 0, 0, 180).getRGB());
 
             int r = themeColor.getRed();
             int g = themeColor.getGreen();
             int b = themeColor.getBlue();
             
-            int colorBR = new Color(r, g, b, 100).getRGB();
+            // Gradient efekti çok daha belirgin (alpha 200)
+            int colorStrong = new Color(r, g, b, 200).getRGB();
+            int colorMid = new Color(r, g, b, 80).getRGB();
             int colorFade = new Color(r, g, b, 0).getRGB();
             
+            // Ana köşegen gradient (sağ alt güçlü, sol üst sönük)
             RenderUtil2.drawDiagonalGradient(context, 0, 0, this.width, this.height, 
-                colorFade, colorFade, colorBR, colorFade
+                colorFade, colorMid, colorStrong, colorMid
+            );
+            // Ekstra üst-sol gradient katmanı (karşı köşe vurgusu)
+            RenderUtil2.drawDiagonalGradient(context, 0, 0, this.width, this.height, 
+                new Color(r, g, b, 60).getRGB(), colorFade, colorFade, colorFade
             );
 
             for (int i = 0; i < particles.size(); i++) {
@@ -167,56 +234,177 @@ public class ClickGUI extends Screen {
         // GUI Switch Buttons (Top Right Corner) - REMOVED
         // Modern GUI button removed
 
-        // ==========================================
-        // FBO POST-PROCESSING (GLOW EFEKTI)
-        // ==========================================
-        
-        // 1. Görünmez tuvali hazırla ve yazmaya başla
-        FBOManager.checkSetup();
-        FBOManager.glowFBO.beginWrite(true);
-        FBOManager.glowFBO.setClearColor(0f, 0f, 0f, 0f);
-        FBOManager.glowFBO.clear();
+        // Animasyon için MatrixStack Kaydır ve Ölçeklendir (Merkezden büyüme)
+        context.getMatrices().push();
+        float scale = 0.95f + (animProgress * 0.05f);
+        context.getMatrices().translate(this.width / 2f, this.height / 2f, 0);
+        context.getMatrices().scale(scale, scale, 1);
+        context.getMatrices().translate(-this.width / 2f, -this.height / 2f, 0);
 
-        // 2. Panelleri görünmez tuvale (FBO'ya) çiziyoruz (Bunlar parlamanın kaynağı olacak)
-        for (Panel p : getActivePanels()) {
-            p.draw(context, mouseX, mouseY, themeColor);
+        if (!hudEditorMode) {
+            // ------------------------------------------
+            // CLICKGUI MODU (Glow ve Full Grafikler)
+            // ------------------------------------------
+
+            // 1. Görünmez tuvali hazırla ve yazmaya başla
+            FBOManager.checkSetup();
+            FBOManager.glowFBO.beginWrite(true);
+            FBOManager.glowFBO.setClearColor(0f, 0f, 0f, 0f);
+            FBOManager.glowFBO.clear();
+
+            // Global scroll offset ile çiz
+            int scrolledMouseY = mouseY - (int) globalScrollY;
+
+            // 2. Panellere Glow çizimi (FBO'ya)
+            context.getMatrices().push();
+            context.getMatrices().translate(0, globalScrollY, 0);
+            for (Panel p : getActivePanels()) {
+                p.draw(context, mouseX, scrolledMouseY, themeColor);
+            }
+            context.getMatrices().pop();
+
+            // 3. Ana Framebuffer'a dön
+            MinecraftClient.getInstance().getFramebuffer().beginWrite(false);
+
+            // 4. Glow efektini uygula
+            GlowProcessor.renderGlow(8, 0.7f, themeColor);
+
+            // 5. Panelleri net bir şekilde çiz
+            context.getMatrices().push();
+            context.getMatrices().translate(0, globalScrollY, 0);
+            for (Panel p : getActivePanels()) {
+                p.draw(context, mouseX, scrolledMouseY, themeColor);
+            }
+            context.getMatrices().pop();
+        } else {
+            // ------------------------------------------
+            // HUD EDITOR MODU (Basit çizim, Black Screen Fix)
+            // ------------------------------------------
+            context.fill(0, 0, this.width, this.height, new Color(0, 0, 0, 150).getRGB());
+            
+            // HUD'ları çiz ve seçili olanı vurgula
+            for (com.absolute.client.module.Module module : com.absolute.client.module.ModuleManager.INSTANCE.getModulesByCategory(com.absolute.client.module.Category.HUD)) {
+                if (module.isEnabled() && module instanceof com.absolute.client.module.impl.hud.PositionHudModule) {
+                    com.absolute.client.module.impl.hud.PositionHudModule phm = (com.absolute.client.module.impl.hud.PositionHudModule) module;
+                    phm.render(context, this.width, this.height);
+                    
+                    // Sürüklenen HUD'u vurgula
+                    if (draggingHud == module) {
+                        RenderUtil2.drawRoundedRectOutline(context, phm.getX() - 2, phm.getY() - 2, phm.getWidth() + 4, phm.getHeight() + 4, 4f, 1, themeColor.getRGB());
+                    } else {
+                        RenderUtil2.drawRoundedRectOutline(context, phm.getX() - 2, phm.getY() - 2, phm.getWidth() + 4, phm.getHeight() + 4, 4f, 1, 0x88FFFFFF);
+                    }
+                } else if (module.isEnabled() && module instanceof com.absolute.client.module.impl.hud.FpsHudModule) {
+                    com.absolute.client.module.impl.hud.FpsHudModule fhm = (com.absolute.client.module.impl.hud.FpsHudModule) module;
+                    fhm.render(context, this.width, this.height);
+                    if (draggingHud == module) {
+                        RenderUtil2.drawRoundedRectOutline(context, fhm.getX() - 2, fhm.getY() - 2, fhm.getWidth() + 4, fhm.getHeight() + 4, 4f, 1, themeColor.getRGB());
+                    } else {
+                        RenderUtil2.drawRoundedRectOutline(context, fhm.getX() - 2, fhm.getY() - 2, fhm.getWidth() + 4, fhm.getHeight() + 4, 4f, 1, 0x88FFFFFF);
+                    }
+                } else if (module.isEnabled() && module instanceof com.absolute.client.module.impl.hud.WatermarkHudModule) {
+                    com.absolute.client.module.impl.hud.WatermarkHudModule whm = (com.absolute.client.module.impl.hud.WatermarkHudModule) module;
+                    whm.render(context, this.width, this.height);
+                    if (draggingHud == module) {
+                        RenderUtil2.drawRoundedRectOutline(context, whm.getX() - 2, whm.getY() - 2, whm.getWidth() + 4, whm.getHeight() + 4, 4f, 1, themeColor.getRGB());
+                    } else {
+                        RenderUtil2.drawRoundedRectOutline(context, whm.getX() - 2, whm.getY() - 2, whm.getWidth() + 4, whm.getHeight() + 4, 4f, 1, 0x88FFFFFF);
+                    }
+                }
+                // Diğer HUD tipleri için de benzer kontroller eklenebilir...
+            }
+
+            int scrolledMouseY = mouseY - (int) globalScrollY;
+            
+            context.getMatrices().push();
+            context.getMatrices().translate(0, globalScrollY, 0);
+            for (Panel p : getActivePanels()) {
+                p.draw(context, mouseX, scrolledMouseY, themeColor);
+            }
+            context.getMatrices().pop();
         }
 
-        // 3. Ana Minecraft ekranına (Framebuffer'a) geri dönüyoruz
-        MinecraftClient.getInstance().getFramebuffer().beginWrite(false);
-
-        // 4. Görünmez tuvaldeki resmi al, Gaussian Blur ile dağıtıp ana ekrana (glow olarak) bas
-        // Radius: 15 (Ne kadar uzağa yayılacağı), Exposure: 1.2f (Parlaklık şiddeti)
-        GlowProcessor.renderGlow(15, 1.2f, themeColor);
-
-        // 5. Gerçek panelleri net bir şekilde parlamanın üzerine çiziyoruz
+        // 6. Tooltip (En üstte)
+        Module hoveredModule = null;
         for (Panel p : getActivePanels()) {
-            p.draw(context, mouseX, mouseY, themeColor);
+            if (!p.open || p.currentHeight <= p.height + 2) continue;
+            float panelScreenY = p.y + globalScrollY;
+            if (mouseX < p.x || mouseX > p.x + p.width) continue;
+            if (mouseY < panelScreenY + p.height || mouseY > panelScreenY + p.currentHeight) continue;
+
+            float modY = panelScreenY + p.height - p.scrollAnim;
+            for (Module mod : p.modules) {
+                if (mouseX >= p.x && mouseX <= p.x + p.width && mouseY >= modY && mouseY <= modY + p.height) {
+                    hoveredModule = mod;
+                    break;
+                }
+                modY += p.height;
+                if (mod.expandAnim > 0.5f) {
+                    modY += mod.expandAnim;
+                }
+            }
+            if (hoveredModule != null) break;
         }
+
+        if (hoveredModule != null && hoveredModule.getDescription() != null && !hoveredModule.getDescription().isEmpty()) {
+            context.getMatrices().push();
+            context.getMatrices().translate(0, 0, 200.0f);
+            RenderUtil2.drawTooltip(context, hoveredModule.getDescription(),
+                    mouseX + 8, mouseY + 12, themeColor.getRGB());
+            context.getMatrices().pop();
+        }
+
+        context.getMatrices().pop(); // Açılış animasyonu (MatrixStack pop)
 
         super.render(context, mouseX, mouseY, delta);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        // Modern GUI button removed
+        if (hudEditorMode) {
+            for (com.absolute.client.module.Module module : com.absolute.client.module.ModuleManager.INSTANCE.getModulesByCategory(com.absolute.client.module.Category.HUD)) {
+                if (module.isEnabled()) {
+                    int hX = 0, hY = 0, hW = 0, hH = 0;
+                    if (module instanceof com.absolute.client.module.impl.hud.PositionHudModule) {
+                        com.absolute.client.module.impl.hud.PositionHudModule m = (com.absolute.client.module.impl.hud.PositionHudModule) module;
+                        hX = m.getX(); hY = m.getY(); hW = m.getWidth(); hH = m.getHeight();
+                    } else if (module instanceof com.absolute.client.module.impl.hud.FpsHudModule) {
+                        com.absolute.client.module.impl.hud.FpsHudModule m = (com.absolute.client.module.impl.hud.FpsHudModule) module;
+                        hX = m.getX(); hY = m.getY(); hW = m.getWidth(); hH = m.getHeight();
+                    } else if (module instanceof com.absolute.client.module.impl.hud.WatermarkHudModule) {
+                        com.absolute.client.module.impl.hud.WatermarkHudModule m = (com.absolute.client.module.impl.hud.WatermarkHudModule) module;
+                        hX = m.getX(); hY = m.getY(); hW = m.getWidth(); hH = m.getHeight();
+                    }
+                    
+                    if (mouseX >= hX - 2 && mouseX <= hX + hW + 2 && mouseY >= hY - 2 && mouseY <= hY + hH + 2) {
+                        draggingHud = module;
+                        hudDragOffsetX = (float)mouseX - hX;
+                        hudDragOffsetY = (float)mouseY - hY;
+                        return true;
+                    }
+                }
+            }
+        }
+
+        // Global scroll offset uygula
+        double scrolledMouseY = mouseY - globalScrollY;
         
         for (Panel p : getActivePanels()) {
-            if (mouseX >= p.x && mouseX <= p.x + p.width && mouseY >= p.y && mouseY <= p.y + p.height) {
+            if (mouseX >= p.x && mouseX <= p.x + p.width && scrolledMouseY >= p.y && scrolledMouseY <= p.y + p.height) {
                 if (button == 0) {
                     p.dragging = true;
                     p.dragX = (float)mouseX - p.x;
-                    p.dragY = (float)mouseY - p.y;
+                    p.dragY = (float)scrolledMouseY - p.y;
                 } else if (button == 1) {
                     p.open = !p.open;
                 }
                 return true;
             }
             
-            if (p.open && p.currentHeight > p.height + 5 && mouseY >= p.y + p.height && mouseY <= p.y + p.currentHeight) {
+            if (p.open && p.currentHeight > p.height + 5 && scrolledMouseY >= p.y + p.height && scrolledMouseY <= p.y + p.currentHeight) {
                 float modY = p.y + p.height - p.scrollAnim;
                 for (Module mod : p.modules) {
-                    if (mouseX >= p.x && mouseX <= p.x + p.width && mouseY >= modY && mouseY <= modY + p.height) {
+                    if (mouseX >= p.x && mouseX <= p.x + p.width && scrolledMouseY >= modY && scrolledMouseY <= modY + p.height) {
                         if (button == 0) {
                             mod.toggle();
                         } else if (button == 1) {
@@ -243,14 +431,14 @@ public class ClickGUI extends Screen {
                             if (set instanceof ColorSetting && ((ColorSetting) set).isOpen()) setHeight = 66;
                             else if (set instanceof ModeSetting && ((ModeSetting) set).isOpen()) setHeight = 16 + (((ModeSetting) set).getModes().size() * 16);
 
-                            if (mouseX >= p.x && mouseX <= p.x + p.width && mouseY >= setY && mouseY <= setY + setHeight && mouseY <= modY + mod.expandAnim) {
+                            if (mouseX >= p.x && mouseX <= p.x + p.width && scrolledMouseY >= setY && scrolledMouseY <= setY + setHeight && scrolledMouseY <= modY + mod.expandAnim) {
                                 if (button == 0) {
                                     if (set instanceof ModeSetting) {
                                         ModeSetting ms = (ModeSetting) set;
-                                        if (mouseY <= setY + 16) {
+                                        if (scrolledMouseY <= setY + 16) {
                                             ms.cycle();
                                         } else if (ms.isOpen()) {
-                                            int index = (int)((mouseY - (setY + 16)) / 16);
+                                            int index = (int)((scrolledMouseY - (setY + 16)) / 16);
                                             if (index >= 0 && index < ms.getModes().size()) {
                                                 ms.setValue(ms.getModes().get(index));
                                                 ms.setOpen(false);
@@ -258,13 +446,13 @@ public class ClickGUI extends Screen {
                                         }
                                     } else if (set instanceof ColorSetting) {
                                         ColorSetting cs = (ColorSetting) set;
-                                        if (mouseY > setY + 16) {
+                                        if (scrolledMouseY > setY + 16) {
                                             dragColorSet = cs;
                                             dragColorX = p.x + 10;
                                             dragColorW = p.width - 20;
-                                            if (mouseY >= setY + 20 && mouseY <= setY + 30) dragColorType = 1;
-                                            else if (mouseY >= setY + 35 && mouseY <= setY + 45) dragColorType = 2;
-                                            else if (mouseY >= setY + 50 && mouseY <= setY + 60) dragColorType = 3;
+                                            if (scrolledMouseY >= setY + 20 && scrolledMouseY <= setY + 30) dragColorType = 1;
+                                            else if (scrolledMouseY >= setY + 35 && scrolledMouseY <= setY + 45) dragColorType = 2;
+                                            else if (scrolledMouseY >= setY + 50 && scrolledMouseY <= setY + 60) dragColorType = 3;
                                             updateColorDrag((float)mouseX);
                                         }
                                     } else if (set instanceof BooleanSetting) {
@@ -292,10 +480,10 @@ public class ClickGUI extends Screen {
                                         updateNumberDrag((float)mouseX);
                                     }
                                 } else if (button == 1) {
-                                    if (set instanceof ColorSetting && mouseY <= setY + 16) {
+                                    if (set instanceof ColorSetting && scrolledMouseY <= setY + 16) {
                                         ColorSetting cs = (ColorSetting) set;
                                         cs.setOpen(!cs.isOpen());
-                                    } else if (set instanceof ModeSetting && mouseY <= setY + 16) {
+                                    } else if (set instanceof ModeSetting && scrolledMouseY <= setY + 16) {
                                         ModeSetting ms = (ModeSetting) set;
                                         ms.setOpen(!ms.isOpen());
                                     }
@@ -315,6 +503,7 @@ public class ClickGUI extends Screen {
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         for (Panel p : getActivePanels()) p.dragging = false;
+        draggingHud = null;
         dragColorSet = null;
         dragNumSet = null;
         return super.mouseReleased(mouseX, mouseY, button);
@@ -322,6 +511,14 @@ public class ClickGUI extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+        if (draggingHud != null) {
+            int newX = (int)(mouseX - hudDragOffsetX);
+            int newY = (int)(mouseY - hudDragOffsetY);
+            if (draggingHud instanceof com.absolute.client.module.impl.hud.PositionHudModule) ((com.absolute.client.module.impl.hud.PositionHudModule)draggingHud).setPosition(newX, newY);
+            else if (draggingHud instanceof com.absolute.client.module.impl.hud.FpsHudModule) ((com.absolute.client.module.impl.hud.FpsHudModule)draggingHud).setPosition(newX, newY);
+            else if (draggingHud instanceof com.absolute.client.module.impl.hud.WatermarkHudModule) ((com.absolute.client.module.impl.hud.WatermarkHudModule)draggingHud).setPosition(newX, newY);
+            return true;
+        }
         if (dragColorSet != null) {
             updateColorDrag((float)mouseX);
             return true;
@@ -338,16 +535,9 @@ public class ClickGUI extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        for (Panel p : getActivePanels()) {
-            if (p.open && mouseX >= p.x && mouseX <= p.x + p.width && mouseY >= p.y && mouseY <= p.y + p.currentHeight) {
-                p.scrollTarget -= verticalAmount * 30;
-                float max = Math.max(0, p.contentHeight - 280);
-                if (p.scrollTarget < -30) p.scrollTarget = -30;
-                if (p.scrollTarget > max + 30) p.scrollTarget = max + 30;
-                return true;
-            }
-        }
-        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+        // Global scroll: tüm paneller birlikte kayar
+        globalScrollTargetY += (float)(verticalAmount * 30);
+        return true;
     }
 
     @Override
@@ -367,6 +557,11 @@ public class ClickGUI extends Screen {
                 stringEditBuffer = "";
                 return true;
             }
+            return true;
+        }
+
+        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            close();
             return true;
         }
         
@@ -431,6 +626,19 @@ public class ClickGUI extends Screen {
         double inc = dragNumSet.getIncrement();
         val = Math.round(val / inc) * inc;
         dragNumSet.setValue(val);
+    }
+
+    @Override
+    public void close() {
+        if (closing) return;
+        
+        // HUD Editor ayarını module içinde de sıfırla
+        ClickGuiModule guiMod = com.absolute.client.module.ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
+        if (guiMod != null) {
+            guiMod.hudEditor.setValue(false);
+        }
+
+        closing = true;
     }
 
     @Override

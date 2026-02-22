@@ -7,7 +7,11 @@ import com.absolute.client.settings.*;
 import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.Identifier;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.gl.ShaderProgramKeys;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -71,15 +75,11 @@ public class Panel {
             }
         }
 
-        float targetHeight = open ? Math.min(contentHeight, 280) : height;
+        float targetHeight = open ? contentHeight : height;
         currentHeight += (targetHeight - currentHeight) * 0.3f;
 
-        float maxScroll = Math.max(0, contentHeight - 280);
-
-        if (scrollTarget < 0)
-            scrollTarget += (0 - scrollTarget) * 0.2f;
-        else if (scrollTarget > maxScroll)
-            scrollTarget += (maxScroll - scrollTarget) * 0.2f;
+        // Scroll artık gerekli değil (tüm modüller görünür), ama yine de sıfıra dön
+        scrollTarget += (0 - scrollTarget) * 0.3f;
 
         scrollAnim += (scrollTarget - scrollAnim) * 0.3f;
     }
@@ -101,7 +101,7 @@ public class Panel {
         // 1. ANIMASYONLU GLOW (EN ARKADA)
         // Yükseklik olarak tüm panelin (başlık + gövde) yüksekliğini veriyoruz.
         // 7f glow yarıçapı ile belirgin bir efekt sağlıyoruz.
-        RenderUtil2.drawGlowAnimation(ctx, x, y, width, currentHeight, 7f, themeColor.getRGB());
+        RenderUtil2.drawGlowAnimation(ctx, x, y, width, currentHeight, 4f, themeColor.getRGB());
 
         // 2. GÖVDE ARKAPLANI (Koyu renk)
         // Başlığın hemen altından başlar. Genişlik tam olarak panel genişliğidir.
@@ -119,8 +119,27 @@ public class Panel {
 
         // -------------------------------------------
 
-        // Başlık Yazısı
-        RenderUtil2.drawText(ctx, category.name(), (int) x + 10, (int) y + 5, Color.WHITE.getRGB());
+        // Başlık Yazısı ve İkon
+        String categoryName = category.name().toLowerCase(java.util.Locale.ROOT);
+        // İkon dosyası olmayan kategoriler için fallback
+        if (!categoryName.equals("combat") && !categoryName.equals("render") && 
+            !categoryName.equals("movement") && !categoryName.equals("misc") && 
+            !categoryName.equals("player") && !categoryName.equals("client")) {
+            categoryName = "misc";
+        }
+        Identifier iconPath = Identifier.of("absolute", "icons/category/" + categoryName + ".png");
+        
+        RenderSystem.enableBlend();
+        // Additive blending: siyah arkaplanı kaldırır
+        RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
+        
+        ctx.drawTexture(RenderLayer::getGuiTextured, iconPath, (int)x + 6, (int)y + 4, 0, 0, 12, 12, 12, 12);
+        
+        // Normal blending'e geri dön
+        RenderSystem.blendFunc(GlStateManager.SrcFactor.SRC_ALPHA, GlStateManager.DstFactor.ONE_MINUS_SRC_ALPHA);
+        
+        RenderUtil2.drawText(ctx, category.name(), (int) x + 22, (int) y + 5, Color.WHITE.getRGB());
 
         if (currentHeight > height + 2) {
             RenderUtil2.scissor(ctx, x, y + height, width, currentHeight - height);
@@ -132,6 +151,13 @@ public class Panel {
                     // Açık modül arkaplanı, taşma yapmaması için kenar yuvarlaklığı 0 yapıldı
                     RenderUtil2.drawRoundedRect(ctx, x, modY, width, height, 0f,
                             new Color(themeColor.getRed(), themeColor.getGreen(), themeColor.getBlue(), 100).getRGB());
+                }
+
+                // Mouse proximity glow efekti
+                boolean isHovered = mouseX >= x && mouseX <= x + width && mouseY >= modY && mouseY <= modY + height;
+                if (isHovered) {
+                    RenderUtil2.drawMouseProximityGlow(ctx, x, modY, width, height,
+                            mouseX, mouseY, themeColor.getRGB(), width * 0.8f);
                 }
 
                 int modTextColor = mod.isEnabled() ? Color.WHITE.getRGB() : new Color(170, 170, 170).getRGB();

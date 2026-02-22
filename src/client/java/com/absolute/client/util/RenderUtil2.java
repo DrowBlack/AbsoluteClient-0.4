@@ -351,6 +351,82 @@ public final class RenderUtil2 {
         buffer.vertex(matrix, x4, y4, z4).color(r, g, b, a).normal(nx, ny, nz);
     }
 
+    /**
+     * Mouse konumuna göre yakınlık bazlı parlaklık efekti çizer.
+     * Mouse'a yakın kısım açık renkli (yüksek alpha), uzak kısım koyu (düşük alpha).
+     */
+    public static void drawMouseProximityGlow(DrawContext ctx, float rx, float ry, float rw, float rh,
+            int mouseX, int mouseY, int color, float maxDistance) {
+        int segments = 12;
+        float segW = rw / segments;
+
+        int cr = (color >> 16) & 0xFF;
+        int cg = (color >> 8) & 0xFF;
+        int cb = color & 0xFF;
+
+        // Mouse'un dikdörtgenin merkezine en yakın noktası
+        float clampedMX = Math.max(rx, Math.min(mouseX, rx + rw));
+        float clampedMY = Math.max(ry, Math.min(mouseY, ry + rh));
+
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.setShader(net.minecraft.client.gl.ShaderProgramKeys.POSITION_COLOR);
+
+        net.minecraft.client.render.Tessellator tessellator = net.minecraft.client.render.Tessellator.getInstance();
+        net.minecraft.client.render.BufferBuilder buffer = tessellator.begin(
+                net.minecraft.client.render.VertexFormat.DrawMode.QUADS,
+                net.minecraft.client.render.VertexFormats.POSITION_COLOR);
+
+        Matrix4f matrix = ctx.getMatrices().peek().getPositionMatrix();
+
+        for (int i = 0; i < segments; i++) {
+            float sx = rx + i * segW;
+            // Segment'in merkezi
+            float segCenterX = sx + segW / 2f;
+            float segCenterY = ry + rh / 2f;
+
+            // Mouse ile segment merkezi arası mesafe
+            float dx = segCenterX - clampedMX;
+            float dy = segCenterY - clampedMY;
+            float dist = (float) Math.sqrt(dx * dx + dy * dy);
+
+            // Normalize et: 0 = en yakın (parlak), 1 = en uzak (koyu)
+            float ratio = Math.min(dist / maxDistance, 1.0f);
+
+            // Yakın = yüksek alpha (80), uzak = düşük alpha (5)
+            int alpha = (int) (80 * (1.0f - ratio * ratio) + 5);
+            alpha = Math.max(0, Math.min(255, alpha));
+
+            buffer.vertex(matrix, sx, ry, 0).color(cr, cg, cb, alpha);
+            buffer.vertex(matrix, sx, ry + rh, 0).color(cr, cg, cb, alpha);
+            buffer.vertex(matrix, sx + segW, ry + rh, 0).color(cr, cg, cb, alpha);
+            buffer.vertex(matrix, sx + segW, ry, 0).color(cr, cg, cb, alpha);
+        }
+
+        net.minecraft.client.render.BufferRenderer.drawWithGlobalProgram(buffer.end());
+        RenderSystem.disableBlend();
+    }
+
+    /**
+     * Tooltip kutusu çizer: koyu arkaplan + metin.
+     */
+    public static void drawTooltip(DrawContext ctx, String text, float tipX, float tipY, int themeColor) {
+        if (text == null || text.isEmpty()) return;
+
+        int textW = getTextWidth(text);
+        int textH = getFontHeight();
+        float padX = 5f, padY = 3f;
+        float boxW = textW + padX * 2;
+        float boxH = textH + padY * 2;
+
+        // Koyu arkaplan
+        drawRoundedRect(ctx, tipX, tipY, boxW, boxH, 3f, new Color(15, 18, 16, 230).getRGB());
+        // İnce tema rengi border (üst çizgi)
+        drawRoundedRect(ctx, tipX, tipY, boxW, 1f, 0f, themeColor);
+        // Metin
+        drawText(ctx, text, tipX + padX, tipY + padY, new Color(200, 200, 200).getRGB());
+    }
+
     public static void drawText(DrawContext ctx, String text, float x, float y, int color) {
         drawText(ctx, text, x, y, color, true);
     }

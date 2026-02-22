@@ -67,7 +67,7 @@ public class ClickGuiModule extends Module {
     @Override
     public void onDisable() {
         if (mc.currentScreen instanceof ClickGUI) {
-            mc.setScreen(null);
+            ((ClickGUI)mc.currentScreen).close();
         }
     }
 }
