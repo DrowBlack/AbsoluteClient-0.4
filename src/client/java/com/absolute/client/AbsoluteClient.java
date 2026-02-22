@@ -66,10 +66,10 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.hud.WatermarkHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
-                        } else if (module instanceof com.absolute.client.module.impl.hud.ArrayListHudModule) {
-                            ((com.absolute.client.module.impl.hud.ArrayListHudModule) module).render(
-                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
-                            );
+                        //} else if (module instanceof com.absolute.client.module.impl.hud.ArrayListHudModule) {
+                        //    ((com.absolute.client.module.impl.hud.ArrayListHudModule) module).render(
+                        //        drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
+                        //    );
                         } else if (module instanceof com.absolute.client.module.impl.hud.InventoryViewerHudModule) {
                             ((com.absolute.client.module.impl.hud.InventoryViewerHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
