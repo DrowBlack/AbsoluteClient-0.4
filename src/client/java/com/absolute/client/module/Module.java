@@ -23,7 +23,13 @@ public abstract class Module {
         this.name = name;
         this.description = description;
         this.category = category;
-        this.key = key;
+        if (name.equals("ClickGUI")) {
+            this.key = key;
+            this.bind = "RIGHT SHIFT";
+        } else {
+            this.key = 0;
+            this.bind = "-";
+        }
     }
 
     public void toggle() {

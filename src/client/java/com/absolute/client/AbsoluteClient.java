@@ -110,10 +110,6 @@ public class AbsoluteClient implements ClientModInitializer {
                             ((com.absolute.client.module.impl.hud.TotemCounterHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
                             );
-                        } else if (module instanceof com.absolute.client.module.impl.hud.SessionInfoHudModule) {
-                            ((com.absolute.client.module.impl.hud.SessionInfoHudModule) module).render(
-                                drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()
-                            );
                         } else if (module instanceof com.absolute.client.module.impl.hud.SpeedHudModule) {
                             ((com.absolute.client.module.impl.hud.SpeedHudModule) module).render(
                                 drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight()

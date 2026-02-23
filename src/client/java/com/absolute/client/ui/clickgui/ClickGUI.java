@@ -15,7 +15,7 @@ import org.lwjgl.glfw.GLFW;
 
 import java.awt.Color;
 import java.util.ArrayList;
-import java.util.Arrays;
+
 import java.util.List;
 import java.util.Random;
 
@@ -97,7 +97,7 @@ public class ClickGUI extends Screen {
         
         int panelIndex = 0;
         for (Category category : Category.values()) {
-            if (category == Category.HUD) continue; 
+            if (category == Category.HUD) continue;
             
             Panel panel = new Panel(category, startX + (panelIndex * (panelWidth + spacing)), 10);
             
@@ -110,15 +110,10 @@ public class ClickGUI extends Screen {
             panelIndex++;
         }
 
-        hudPanel = new Panel(Category.HUD, this.width / 2f - (panelWidth / 2f), 10);
-        List<Module> hudModules = com.absolute.client.module.ModuleManager.INSTANCE.getModulesByCategory(Category.HUD);
-        for (Module mod : hudModules) {
-            hudPanel.modules.add(mod);
-        }
+        // removed separate hudPanel code
     }
 
     private List<Panel> getActivePanels() {
-        if (hudEditorMode) return Arrays.asList(hudPanel);
         return panels;
     }
 
@@ -143,7 +138,6 @@ public class ClickGUI extends Screen {
         globalScrollY += (globalScrollTargetY - globalScrollY) * 0.3f;
 
         for (Panel p : panels) p.updateAnimation();
-        hudPanel.updateAnimation();
 
         // Scroll sınırı: panellerin en üstü ve en altını bul
         float minPanelY = Float.MAX_VALUE;
@@ -156,23 +150,22 @@ public class ClickGUI extends Screen {
 
         // Scroll sınırı: Ekrana sığmadığında veya çok dışarı çıktığında sınırla
         float margin = 100f;
-        float minPanelYWithScroll = minPanelY + globalScrollTargetY;
-        float maxPanelBottomWithScroll = maxPanelBottom + globalScrollTargetY;
+        float maxScroll = margin - minPanelY;
+        float minScroll = (this.height - margin) - maxPanelBottom;
 
-        // Yukarı taşma sınırı (En üst panel ekranın 100px üstünü geçmesin)
-        if (minPanelYWithScroll < -margin) {
-            globalScrollTargetY = -margin - minPanelY;
-        }
-        // Aşağı taşma sınırı (En alt panel ekranın 100px altından yukarı çıkmasın, eğer sığmıyorsa)
-        if (maxPanelBottom - minPanelY > this.height - margin * 2) {
-            if (maxPanelBottomWithScroll < this.height - margin) {
-                globalScrollTargetY = (this.height - margin) - maxPanelBottom;
-            }
+        if (minScroll > maxScroll) {
+            // İçerik ekrana rahatça sığıyorsa kaydırmaya izin verme
+            minScroll = 0;
+            maxScroll = 0;
         } else {
-            // Küçükse sadece çok yukarı kaçmasını engelle
-            if (maxPanelBottomWithScroll < margin) {
-                globalScrollTargetY = margin - maxPanelBottom;
-            }
+            if (maxScroll < 0) maxScroll = 0;
+            if (minScroll > 0) minScroll = 0;
+        }
+
+        if (globalScrollTargetY < minScroll) {
+            globalScrollTargetY = minScroll;
+        } else if (globalScrollTargetY > maxScroll) {
+            globalScrollTargetY = maxScroll;
         }
         
         ClickGuiModule guiMod = com.absolute.client.module.ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
@@ -408,9 +401,11 @@ public class ClickGUI extends Screen {
                         if (button == 0) {
                             mod.toggle();
                         } else if (button == 1) {
-                            // Special handling for MusicPlayer
+                            // Special handling for MusicPlayer and HudEditor
                             if (mod instanceof com.absolute.client.module.impl.client.MusicPlayerModule) {
                                 this.client.execute(() -> this.client.setScreen(new com.absolute.client.ui.MusicPlayerScreen()));
+                            } else if (mod instanceof com.absolute.client.module.impl.client.HudEditorModule) {
+                                this.client.execute(() -> this.client.setScreen(new com.absolute.client.ui.clickgui.HudEditorScreen()));
                             } else {
                                 mod.expanded = !mod.expanded;
                             }
@@ -458,10 +453,6 @@ public class ClickGUI extends Screen {
                                     } else if (set instanceof BooleanSetting) {
                                         BooleanSetting bs = (BooleanSetting) set;
                                         bs.setValue(!bs.getValue());
-                                        
-                                        if (bs.getName().equals("HUD Editor")) {
-                                            this.hudEditorMode = bs.getValue();
-                                        }
                                     } else if (set instanceof StringSetting) {
                                         StringSetting strSet = (StringSetting) set;
                                         if (editingStringSetting == strSet) {
@@ -560,11 +551,6 @@ public class ClickGUI extends Screen {
             return true;
         }
 
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
-            close();
-            return true;
-        }
-        
         for (Panel p : getActivePanels()) {
             for (Module mod : p.modules) {
                 if (mod.binding) {
@@ -580,14 +566,10 @@ public class ClickGUI extends Screen {
                 }
             }
         }
-        
-        if (hudEditorMode && keyCode == GLFW.GLFW_KEY_ESCAPE) {
-            this.hudEditorMode = false;
-            ClickGuiModule guiMod = com.absolute.client.module.ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
-            if (guiMod != null) {
-                guiMod.hudEditor.setValue(false);
-            }
-            return true; 
+
+        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            close();
+            return true;
         }
 
         return super.keyPressed(keyCode, scanCode, modifiers);
@@ -632,12 +614,6 @@ public class ClickGUI extends Screen {
     public void close() {
         if (closing) return;
         
-        // HUD Editor ayarını module içinde de sıfırla
-        ClickGuiModule guiMod = com.absolute.client.module.ModuleManager.INSTANCE.getModule(ClickGuiModule.class);
-        if (guiMod != null) {
-            guiMod.hudEditor.setValue(false);
-        }
-
         closing = true;
     }
 

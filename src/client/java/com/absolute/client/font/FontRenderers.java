@@ -23,6 +23,14 @@ public class FontRenderers {
     public static FontRenderer sf_medium;
     public static FontRenderer sf_medium_mini;
     public static FontRenderer sf_medium_modules;
+    public static FontRenderer nursultan;
+    public static FontRenderer penus;
+    public static FontRenderer sora;
+    public static FontRenderer woveline;
+    public static FontRenderer glyphter;
+    public static FontRenderer regular;
+    public static FontRenderer gilroy;
+    public static FontRenderer mc;
     public static FontRenderer minecraft;
     public static FontRenderer profont;
 

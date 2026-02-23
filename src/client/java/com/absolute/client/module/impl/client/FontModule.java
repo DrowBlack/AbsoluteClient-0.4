@@ -9,7 +9,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class FontModule extends Module {
     public final ModeSetting font = new ModeSetting("Font", "Comfortaa", "Comfortaa", "SF Bold", "SF Medium", "Profont",
-            "Monsterrat", "Glitched");
+            "Monsterrat", "Glitched", "Icons", "Gilroy", "Mc", "Penus", "Nursultan", "Regular", "Sora", "Woveline", "Glyphter");
 
     private static FontModule instance;
 
@@ -25,6 +25,15 @@ public class FontModule extends Module {
             FontRenderers.profont = FontRenderers.create(20, "profont");
             FontRenderers.monsterrat = FontRenderers.create(20, "monsterrat");
             FontRenderers.thglitch = FontRenderers.create(20, "glitched");
+            FontRenderers.thglitch = FontRenderers.create(20, "icons");
+            FontRenderers.thglitch = FontRenderers.create(20, "gilroy");
+            FontRenderers.thglitch = FontRenderers.create(20, "mc");
+            FontRenderers.thglitch = FontRenderers.create(20, "penus");
+            FontRenderers.thglitch = FontRenderers.create(20, "nursultan");
+            FontRenderers.thglitch = FontRenderers.create(20, "regular");
+            FontRenderers.thglitch = FontRenderers.create(20, "sora");
+            FontRenderers.thglitch = FontRenderers.create(20, "woveline");
+            FontRenderers.thglitch = FontRenderers.create(20, "Glyphter");
         } catch (Exception e) {
             System.err.println("Failed to load fonts!");
             e.printStackTrace();
@@ -48,6 +57,24 @@ public class FontModule extends Module {
             case "Monsterrat":
                 return FontRenderers.monsterrat;
             case "Glitched":
+                return FontRenderers.thglitch;
+            case "Icons":
+                return FontRenderers.thglitch;
+            case "Gilroy":
+                return FontRenderers.thglitch;
+            case "Mc":
+                return FontRenderers.thglitch;
+            case "Penus":
+                return FontRenderers.thglitch;
+            case "Nursultan":
+                return FontRenderers.thglitch;
+            case "Regular":
+                return FontRenderers.thglitch;
+            case "Sora":
+                return FontRenderers.thglitch;
+            case "Woveline":
+                return FontRenderers.thglitch;
+            case "Glyphter":
                 return FontRenderers.thglitch;
             default:
                 return FontRenderers.settings;

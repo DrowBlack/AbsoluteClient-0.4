@@ -11,27 +11,29 @@ import net.minecraft.item.AxeItem;
 import net.minecraft.item.SwordItem;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.util.hit.HitResult;
 
 public class TriggerBot extends Module {
 
     private final BooleanSetting targetPlayers = new BooleanSetting("Target Players", true);
     private final BooleanSetting targetCrystals = new BooleanSetting("Target Crystals", true);
+    private final BooleanSetting fastCrystal = new BooleanSetting("Fast Crystal", true); // Kristal için cooldownu yok sayar
     private final NumberSetting cooldown = new NumberSetting("Cooldown Progress", 90.0, 0.0, 100.0, 1.0);
     private final NumberSetting chance = new NumberSetting("Chance", 100.0, 0.0, 100.0, 1.0);
+    private final NumberSetting reactionDelay = new NumberSetting("Reaction Delay", 0.0, 0.0, 500.0, 1.0); // Ayarlanabilir gecikme
     private final BooleanSetting requireWeapon = new BooleanSetting("Require Weapon", true);
-    private final BooleanSetting inAir = new BooleanSetting("In Air", false);
 
     private long lastAttackTime = 0;
-    private final long reactionDelay = 50; 
 
     public TriggerBot() {
-        super("TriggerBot", "Attacks entities when looking at them", Category.COMBAT, 0);
+        super("TriggerBot", "Otomatik vuruş yapar.", Category.COMBAT, 0);
         addSetting(targetPlayers);
         addSetting(targetCrystals);
+        addSetting(fastCrystal);
         addSetting(cooldown);
         addSetting(chance);
+        addSetting(reactionDelay);
         addSetting(requireWeapon);
-        addSetting(inAir);
     }
 
     @Override
@@ -39,45 +41,48 @@ public class TriggerBot extends Module {
         if (mc.player == null || mc.world == null || mc.currentScreen != null) return;
         if (!mc.isWindowFocused()) return;
 
-        if (!inAir.getValue() && !mc.player.isOnGround()) return;
+        // Crosshair kontrolü
+        HitResult hitResult = mc.crosshairTarget;
+        if (!(hitResult instanceof EntityHitResult entityHitResult)) return;
 
-        if (requireWeapon.getValue()) {
-            if (!(mc.player.getMainHandStack().getItem() instanceof SwordItem) && 
-                !(mc.player.getMainHandStack().getItem() instanceof AxeItem)) {
+        Entity target = entityHitResult.getEntity();
+        if (!isValidTarget(target)) return;
+
+        // Silah kontrolü (Sadece oyunculara vururken veya ayar açıksa geçerli)
+        if (requireWeapon.getValue() && target instanceof PlayerEntity) {
+            if (!(mc.player.getMainHandStack().getItem() instanceof SwordItem || 
+                  mc.player.getMainHandStack().getItem() instanceof AxeItem)) {
                 return;
             }
         }
 
-        if (mc.player.getAttackCooldownProgress(0.5f) < (cooldown.getValue().floatValue() / 100f)) {
-            return;
+        // Kristal ise ve Fast Crystal açıksa bekleme süresini atla
+        boolean isCrystal = target instanceof EndCrystalEntity;
+        if (!(isCrystal && fastCrystal.getValue())) {
+            if (mc.player.getAttackCooldownProgress(0.5f) < (cooldown.getValue().floatValue() / 100f)) {
+                return;
+            }
         }
 
-        if (mc.crosshairTarget instanceof EntityHitResult hitResult) {
-            Entity target = hitResult.getEntity();
-
-            if (!isValidTarget(target)) return;
-
-            if (System.currentTimeMillis() - lastAttackTime >= reactionDelay) {
-                if (Math.random() * 100 <= chance.getValue().doubleValue()) {
-                    
-                    mc.interactionManager.attackEntity(mc.player, target);
-                    mc.player.swingHand(Hand.MAIN_HAND);
-                    lastAttackTime = System.currentTimeMillis();
-                }
+        // Gecikme ve Şans kontrolü
+        if (System.currentTimeMillis() - lastAttackTime >= reactionDelay.getValue().longValue()) {
+            if (Math.random() * 100 <= chance.getValue().doubleValue()) {
+                
+                // 1.21.4 Attack logic
+                mc.interactionManager.attackEntity(mc.player, target);
+                mc.player.swingHand(Hand.MAIN_HAND);
+                
+                lastAttackTime = System.currentTimeMillis();
             }
         }
     }
 
     private boolean isValidTarget(Entity entity) {
-        if (entity == mc.player || !entity.isAlive()) return false;
+        if (entity == null || !entity.isAlive()) return false;
+        if (entity == mc.player) return false;
 
-        if (entity instanceof PlayerEntity) {
-            return targetPlayers.getValue();
-        }
-
-        if (entity instanceof EndCrystalEntity) {
-            return targetCrystals.getValue();
-        }
+        if (entity instanceof PlayerEntity) return targetPlayers.getValue();
+        if (entity instanceof EndCrystalEntity) return targetCrystals.getValue();
 
         return false;
     }

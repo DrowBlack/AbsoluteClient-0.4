@@ -3,274 +3,136 @@ package com.absolute.client.module.impl.hud;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.module.ModuleManager;
-import com.absolute.client.settings.BooleanSetting;
-import com.absolute.client.settings.ColorSetting;
-import com.absolute.client.settings.ModeSetting;
-import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.ChatScreen;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.ArrayList;
+import java.awt.Color;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class HotkeysHudModule extends Module {
-    private final ColorSetting bgColor;
-    private final NumberSetting bgAlpha;
-    private final ColorSetting textColor;
-    private final ColorSetting accentColor;
-    private final ColorSetting keyBackgroundColor;
-    private final BooleanSetting showOnlyBound;
-    private final BooleanSetting enableGlow;
-    private final BooleanSetting showTitle;
-    private final BooleanSetting enableBorder;
-    private final NumberSetting maxEntries;
-    private final NumberSetting panelScale;
-    private final ModeSetting displayMode;
+    private int x = 50;
+    private int y = 50;
+    private int width = 100;
+    private int height = 20;
 
-    private int x = 10;
-    private int y = 300;
-    
+    private float alphaAnim = 0;
+    private boolean isVisible = false;
+
     public HotkeysHudModule() {
-        super("Hotkeys", "Shows module keybinds", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
-        
-        this.bgColor = new ColorSetting("Background Color", new java.awt.Color(10, 10, 10, 76).getRGB());
-        this.bgAlpha = new NumberSetting("Transparency", 76, 0, 255, 1);
-        this.textColor = new ColorSetting("Text Color", 0xFFE0E0E0);
-        this.accentColor = new ColorSetting("Accent Color", 0xFF8B7FFF);
-        this.keyBackgroundColor = new ColorSetting("Key Background", 0xFF2A2A3E);
-        this.showOnlyBound = new BooleanSetting("Only Bound", true);
-        this.enableGlow = new BooleanSetting("Enable Glow", false);
-        this.enableBorder = new BooleanSetting("Enable Border", true);
-        this.showTitle = new BooleanSetting("Show Title", true);
-        this.maxEntries = new NumberSetting("Max Entries", 6, 3, 15, 1);
-        this.panelScale = new NumberSetting("Panel Scale", 1.0, 0.5, 1.5, 0.1);
-        this.displayMode = new ModeSetting("Display Mode", "Glass", "Glass", "Modern", "Minimal", "Classic");
-        
-        addSetting(bgColor);
-        addSetting(bgAlpha);
-        addSetting(displayMode);
-        addSetting(panelScale);
-        addSetting(textColor);
-        addSetting(accentColor);
-        addSetting(keyBackgroundColor);
-        addSetting(showOnlyBound);
-        addSetting(enableBorder);
-        addSetting(enableGlow);
-        addSetting(showTitle);
-        addSetting(maxEntries);
+        super("KeyBinds", "Shows keybinds", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
     }
-    
+
+    private List<Module> getToggledModules() {
+        return ModuleManager.INSTANCE.getModules().stream()
+                .filter(Module::isEnabled)
+                .filter(module -> module.getKey() != GLFW.GLFW_KEY_UNKNOWN)
+                .sorted(Comparator.comparing(Module::getName))
+                .collect(Collectors.toList());
+    }
+
+    private String getKeyName(int key) {
+        if (key == GLFW.GLFW_KEY_UNKNOWN) return "NONE";
+        String name = InputUtil.fromKeyCode(key, 0).getLocalizedText().getString().toUpperCase();
+        if (name.length() > 6) name = name.substring(0, 5) + ".";
+        return name;
+    }
+
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled()) return;
-        
-        List<Module> modules = new ArrayList<>();
-        for (Module module : ModuleManager.INSTANCE.getModules()) {
-            if (showOnlyBound.getValue()) {
-                if (module.getKey() != GLFW.GLFW_KEY_UNKNOWN) {
-                    modules.add(module);
-                }
-            } else {
-                modules.add(module);
+        List<Module> toggledModules = getToggledModules();
+        boolean isInChatScreen = mc.currentScreen instanceof ChatScreen;
+        boolean isInHudEditor = mc.currentScreen instanceof com.absolute.client.ui.clickgui.HudEditorScreen;
+        boolean shouldBeVisible = !toggledModules.isEmpty() || isInChatScreen || isInHudEditor;
+
+        if (shouldBeVisible != isVisible) {
+            isVisible = shouldBeVisible;
+        }
+
+        if (isVisible) {
+            alphaAnim += (255 - alphaAnim) * 0.1f;
+        } else {
+            alphaAnim += (0 - alphaAnim) * 0.1f;
+        }
+
+        if (alphaAnim < 1.0f && !isVisible) return;
+        int alpha = (int) Math.min(255, Math.max(0, alphaAnim));
+        if (alpha == 0 && !isVisible) return;
+
+        context.getMatrices().push();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+
+        float padding = 3f;
+        int fontHeight = RenderUtil2.getFontHeight();
+        float headerHeight = fontHeight + padding * 2;
+        int headerBgColor = new Color(0, 0, 0, (int) (170 * (alpha / 255f))).hashCode();
+        int bodyBgColor = new Color(0, 0, 0, (int) (170 * (alpha / 255f))).hashCode();
+        int textColor = new Color(255, 255, 255, alpha).hashCode();
+        int bindColor = new Color(235, 85, 105, alpha).hashCode();
+
+        RenderUtil2.drawRoundedRect(context, x, y, width, headerHeight, 5, headerBgColor);
+
+        String headerText = "KeyBinds";
+        float headerTextWidth = RenderUtil2.getTextWidth(headerText);
+        RenderUtil2.drawText(context, "C", x + 5, y + padding - 0.5f, textColor, false);
+        RenderUtil2.drawText(context, headerText, x + padding + 15, y + padding - 0.2f, textColor, false);
+
+        float currentY = y + headerHeight + padding + 0.1f;
+        float maxWidth = headerTextWidth + padding * 2;
+
+        if (toggledModules.isEmpty() && (isInChatScreen || isInHudEditor)) {
+            String moduleName = "AttackAura";
+            String bind = getKeyName(GLFW.GLFW_KEY_R);
+            float rowHeight = fontHeight + padding * 2 - 1;
+
+            RenderUtil2.drawRoundedRect(context, x, currentY - padding, width, rowHeight, 5, bodyBgColor);
+            RenderUtil2.drawText(context, moduleName, x + padding + 2, currentY - 0.3f, textColor, false);
+
+            float bindWidth = RenderUtil2.getTextWidth(bind);
+            float bindX = x + width - bindWidth - padding;
+            RenderUtil2.drawRoundedRect(context, bindX - 4, currentY - padding + 1.5f, 1, 11, 1, -1);
+            RenderUtil2.drawText(context, bind, bindX, currentY - 0.7f, bindColor, false);
+
+            currentY += fontHeight + 4;
+            float lineWidth = RenderUtil2.getTextWidth(moduleName) + bindWidth + padding * 10;
+            maxWidth = Math.max(maxWidth, lineWidth);
+        } else {
+            for (Module module : toggledModules) {
+                String moduleName = module.getName();
+                String bind = getKeyName(module.getKey());
+                float rowHeight = fontHeight + padding * 2 - 1;
+
+                RenderUtil2.drawRoundedRect(context, x, currentY - padding, width, rowHeight, 5, bodyBgColor);
+                
+                RenderUtil2.drawText(context, moduleName, x + padding + 2, currentY - 0.3f, textColor, false);
+
+                float bindWidth = RenderUtil2.getTextWidth(bind);
+                float bindX = x + width - bindWidth - padding;
+                RenderUtil2.drawRoundedRect(context, bindX - 4, currentY - padding + 1.5f, 1, 11, 1, -1);
+                RenderUtil2.drawText(context, bind, bindX, currentY - 0.7f, bindColor, false);
+
+                currentY += fontHeight + 5;
+                float lineWidth = RenderUtil2.getTextWidth(moduleName) + bindWidth + padding * 10;
+                maxWidth = Math.max(maxWidth, lineWidth);
             }
         }
-        
-        // Limit entries
-        int maxCount = maxEntries.getValue().intValue();
-        if (modules.size() > maxCount) {
-            modules = modules.subList(0, maxCount);
+
+        if (isVisible || alpha > 0) {
+            width = (int) (maxWidth + padding * 2) + 15;
+            height = (int) (currentY - y + padding);
         }
-        
-        if (modules.isEmpty()) return;
-        
-        // Apply scale
-        float scale = panelScale.getValue().floatValue();
-        
-        // Calculate dimensions based on display mode
-        int baseWidth = 160;
-        int baseEntryHeight = 18;
-        int basePadding = 6;
-        
-        switch (displayMode.getValue()) {
-            case "Glass":
-                baseWidth = 150;
-                baseEntryHeight = 18;
-                break;
-            case "Modern":
-                baseWidth = 180;
-                baseEntryHeight = 22;
-                break;
-            case "Minimal":
-                baseWidth = 120;
-                baseEntryHeight = 16;
-                break;
-            case "Classic":
-                baseWidth = 140;
-                baseEntryHeight = 16;
-                break;
-        }
-        
-        int width = (int)(baseWidth * scale);
-        int entryHeight = (int)(baseEntryHeight * scale);
-        int padding = (int)(basePadding * scale);
-        int titleHeight = showTitle.getValue() ? (int)(20 * scale) : 0;
-        int height = titleHeight + (modules.size() * entryHeight) + padding * 2;
-        
-        // Render based on display mode
-        switch (displayMode.getValue()) {
-            case "Glass":
-                renderGlass(context, modules, width, height, entryHeight, padding, titleHeight, scale);
-                break;
-            case "Modern":
-                renderModern(context, modules, width, height, entryHeight, padding, titleHeight, scale);
-                break;
-            case "Minimal":
-                renderMinimal(context, modules, width, height, entryHeight, padding, scale);
-                break;
-            case "Classic":
-                renderClassic(context, modules, width, height, entryHeight, padding, scale);
-                break;
-        }
+
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        context.getMatrices().pop();
     }
-    
-    private void renderGlass(DrawContext context, List<Module> modules, int width, int height, int entryHeight, int padding, int titleHeight, float scale) {
-        // Glass panel background - Target HUD style
-        int colorInt = bgColor.getRGB();
-        int alphaValue = (int)bgAlpha.getValue().doubleValue();
-        java.awt.Color base = new java.awt.Color(colorInt);
-        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
-        
-        try {
-            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(context, x, y, width, height, 8, 
-                finalColor, 8.0f, 1.0f);
-        } catch (Exception e) {
-            RenderUtil2.drawRoundedRect(context, x, y, width, height, 8, finalColor.getRGB());
-        }
-        
-        // Draw title bar if enabled
-        int contentY = y + padding;
-        if (showTitle.getValue()) {
-            // Title text
-            String title = "Hotkeys";
-            int titleX = x + padding + (int)(4 * scale);
-            int titleY = contentY + (int)(4 * scale);
-            context.drawText(mc.textRenderer, title, titleX, titleY, accentColor.getRGB(), true);
-            
-            contentY += titleHeight;
-        }
-        
-        // Draw module entries
-        for (int i = 0; i < modules.size(); i++) {
-            Module module = modules.get(i);
-            int entryY = contentY + (i * entryHeight);
-            
-            // Module name
-            String name = module.getName();
-            if (name.length() > 12) {
-                name = name.substring(0, 10) + "..";
-            }
-            
-            int nameX = x + padding + (int)(3 * scale);
-            int nameY = entryY + (int)(4 * scale);
-            
-            // Draw module name
-            int nameColor = module.isEnabled() ? 0xFFFFFFFF : 0x88FFFFFF;
-            context.drawText(mc.textRenderer, name, nameX, nameY, nameColor, false);
-            
-            // Draw keybind
-            String keyName = getKeyName(module.getKey());
-            int keyX = x + width - padding - mc.textRenderer.getWidth(keyName) - (int)(3 * scale);
-            int keyY = entryY + (int)(4 * scale);
-            
-            int keyTextColor = module.isEnabled() ? accentColor.getRGB() : 0x88FFFFFF;
-            context.drawText(mc.textRenderer, keyName, keyX, keyY, keyTextColor, false);
-        }
-    }
-    
-    private void renderModern(DrawContext context, List<Module> modules, int width, int height, int entryHeight, int padding, int titleHeight, float scale) {
-        // Similar to Glass but with more spacing
-        renderGlass(context, modules, width, height, entryHeight, padding, titleHeight, scale);
-    }
-    
-    private void renderClassic(DrawContext context, List<Module> modules, int width, int height, int entryHeight, int padding, float scale) {
-        // Classic mode: Simple black background, white text, no effects
-        int contentY = y + padding;
-        
-        // Background
-        context.fill(x, y, x + width, y + height, 0xC0000000);
-        
-        for (int i = 0; i < modules.size(); i++) {
-            Module module = modules.get(i);
-            int entryY = contentY + (i * entryHeight);
-            
-            String name = module.getName();
-            if (name.length() > 12) {
-                name = name.substring(0, 10) + "..";
-            }
-            
-            String keyName = getKeyName(module.getKey());
-            String text = name + " [" + keyName + "]";
-            
-            int textColor = module.isEnabled() ? 0xFFFFFFFF : 0x88FFFFFF;
-            context.drawText(mc.textRenderer, text, x + padding, entryY + 2, textColor, false);
-        }
-    }
-    
-    private void renderMinimal(DrawContext context, List<Module> modules, int width, int height, int entryHeight, int padding, float scale) {
-        // Minimal: just text, no background
-        int contentY = y + padding;
-        
-        for (int i = 0; i < modules.size(); i++) {
-            Module module = modules.get(i);
-            int entryY = contentY + (i * entryHeight);
-            
-            String name = module.getName();
-            if (name.length() > 10) {
-                name = name.substring(0, 8) + "..";
-            }
-            
-            String keyName = getKeyName(module.getKey());
-            String text = name + " [" + keyName + "]";
-            
-            int nameColor = module.isEnabled() ? accentColor.getRGB() : (textColor.getRGB() & 0x88FFFFFF);
-            context.drawText(mc.textRenderer, text, x, entryY, nameColor, true);
-        }
-    }
-    
-    private String getKeyName(int key) {
-        if (key == GLFW.GLFW_KEY_UNKNOWN) {
-            return "None";
-        }
-        
-        String name = InputUtil.fromKeyCode(key, 0).getLocalizedText().getString();
-        
-        // Shorten common key names
-        name = name.replace("Left ", "L");
-        name = name.replace("Right ", "R");
-        name = name.replace("Control", "Ctrl");
-        name = name.replace("Shift", "Shft");
-        
-        if (name.length() > 6) {
-            name = name.substring(0, 5) + ".";
-        }
-        
-        return name.toUpperCase();
-    }
-    
-    public int getWidth() { return 180; }
-    public int getHeight() { return 200; }
+
     public int getX() { return x; }
     public int getY() { return y; }
+    public int getWidth() { return width; }
+    public int getHeight() { return height; }
     public void setPosition(int x, int y) { this.x = x; this.y = y; }
-    public int getDefaultX() { return 10; }
-    public int getDefaultY() { return 50; }
-    
-    private int applyAlpha(int color, float alpha) {
-        int a = (int) ((color >> 24 & 0xFF) * alpha);
-        int r = (color >> 16) & 0xFF;
-        int g = (color >> 8) & 0xFF;
-        int b = color & 0xFF;
-        return (a << 24) | (r << 16) | (g << 8) | b;
-    }
 }

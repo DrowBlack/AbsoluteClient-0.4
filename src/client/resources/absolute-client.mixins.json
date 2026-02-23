@@ -44,7 +44,10 @@
     "PlayerEntityMixin",
     "EntityRendererMixin",
     "InGameOverlayRendererMixin",
-    "ParticleManagerMixin"
+    "ParticleManagerMixin",
+    "BackgroundRendererMixin",
+    "WorldRendererMixin",
+    "ClientWorldPropertiesMixin"
   ],
   "client": [
     "LightmapTextureManagerMixin"
