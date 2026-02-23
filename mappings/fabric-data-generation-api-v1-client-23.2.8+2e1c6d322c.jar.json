@@ -1,0 +1,1464 @@
+{
+  "md5": "f739e030463fe93ff48d444be4d1b01d",
+  "sha2": "03e375305f43773686ae6d234391cee083e517a6",
+  "sha256": "367b456db90f63f5cedb697ce5306d161c4fff0b49214ffedbd853a70508db17",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "ofFile",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "ofEvent",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/sound/SoundEvent;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "ofEvent",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/registry/entry/RegistryEntry;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;",
+            "sig": "(Lnet/minecraft/registry/entry/RegistryEntry<Lnet/minecraft/sound/SoundEvent;>;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "volume",
+            "acc": 1025,
+            "dsc": "(F)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "pitch",
+            "acc": 1025,
+            "dsc": "(F)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "attenuationDistance",
+            "acc": 1025,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "weight",
+            "acc": 1025,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "stream",
+            "acc": 1025,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "preload",
+            "acc": 1025,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "DEFAULT_VOLUME",
+            "dsc": "F",
+            "val": 1.0
+          },
+          {
+            "acc": 25,
+            "nme": "DEFAULT_PITCH",
+            "dsc": "F",
+            "val": 1.0
+          },
+          {
+            "acc": 25,
+            "nme": "DEFAULT_WEIGHT",
+            "dsc": "I",
+            "val": 1
+          },
+          {
+            "acc": 25,
+            "nme": "DEFAULT_ATTENUATION_DISTANCE",
+            "dsc": "I",
+            "val": 16
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/datagen/client/ModelProviderItemAssetsMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/datagen/client/ModelProviderItemAssetsMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "fabric_setProcessedBlocks",
+            "acc": 1,
+            "dsc": "(Ljava/util/Set;)V",
+            "sig": "(Ljava/util/Set<Lnet/minecraft/block/Block;>;)V"
+          },
+          {
+            "nme": "setFabricDataOutput",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/datagen/v1/FabricDataOutput;)V"
+          },
+          {
+            "nme": "filterItemsForProcessingMod",
+            "acc": 2,
+            "dsc": "(Ljava/util/Map;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Z",
+            "sig": "(Ljava/util/Map<Lnet/minecraft/item/Item;Lnet/minecraft/client/item/ItemAsset;>;Ljava/lang/Object;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Boolean;>;)Z",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation;",
+                "vals": [
+                  "method",
+                  [
+                    "method_65470(Lnet/minecraft/item/Item;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Ljava/util/Map;containsKey(Ljava/lang/Object;)Z",
+                        "ordinal",
+                        1,
+                        "remap",
+                        false
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "filterItemsForProcessingMod",
+            "acc": 2,
+            "dsc": "(Ljava/util/function/Predicate;)Ljava/util/function/Predicate;",
+            "sig": "(Ljava/util/function/Predicate<Lnet/minecraft/registry/entry/RegistryEntry$Reference<Lnet/minecraft/item/Item;>;>;)Ljava/util/function/Predicate<Lnet/minecraft/registry/entry/RegistryEntry$Reference<Lnet/minecraft/item/Item;>;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/ModifyArg;",
+                "vals": [
+                  "method",
+                  [
+                    "resolveAndValidate()V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Ljava/util/stream/Stream;filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;",
+                      "ordinal",
+                      0,
+                      "remap",
+                      false
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$filterItemsForProcessingMod$1",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/registry/entry/RegistryEntry$Reference;)Z"
+          },
+          {
+            "nme": "lambda$filterItemsForProcessingMod$0",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/registry/entry/RegistryEntry$Reference;)Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "fabricDataOutput",
+            "dsc": "Lnet/fabricmc/fabric/api/datagen/v1/FabricDataOutput;"
+          },
+          {
+            "acc": 2,
+            "nme": "processedBlocks",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Lnet/minecraft/block/Block;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/data/ModelProvider$ItemAssets"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/datagen/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/datagen/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$EntryBuilderImpl.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$EntryBuilderImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;Lnet/minecraft/util/Identifier;)V"
+          },
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "ofFile",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "ofEvent",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/sound/SoundEvent;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "ofEvent",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/registry/entry/RegistryEntry;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;",
+            "sig": "(Lnet/minecraft/registry/entry/RegistryEntry<Lnet/minecraft/sound/SoundEvent;>;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "volume",
+            "acc": 1,
+            "dsc": "(F)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "pitch",
+            "acc": 1,
+            "dsc": "(F)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "attenuationDistance",
+            "acc": 1,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "weight",
+            "acc": 1,
+            "dsc": "(I)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "stream",
+            "acc": 1,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "preload",
+            "acc": 1,
+            "dsc": "(Z)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;"
+          },
+          {
+            "nme": "build",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;"
+          },
+          {
+            "nme": "lambda$ofEvent$0",
+            "acc": 4106,
+            "dsc": "()Ljava/lang/IllegalArgumentException;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "id",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "acc": 18,
+            "nme": "type",
+            "dsc": "Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          },
+          {
+            "acc": 2,
+            "nme": "volume",
+            "dsc": "F"
+          },
+          {
+            "acc": 2,
+            "nme": "pitch",
+            "dsc": "F"
+          },
+          {
+            "acc": 2,
+            "nme": "attenuationDistance",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "weight",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "stream",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "preload",
+            "dsc": "Z"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$SoundType.class": {
+        "ver": 65,
+        "acc": 65585,
+        "nme": "net/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$SoundType",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/util/List;Lnet/minecraft/sound/SoundCategory;Ljava/util/Optional;)V",
+            "sig": "(Ljava/util/List<Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;>;Lnet/minecraft/sound/SoundCategory;Ljava/util/Optional<Ljava/lang/String;>;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "sounds",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;>;"
+          },
+          {
+            "nme": "category",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/sound/SoundCategory;"
+          },
+          {
+            "nme": "subtitle",
+            "acc": 1,
+            "dsc": "()Ljava/util/Optional;",
+            "sig": "()Ljava/util/Optional<Ljava/lang/String;>;"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/serialization/codecs/RecordCodecBuilder$Instance;)Lcom/mojang/datafixers/kinds/App;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Lnet/minecraft/sound/SoundCategory;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "sounds",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "category",
+            "dsc": "Lnet/minecraft/sound/SoundCategory;"
+          },
+          {
+            "acc": 18,
+            "nme": "subtitle",
+            "dsc": "Ljava/util/Optional;",
+            "sig": "Ljava/util/Optional<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "CATEGORIES",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/lang/String;Lnet/minecraft/sound/SoundCategory;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "SOUND_CATEGORY_CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/minecraft/sound/SoundCategory;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$SoundType;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "category",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/sound/SoundCategory;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "subtitle",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "sound",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "sound",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;I)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "build",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$SoundType;"
+          },
+          {
+            "nme": "lambda$build$0",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;)Ljava/lang/IllegalStateException;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 2,
+            "nme": "category",
+            "dsc": "Lnet/minecraft/sound/SoundCategory;"
+          },
+          {
+            "acc": 2,
+            "nme": "subtitle",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "sounds",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/datagen/client/FabricItemAssetDefinitions.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/impl/datagen/client/FabricItemAssetDefinitions",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_setProcessedBlocks",
+            "acc": 1025,
+            "dsc": "(Ljava/util/Set;)V",
+            "sig": "(Ljava/util/Set<Lnet/minecraft/block/Block;>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/datagen/client/MinecraftClientMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/datagen/client/MinecraftClientMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "main",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/RunArgs;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lcom/mojang/blaze3d/systems/RenderSystem;getBackendDescription()Ljava/lang/String;",
+                        "remap",
+                        false
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/MinecraftClient"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType.class": {
+        "ver": 65,
+        "acc": 16433,
+        "nme": "net/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;ILjava/lang/String;)V",
+            "sig": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "asString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "FILE",
+            "dsc": "Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SOUND_EVENT",
+            "dsc": "Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          },
+          {
+            "acc": 25,
+            "nme": "CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "name",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry.class": {
+        "ver": 65,
+        "acc": 65584,
+        "nme": "net/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;FFIIZZ)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "name",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "nme": "type",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          },
+          {
+            "nme": "volume",
+            "acc": 1,
+            "dsc": "()F"
+          },
+          {
+            "nme": "pitch",
+            "acc": 1,
+            "dsc": "()F"
+          },
+          {
+            "nme": "weight",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "attenuationDistance",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "stream",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "preload",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "lambda$static$2",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;)Lcom/mojang/datafixers/util/Either;"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/serialization/codecs/RecordCodecBuilder$Instance;)Lcom/mojang/datafixers/kinds/App;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "name",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "acc": 18,
+            "nme": "type",
+            "dsc": "Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$RegistrationType;"
+          },
+          {
+            "acc": 18,
+            "nme": "volume",
+            "dsc": "F"
+          },
+          {
+            "acc": 18,
+            "nme": "pitch",
+            "dsc": "F"
+          },
+          {
+            "acc": 18,
+            "nme": "weight",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "attenuationDistance",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "stream",
+            "dsc": "Z"
+          },
+          {
+            "acc": 18,
+            "nme": "preload",
+            "dsc": "Z"
+          },
+          {
+            "acc": 26,
+            "nme": "MAP_CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "STRING_CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$Entry;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/datagen/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/datagen/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "of",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/sound/SoundEvent;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "of",
+            "acc": 9,
+            "dsc": "()Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "category",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/sound/SoundCategory;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "subtitle",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "sound",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          },
+          {
+            "nme": "sound",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder$EntryBuilder;I)Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/datagen/client/ModelProviderBlockStateSuppliersMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/datagen/client/ModelProviderBlockStateSuppliersMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setFabricDataOutput",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/datagen/v1/FabricDataOutput;)V"
+          },
+          {
+            "nme": "filterBlocksForProcessingMod",
+            "acc": 2,
+            "dsc": "(Ljava/util/function/Predicate;)Ljava/util/function/Predicate;",
+            "sig": "(Ljava/util/function/Predicate<Lnet/minecraft/registry/entry/RegistryEntry$Reference<Lnet/minecraft/block/Block;>;>;)Ljava/util/function/Predicate<Lnet/minecraft/registry/entry/RegistryEntry$Reference<Lnet/minecraft/block/Block;>;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/ModifyArg;",
+                "vals": [
+                  "method",
+                  [
+                    "validate()V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Ljava/util/stream/Stream;filter(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;",
+                      "ordinal",
+                      0,
+                      "remap",
+                      false
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$filterBlocksForProcessingMod$1",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/registry/entry/RegistryEntry$Reference;)Z"
+          },
+          {
+            "nme": "lambda$filterBlocksForProcessingMod$0",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/registry/entry/RegistryEntry$Reference;)Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "fabricDataOutput",
+            "dsc": "Lnet/fabricmc/fabric/api/datagen/v1/FabricDataOutput;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/data/ModelProvider$BlockStateSuppliers"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/datagen/v1/provider/FabricModelProvider.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/api/client/datagen/v1/provider/FabricModelProvider",
+        "super": "net/minecraft/client/data/ModelProvider",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/datagen/v1/FabricDataOutput;)V"
+          },
+          {
+            "nme": "generateBlockStateModels",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/data/BlockStateModelGenerator;)V"
+          },
+          {
+            "nme": "generateItemModels",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/data/ItemModelGenerator;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/datagen/v1/provider/FabricSoundsProvider$SoundExporter.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/datagen/v1/provider/FabricSoundsProvider$SoundExporter",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "add",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/sound/SoundEvent;Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;)V"
+          },
+          {
+            "nme": "add",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/registry/entry/RegistryEntry;Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;)V",
+            "sig": "(Lnet/minecraft/registry/entry/RegistryEntry<Lnet/minecraft/sound/SoundEvent;>;Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;)V"
+          },
+          {
+            "nme": "add",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;)V"
+          },
+          {
+            "nme": "lambda$add$0",
+            "acc": 4106,
+            "dsc": "()Ljava/lang/IllegalArgumentException;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/datagen/v1/provider/FabricSoundsProvider.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/api/client/datagen/v1/provider/FabricSoundsProvider",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/data/DataOutput;Ljava/util/concurrent/CompletableFuture;)V",
+            "sig": "(Lnet/minecraft/data/DataOutput;Ljava/util/concurrent/CompletableFuture<Lnet/minecraft/registry/RegistryWrapper$WrapperLookup;>;)V"
+          },
+          {
+            "nme": "run",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/data/DataWriter;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "(Lnet/minecraft/data/DataWriter;)Ljava/util/concurrent/CompletableFuture<*>;"
+          },
+          {
+            "nme": "configure",
+            "acc": 1028,
+            "dsc": "(Lnet/minecraft/registry/RegistryWrapper$WrapperLookup;Lnet/fabricmc/fabric/api/client/datagen/v1/provider/FabricSoundsProvider$SoundExporter;)V"
+          },
+          {
+            "nme": "lambda$run$4",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/data/DataWriter;Lnet/minecraft/registry/RegistryWrapper$WrapperLookup;)Ljava/util/concurrent/CompletionStage;"
+          },
+          {
+            "nme": "lambda$run$3",
+            "acc": 4106,
+            "dsc": "(I)[Ljava/util/concurrent/CompletableFuture;"
+          },
+          {
+            "nme": "lambda$run$2",
+            "acc": 4098,
+            "dsc": "(Lnet/minecraft/data/DataWriter;Lnet/minecraft/registry/RegistryWrapper$WrapperLookup;Ljava/util/Map$Entry;)Ljava/util/concurrent/CompletableFuture;"
+          },
+          {
+            "nme": "lambda$run$1",
+            "acc": 4106,
+            "dsc": "(Ljava/util/Map;Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/api/client/datagen/v1/builder/SoundTypeBuilder;)V"
+          },
+          {
+            "nme": "lambda$run$0",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Ljava/util/Map;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Ljava/util/Map<Ljava/lang/String;Lnet/fabricmc/fabric/impl/datagen/client/SoundTypeBuilderImpl$SoundType;>;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "registriesFuture",
+            "dsc": "Ljava/util/concurrent/CompletableFuture;",
+            "sig": "Ljava/util/concurrent/CompletableFuture<Lnet/minecraft/registry/RegistryWrapper$WrapperLookup;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "output",
+            "dsc": "Lnet/minecraft/data/DataOutput;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/datagen/client/ModelProviderMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/datagen/client/ModelProviderMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "init",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/data/DataOutput;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/data/DataOutput;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "registerBlockStateModels",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/data/BlockStateModelGenerator;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V",
+            "sig": "(Lnet/minecraft/client/data/BlockStateModelGenerator;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Void;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation;",
+                "vals": [
+                  "method",
+                  [
+                    "run(Lnet/minecraft/data/DataWriter;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/data/BlockStateModelGenerator;register()V"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "registerItemModels",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/data/ItemModelGenerator;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)V",
+            "sig": "(Lnet/minecraft/client/data/ItemModelGenerator;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Ljava/lang/Void;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation;",
+                "vals": [
+                  "method",
+                  [
+                    "run(Lnet/minecraft/data/DataWriter;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/data/ItemModelGenerator;register()V"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "setFabricDataOutput",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/data/DataWriter;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/client/data/ModelProvider$BlockStateSuppliers;Lnet/minecraft/client/data/ModelProvider$ItemAssets;)V",
+            "sig": "(Lnet/minecraft/data/DataWriter;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/util/concurrent/CompletableFuture<*>;>;Lnet/minecraft/client/data/ModelProvider$BlockStateSuppliers;Lnet/minecraft/client/data/ModelProvider$ItemAssets;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "run(Lnet/minecraft/data/DataWriter;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/data/BlockStateModelGenerator;register()V"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "fabricDataOutput",
+            "dsc": "Lnet/fabricmc/fabric/api/datagen/v1/FabricDataOutput;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/data/ModelProvider"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/datagen/client/FabricModelProviderDefinitions.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/impl/datagen/client/FabricModelProviderDefinitions",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "setFabricDataOutput",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/datagen/v1/FabricDataOutput;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

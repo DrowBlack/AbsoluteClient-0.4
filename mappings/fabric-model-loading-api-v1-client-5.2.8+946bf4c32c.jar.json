@@ -1,0 +1,3743 @@
+{
+  "md5": "4cce50d9681592afffe9adca78f50e1b",
+  "sha2": "0702f64e25b621db07940b24f9785e32402359b5",
+  "sha256": "a17f8e3260e84b9beec09600384562de17b9bfc67cea387c4171c55fe41a4fa3",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperUnbakedGroupedBlockStateModel.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperUnbakedGroupedBlockStateModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;)V"
+          },
+          {
+            "nme": "bake",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/Baker;)Lnet/minecraft/client/render/model/BlockStateModel;"
+          },
+          {
+            "nme": "getEqualityGroup",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/block/BlockState;)Ljava/lang/Object;"
+          },
+          {
+            "nme": "resolve",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/model/ResolvableModel$Resolver;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4,
+            "nme": "wrapped",
+            "dsc": "Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "modifyModelOnLoad",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/model/UnbakedModel;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad$Context;)Lnet/minecraft/client/render/model/UnbakedModel;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/client/model/loading/BakedModelManagerMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/client/model/loading/BakedModelManagerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getModel",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey;)Ljava/lang/Object;",
+            "sig": "<T:Ljava/lang/Object;>(Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<TT;>;)TT;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "onHeadReload",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/resource/ResourceReloader$Synchronizer;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V",
+            "sig": "(Lnet/minecraft/resource/ResourceReloader$Synchronizer;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<Ljava/util/concurrent/CompletableFuture<Ljava/lang/Void;>;>;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "reload(Lnet/minecraft/resource/ResourceReloader$Synchronizer;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "HEAD"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "resetEventDispatcherFuture",
+            "acc": 2,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "(Ljava/util/concurrent/CompletableFuture<Ljava/lang/Void;>;)Ljava/util/concurrent/CompletableFuture<Ljava/lang/Void;>;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyReturnValue;",
+                "vals": [
+                  "method",
+                  [
+                    "reload(Lnet/minecraft/resource/ResourceReloader$Synchronizer;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "hookModels",
+            "acc": 2,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "(Ljava/util/concurrent/CompletableFuture<Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/UnbakedModel;>;>;)Ljava/util/concurrent/CompletableFuture<Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/UnbakedModel;>;>;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "reload(Lnet/minecraft/resource/ResourceReloader$Synchronizer;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/render/model/BakedModelManager;reloadModels(Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "hookBlockStateModels",
+            "acc": 2,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "(Ljava/util/concurrent/CompletableFuture<Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;>;)Ljava/util/concurrent/CompletableFuture<Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;>;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "reload(Lnet/minecraft/resource/ResourceReloader$Synchronizer;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/render/model/BlockStatesLoader;load(Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "hookTextureCollect",
+            "acc": 2,
+            "dsc": "(Ljava/util/function/Function;)Ljava/util/function/Function;",
+            "sig": "(Ljava/util/function/Function<Ljava/lang/Void;Ljava/util/concurrent/CompletableFuture<*>;>;)Ljava/util/function/Function<Ljava/lang/Void;*>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/ModifyArg;",
+                "vals": [
+                  "method",
+                  [
+                    "reload(Lnet/minecraft/resource/ResourceReloader$Synchronizer;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Ljava/util/concurrent/CompletableFuture;thenApplyAsync(Ljava/util/function/Function;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;",
+                      "ordinal",
+                      1
+                    ],
+                    "api": 589824
+                  },
+                  "index",
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "hookModelBaking",
+            "acc": 2,
+            "dsc": "(Ljava/util/function/Function;)Ljava/util/function/Function;",
+            "sig": "(Ljava/util/function/Function<Ljava/lang/Void;Ljava/util/concurrent/CompletableFuture<*>;>;)Ljava/util/function/Function<Ljava/lang/Void;Ljava/util/concurrent/CompletableFuture<*>;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/ModifyArg;",
+                "vals": [
+                  "method",
+                  [
+                    "reload(Lnet/minecraft/resource/ResourceReloader$Synchronizer;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Ljava/util/concurrent/CompletableFuture;thenComposeAsync(Ljava/util/function/Function;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;",
+                      "ordinal",
+                      0
+                    ],
+                    "api": 589824
+                  },
+                  "index",
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "withModelDispatcher",
+            "acc": 2,
+            "dsc": "(Ljava/util/function/Function;)Ljava/util/function/Function;",
+            "sig": "<T:Ljava/lang/Object;R:Ljava/lang/Object;>(Ljava/util/function/Function<TT;TR;>;)Ljava/util/function/Function<TT;TR;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Unique;"
+              }
+            ]
+          },
+          {
+            "nme": "resolveExtraModels",
+            "acc": 10,
+            "dsc": "(Ljava/util/Map;Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;Lnet/minecraft/client/item/ItemAssetsLoader$Result;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/client/render/model/ReferencedModelsCollector;)V",
+            "sig": "(Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/UnbakedModel;>;Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;Lnet/minecraft/client/item/ItemAssetsLoader$Result;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable<*>;Lnet/minecraft/client/render/model/ReferencedModelsCollector;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "collect(Ljava/util/Map;Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;Lnet/minecraft/client/item/ItemAssetsLoader$Result;)Lnet/minecraft/client/render/model/BakedModelManager$Models;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/render/model/ReferencedModelsCollector;collectModels()Ljava/util/Map;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "onUpload",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;Lnet/minecraft/client/render/model/ModelBaker$BakedModels;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "upload(Lnet/minecraft/client/render/model/BakedModelManager$BakingResult;Lnet/minecraft/util/profiler/Profiler;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE_STRING",
+                        "target",
+                        "Lnet/minecraft/util/profiler/Profiler;swap(Ljava/lang/String;)V",
+                        "args",
+                        [
+                          "ldc=cache"
+                        ]
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "cancelVanillaDeserialize",
+            "acc": 10,
+            "dsc": "(Ljava/io/Reader;)Lnet/minecraft/client/render/model/json/JsonUnbakedModel;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "method_65750(Ljava/util/Map$Entry;)Lcom/mojang/datafixers/util/Pair;"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/client/render/model/json/JsonUnbakedModel;deserialize(Ljava/io/Reader;)Lnet/minecraft/client/render/model/json/JsonUnbakedModel;"
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "actuallyDeserializeModel",
+            "acc": 10,
+            "dsc": "(Ljava/lang/Object;Ljava/io/Reader;)Ljava/lang/Object;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/ModifyArg;",
+                "vals": [
+                  "method",
+                  [
+                    "method_65750(Ljava/util/Map$Entry;)Lcom/mojang/datafixers/util/Pair;"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lcom/mojang/datafixers/util/Pair;of(Ljava/lang/Object;Ljava/lang/Object;)Lcom/mojang/datafixers/util/Pair;",
+                      "remap",
+                      false
+                    ],
+                    "api": 589824
+                  },
+                  "index",
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$withModelDispatcher$3",
+            "acc": 4106,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;Ljava/util/function/Function;Ljava/lang/Object;)Ljava/lang/Object;"
+          },
+          {
+            "nme": "lambda$hookBlockStateModels$2",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher;)Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;"
+          },
+          {
+            "nme": "lambda$hookModels$1",
+            "acc": 4106,
+            "dsc": "(Ljava/util/Map;Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher;)Ljava/util/Map;"
+          },
+          {
+            "nme": "lambda$resetEventDispatcherFuture$0",
+            "acc": 4098,
+            "dsc": "(Ljava/lang/Void;)Ljava/lang/Void;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 66,
+            "nme": "eventDispatcherFuture",
+            "dsc": "Ljava/util/concurrent/CompletableFuture;",
+            "sig": "Ljava/util/concurrent/CompletableFuture<Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "extraModels",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<*>;*>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/BakedModelManager"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "bake",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/model/Baker;)Ljava/lang/Object;",
+            "sig": "(Lnet/minecraft/client/render/model/Baker;)TT;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$Holder.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$Holder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "loader",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader;",
+            "sig": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader<TT;>;"
+          },
+          {
+            "nme": "plugin",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin;",
+            "sig": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin<TT;>;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "modifyModelBeforeBake",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock$Context;)Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/client/model/loading/JsonUnbakedModelMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/client/model/loading/JsonUnbakedModelMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "addUnbakedModelAdapter",
+            "acc": 10,
+            "dsc": "(Lcom/google/gson/GsonBuilder;)Lcom/google/gson/GsonBuilder;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "<clinit>()V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "NEW",
+                        "target",
+                        "Lcom/google/gson/GsonBuilder;",
+                        "remap",
+                        false
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/json/JsonUnbakedModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/client/model/loading/ModelBakerMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/client/model/loading/ModelBakerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onReturnInit",
+            "acc": 2,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/client/render/entity/model/LoadedEntityModels;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lnet/minecraft/client/render/model/BakedSimpleModel;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "hookBlockModelBake",
+            "acc": 2,
+            "dsc": "(Ljava/util/function/BiFunction;)Ljava/util/function/BiFunction;",
+            "sig": "(Ljava/util/function/BiFunction<Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/minecraft/client/render/model/BlockStateModel;>;)Ljava/util/function/BiFunction<Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/minecraft/client/render/model/BlockStateModel;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/ModifyArg;",
+                "vals": [
+                  "method",
+                  [
+                    "bake(Lnet/minecraft/client/render/model/ErrorCollectingSpriteGetter;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lnet/minecraft/util/thread/AsyncHelper;mapValues(Ljava/util/Map;Ljava/util/function/BiFunction;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;",
+                      "ordinal",
+                      0
+                    ],
+                    "api": 589824
+                  },
+                  "index",
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "withExtraModels",
+            "acc": 2,
+            "dsc": "(Ljava/util/concurrent/CompletableFuture;Ljava/util/concurrent/Executor;Lnet/minecraft/client/render/model/ModelBaker$BakerImpl;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "(Ljava/util/concurrent/CompletableFuture<Lnet/minecraft/client/render/model/ModelBaker$BakedModels;>;Ljava/util/concurrent/Executor;Lnet/minecraft/client/render/model/ModelBaker$BakerImpl;)Ljava/util/concurrent/CompletableFuture<Lnet/minecraft/client/render/model/ModelBaker$BakedModels;>;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyReturnValue;",
+                "vals": [
+                  "method",
+                  [
+                    "bake(Lnet/minecraft/client/render/model/ErrorCollectingSpriteGetter;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "RETURN"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "wrapBlockModelBake",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/Baker;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/client/render/model/BlockStateModel;",
+            "sig": "(Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/Baker;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Lnet/minecraft/client/render/model/BlockStateModel;>;)Lnet/minecraft/client/render/model/BlockStateModel;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation;",
+                "vals": [
+                  "method",
+                  [
+                    "method_68018(Lnet/minecraft/client/render/model/ModelBaker$BakerImpl;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;)Lnet/minecraft/client/render/model/BlockStateModel;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;bake(Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/Baker;)Lnet/minecraft/client/render/model/BlockStateModel;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "wrapItemModelBake",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;Lnet/minecraft/util/Identifier;)Lnet/minecraft/client/render/item/model/ItemModel;",
+            "sig": "(Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Lnet/minecraft/client/render/item/model/ItemModel;>;Lnet/minecraft/util/Identifier;)Lnet/minecraft/client/render/item/model/ItemModel;",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation;",
+                "vals": [
+                  "method",
+                  [
+                    "method_68019(Lnet/minecraft/client/render/model/ModelBaker$BakerImpl;Lnet/minecraft/client/render/model/ModelBaker$BlockItemModels;Lnet/minecraft/util/Identifier;Lnet/minecraft/client/item/ItemAsset;)Lnet/minecraft/client/render/item/model/ItemModel;"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;bake(Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;)Lnet/minecraft/client/render/item/model/ItemModel;"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "lambda$withExtraModels$2",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/model/ModelBaker$BakedModels;Ljava/util/Map;)Lnet/minecraft/client/render/model/ModelBaker$BakedModels;"
+          },
+          {
+            "nme": "lambda$withExtraModels$1",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/model/ModelBaker$BakerImpl;Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel;)Ljava/lang/Object;"
+          },
+          {
+            "nme": "lambda$hookBlockModelBake$0",
+            "acc": 4098,
+            "dsc": "(Ljava/util/function/BiFunction;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;)Lnet/minecraft/client/render/model/BlockStateModel;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 8,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 0,
+            "nme": "simpleModels",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/BakedSimpleModel;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "fabric_eventDispatcher",
+            "dsc": "Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/ModelBaker"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/UnbakedModelDeserializer.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/UnbakedModelDeserializer",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedModelDeserializer;)V"
+          },
+          {
+            "nme": "get",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedModelDeserializer;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "deserialize",
+            "acc": 9,
+            "dsc": "(Ljava/io/Reader;)Lnet/minecraft/client/render/model/UnbakedModel;",
+            "exs": [
+              "com/google/gson/JsonParseException"
+            ]
+          },
+          {
+            "nme": "deserialize",
+            "acc": 1025,
+            "dsc": "(Lcom/google/gson/JsonObject;Lcom/google/gson/JsonDeserializationContext;)Lnet/minecraft/client/render/model/UnbakedModel;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/CustomUnbakedBlockStateModelRegistry$KeyExistsCodec.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/CustomUnbakedBlockStateModelRegistry$KeyExistsCodec",
+        "super": "com/mojang/serialization/MapCodec",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/String;Lcom/mojang/serialization/MapCodec;Lcom/mojang/serialization/MapCodec;)V",
+            "sig": "(Ljava/lang/String;Lcom/mojang/serialization/MapCodec<TE;>;Lcom/mojang/serialization/MapCodec<TN;>;)V"
+          },
+          {
+            "nme": "keys",
+            "acc": 1,
+            "dsc": "(Lcom/mojang/serialization/DynamicOps;)Ljava/util/stream/Stream;",
+            "sig": "<T:Ljava/lang/Object;>(Lcom/mojang/serialization/DynamicOps<TT;>;)Ljava/util/stream/Stream<TT;>;"
+          },
+          {
+            "nme": "decode",
+            "acc": 1,
+            "dsc": "(Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/MapLike;)Lcom/mojang/serialization/DataResult;",
+            "sig": "<T:Ljava/lang/Object;>(Lcom/mojang/serialization/DynamicOps<TT;>;Lcom/mojang/serialization/MapLike<TT;>;)Lcom/mojang/serialization/DataResult<Lcom/mojang/datafixers/util/Either<TE;TN;>;>;"
+          },
+          {
+            "nme": "encode",
+            "acc": 1,
+            "dsc": "(Lcom/mojang/datafixers/util/Either;Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/RecordBuilder;)Lcom/mojang/serialization/RecordBuilder;",
+            "sig": "<T:Ljava/lang/Object;>(Lcom/mojang/datafixers/util/Either<TE;TN;>;Lcom/mojang/serialization/DynamicOps<TT;>;Lcom/mojang/serialization/RecordBuilder<TT;>;)Lcom/mojang/serialization/RecordBuilder<TT;>;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "encode",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Object;Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/RecordBuilder;)Lcom/mojang/serialization/RecordBuilder;"
+          },
+          {
+            "nme": "lambda$encode$1",
+            "acc": 4098,
+            "dsc": "(Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/RecordBuilder;Ljava/lang/Object;)Lcom/mojang/serialization/RecordBuilder;"
+          },
+          {
+            "nme": "lambda$encode$0",
+            "acc": 4098,
+            "dsc": "(Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/RecordBuilder;Ljava/lang/Object;)Lcom/mojang/serialization/RecordBuilder;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "key",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "exists",
+            "dsc": "Lcom/mojang/serialization/MapCodec;",
+            "sig": "Lcom/mojang/serialization/MapCodec<TE;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "notExists",
+            "dsc": "Lcom/mojang/serialization/MapCodec;",
+            "sig": "Lcom/mojang/serialization/MapCodec<TN;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "itemId",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "nme": "bakeContext",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/BakedModelsHooks.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/BakedModelsHooks",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_getExtraModels",
+            "acc": 1025,
+            "dsc": "()Ljava/util/Map;",
+            "sig": "()Ljava/util/Map<Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<*>;*>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "fabric_setExtraModels",
+            "acc": 1025,
+            "dsc": "(Ljava/util/Map;)V",
+            "sig": "(Ljava/util/Map<Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<*>;*>;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$BakeBlockModifierContext.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$BakeBlockModifierContext",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/Baker;)V"
+          },
+          {
+            "nme": "prepareAfterBake",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;)V"
+          },
+          {
+            "nme": "state",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/block/BlockState;"
+          },
+          {
+            "nme": "baker",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/render/model/Baker;"
+          },
+          {
+            "nme": "sourceModel",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "state",
+            "dsc": "Lnet/minecraft/block/BlockState;"
+          },
+          {
+            "acc": 18,
+            "nme": "baker",
+            "dsc": "Lnet/minecraft/client/render/model/Baker;"
+          },
+          {
+            "acc": 2,
+            "nme": "sourceModel",
+            "dsc": "Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "state",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/block/BlockState;"
+          },
+          {
+            "nme": "sourceModel",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          },
+          {
+            "nme": "baker",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/render/model/Baker;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "modifyModelBeforeBake",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem$Context;)Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/client/model/loading/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/client/model/loading/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/util/function/Supplier;)V",
+            "sig": "(Ljava/util/function/Supplier<Ljava/lang/String;>;)V"
+          },
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey;",
+            "sig": "<T:Ljava/lang/Object;>()Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<TT;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Contract;",
+                "vals": [
+                  "value",
+                  "-> new"
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "(Ljava/util/function/Supplier;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey;",
+            "sig": "<T:Ljava/lang/Object;>(Ljava/util/function/Supplier<Ljava/lang/String;>;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<TT;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Contract;",
+                "vals": [
+                  "value",
+                  "_ -> new"
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$create$0",
+            "acc": 4106,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "name",
+            "dsc": "Ljava/util/function/Supplier;",
+            "sig": "Ljava/util/function/Supplier<Ljava/lang/String;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/FabricBakedModelManager.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/FabricBakedModelManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getModel",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey;)Ljava/lang/Object;",
+            "sig": "<T:Ljava/lang/Object;>(Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<TT;>;)TT;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperBlockStateModel.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperBlockStateModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel;)V"
+          },
+          {
+            "nme": "addParts",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/random/Random;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/util/math/random/Random;Ljava/util/List<Lnet/minecraft/client/render/model/BlockModelPart;>;)V"
+          },
+          {
+            "nme": "getParts",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/random/Random;)Ljava/util/List;",
+            "sig": "(Lnet/minecraft/util/math/random/Random;)Ljava/util/List<Lnet/minecraft/client/render/model/BlockModelPart;>;"
+          },
+          {
+            "nme": "particleSprite",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "nme": "emitQuads",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          },
+          {
+            "nme": "createGeometryKey",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;)Ljava/lang/Object;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "particleSprite",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4,
+            "nme": "wrapped",
+            "dsc": "Lnet/minecraft/client/render/model/BlockStateModel;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager$HolderImpl.class": {
+        "ver": 65,
+        "acc": 65584,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager$HolderImpl",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader;Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader<TT;>;Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin<TT;>;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "loader",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader;",
+            "sig": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader<TT;>;"
+          },
+          {
+            "nme": "plugin",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin;",
+            "sig": "()Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin<TT;>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "loader",
+            "dsc": "Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader;",
+            "sig": "Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader<TT;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "plugin",
+            "dsc": "Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin;",
+            "sig": "Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin<TT;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/CustomUnbakedBlockStateModelRegistry.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/CustomUnbakedBlockStateModelRegistry",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lcom/mojang/serialization/MapCodec;)V",
+            "sig": "(Lnet/minecraft/util/Identifier;Lcom/mojang/serialization/MapCodec<+Lnet/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel;>;)V"
+          },
+          {
+            "nme": "lambda$static$10",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;)Lcom/mojang/serialization/DataResult;"
+          },
+          {
+            "nme": "lambda$static$9",
+            "acc": 4106,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$static$8",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/datafixers/util/Either;)Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;"
+          },
+          {
+            "nme": "lambda$static$7",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/datafixers/util/Either;)Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;"
+          },
+          {
+            "nme": "lambda$static$6",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/model/WeightedBlockStateModel$Unbaked;)Lcom/mojang/serialization/DataResult;"
+          },
+          {
+            "nme": "lambda$static$5",
+            "acc": 4106,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$static$4",
+            "acc": 4106,
+            "dsc": "(Ljava/util/List;)Lnet/minecraft/client/render/model/WeightedBlockStateModel$Unbaked;"
+          },
+          {
+            "nme": "lambda$static$3",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/util/collection/Weighted;)Lnet/minecraft/util/collection/Weighted;"
+          },
+          {
+            "nme": "lambda$static$2",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/datafixers/util/Either;)Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/serialization/codecs/RecordCodecBuilder$Instance;)Lcom/mojang/datafixers/kinds/App;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/serialization/MapCodec;)Lcom/mojang/serialization/MapCodec;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "TYPE_KEY",
+            "dsc": "Ljava/lang/String;",
+            "val": "fabric:type"
+          },
+          {
+            "acc": 26,
+            "nme": "ID_MAPPER",
+            "dsc": "Lnet/minecraft/util/dynamic/Codecs$IdMapper;",
+            "sig": "Lnet/minecraft/util/dynamic/Codecs$IdMapper<Lnet/minecraft/util/Identifier;Lcom/mojang/serialization/MapCodec<+Lnet/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel;>;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "CUSTOM_MODEL_MAP_CODEC",
+            "dsc": "Lcom/mojang/serialization/MapCodec;",
+            "sig": "Lcom/mojang/serialization/MapCodec<Lnet/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "SIMPLE_MODEL_MAP_CODEC",
+            "dsc": "Lcom/mojang/serialization/MapCodec;",
+            "sig": "Lcom/mojang/serialization/MapCodec<Lnet/minecraft/client/render/model/SimpleBlockStateModel$Unbaked;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "VARIANT_MAP_CODEC",
+            "dsc": "Lcom/mojang/serialization/MapCodec;",
+            "sig": "Lcom/mojang/serialization/MapCodec<Lcom/mojang/datafixers/util/Either<Lnet/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel;Lnet/minecraft/client/render/model/SimpleBlockStateModel$Unbaked;>;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "VARIANT_CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lcom/mojang/datafixers/util/Either<Lnet/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel;Lnet/minecraft/client/render/model/SimpleBlockStateModel$Unbaked;>;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "WEIGHTED_VARIANT_CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/minecraft/util/collection/Weighted<Lcom/mojang/datafixers/util/Either<Lnet/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel;Lnet/minecraft/client/render/model/SimpleBlockStateModel$Unbaked;>;>;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "WEIGHTED_MODEL_CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/minecraft/client/render/model/WeightedBlockStateModel$Unbaked;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "MODEL_CODEC",
+            "dsc": "Lcom/mojang/serialization/Codec;",
+            "sig": "Lcom/mojang/serialization/Codec<Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/CompositeBlockStateModel.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/CompositeBlockStateModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "of",
+            "acc": 9,
+            "dsc": "(Ljava/util/List;)Lnet/fabricmc/fabric/api/client/model/loading/v1/CompositeBlockStateModel;",
+            "sig": "(Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel;>;)Lnet/fabricmc/fabric/api/client/model/loading/v1/CompositeBlockStateModel;"
+          },
+          {
+            "nme": "models",
+            "acc": 1025,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel;>;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "id",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/util/Identifier;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/UnbakedModelDeserializerRegistry.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/UnbakedModelDeserializerRegistry",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedModelDeserializer;)V"
+          },
+          {
+            "nme": "get",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedModelDeserializer;"
+          },
+          {
+            "nme": "deserialize",
+            "acc": 9,
+            "dsc": "(Ljava/io/Reader;)Lnet/minecraft/client/render/model/UnbakedModel;",
+            "exs": [
+              "com/google/gson/JsonParseException"
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "DESERIALIZERS",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedModelDeserializer;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "modifyModelOnLoad",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock$Context;)Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$OnLoadModifierContext.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$OnLoadModifierContext",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "prepare",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/util/Identifier;)V"
+          },
+          {
+            "nme": "id",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/Identifier;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "id",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/CustomUnbakedBlockStateModelInit.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/CustomUnbakedBlockStateModelInit",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onInitializeClient",
+            "acc": 1,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "OVERRIDE_PHASE",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "acc": 25,
+            "nme": "DEFAULT_PHASE",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "acc": 25,
+            "nme": "WRAP_PHASE",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "acc": 25,
+            "nme": "WRAP_LAST_PHASE",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader;Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin;)V",
+            "sig": "<T:Ljava/lang/Object;>(Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader<TT;>;Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin<TT;>;)V"
+          },
+          {
+            "nme": "getAll",
+            "acc": 9,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$Holder<*>;>;"
+          },
+          {
+            "nme": "initialize",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/Object;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin$Context;)V",
+            "sig": "(TT;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin$Context;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$OnLoadBlockModifierContext.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$OnLoadBlockModifierContext",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "prepare",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/block/BlockState;)V"
+          },
+          {
+            "nme": "state",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/block/BlockState;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "state",
+            "dsc": "Lnet/minecraft/block/BlockState;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "resolveBlockStates",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver$Context;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperUnbakedItemModel.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperUnbakedItemModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;)V"
+          },
+          {
+            "nme": "resolve",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/model/ResolvableModel$Resolver;)V"
+          },
+          {
+            "nme": "getCodec",
+            "acc": 1,
+            "dsc": "()Lcom/mojang/serialization/MapCodec;",
+            "sig": "()Lcom/mojang/serialization/MapCodec<+Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;>;"
+          },
+          {
+            "nme": "bake",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;)Lnet/minecraft/client/render/item/model/ItemModel;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4,
+            "nme": "wrapped",
+            "dsc": "Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lcom/mojang/serialization/MapCodec;)V",
+            "sig": "(Lnet/minecraft/util/Identifier;Lcom/mojang/serialization/MapCodec<+Lnet/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel;>;)V"
+          },
+          {
+            "nme": "codec",
+            "acc": 1025,
+            "dsc": "()Lcom/mojang/serialization/MapCodec;",
+            "sig": "()Lcom/mojang/serialization/MapCodec<+Lnet/fabricmc/fabric/api/client/model/loading/v1/CustomUnbakedBlockStateModel;>;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "load",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "(Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture<TT;>;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/SimpleUnbakedExtraModel.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/SimpleUnbakedExtraModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/Identifier;Ljava/util/function/BiFunction;)V",
+            "sig": "(Lnet/minecraft/util/Identifier;Ljava/util/function/BiFunction<Lnet/minecraft/client/render/model/BakedSimpleModel;Lnet/minecraft/client/render/model/Baker;TT;>;)V"
+          },
+          {
+            "nme": "blockStateModel",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/model/loading/v1/SimpleUnbakedExtraModel;",
+            "sig": "(Lnet/minecraft/util/Identifier;)Lnet/fabricmc/fabric/api/client/model/loading/v1/SimpleUnbakedExtraModel<Lnet/minecraft/client/render/model/BlockStateModel;>;"
+          },
+          {
+            "nme": "blockStateModel",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/ModelBakeSettings;)Lnet/fabricmc/fabric/api/client/model/loading/v1/SimpleUnbakedExtraModel;",
+            "sig": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/ModelBakeSettings;)Lnet/fabricmc/fabric/api/client/model/loading/v1/SimpleUnbakedExtraModel<Lnet/minecraft/client/render/model/BlockStateModel;>;"
+          },
+          {
+            "nme": "resolve",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/model/ResolvableModel$Resolver;)V"
+          },
+          {
+            "nme": "bake",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/model/Baker;)Ljava/lang/Object;",
+            "sig": "(Lnet/minecraft/client/render/model/Baker;)TT;"
+          },
+          {
+            "nme": "lambda$blockStateModel$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/model/ModelBakeSettings;Lnet/minecraft/client/render/model/BakedSimpleModel;Lnet/minecraft/client/render/model/Baker;)Lnet/minecraft/client/render/model/BlockStateModel;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "model",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "acc": 18,
+            "nme": "bake",
+            "dsc": "Ljava/util/function/BiFunction;",
+            "sig": "Ljava/util/function/BiFunction<Lnet/minecraft/client/render/model/BakedSimpleModel;Lnet/minecraft/client/render/model/Baker;TT;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$BakeItemModifierContext.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$BakeItemModifierContext",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;)V"
+          },
+          {
+            "nme": "prepareAfterBake",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;)V"
+          },
+          {
+            "nme": "itemId",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "nme": "bakeContext",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;"
+          },
+          {
+            "nme": "sourceModel",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "itemId",
+            "dsc": "Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "acc": 18,
+            "nme": "bakeContext",
+            "dsc": "Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;"
+          },
+          {
+            "acc": 2,
+            "nme": "sourceModel",
+            "dsc": "Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperUnbakedModel.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperUnbakedModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/client/render/model/UnbakedModel;)V"
+          },
+          {
+            "nme": "ambientOcclusion",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Boolean;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "guiLight",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/render/model/UnbakedModel$GuiLight;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "transformations",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/render/model/json/ModelTransformation;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "textures",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/render/model/ModelTextures$Textures;"
+          },
+          {
+            "nme": "geometry",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/render/model/Geometry;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "parent",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/util/Identifier;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4,
+            "nme": "wrapped",
+            "dsc": "Lnet/minecraft/client/render/model/UnbakedModel;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;>;)V"
+          },
+          {
+            "nme": "getExtraModels",
+            "acc": 1,
+            "dsc": "()Ljava/util/Map;",
+            "sig": "()Ljava/util/Map<Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<*>;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel<*>;>;"
+          },
+          {
+            "nme": "modifyModelsOnLoad",
+            "acc": 1,
+            "dsc": "(Ljava/util/Map;)Ljava/util/Map;",
+            "sig": "(Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/UnbakedModel;>;)Ljava/util/Map<Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/UnbakedModel;>;"
+          },
+          {
+            "nme": "modifyModelOnLoad",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/model/UnbakedModel;)Lnet/minecraft/client/render/model/UnbakedModel;"
+          },
+          {
+            "nme": "modifyBlockModelsOnLoad",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;)Lnet/minecraft/client/render/model/BlockStatesLoader$LoadedModels;"
+          },
+          {
+            "nme": "putResolvedBlockStates",
+            "acc": 2,
+            "dsc": "(Ljava/util/Map;)V",
+            "sig": "(Ljava/util/Map<Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;>;)V"
+          },
+          {
+            "nme": "resolveBlockStates",
+            "acc": 2,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver;Lnet/minecraft/block/Block;Ljava/util/function/BiConsumer;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver;Lnet/minecraft/block/Block;Ljava/util/function/BiConsumer<Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;>;)V"
+          },
+          {
+            "nme": "modifyBlockModelOnLoad",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;)Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          },
+          {
+            "nme": "modifyBlockModel",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/Baker;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/client/render/model/BlockStateModel;",
+            "sig": "(Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/Baker;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Lnet/minecraft/client/render/model/BlockStateModel;>;)Lnet/minecraft/client/render/model/BlockStateModel;"
+          },
+          {
+            "nme": "modifyItemModel",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Lnet/minecraft/client/render/item/model/ItemModel;",
+            "sig": "(Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;Lnet/minecraft/util/Identifier;Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation<Lnet/minecraft/client/render/item/model/ItemModel;>;)Lnet/minecraft/client/render/item/model/ItemModel;"
+          },
+          {
+            "nme": "lambda$putResolvedBlockStates$0",
+            "acc": 4098,
+            "dsc": "(Ljava/util/Map;Lnet/minecraft/block/Block;Lnet/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 25,
+            "nme": "CURRENT",
+            "dsc": "Ljava/lang/ThreadLocal;",
+            "sig": "Ljava/lang/ThreadLocal<Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "pluginContext",
+            "dsc": "Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginContextImpl;"
+          },
+          {
+            "acc": 18,
+            "nme": "blockStateResolverContext",
+            "dsc": "Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$BlockStateResolverContext;"
+          },
+          {
+            "acc": 18,
+            "nme": "onLoadModifierContext",
+            "dsc": "Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$OnLoadModifierContext;"
+          },
+          {
+            "acc": 18,
+            "nme": "onLoadBlockModifierContext",
+            "dsc": "Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$OnLoadBlockModifierContext;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "registerPlugin",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;)V"
+          },
+          {
+            "nme": "registerPlugin",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader;Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin;)V",
+            "sig": "<T:Ljava/lang/Object;>(Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$DataLoader<TT;>;Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin<TT;>;)V"
+          },
+          {
+            "nme": "preparePlugins",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "(Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture<Ljava/util/List<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;>;>;"
+          },
+          {
+            "nme": "preparePlugin",
+            "acc": 10,
+            "dsc": "(Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager$HolderImpl;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;",
+            "sig": "<T:Ljava/lang/Object;>(Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager$HolderImpl<TT;>;Lnet/minecraft/resource/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;>;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$preparePlugin$1",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager$HolderImpl;Ljava/lang/Object;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;"
+          },
+          {
+            "nme": "lambda$preparePlugin$0",
+            "acc": 4106,
+            "dsc": "(Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager$HolderImpl;Ljava/lang/Object;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin$Context;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "PLUGINS",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "PREPARABLE_PLUGINS",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginManager$HolderImpl<*>;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "PLUGINS_VIEW",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "PREPARABLE_PLUGINS_VIEW",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/fabricmc/fabric/api/client/model/loading/v1/PreparableModelLoadingPlugin$Holder<*>;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/UnbakedModelJsonDeserializer.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/UnbakedModelJsonDeserializer",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "deserialize",
+            "acc": 1,
+            "dsc": "(Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Lnet/minecraft/client/render/model/UnbakedModel;",
+            "exs": [
+              "com/google/gson/JsonParseException"
+            ]
+          },
+          {
+            "nme": "deserialize",
+            "acc": 4161,
+            "dsc": "(Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Ljava/lang/Object;",
+            "exs": [
+              "com/google/gson/JsonParseException"
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "TYPE_KEY",
+            "dsc": "Ljava/lang/String;",
+            "val": "fabric:type"
+          },
+          {
+            "acc": 26,
+            "nme": "TYPE_ID_KEY",
+            "dsc": "Ljava/lang/String;",
+            "val": "id"
+          },
+          {
+            "acc": 26,
+            "nme": "TYPE_OPTIONAL_KEY",
+            "dsc": "Ljava/lang/String;",
+            "val": "optional"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "state",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/block/BlockState;"
+          },
+          {
+            "nme": "baker",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/render/model/Baker;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "modifyModelAfterBake",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/item/model/ItemModel;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem$Context;)Lnet/minecraft/client/render/item/model/ItemModel;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "modifyModelAfterBake",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/client/render/model/BlockStateModel;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock$Context;)Lnet/minecraft/client/render/model/BlockStateModel;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;)V"
+          },
+          {
+            "nme": "getAll",
+            "acc": 9,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin;>;"
+          },
+          {
+            "nme": "initialize",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin$Context;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          },
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperBakedItemModel.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/wrapper/WrapperBakedItemModel",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Lnet/minecraft/client/render/item/model/ItemModel;)V"
+          },
+          {
+            "nme": "update",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/item/ItemRenderState;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/item/ItemModelManager;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/world/ClientWorld;Lnet/minecraft/entity/LivingEntity;I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4,
+            "nme": "wrapped",
+            "dsc": "Lnet/minecraft/client/render/item/model/ItemModel;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$BlockStateResolverContext.class": {
+        "ver": 65,
+        "acc": 32,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingEventDispatcher$BlockStateResolverContext",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "prepare",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/block/Block;)V"
+          },
+          {
+            "nme": "block",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/block/Block;"
+          },
+          {
+            "nme": "setModel",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "block",
+            "dsc": "Lnet/minecraft/block/Block;"
+          },
+          {
+            "acc": 18,
+            "nme": "models",
+            "dsc": "Lit/unimi/dsi/fastutil/objects/Reference2ReferenceMap;",
+            "sig": "Lit/unimi/dsi/fastutil/objects/Reference2ReferenceMap<Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelLoadingPlugin$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "registerBlockStateResolver",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/block/Block;Lnet/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver;)V"
+          },
+          {
+            "nme": "addModel",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel;)V",
+            "sig": "<T:Ljava/lang/Object;>(Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<TT;>;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel<TT;>;)V"
+          },
+          {
+            "nme": "modifyModelOnLoad",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad;>;"
+          },
+          {
+            "nme": "modifyBlockModelOnLoad",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock;>;"
+          },
+          {
+            "nme": "modifyBlockModelBeforeBake",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock;>;"
+          },
+          {
+            "nme": "modifyBlockModelAfterBake",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock;>;"
+          },
+          {
+            "nme": "modifyItemModelBeforeBake",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem;>;"
+          },
+          {
+            "nme": "modifyItemModelAfterBake",
+            "acc": 1025,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem;>;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginContextImpl.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/ModelLoadingPluginContextImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "registerBlockStateResolver",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/block/Block;Lnet/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver;)V"
+          },
+          {
+            "nme": "addModel",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel;)V",
+            "sig": "<T:Ljava/lang/Object;>(Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<TT;>;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel<TT;>;)V"
+          },
+          {
+            "nme": "modifyModelOnLoad",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad;>;"
+          },
+          {
+            "nme": "modifyBlockModelOnLoad",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock;>;"
+          },
+          {
+            "nme": "modifyBlockModelBeforeBake",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock;>;"
+          },
+          {
+            "nme": "modifyBlockModelAfterBake",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock;>;"
+          },
+          {
+            "nme": "modifyItemModelBeforeBake",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem;>;"
+          },
+          {
+            "nme": "modifyItemModelAfterBake",
+            "acc": 1,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem;>;"
+          },
+          {
+            "nme": "lambda$new$11",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem;"
+          },
+          {
+            "nme": "lambda$new$10",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem;Lnet/minecraft/client/render/item/model/ItemModel;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem$Context;)Lnet/minecraft/client/render/item/model/ItemModel;"
+          },
+          {
+            "nme": "lambda$new$9",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem;"
+          },
+          {
+            "nme": "lambda$new$8",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem;Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem$Context;)Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;"
+          },
+          {
+            "nme": "lambda$new$7",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock;"
+          },
+          {
+            "nme": "lambda$new$6",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock;Lnet/minecraft/client/render/model/BlockStateModel;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock$Context;)Lnet/minecraft/client/render/model/BlockStateModel;"
+          },
+          {
+            "nme": "lambda$new$5",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock;"
+          },
+          {
+            "nme": "lambda$new$4",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock$Context;)Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          },
+          {
+            "nme": "lambda$new$3",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock;"
+          },
+          {
+            "nme": "lambda$new$2",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock$Context;)Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;"
+          },
+          {
+            "nme": "lambda$new$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad;)Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad;"
+          },
+          {
+            "nme": "lambda$new$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad;Lnet/minecraft/client/render/model/UnbakedModel;Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad$Context;)Lnet/minecraft/client/render/model/UnbakedModel;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 16,
+            "nme": "blockStateResolvers",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/minecraft/block/Block;Lnet/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver;>;"
+          },
+          {
+            "acc": 16,
+            "nme": "extraModels",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<*>;Lnet/fabricmc/fabric/api/client/model/loading/v1/UnbakedExtraModel<*>;>;"
+          },
+          {
+            "acc": 26,
+            "nme": "MODEL_MODIFIER_PHASES",
+            "dsc": "[Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "acc": 18,
+            "nme": "onLoadModifiers",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoad;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "onLoadBlockModifiers",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "beforeBakeBlockModifiers",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeBlock;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "afterBakeBlockModifiers",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeBlock;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "beforeBakeItemModifiers",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$BeforeBakeItem;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "afterBakeItemModifiers",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/client/model/loading/BlockStateModelUnbakedMixin.class": {
+        "ver": 65,
+        "acc": 1536,
+        "nme": "net/fabricmc/fabric/mixin/client/model/loading/BlockStateModelUnbakedMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "replaceWeightedCodec",
+            "acc": 10,
+            "dsc": "(Lcom/mojang/serialization/Codec;Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;",
+            "sig": "(Lcom/mojang/serialization/Codec<Ljava/util/List<Lnet/minecraft/util/collection/Weighted<Lnet/minecraft/client/render/model/json/ModelVariant;>;>;>;Ljava/util/function/Function<**>;Ljava/util/function/Function<**>;)Lcom/mojang/serialization/Codec<Lnet/minecraft/client/render/model/WeightedBlockStateModel$Unbaked;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "<clinit>()V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lcom/mojang/serialization/Codec;flatComapMap(Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;",
+                      "remap",
+                      false,
+                      "ordinal",
+                      0
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "replaceCodec",
+            "acc": 10,
+            "dsc": "(Lcom/mojang/serialization/Codec;Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;",
+            "sig": "(Lcom/mojang/serialization/Codec<Lcom/mojang/datafixers/util/Either<Lnet/minecraft/client/render/model/WeightedBlockStateModel$Unbaked;Lnet/minecraft/client/render/model/SimpleBlockStateModel$Unbaked;>;>;Ljava/util/function/Function<**>;Ljava/util/function/Function<**>;)Lcom/mojang/serialization/Codec<Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Redirect;",
+                "vals": [
+                  "method",
+                  [
+                    "<clinit>()V"
+                  ],
+                  "at",
+                  {
+                    "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                    "values": [
+                      "value",
+                      "INVOKE",
+                      "target",
+                      "Lcom/mojang/serialization/Codec;flatComapMap(Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;",
+                      "remap",
+                      false,
+                      "ordinal",
+                      1
+                    ],
+                    "api": 589824
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/BlockStateModel$Unbaked"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "([Lnet/minecraft/client/render/model/BlockStateModel;)V"
+          },
+          {
+            "nme": "of",
+            "acc": 9,
+            "dsc": "(Ljava/util/List;)Lnet/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl;",
+            "sig": "(Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel;>;)Lnet/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl;"
+          },
+          {
+            "nme": "models",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel;>;"
+          },
+          {
+            "nme": "addParts",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/math/random/Random;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/util/math/random/Random;Ljava/util/List<Lnet/minecraft/client/render/model/BlockModelPart;>;)V"
+          },
+          {
+            "nme": "emitQuads",
+            "acc": 1,
+            "dsc": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/fabricmc/fabric/api/renderer/v1/mesh/QuadEmitter;Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;Ljava/util/function/Predicate<Lnet/minecraft/util/math/Direction;>;)V"
+          },
+          {
+            "nme": "createGeometryKey",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/random/Random;)Ljava/lang/Object;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "particleSprite",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "nme": "particleSprite",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/world/BlockRenderView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;)Lnet/minecraft/client/texture/Sprite;"
+          },
+          {
+            "nme": "lambda$of$0",
+            "acc": 4106,
+            "dsc": "(I)[Lnet/minecraft/client/render/model/BlockStateModel;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "models",
+            "dsc": "[Lnet/minecraft/client/render/model/BlockStateModel;"
+          },
+          {
+            "acc": 18,
+            "nme": "modelsView",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$OnLoadBlock$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "state",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/block/BlockState;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl$Unbaked.class": {
+        "ver": 65,
+        "acc": 65585,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl$Unbaked",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;>;)V"
+          },
+          {
+            "nme": "of",
+            "acc": 9,
+            "dsc": "(Ljava/util/List;)Lnet/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl$Unbaked;",
+            "sig": "(Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;>;)Lnet/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl$Unbaked;"
+          },
+          {
+            "nme": "codec",
+            "acc": 1,
+            "dsc": "()Lcom/mojang/serialization/MapCodec;",
+            "sig": "()Lcom/mojang/serialization/MapCodec<Lnet/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl$Unbaked;>;"
+          },
+          {
+            "nme": "bake",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/model/Baker;)Lnet/minecraft/client/render/model/BlockStateModel;"
+          },
+          {
+            "nme": "resolve",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/client/render/model/ResolvableModel$Resolver;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "models",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;>;"
+          },
+          {
+            "nme": "lambda$resolve$1",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/client/render/model/ResolvableModel$Resolver;Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;)V"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "(Lcom/mojang/serialization/codecs/RecordCodecBuilder$Instance;)Lcom/mojang/datafixers/kinds/App;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "models",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;>;"
+          },
+          {
+            "acc": 25,
+            "nme": "CODEC",
+            "dsc": "Lcom/mojang/serialization/MapCodec;",
+            "sig": "Lcom/mojang/serialization/MapCodec<Lnet/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl$Unbaked;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl$1Key.class": {
+        "ver": 65,
+        "acc": 65584,
+        "nme": "net/fabricmc/fabric/impl/client/model/loading/CompositeBlockStateModelImpl$1Key",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/util/List;)V",
+            "sig": "(Ljava/util/List<Ljava/lang/Object;>;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "subkeys",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Ljava/lang/Object;>;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "subkeys",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ljava/lang/Object;>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/BlockStateResolver$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "block",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/block/Block;"
+          },
+          {
+            "nme": "setModel",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/block/BlockState;Lnet/minecraft/client/render/model/BlockStateModel$UnbakedGrouped;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/client/model/loading/JsonUnbakedModelAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/client/model/loading/JsonUnbakedModelAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_getGson",
+            "acc": 9,
+            "dsc": "()Lcom/google/gson/Gson;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "GSON"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/json/JsonUnbakedModel"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/client/model/loading/ModelBakerBakedModelsMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/client/model/loading/ModelBakerBakedModelsMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "fabric_getExtraModels",
+            "acc": 1,
+            "dsc": "()Ljava/util/Map;",
+            "sig": "()Ljava/util/Map<Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<*>;*>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "fabric_setExtraModels",
+            "acc": 1,
+            "dsc": "(Ljava/util/Map;)V",
+            "sig": "(Ljava/util/Map<Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<*>;*>;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "extraModels",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/fabricmc/fabric/api/client/model/loading/v1/ExtraModelKey<*>;*>;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/client/render/model/ModelBaker$BakedModels"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem$Context.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/ModelModifier$AfterBakeItem$Context",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "itemId",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/util/Identifier;"
+          },
+          {
+            "nme": "sourceModel",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/render/item/model/ItemModel$Unbaked;"
+          },
+          {
+            "nme": "bakeContext",
+            "acc": 1025,
+            "dsc": "()Lnet/minecraft/client/render/item/model/ItemModel$BakeContext;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/client/model/loading/v1/CompositeBlockStateModel$Unbaked.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/client/model/loading/v1/CompositeBlockStateModel$Unbaked",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "of",
+            "acc": 9,
+            "dsc": "(Ljava/util/List;)Lnet/fabricmc/fabric/api/client/model/loading/v1/CompositeBlockStateModel$Unbaked;",
+            "sig": "(Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;>;)Lnet/fabricmc/fabric/api/client/model/loading/v1/CompositeBlockStateModel$Unbaked;"
+          },
+          {
+            "nme": "models",
+            "acc": 1025,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/minecraft/client/render/model/BlockStateModel$Unbaked;>;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$NonExtendable;"
+          }
+        ]
+      }
+    }
+  }
+}

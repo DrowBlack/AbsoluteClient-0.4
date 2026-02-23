@@ -1,0 +1,1028 @@
+{
+  "md5": "7f1fba8bd1efc0368bacf7fecb317e5a",
+  "sha2": "15848462ce8628c86bdde946834d6985de3225e9",
+  "sha256": "0dce1b22f69fc1492ece26ad2351396383957a0834a3d3c0a168524e2bd9433e",
+  "contents": {
+    "classes": {
+      "com/sedmelluq/lava/common/tools/ExecutorTools$CompletedVoidFuture.class": {
+        "ver": 55,
+        "acc": 32,
+        "nme": "com/sedmelluq/lava/common/tools/ExecutorTools$CompletedVoidFuture",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "cancel",
+            "acc": 1,
+            "dsc": "(Z)Z"
+          },
+          {
+            "nme": "isCancelled",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isDone",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "get",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Void;",
+            "exs": [
+              "java/lang/InterruptedException",
+              "java/util/concurrent/ExecutionException"
+            ]
+          },
+          {
+            "nme": "get",
+            "acc": 1,
+            "dsc": "(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Void;",
+            "exs": [
+              "java/lang/InterruptedException",
+              "java/util/concurrent/ExecutionException",
+              "java/util/concurrent/TimeoutException"
+            ]
+          },
+          {
+            "nme": "get",
+            "acc": 4161,
+            "dsc": "(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;",
+            "exs": [
+              "java/lang/InterruptedException",
+              "java/util/concurrent/ExecutionException",
+              "java/util/concurrent/TimeoutException"
+            ]
+          },
+          {
+            "nme": "get",
+            "acc": 4161,
+            "dsc": "()Ljava/lang/Object;",
+            "exs": [
+              "java/lang/InterruptedException",
+              "java/util/concurrent/ExecutionException"
+            ]
+          }
+        ],
+        "flds": []
+      },
+      "com/sedmelluq/lava/common/natives/architecture/SystemType$UnknownOperatingSystem.class": {
+        "ver": 55,
+        "acc": 32,
+        "nme": "com/sedmelluq/lava/common/natives/architecture/SystemType$UnknownOperatingSystem",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "identifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "libraryFilePrefix",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "libraryFileSuffix",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "libraryFilePrefix",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "libraryFileSuffix",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/natives/NativeLibraryBinaryProvider.class": {
+        "ver": 55,
+        "acc": 1537,
+        "nme": "com/sedmelluq/lava/common/natives/NativeLibraryBinaryProvider",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getLibraryStream",
+            "acc": 1025,
+            "dsc": "(Lcom/sedmelluq/lava/common/natives/architecture/SystemType;Ljava/lang/String;)Ljava/io/InputStream;"
+          }
+        ],
+        "flds": []
+      },
+      "com/sedmelluq/lava/common/natives/SystemNativeLibraryProperties.class": {
+        "ver": 55,
+        "acc": 33,
+        "nme": "com/sedmelluq/lava/common/natives/SystemNativeLibraryProperties",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getLibraryPath",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLibraryDirectory",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getExtractionPath",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getSystemName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getArchitectureName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLibraryFileNamePrefix",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLibraryFileNameSuffix",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "get",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "libraryName",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "propertyPrefix",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/natives/NativeResourceHolder.class": {
+        "ver": 55,
+        "acc": 1057,
+        "nme": "com/sedmelluq/lava/common/natives/NativeResourceHolder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "checkNotReleased",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "close",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "freeResources",
+            "acc": 1028,
+            "dsc": "()V"
+          },
+          {
+            "nme": "closeInternal",
+            "acc": 34,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "finalize",
+            "acc": 4,
+            "dsc": "()V",
+            "exs": [
+              "java/lang/Throwable"
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 18,
+            "nme": "released",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicBoolean;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes.class": {
+        "ver": 55,
+        "acc": 16433,
+        "nme": "com/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lcom/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lcom/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+            "sig": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "identifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "libraryFilePrefix",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "libraryFileSuffix",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "detect",
+            "acc": 9,
+            "dsc": "()Lcom/sedmelluq/lava/common/natives/architecture/OperatingSystemType;"
+          },
+          {
+            "nme": "checkMusl",
+            "acc": 10,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "LINUX",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "LINUX_MUSL",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "WINDOWS",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "DARWIN",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SOLARIS",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes;"
+          },
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 74,
+            "nme": "cachedMusl",
+            "dsc": "Ljava/lang/Boolean;"
+          },
+          {
+            "acc": 18,
+            "nme": "identifier",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "libraryFilePrefix",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "libraryFileSuffix",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lcom/sedmelluq/lava/common/natives/architecture/DefaultOperatingSystemTypes;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes.class": {
+        "ver": 55,
+        "acc": 16433,
+        "nme": "com/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;ILjava/lang/String;Ljava/util/List;)V",
+            "sig": "(Ljava/lang/String;Ljava/util/List<Ljava/lang/String;>;)V"
+          },
+          {
+            "nme": "identifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "detect",
+            "acc": 9,
+            "dsc": "()Lcom/sedmelluq/lava/common/natives/architecture/ArchitectureType;"
+          },
+          {
+            "nme": "createAliasMap",
+            "acc": 10,
+            "dsc": "()Ljava/util/Map;",
+            "sig": "()Ljava/util/Map<Ljava/lang/String;Lcom/sedmelluq/lava/common/natives/architecture/ArchitectureType;>;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "ARM",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ARM_HF",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ARMv8_32",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ARMv8_64",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "MIPS_32",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "MIPS_32_LE",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "MIPS_64",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "MIPS_64_LE",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PPC_32",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PPC_32_LE",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PPC_64",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PPC_64_LE",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "X86_32",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 16409,
+            "nme": "X86_64",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          },
+          {
+            "acc": 17,
+            "nme": "identifier",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 17,
+            "nme": "aliases",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 10,
+            "nme": "aliasMap",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/lang/String;Lcom/sedmelluq/lava/common/natives/architecture/ArchitectureType;>;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lcom/sedmelluq/lava/common/natives/architecture/DefaultArchitectureTypes;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/tools/ExecutorTools$EagerlyScalingTaskQueue.class": {
+        "ver": 55,
+        "acc": 32,
+        "nme": "com/sedmelluq/lava/common/tools/ExecutorTools$EagerlyScalingTaskQueue",
+        "super": "java/util/concurrent/LinkedBlockingQueue",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "offer",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Runnable;)Z"
+          },
+          {
+            "nme": "offerDirectly",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Runnable;)Z"
+          },
+          {
+            "nme": "offer",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Object;)Z"
+          }
+        ],
+        "flds": []
+      },
+      "com/sedmelluq/lava/common/tools/DaemonThreadFactory.class": {
+        "ver": 55,
+        "acc": 33,
+        "nme": "com/sedmelluq/lava/common/tools/DaemonThreadFactory",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Runnable;)V"
+          },
+          {
+            "nme": "newThread",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Runnable;)Ljava/lang/Thread;"
+          },
+          {
+            "nme": "getThreadRunnable",
+            "acc": 2,
+            "dsc": "(Ljava/lang/Runnable;)Ljava/lang/Runnable;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "poolNumber",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicInteger;"
+          },
+          {
+            "acc": 18,
+            "nme": "group",
+            "dsc": "Ljava/lang/ThreadGroup;"
+          },
+          {
+            "acc": 18,
+            "nme": "threadNumber",
+            "dsc": "Ljava/util/concurrent/atomic/AtomicInteger;"
+          },
+          {
+            "acc": 18,
+            "nme": "namePrefix",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "exitCallback",
+            "dsc": "Ljava/lang/Runnable;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/tools/ExecutorTools.class": {
+        "ver": 55,
+        "acc": 33,
+        "nme": "com/sedmelluq/lava/common/tools/ExecutorTools",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "shutdownExecutor",
+            "acc": 9,
+            "dsc": "(Ljava/util/concurrent/ExecutorService;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "createEagerlyScalingExecutor",
+            "acc": 9,
+            "dsc": "(IIJILjava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ThreadPoolExecutor;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "WAIT_TIME",
+            "dsc": "J",
+            "val": 1000
+          },
+          {
+            "acc": 25,
+            "nme": "COMPLETED_VOID",
+            "dsc": "Lcom/sedmelluq/lava/common/tools/ExecutorTools$CompletedVoidFuture;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/natives/ResourceNativeLibraryBinaryProvider.class": {
+        "ver": 55,
+        "acc": 33,
+        "nme": "com/sedmelluq/lava/common/natives/ResourceNativeLibraryBinaryProvider",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Class;Ljava/lang/String;)V",
+            "sig": "(Ljava/lang/Class<*>;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getLibraryStream",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/lava/common/natives/architecture/SystemType;Ljava/lang/String;)Ljava/io/InputStream;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 18,
+            "nme": "classLoaderSample",
+            "dsc": "Ljava/lang/Class;",
+            "sig": "Ljava/lang/Class<*>;"
+          },
+          {
+            "acc": 18,
+            "nme": "nativesRoot",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/tools/ExecutorTools$EagerlyScalingRejectionHandler.class": {
+        "ver": 55,
+        "acc": 32,
+        "nme": "com/sedmelluq/lava/common/tools/ExecutorTools$EagerlyScalingRejectionHandler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "rejectedExecution",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Runnable;Ljava/util/concurrent/ThreadPoolExecutor;)V"
+          }
+        ],
+        "flds": []
+      },
+      "com/sedmelluq/lava/common/natives/NativeLibraryLoader$LoadResult.class": {
+        "ver": 55,
+        "acc": 32,
+        "nme": "com/sedmelluq/lava/common/natives/NativeLibraryLoader$LoadResult",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(ZLjava/lang/RuntimeException;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "success",
+            "dsc": "Z"
+          },
+          {
+            "acc": 17,
+            "nme": "exception",
+            "dsc": "Ljava/lang/RuntimeException;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/natives/architecture/OperatingSystemType.class": {
+        "ver": 55,
+        "acc": 1537,
+        "nme": "com/sedmelluq/lava/common/natives/architecture/OperatingSystemType",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "identifier",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "libraryFilePrefix",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "libraryFileSuffix",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": []
+      },
+      "com/sedmelluq/lava/common/natives/architecture/ArchitectureType.class": {
+        "ver": 55,
+        "acc": 1537,
+        "nme": "com/sedmelluq/lava/common/natives/architecture/ArchitectureType",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "identifier",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": []
+      },
+      "com/sedmelluq/lava/common/natives/NativeLibraryLoader.class": {
+        "ver": 55,
+        "acc": 33,
+        "nme": "com/sedmelluq/lava/common/natives/NativeLibraryLoader",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/util/function/Predicate;Lcom/sedmelluq/lava/common/natives/NativeLibraryProperties;Lcom/sedmelluq/lava/common/natives/NativeLibraryBinaryProvider;)V",
+            "sig": "(Ljava/lang/String;Ljava/util/function/Predicate<Lcom/sedmelluq/lava/common/natives/architecture/SystemType;>;Lcom/sedmelluq/lava/common/natives/NativeLibraryProperties;Lcom/sedmelluq/lava/common/natives/NativeLibraryBinaryProvider;)V"
+          },
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "(Ljava/lang/Class;Ljava/lang/String;)Lcom/sedmelluq/lava/common/natives/NativeLibraryLoader;",
+            "sig": "(Ljava/lang/Class<*>;Ljava/lang/String;)Lcom/sedmelluq/lava/common/natives/NativeLibraryLoader;"
+          },
+          {
+            "nme": "createFiltered",
+            "acc": 9,
+            "dsc": "(Ljava/lang/Class;Ljava/lang/String;Ljava/util/function/Predicate;)Lcom/sedmelluq/lava/common/natives/NativeLibraryLoader;",
+            "sig": "(Ljava/lang/Class<*>;Ljava/lang/String;Ljava/util/function/Predicate<Lcom/sedmelluq/lava/common/natives/architecture/SystemType;>;)Lcom/sedmelluq/lava/common/natives/NativeLibraryLoader;"
+          },
+          {
+            "nme": "load",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "loadWithFailureCheck",
+            "acc": 2,
+            "dsc": "()Lcom/sedmelluq/lava/common/natives/NativeLibraryLoader$LoadResult;"
+          },
+          {
+            "nme": "loadInternal",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "loadFromFile",
+            "acc": 2,
+            "dsc": "(Ljava/nio/file/Path;)V"
+          },
+          {
+            "nme": "extractLibraryFromResources",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/lava/common/natives/architecture/SystemType;)Ljava/nio/file/Path;"
+          },
+          {
+            "nme": "prepareExtractionDirectory",
+            "acc": 2,
+            "dsc": "()Ljava/nio/file/Path;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "detectExtractionBaseDirectory",
+            "acc": 2,
+            "dsc": "()Ljava/nio/file/Path;"
+          },
+          {
+            "nme": "detectMatchingSystemType",
+            "acc": 2,
+            "dsc": "()Lcom/sedmelluq/lava/common/natives/architecture/SystemType;"
+          },
+          {
+            "nme": "createDirectoriesWithFullPermissions",
+            "acc": 10,
+            "dsc": "(Ljava/nio/file/Path;)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "DEFAULT_PROPERTY_PREFIX",
+            "dsc": "Ljava/lang/String;",
+            "val": "lava.native."
+          },
+          {
+            "acc": 26,
+            "nme": "DEFAULT_RESOURCE_ROOT",
+            "dsc": "Ljava/lang/String;",
+            "val": "/natives/"
+          },
+          {
+            "acc": 18,
+            "nme": "libraryName",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "systemFilter",
+            "dsc": "Ljava/util/function/Predicate;",
+            "sig": "Ljava/util/function/Predicate<Lcom/sedmelluq/lava/common/natives/architecture/SystemType;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "properties",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/NativeLibraryProperties;"
+          },
+          {
+            "acc": 18,
+            "nme": "binaryProvider",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/NativeLibraryBinaryProvider;"
+          },
+          {
+            "acc": 18,
+            "nme": "lock",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 66,
+            "nme": "previousResult",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/NativeLibraryLoader$LoadResult;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/tools/DaemonThreadFactory$ExitCallbackRunnable.class": {
+        "ver": 55,
+        "acc": 32,
+        "nme": "com/sedmelluq/lava/common/tools/DaemonThreadFactory$ExitCallbackRunnable",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/lava/common/tools/DaemonThreadFactory;Ljava/lang/Runnable;)V"
+          },
+          {
+            "nme": "run",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "wrapExitCallback",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "original",
+            "dsc": "Ljava/lang/Runnable;"
+          },
+          {
+            "acc": 4112,
+            "nme": "this$0",
+            "dsc": "Lcom/sedmelluq/lava/common/tools/DaemonThreadFactory;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/natives/architecture/SystemType.class": {
+        "ver": 55,
+        "acc": 33,
+        "nme": "com/sedmelluq/lava/common/natives/architecture/SystemType",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/lava/common/natives/architecture/ArchitectureType;Lcom/sedmelluq/lava/common/natives/architecture/OperatingSystemType;)V"
+          },
+          {
+            "nme": "formatSystemName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "formatLibraryName",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "detect",
+            "acc": 9,
+            "dsc": "(Lcom/sedmelluq/lava/common/natives/NativeLibraryProperties;)Lcom/sedmelluq/lava/common/natives/architecture/SystemType;"
+          },
+          {
+            "nme": "lambda$detect$1",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$detect$0",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "architectureType",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/ArchitectureType;"
+          },
+          {
+            "acc": 17,
+            "nme": "osType",
+            "dsc": "Lcom/sedmelluq/lava/common/natives/architecture/OperatingSystemType;"
+          }
+        ]
+      },
+      "com/sedmelluq/lava/common/natives/NativeLibraryProperties.class": {
+        "ver": 55,
+        "acc": 1537,
+        "nme": "com/sedmelluq/lava/common/natives/NativeLibraryProperties",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getLibraryPath",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLibraryDirectory",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getExtractionPath",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getSystemName",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLibraryFileNamePrefix",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getLibraryFileNameSuffix",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getArchitectureName",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": []
+      }
+    }
+  }
+}
