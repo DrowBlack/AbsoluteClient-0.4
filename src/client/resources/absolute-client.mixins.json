@@ -48,7 +48,8 @@
     "BackgroundRendererMixin",
     "WorldRendererMixin",
     "ClientWorldPropertiesMixin",
-    "IMinecraftClientAccessor"
+    "IMinecraftClientAccessor",
+    "IClientWorld"
   ],
   "client": [
     "LightmapTextureManagerMixin",

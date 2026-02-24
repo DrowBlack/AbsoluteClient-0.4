@@ -124,6 +124,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.misc.Reach());
         modules.add(new com.absolute.client.module.impl.misc.ProxyChanger());
         modules.add(new com.absolute.client.module.impl.misc.FastPlace());
+        modules.add(new com.absolute.client.module.impl.misc.PenisBuilder());
 
         // Player
         modules.add(new com.absolute.client.module.impl.player.NoServerRotate());
