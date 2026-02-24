@@ -2,6 +2,7 @@ package com.absolute.client.mixin;
 
 import com.absolute.client.module.ModuleManager;
 import com.absolute.client.module.impl.render.FreeCam;
+import com.absolute.client.module.impl.render.Freelook;
 import net.minecraft.client.render.Camera;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.BlockView;
@@ -30,9 +31,14 @@ public abstract class CameraMixin {
     @ModifyArgs(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/Camera;setRotation(FF)V"))
     private void onSetRotation(Args args) {
         FreeCam freeCam = ModuleManager.INSTANCE.getModule(FreeCam.class);
+        Freelook freelook = ModuleManager.INSTANCE.getModule(Freelook.class);
+
         if (freeCam != null && freeCam.isEnabled()) {
             args.set(0, freeCam.getFakeYaw());
             args.set(1, freeCam.getFakePitch());
+        } else if (freelook != null && freelook.isEnabled()) {
+            args.set(0, Freelook.xRot);
+            args.set(1, Freelook.yRot);
         }
     }
     

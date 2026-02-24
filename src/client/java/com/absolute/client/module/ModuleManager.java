@@ -147,6 +147,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.Particles());
         modules.add(new com.absolute.client.module.impl.render.Trails());
         modules.add(new com.absolute.client.module.impl.render.TimeChanger());
+        modules.add(new com.absolute.client.module.impl.render.Freelook());
 
         modules.add(new com.absolute.client.module.impl.render.TargetFireflyFX());
         modules.add(new com.absolute.client.module.impl.render.JumpCircle());
