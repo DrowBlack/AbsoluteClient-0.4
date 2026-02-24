@@ -8,11 +8,13 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 
@@ -76,36 +78,51 @@ public class PenisBuilder extends Module {
     }
 
     private boolean executePlacement(PlacementStep step) {
-        int slot = findBlockSlot();
-        if (slot == -1) return false;
+    int slot = findBlockSlot();
+    if (slot == -1 || mc.world == null || mc.player == null) return false;
 
-        // 1.21.4 Sequence ID (Grim Bypass için kritik)
-        int sequence = ((IClientWorld) mc.world).getPendingUpdateManager().getSequence();
+    // Mixin üzerinden Sequence ID çekiyoruz (Grim Bypass)
+    int sequence = ((IClientWorld) mc.world).getPendingUpdateManager().getSequence();
 
-        int oldSlot = mc.player.getInventory().selectedSlot;
-        if (oldSlot != slot) {
-            sendPacket(new UpdateSelectedSlotC2SPacket(slot));
-        }
-
-        // Grim "PositionPlace" düzeltmesi: HitVec tam merkez olmalı
-        Vec3d hitVec = new Vec3d(
-            step.neighbor.getX() + 0.5 + step.side.getOffsetX() * 0.4,
-            step.neighbor.getY() + 0.5 + step.side.getOffsetY() * 0.4,
-            step.neighbor.getZ() + 0.5 + step.side.getOffsetZ() * 0.4
-        );
-
-        BlockHitResult hit = new BlockHitResult(hitVec, step.side, step.neighbor, false);
-
-        // Paketleri gönder
-        sendPacket(new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, hit, sequence));
-        sendPacket(new HandSwingC2SPacket(Hand.MAIN_HAND));
-
-        if (currentStep == steps.size() - 1 && oldSlot != slot) {
-            sendPacket(new UpdateSelectedSlotC2SPacket(oldSlot));
-        }
-        
-        return true;
+    int oldSlot = mc.player.getInventory().selectedSlot;
+    if (oldSlot != slot) {
+        sendPacket(new UpdateSelectedSlotC2SPacket(slot));
     }
+
+    // Grim/Vulcan için tam merkez koordinatları
+    Vec3d hitVec = new Vec3d(
+        step.neighbor.getX() + 0.5 + step.side.getOffsetX() * 0.45,
+        step.neighbor.getY() + 0.5 + step.side.getOffsetY() * 0.45,
+        step.neighbor.getZ() + 0.5 + step.side.getOffsetZ() * 0.45
+    );
+
+    // SILENT ROTATION: Sunucuya bloğa bakıyormuşuz gibi paket gönderiyoruz
+    // Bu Grim'in RotationPlace v1.21.4 kontrolünü geçer.
+    float[] rotations = calculateRotations(hitVec);
+    sendPacket(new PlayerMoveC2SPacket.LookAndOnGround(rotations[0], rotations[1], mc.player.isOnGround(), false));
+
+    BlockHitResult hit = new BlockHitResult(hitVec, step.side, step.neighbor, false);
+
+    // 1.21.4 Interact
+    sendPacket(new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, hit, sequence));
+    sendPacket(new HandSwingC2SPacket(Hand.MAIN_HAND));
+
+    if (currentStep == steps.size() - 1 && oldSlot != slot) {
+        sendPacket(new UpdateSelectedSlotC2SPacket(oldSlot));
+    }
+    
+    return true;
+}
+
+// Basit Rotation Helper
+private float[] calculateRotations(Vec3d target) {
+    Vec3d diff = target.subtract(mc.player.getEyePos());
+    double diffXZ = Math.sqrt(diff.x * diff.x + diff.z * diff.z);
+    float yaw = (float) Math.toDegrees(Math.atan2(diff.z, diff.x)) - 90F;
+    float pitch = (float) -Math.toDegrees(Math.atan2(diff.y, diffXZ));
+    return new float[]{mc.player.getYaw() + MathHelper.wrapDegrees(yaw - mc.player.getYaw()), 
+                       mc.player.getPitch() + MathHelper.wrapDegrees(pitch - mc.player.getPitch())};
+}
 
     private int findBlockSlot() {
         for (int i = 0; i < 9; i++) {
