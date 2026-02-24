@@ -160,6 +160,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.render.KillEffect());
         modules.add(new com.absolute.client.module.impl.render.ParticleTrail());
         modules.add(new com.absolute.client.module.impl.render.Atmosphere());
+        modules.add(new com.absolute.client.module.impl.render.ModelFX());
 
         // Target ESP Modules (crosshair-based target tracking)
         modules.add(new com.absolute.client.module.impl.render.TargetESP());
@@ -201,6 +202,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.hud.TpsHudModule());
         // modules.add(new com.absolute.client.module.impl.hud.ReachDisplayHudModule());
         modules.add(new com.absolute.client.module.impl.hud.CoordinatesHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.GifHudModule());
+        modules.add(new com.absolute.client.module.impl.hud.LinkImageHudModule());
 
         // Games Modules
         modules.add(new com.absolute.client.module.impl.games.TetrisModule());

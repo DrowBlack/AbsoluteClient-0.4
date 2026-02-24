@@ -225,9 +225,19 @@ public class Panel {
                             setY += 16;
                         } else if (set instanceof StringSetting) {
                             StringSetting strSet = (StringSetting) set;
-                            ClickGUI gui = (ClickGUI) mc.currentScreen;
-                            boolean isEditing = (gui != null && gui.editingStringSetting == strSet);
-                            String displayValue = isEditing ? gui.stringEditBuffer + "_" : strSet.getValue();
+                            boolean isEditing = false;
+                            String displayValue = strSet.getValue();
+                            
+                            // Check if we're in ClickGUI or HudEditorScreen
+                            if (mc.currentScreen instanceof ClickGUI) {
+                                ClickGUI gui = (ClickGUI) mc.currentScreen;
+                                isEditing = (gui.editingStringSetting == strSet);
+                                displayValue = isEditing ? gui.stringEditBuffer + "_" : strSet.getValue();
+                            } else if (mc.currentScreen instanceof com.absolute.client.ui.clickgui.HudEditorScreen) {
+                                com.absolute.client.ui.clickgui.HudEditorScreen hudEditor = (com.absolute.client.ui.clickgui.HudEditorScreen) mc.currentScreen;
+                                isEditing = (hudEditor.editingStringSetting == strSet);
+                                displayValue = isEditing ? hudEditor.stringEditBuffer + "_" : strSet.getValue();
+                            }
 
                             RenderUtil2.drawText(ctx, strSet.getName() + ": §7" + displayValue,
                                     (int) x + 12, (int) setY + 4, setTextColor);

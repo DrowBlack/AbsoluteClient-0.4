@@ -1,0 +1,132 @@
+{
+  "textureSize": [64, 64],
+  "bones": {
+    "head": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [0, 0],
+          "offset": [-4, 20, -4],
+          "dimensions": [8, 8, 8]
+        }
+      ]
+    },
+    "quills_back": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [30, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [32, 0],
+          "offset": [-3, 18, 4],
+          "dimensions": [6, 8, 2]
+        }
+      ]
+    },
+    "quills_left": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, -30]
+      },
+      "cuboids": [
+        {
+          "uv": [48, 0],
+          "offset": [-6, 18, -2],
+          "dimensions": [2, 6, 4]
+        }
+      ]
+    },
+    "quills_right": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 30]
+      },
+      "cuboids": [
+        {
+          "uv": [48, 10],
+          "offset": [4, 18, -2],
+          "dimensions": [2, 6, 4]
+        }
+      ]
+    },
+    "body": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [0, 16],
+          "offset": [-3, 12, -2],
+          "dimensions": [6, 8, 4]
+        }
+      ]
+    },
+    "arms_left": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [20, 16],
+          "offset": [-5, 12, -1.5],
+          "dimensions": [2, 8, 3]
+        }
+      ]
+    },
+    "arms_right": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [30, 16],
+          "offset": [3, 12, -1.5],
+          "dimensions": [2, 8, 3]
+        }
+      ]
+    },
+    "legs_left": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [0, 28],
+          "offset": [-3, 4, -1.5],
+          "dimensions": [3, 8, 3]
+        },
+        {
+          "uv": [0, 39],
+          "offset": [-4, 0, -3],
+          "dimensions": [4, 4, 6]
+        }
+      ]
+    },
+    "legs_right": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [12, 28],
+          "offset": [0, 4, -1.5],
+          "dimensions": [3, 8, 3]
+        },
+        {
+          "uv": [12, 39],
+          "offset": [0, 0, -3],
+          "dimensions": [4, 4, 6]
+        }
+      ]
+    }
+  }
+}
