@@ -26,9 +26,7 @@ public class FontRenderers {
     public static FontRenderer nursultan;
     public static FontRenderer penus;
     public static FontRenderer sora;
-    public static FontRenderer woveline;
     public static FontRenderer glyphter;
-    public static FontRenderer regular;
     public static FontRenderer gilroy;
     public static FontRenderer mc;
     public static FontRenderer minecraft;

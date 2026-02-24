@@ -32,7 +32,9 @@ public class BiomeHudModule extends Module {
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled() || mc.player == null || mc.world == null) return;
         
-        RegistryEntry<Biome> biome = mc.world.getBiome(mc.player.getBlockPos());
+        context.getMatrices().push();
+        
+        net.minecraft.registry.entry.RegistryEntry<net.minecraft.world.biome.Biome> biome = mc.world.getBiome(mc.player.getBlockPos());
         String biomeName = "Unknown";
         
         try {
@@ -45,31 +47,28 @@ public class BiomeHudModule extends Module {
             biomeName = "Unknown";
         }
 
-        String text = "🌍 " + biomeName;
-        int width = mc.textRenderer.getWidth(text) + 20;
-        int height = 20;
+        String value = biomeName;
         
-        // Glass panel background
-        int colorInt = bgColor.getRGB();
+        int valueW = RenderUtil2.getTextWidth(value);
+        int panelWidth = valueW + 8;
+        int panelHeight = 15;
+        
+        // Background
+        int baseBgInt = bgColor.getRGB();
         int alphaValue = (int)bgAlpha.getValue().doubleValue();
-        Color base = new Color(colorInt);
-        Color finalColor = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        java.awt.Color base = new java.awt.Color(baseBgInt);
+        int bg = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue).getRGB();
         
-        try {
-            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
-                context, x, y, width, height, 8, 
-                finalColor, 8.0f, 1.0f
-            );
-        } catch (Exception e) {
-            RenderUtil2.drawRoundedRect(context, x, y, width, height, 8, finalColor.getRGB());
-        }
-        
-        // Text color
         int displayColor = useThemeColor.getValue() ? 
             com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : 
             textColor.getRGB();
         
-        context.drawText(mc.textRenderer, text, x + 10, y + 6, displayColor, true);
+        float textY = y + (panelHeight - RenderUtil2.getFontHeight()) / 2f + 0.5f;
+        
+        RenderUtil2.drawRoundedRect(context, x, y, panelWidth, panelHeight, 4, bg);
+        RenderUtil2.drawText(context, value, x + 4, textY, displayColor, false);
+        
+        context.getMatrices().pop();
     }
     
     private String capitalize(String str) {

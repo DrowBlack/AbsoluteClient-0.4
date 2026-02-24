@@ -122,6 +122,8 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.misc.NameProtect());
         modules.add(new com.absolute.client.module.impl.misc.MapArtCollectModule());
         modules.add(new com.absolute.client.module.impl.misc.Reach());
+        modules.add(new com.absolute.client.module.impl.misc.ProxyChanger());
+        modules.add(new com.absolute.client.module.impl.misc.FastPlace());
 
         // Player
         modules.add(new com.absolute.client.module.impl.player.NoServerRotate());

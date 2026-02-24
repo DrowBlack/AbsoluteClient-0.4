@@ -54,36 +54,36 @@ public class TpsHudModule extends Module {
         lastUpdate = currentTime;
     }
     
+    private float tpsAnim = 20.0f;
+    
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled()) return;
         
-        String text = String.format("TPS: %.1f", tps);
-        int width = mc.textRenderer.getWidth(text) + 16;
-        int height = 20;
+        context.getMatrices().push();
         
-        int color = tps >= 19 ? 0xFF00FF00 : tps >= 15 ? 0xFFFFFF00 : 0xFFFF0000;
+        // Smooth animation
+        tpsAnim += (tps - tpsAnim) * 0.05f;
         
-        if (enableGlow.getValue()) {
-            int glowColor = (color & 0x00FFFFFF) | 0x33000000;
-            RenderUtil2.drawGlowAnimation(context, x - 2, y - 2, width + 4, height + 4, 10, glowColor);
-        }
-                // Glass panel background
-        int colorInt = backgroundColor.getRGB();
-        int alphaValue = (colorInt >> 24) & 0xFF;
-        java.awt.Color base = new java.awt.Color(colorInt);
-        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        String value = String.format("%.1f TPS", tpsAnim);
         
-        try {
-            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
-                context, x, y, width, height, 6, 
-                finalColor, 8.0f, 1.0f
-            );
-        } catch (Exception e) {
-            RenderUtil2.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
-        }
-        RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, 6, 1, (color & 0x00FFFFFF) | 0x88000000);
+        int valueW = RenderUtil2.getTextWidth(value);
+        int panelWidth = valueW + 8;
+        int panelHeight = 15;
         
-        context.drawText(mc.textRenderer, text, x + 8, y + 6, textColor.getRGB(), true);
+        // Background
+        int baseBgInt = backgroundColor.getRGB();
+        int alphaValue = (baseBgInt >> 24) & 0xFF;
+        java.awt.Color bgBase = new java.awt.Color(baseBgInt);
+        int bg = new java.awt.Color(bgBase.getRed(), bgBase.getGreen(), bgBase.getBlue(), alphaValue).getRGB();
+        
+        int displayColor = accentColor.getRGB();
+        
+        float textY = y + (panelHeight - RenderUtil2.getFontHeight()) / 2f + 0.5f;
+        
+        RenderUtil2.drawRoundedRect(context, x, y, panelWidth, panelHeight, 4, bg);
+        RenderUtil2.drawText(context, value, x + 4, textY, displayColor, false);
+        
+        context.getMatrices().pop();
     }
     
     public int getWidth() { return 100; }

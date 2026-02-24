@@ -187,8 +187,11 @@ public class HudEditorScreen extends Screen {
                     } else if (button == 1) {
                         mod.expanded = !mod.expanded;
                     } else if (button == 2) {
-                        mod.binding = true;
-                        mod.bind = "...";
+                        // HUD modülleri keybind alamaz
+                        if (mod.getCategory() != com.absolute.client.module.Category.HUD) {
+                            mod.binding = true;
+                            mod.bind = "...";
+                        }
                     }
                     return true;
                 }

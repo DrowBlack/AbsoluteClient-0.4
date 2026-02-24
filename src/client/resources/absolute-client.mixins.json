@@ -47,10 +47,12 @@
     "ParticleManagerMixin",
     "BackgroundRendererMixin",
     "WorldRendererMixin",
-    "ClientWorldPropertiesMixin"
+    "ClientWorldPropertiesMixin",
+    "IMinecraftClientAccessor"
   ],
   "client": [
-    "LightmapTextureManagerMixin"
+    "LightmapTextureManagerMixin",
+    "MixinMultiplayerScreen"
   ],
   "injectors": {
     "defaultRequire": 1

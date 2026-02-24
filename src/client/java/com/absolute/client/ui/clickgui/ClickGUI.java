@@ -410,8 +410,11 @@ public class ClickGUI extends Screen {
                                 mod.expanded = !mod.expanded;
                             }
                         } else if (button == 2) {
-                            mod.binding = true;
-                            mod.bind = "...";
+                            // HUD modülleri keybind alamaz
+                            if (mod.getCategory() != com.absolute.client.module.Category.HUD) {
+                                mod.binding = true;
+                                mod.bind = "...";
+                            }
                         }
                         return true;
                     }

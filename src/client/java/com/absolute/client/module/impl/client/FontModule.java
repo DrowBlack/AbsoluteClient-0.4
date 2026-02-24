@@ -30,9 +30,7 @@ public class FontModule extends Module {
             FontRenderers.thglitch = FontRenderers.create(20, "mc");
             FontRenderers.thglitch = FontRenderers.create(20, "penus");
             FontRenderers.thglitch = FontRenderers.create(20, "nursultan");
-            FontRenderers.thglitch = FontRenderers.create(20, "regular");
             FontRenderers.thglitch = FontRenderers.create(20, "sora");
-            FontRenderers.thglitch = FontRenderers.create(20, "woveline");
             FontRenderers.thglitch = FontRenderers.create(20, "Glyphter");
         } catch (Exception e) {
             System.err.println("Failed to load fonts!");

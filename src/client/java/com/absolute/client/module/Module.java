@@ -124,6 +124,10 @@ public abstract class Module {
     }
 
     public void setKey(int key) {
+        // HUD modülleri keybind alamaz
+        if (this.category == Category.HUD) {
+            return;
+        }
         this.key = key;
     }
 

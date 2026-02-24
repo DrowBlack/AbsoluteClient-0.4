@@ -1,6 +1,7 @@
 package com.absolute.client.mixin;
 
 import com.absolute.client.util.RotationUtils;
+import io.netty.channel.ChannelHandlerContext;
 import net.minecraft.network.ClientConnection;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
@@ -31,6 +32,7 @@ public class ClientConnectionMixin {
             return;
         }
 
+        // Silent Rotation Update Fix
         if (packet instanceof PlayerMoveC2SPacket && RotationUtils.isSilentUpdate()) {
             PlayerMoveC2SPacket movePacket = (PlayerMoveC2SPacket) packet;
             if (movePacket.changesLook()) {
@@ -48,8 +50,9 @@ public class ClientConnectionMixin {
             }
         }
     }
+
     @Inject(method = "channelRead0", at = @At("HEAD"), cancellable = true)
-    private void onChannelRead0(io.netty.channel.ChannelHandlerContext channelHandlerContext, Packet<?> packet, CallbackInfo ci) {
+    private void onChannelRead0(ChannelHandlerContext context, Packet<?> packet, CallbackInfo ci) {
         com.absolute.client.event.PacketEvent event = new com.absolute.client.event.PacketEvent(packet, com.absolute.client.event.PacketEvent.Type.RECEIVE);
         com.absolute.client.module.ModuleManager.INSTANCE.onPacketReceive(event);
         if (event.isCancelled()) {

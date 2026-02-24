@@ -42,64 +42,45 @@ public class DirectionHudModule extends Module {
         addSetting(enableGlow);
     }
     
+    private float yawAnim = 0;
+    
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled() || mc.player == null) return;
         
-        float yaw = MathHelper.wrapDegrees(mc.player.getYaw());
-        String direction = getDirection(yaw);
-        String axis = getAxis(yaw);
+        context.getMatrices().push();
         
-        String text = "";
-        switch (displayMode.getValue()) {
-            case "Compass":
-                text = "➤ " + direction;
-                if (showDegrees.getValue()) {
-                    text += String.format(" (%.0f°)", (yaw + 180) % 360);
-                }
-                if (showAxis.getValue()) {
-                    text += " [" + axis + "]";
-                }
-                break;
-            case "Simple":
-                text = direction;
-                if (showDegrees.getValue()) {
-                    text += String.format(" %.0f°", (yaw + 180) % 360);
-                }
-                break;
-            case "Detailed":
-                text = String.format("Facing: %s [%s] %.1f°", direction, axis, (yaw + 180) % 360);
-                break;
+        float yaw = net.minecraft.util.math.MathHelper.wrapDegrees(mc.player.getYaw());
+        yawAnim += (yaw - yawAnim) * 0.05f;
+        
+        String direction = getDirection(yawAnim);
+        String axis = getAxis(yawAnim);
+        
+        String value = direction;
+        if (showDegrees.getValue()) {
+            value += String.format(" %.0f°", (yawAnim + 180) % 360);
+        }
+        if (showAxis.getValue()) {
+            value += " [" + axis + "]";
         }
         
-        int width = mc.textRenderer.getWidth(text) + 16;
-        int height = 20;
+        int valueW = RenderUtil2.getTextWidth(value);
+        int panelWidth = valueW + 8;
+        int panelHeight = 15;
         
-        // Background with glow
-        if (enableGlow.getValue()) {
-            int glowColor = (accentColor.getRGB() & 0x00FFFFFF) | 0x33000000;
-            RenderUtil2.drawGlowAnimation(context, x - 2, y - 2, width + 4, height + 4, 10, glowColor);
-        }
-                // Glass panel background
-        int colorInt = backgroundColor.getRGB();
-        int alphaValue = (colorInt >> 24) & 0xFF;
-        java.awt.Color base = new java.awt.Color(colorInt);
-        java.awt.Color finalColor = new java.awt.Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        // Background
+        int baseBgInt = backgroundColor.getRGB();
+        int alphaValue = (baseBgInt >> 24) & 0xFF;
+        java.awt.Color bgBase = new java.awt.Color(baseBgInt);
+        int bg = new java.awt.Color(bgBase.getRed(), bgBase.getGreen(), bgBase.getBlue(), alphaValue).getRGB();
         
-        try {
-            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
-                context, x, y, width, height, 6, 
-                finalColor, 8.0f, 1.0f
-            );
-        } catch (Exception e) {
-            RenderUtil2.drawRoundedRect(context, x, y, width, height, 6, backgroundColor.getRGB());
-        }
+        int displayColor = accentColor.getRGB();
         
-        // Border
-        RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, 6, 1, 
-            (accentColor.getRGB() & 0x00FFFFFF) | 0x88000000);
+        float textY = y + (panelHeight - RenderUtil2.getFontHeight()) / 2f + 0.5f;
         
-        // Text
-        context.drawText(mc.textRenderer, text, x + 8, y + 6, textColor.getRGB(), true);
+        RenderUtil2.drawRoundedRect(context, x, y, panelWidth, panelHeight, 4, bg);
+        RenderUtil2.drawText(context, value, x + 4, textY, displayColor, false);
+        
+        context.getMatrices().pop();
     }
     
     private String getDirection(float yaw) {

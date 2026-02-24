@@ -21,6 +21,7 @@ public class CommandManager {
         commands.add(new BindsCommand());
         commands.add(new PresetCommand());
         commands.add(new FolderCommand());
+        commands.add(new ProxyCommand());
     }
 
     public List<Command> getCommands() {

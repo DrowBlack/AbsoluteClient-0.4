@@ -29,44 +29,51 @@ public class CoordinatesHudModule extends Module {
         addSetting(showDecimals);
     }
     
+    private float xAnim = 0, yAnim = 0, zAnim = 0;
+    
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled() || mc.player == null) return;
         
-        double x = mc.player.getX();
-        double y = mc.player.getY();
-        double z = mc.player.getZ();
+        context.getMatrices().push();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         
-        String text;
+        // Smooth animations
+        float currentX = (float) mc.player.getX();
+        float currentY = (float) mc.player.getY();
+        float currentZ = (float) mc.player.getZ();
+        
+        xAnim += (currentX - xAnim) * 0.05f;
+        yAnim += (currentY - yAnim) * 0.05f;
+        zAnim += (currentZ - zAnim) * 0.05f;
+        
+        String value;
         if (showDecimals.getValue()) {
-            text = String.format("XYZ %.1f %.1f %.1f", x, y, z);
+            value = String.format("%.1f, %.1f, %.1f", xAnim, yAnim, zAnim);
         } else {
-            text = String.format("XYZ %d %d %d", (int)x, (int)y, (int)z);
+            value = String.format("%d, %d, %d", (int)xAnim, (int)yAnim, (int)zAnim);
         }
         
-        int width = mc.textRenderer.getWidth(text) + 20;
-        int height = 20;
+        int valueW = RenderUtil2.getTextWidth(value);
+        int panelWidth = valueW + 8;
+        int panelHeight = 15;
         
-        // Glass panel background
-        int colorInt = bgColor.getRGB();
+        // Background
+        int baseBgInt = bgColor.getRGB();
         int alphaValue = (int)bgAlpha.getValue().doubleValue();
-        Color base = new Color(colorInt);
-        Color finalColor = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue);
+        Color base = new Color(baseBgInt);
+        int bg = new Color(base.getRed(), base.getGreen(), base.getBlue(), alphaValue).getRGB();
         
-        try {
-            com.absolute.client.util.glass.GlassRenderUtil.drawGlassRect(
-                context, this.x, this.y, width, height, 8, 
-                finalColor, 8.0f, 1.0f
-            );
-        } catch (Exception e) {
-            RenderUtil2.drawRoundedRect(context, this.x, this.y, width, height, 8, finalColor.getRGB());
-        }
-        
-        // Text color
         int displayColor = useThemeColor.getValue() ? 
             com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : 
             textColor.getRGB();
         
-        context.drawText(mc.textRenderer, text, this.x + 10, this.y + 6, displayColor, true);
+        float textY = this.y + (panelHeight - RenderUtil2.getFontHeight()) / 2f + 0.5f;
+        
+        RenderUtil2.drawRoundedRect(context, this.x, this.y, panelWidth, panelHeight, 4, bg);
+        RenderUtil2.drawText(context, value, this.x + 4, textY, displayColor, false);
+        
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        context.getMatrices().pop();
     }
     
     public int getWidth() { return 150; }

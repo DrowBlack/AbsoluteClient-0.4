@@ -9,6 +9,7 @@ import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.RenderUtil2;
 import net.minecraft.client.gui.DrawContext;
 import org.lwjgl.glfw.GLFW;
+import java.awt.Color;
 
 public class FpsHudModule extends Module {
     private final ColorSetting backgroundColor;
@@ -99,184 +100,40 @@ public class FpsHudModule extends Module {
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled()) return;
         
-        int fps = Math.round(smoothFps);
-        if (fps == 0) fps = mc.getCurrentFps();
+        context.getMatrices().push();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         
-        String text;
-        switch (displayMode.getValue()) {
-            case "Glass":
-            case "Modern":
-                text = showLabel.getValue() ? "FPS: " + fps : String.valueOf(fps);
-                renderModern(context, text, fps);
-                break;
-            case "Compact":
-                text = showLabel.getValue() ? "FPS " + fps : String.valueOf(fps);
-                renderCompact(context, text, fps);
-                break;
-            case "Minimal":
-                text = String.valueOf(fps);
-                renderMinimal(context, text, fps);
-                break;
-            case "Classic":
-                text = showLabel.getValue() ? "FPS: " + fps : String.valueOf(fps);
-                renderClassic(context, text, fps);
-                break;
-        }
-    }
-    
-    private void renderModern(DrawContext context, String text, int fps) {
-        float scale = panelScale.getValue().floatValue();
-        int baseWidth = mc.textRenderer.getWidth(text) + 24;
-        int baseHeight = 24;
+        // Smooth FPS animation
+        smoothFps += (mc.getCurrentFps() - smoothFps) * 0.05f;
         
-        int width = (int)(baseWidth * scale);
-        int height = (int)(baseHeight * scale);
-        int radius = cornerRadius.getValue().intValue();
+        String value = Math.round(smoothFps) + " FPS";
         
-        // Pulse animation
-        if (enablePulse.getValue()) {
-            float pulseScale = 1.0f + (float)Math.sin(System.currentTimeMillis() / 500.0) * 0.05f;
-            width = (int)(width * pulseScale);
-            height = (int)(height * pulseScale);
-        }
+        int valueW = RenderUtil2.getTextWidth(value);
+        int panelWidth = valueW + 8;
+        int panelHeight = 15;
         
-        int bgColor = applyAlpha(backgroundColor.getRGB(), fadeAnimation);
-        int accent = applyAlpha(getFpsColor(fps), fadeAnimation);
+        // Background
+        int baseBgInt = backgroundColor.getRGB();
+        int alphaValue = (baseBgInt >> 24) & 0xFF;
+        Color bgBase = new Color(baseBgInt);
+        int bg = new Color(bgBase.getRed(), bgBase.getGreen(), bgBase.getBlue(), alphaValue).getRGB();
         
-        // Blur effect
-        if (enableBlur.getValue()) {
-            for (int i = 3; i >= 1; i--) {
-                float expand = i * 2.0f;
-                int blurAlpha = (int)(10 + i * 3);
-                int blurColor = (blurAlpha << 24) | 0x000000;
-                RenderUtil2.drawRoundedRect(context, x - expand, y - expand, 
-                    width + expand * 2, height + expand * 2, radius + expand * 0.3f, blurColor);
-            }
-        }
+        // Theme or accent color
+        int displayColor = colorMode.getValue().equals("Theme") ? 
+            com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : 
+            accentColor.getRGB();
         
-        // Shadow
-        if (enableShadow.getValue()) {
-            RenderUtil2.drawRoundedRect(context, x + 2, y + 2, width, height, radius, 0x40000000);
-        }
+        float textY = y + (panelHeight - RenderUtil2.getFontHeight()) / 2f + 0.5f;
         
-        // Glow
-        if (enableGlow.getValue()) {
-            int glowSize = glowIntensity.getValue().intValue();
-            int glowColor = (accent & 0x00FFFFFF) | 0x30000000;
-            RenderUtil2.drawGlowAnimation(context, x - 2, y - 2, width + 4, height + 4, glowSize, glowColor);
-        }
+        RenderUtil2.drawRoundedRect(context, x, y, panelWidth, panelHeight, 4, bg);
+        RenderUtil2.drawText(context, value, x + 4, textY, displayColor, false);
         
-        // Glass panel
-        RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, bgColor);
-        
-        // Border outline (NO left vertical bar)
-        if (enableBorder.getValue() && !borderStyle.getValue().equals("None")) {
-            switch (borderStyle.getValue()) {
-                case "Solid":
-                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 2, applyAlpha(accent, fadeAnimation * 0.8f));
-                    break;
-                case "Gradient":
-                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 2, applyAlpha(accent, fadeAnimation));
-                    break;
-                case "Glow":
-                    RenderUtil2.drawRoundedRectOutline(context, x - 1, y - 1, width + 2, height + 2, radius + 1, 1, applyAlpha(accent, fadeAnimation * 0.6f));
-                    RenderUtil2.drawRoundedRectOutline(context, x, y, width, height, radius, 2, accent);
-                    break;
-            }
-        }
-        
-        // FPS color indicator
-        if (colorIndicator.getValue()) {
-            int indicatorColor;
-            if (fps >= 60) {
-                indicatorColor = 0xFF00FF00;
-            } else if (fps >= 30) {
-                indicatorColor = 0xFFFFFF00;
-            } else {
-                indicatorColor = 0xFFFF0000;
-            }
-            int r = (int)(4 * scale); RenderUtil2.drawRoundedRect(context, x + (int)(10 * scale) - r, (int)(y + height / 2f) - r, r * 2, r * 2, r, indicatorColor);
-        }
-        
-        // Text
-        int textX = colorIndicator.getValue() ? x + (int)(18 * scale) : x + (int)(8 * scale);
-        context.drawText(mc.textRenderer, text, textX, y + (int)(8 * scale), applyAlpha(textColor.getRGB(), fadeAnimation), true);
-    }
-    
-    private void renderCompact(DrawContext context, String text, int fps) {
-        float scale = panelScale.getValue().floatValue();
-        int width = (int)((mc.textRenderer.getWidth(text) + 16) * scale);
-        int height = (int)(20 * scale);
-        int radius = cornerRadius.getValue().intValue();
-        
-        RenderUtil2.drawRoundedRect(context, x, y, width, height, radius, backgroundColor.getRGB());
-        context.drawText(mc.textRenderer, text, x + (int)(8 * scale), y + (int)(6 * scale), textColor.getRGB(), true);
-    }
-    
-    private void renderMinimal(DrawContext context, String text, int fps) {
-        // Using mc.textRenderer
-        
-        // FPS color
-        int color;
-        if (fps >= 60) {
-            color = 0xFF00FF00;
-        } else if (fps >= 30) {
-            color = 0xFFFFFF00;
-        } else {
-            color = 0xFFFF0000;
-        }
-        
-        context.drawTextWithShadow(mc.textRenderer, text, (int)x, (int)y, color);
-    }
-    
-    private void renderClassic(DrawContext context, String text, int fps) {
-        // Classic mode: Simple black background, white text, no effects
-        int width = mc.textRenderer.getWidth(text) + 8;
-        int height = mc.textRenderer.fontHeight + 4;
-        
-        // Simple black background
-        context.fill(x, y, x + width, y + height, 0xC0000000);
-        
-        // White text, no shadow
-        context.drawText(mc.textRenderer, text, x + 4, y + 2, 0xFFFFFFFF, false);
-    }
-    
-    private int getFpsColor(int fps) {
-        String mode = colorMode.getValue();
-        
-        if (mode.equals("Gradient")) {
-            // Gradient based on FPS (0-144 range)
-            float t = Math.min(fps / 144.0f, 1.0f);
-            return lerpColor(gradientStartColor.getRGB(), gradientEndColor.getRGB(), t);
-        } else if (mode.equals("Theme")) {
-            return com.absolute.client.ui.ThemeManager.getCurrentThemeColor();
-        } else {
-            return accentColor.getRGB();
-        }
-    }
-    
-    private int lerpColor(int c1, int c2, float t) {
-        int a1 = (c1 >> 24) & 0xFF, r1 = (c1 >> 16) & 0xFF, g1 = (c1 >> 8) & 0xFF, b1 = c1 & 0xFF;
-        int a2 = (c2 >> 24) & 0xFF, r2 = (c2 >> 16) & 0xFF, g2 = (c2 >> 8) & 0xFF, b2 = c2 & 0xFF;
-        
-        int a = (int)(a1 + (a2 - a1) * t);
-        int r = (int)(r1 + (r2 - r1) * t);
-        int g = (int)(g1 + (g2 - g1) * t);
-        int b = (int)(b1 + (b2 - b1) * t);
-        
-        return (a << 24) | (r << 16) | (g << 8) | b;
-    }
-    
-    private int applyAlpha(int color, float alpha) {
-        int a = (int) ((color >> 24 & 0xFF) * alpha);
-        int r = (color >> 16) & 0xFF;
-        int g = (color >> 8) & 0xFF;
-        int b = color & 0xFF;
-        return (a << 24) | (r << 16) | (g << 8) | b;
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        context.getMatrices().pop();
     }
     
     public int getWidth() { return 80; }
-    public int getHeight() { return 24; }
+    public int getHeight() { return 15; }
     public int getX() { return x; }
     public int getY() { return y; }
     public void setPosition(int x, int y) { this.x = x; this.y = y; }

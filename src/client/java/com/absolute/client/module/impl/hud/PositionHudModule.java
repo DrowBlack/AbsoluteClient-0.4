@@ -21,16 +21,46 @@ public class PositionHudModule extends Module {
         addSetting(color);
     }
     
+    private float xAnim = 0, yAnim = 0, zAnim = 0;
+    
     public void render(DrawContext context, int screenWidth, int screenHeight) {
         if (!isEnabled() || mc.player == null) return;
         
-        double px = mc.player.getX();
-        double py = mc.player.getY();
-        double pz = mc.player.getZ();
+        context.getMatrices().push();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         
-        String text = String.format("X: %.1f Y: %.1f Z: %.1f", px, py, pz);
-        int renderColor = useThemeColor.getValue() ? com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : color.getRGB();
-        context.drawText(mc.textRenderer, text, x, y, renderColor, true);
+        // Smooth animations
+        float currentX = (float) mc.player.getX();
+        float currentY = (float) mc.player.getY();
+        float currentZ = (float) mc.player.getZ();
+        
+        xAnim += (currentX - xAnim) * 0.05f;
+        yAnim += (currentY - yAnim) * 0.05f;
+        zAnim += (currentZ - zAnim) * 0.05f;
+        
+        String label = "pos: ";
+        String value = String.format("%.1f, %.1f, %.1f", xAnim, yAnim, zAnim);
+        
+        int labelW = com.absolute.client.util.RenderUtil2.getTextWidth(label);
+        int valueW = com.absolute.client.util.RenderUtil2.getTextWidth(value);
+        int panelWidth = labelW + valueW + 8;
+        int panelHeight = 15;
+        
+        // Background
+        int bg = new java.awt.Color(10, 10, 10, 76).getRGB();
+        
+        int displayColor = useThemeColor.getValue() ? 
+            com.absolute.client.ui.ThemeManager.getCurrentThemeColor() : 
+            color.getRGB();
+        
+        float textY = y + (panelHeight - com.absolute.client.util.RenderUtil2.getFontHeight()) / 2f + 0.5f;
+        
+        com.absolute.client.util.RenderUtil2.drawRoundedRect(context, x, y, panelWidth, panelHeight, 4, bg);
+        com.absolute.client.util.RenderUtil2.drawText(context, label, x + 4, textY, displayColor, false);
+        com.absolute.client.util.RenderUtil2.drawText(context, value, x + 4 + labelW, textY, -1, false);
+        
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        context.getMatrices().pop();
     }
     
     public int getWidth() {
