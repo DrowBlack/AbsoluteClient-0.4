@@ -1,0 +1,24 @@
+{
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha"
+  },
+  "vertex": "absolute:core/entityglow",
+  "fragment": "absolute:core/entityglow",
+  "attributes": [
+    "Position",
+    "UV0"
+  ],
+  "samplers": [
+    { "name": "Sampler0" },
+    { "name": "u_texture" }
+  ],
+  "uniforms": [
+    { "name": "texelSize", "type": "float", "count": 2, "values": [0.0, 0.0] },
+    { "name": "color",       "type": "float", "count": 3, "values": [1.0, 1.0, 1.0] },
+    { "name": "radius",      "type": "float", "count": 1, "values": [5.0] },
+    { "name": "divider",     "type": "float", "count": 1, "values": [2.5] },
+    { "name": "maxSample",   "type": "float", "count": 1, "values": [10.0] }
+  ]
+}

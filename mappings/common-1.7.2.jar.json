@@ -1,0 +1,4419 @@
+{
+  "md5": "54170d4137b0d28ae169ead5a4cd15aa",
+  "sha2": "911bb8b838aa86ebab3d6bcbe40f5b9747d78876",
+  "sha256": "c214eaee1f4c0064bd87f5d619c595f37e462b66bf3d6f37a51ec2ae30e8a38a",
+  "contents": {
+    "classes": {
+      "dev/lavalink/youtube/cipher/CipherOperation.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/cipher/CipherOperation",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/cipher/CipherOperationType;I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "type",
+            "dsc": "Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          },
+          {
+            "acc": 17,
+            "nme": "parameter",
+            "dsc": "I"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/cipher/CipherOperationType.class": {
+        "ver": 52,
+        "acc": 16433,
+        "nme": "dev/lavalink/youtube/cipher/CipherOperationType",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "SWAP",
+            "dsc": "Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "REVERSE",
+            "dsc": "Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SLICE",
+            "dsc": "Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          },
+          {
+            "acc": 16409,
+            "nme": "SPLICE",
+            "dsc": "Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/lavalink/youtube/cipher/CipherOperationType;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/cipher/SignatureCipherManager$CachedPlayerScript.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/cipher/SignatureCipherManager$CachedPlayerScript",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Ljava/lang/String;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "url",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 17,
+            "nme": "expireTimestampMs",
+            "dsc": "J"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/YoutubeSource.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/YoutubeSource",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 9,
+            "nme": "VERSION",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus.class": {
+        "ver": 52,
+        "acc": 16433,
+        "nme": "dev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "OK",
+            "dsc": "Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NON_EMBEDDABLE",
+            "dsc": "Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;"
+          },
+          {
+            "acc": 16409,
+            "nme": "REQUIRES_LOGIN",
+            "dsc": "Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;"
+          },
+          {
+            "acc": 16409,
+            "nme": "PREMIERE_TRAILER",
+            "dsc": "Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/Ios.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/Ios",
+        "super": "dev/lavalink/youtube/clients/skeleton/StreamingNonMusicClient",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistVideoList",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getPlayerParams",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getOptions",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientOptions;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 9,
+            "nme": "CLIENT_VERSION",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "acc": 4,
+            "nme": "options",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientOptions;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/AndroidTestsuite.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/AndroidTestsuite",
+        "super": "dev/lavalink/youtube/clients/Android",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "loadMix",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 9,
+            "nme": "CLIENT_VERSION",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/YoutubeSourceOptions.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/YoutubeSourceOptions",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "isAllowSearch",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isAllowDirectVideoIds",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isAllowDirectPlaylistIds",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "setAllowSearch",
+            "acc": 1,
+            "dsc": "(Z)Ldev/lavalink/youtube/YoutubeSourceOptions;"
+          },
+          {
+            "nme": "setAllowDirectVideoIds",
+            "acc": 1,
+            "dsc": "(Z)Ldev/lavalink/youtube/YoutubeSourceOptions;"
+          },
+          {
+            "nme": "setAllowDirectPlaylistIds",
+            "acc": 1,
+            "dsc": "(Z)Ldev/lavalink/youtube/YoutubeSourceOptions;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "allowSearch",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "allowDirectVideoIds",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "allowDirectPlaylistIds",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/http/YoutubeHttpContextFilter.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/http/YoutubeHttpContextFilter",
+        "super": "dev/lavalink/youtube/http/BaseYoutubeHttpContextFilter",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setTokenTracker",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/http/YoutubeAccessTokenTracker;)V"
+          },
+          {
+            "nme": "setOauth2Handler",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/http/YoutubeOauth2Handler;)V"
+          },
+          {
+            "nme": "onContextOpen",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;)V"
+          },
+          {
+            "nme": "onRequest",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;Lorg/apache/http/client/methods/HttpUriRequest;Z)V"
+          },
+          {
+            "nme": "onRequestResponse",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;Lorg/apache/http/client/methods/HttpUriRequest;Lorg/apache/http/HttpResponse;)Z"
+          },
+          {
+            "nme": "onRequestException",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;Lorg/apache/http/client/methods/HttpUriRequest;Ljava/lang/Throwable;)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "ATTRIBUTE_RESET_RETRY",
+            "dsc": "Ljava/lang/String;",
+            "val": "isResetRetry"
+          },
+          {
+            "acc": 25,
+            "nme": "ATTRIBUTE_USER_AGENT_SPECIFIED",
+            "dsc": "Ljava/lang/String;",
+            "val": "clientUserAgent"
+          },
+          {
+            "acc": 25,
+            "nme": "ATTRIBUTE_VISITOR_DATA_SPECIFIED",
+            "dsc": "Ljava/lang/String;",
+            "val": "clientVisitorData"
+          },
+          {
+            "acc": 26,
+            "nme": "retryCounter",
+            "dsc": "Lcom/sedmelluq/discord/lavaplayer/tools/http/HttpContextRetryCounter;"
+          },
+          {
+            "acc": 2,
+            "nme": "tokenTracker",
+            "dsc": "Ldev/lavalink/youtube/http/YoutubeAccessTokenTracker;"
+          },
+          {
+            "acc": 2,
+            "nme": "oauth2Handler",
+            "dsc": "Ldev/lavalink/youtube/http/YoutubeOauth2Handler;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/YoutubePersistentHttpStream.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/track/YoutubePersistentHttpStream",
+        "super": "com/sedmelluq/discord/lavaplayer/tools/io/PersistentHttpStream",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/net/URI;J)V"
+          },
+          {
+            "nme": "getConnectUrl",
+            "acc": 4,
+            "dsc": "()Ljava/net/URI;"
+          },
+          {
+            "nme": "internalRead",
+            "acc": 4,
+            "dsc": "([BIIZ)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "internalSkip",
+            "acc": 4,
+            "dsc": "(JZ)J",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "getNextRangeUrl",
+            "acc": 2,
+            "dsc": "()Ljava/net/URI;"
+          },
+          {
+            "nme": "handleRangeEnd",
+            "acc": 2,
+            "dsc": "(Ljava/io/IOException;Z)V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "useHeadersForRange",
+            "acc": 4,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "canSeekHard",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "BUFFER_SIZE",
+            "dsc": "J",
+            "val": 11862014
+          },
+          {
+            "acc": 2,
+            "nme": "rangeEnd",
+            "dsc": "J"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/ClientOptions.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/ClientOptions",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getPlayback",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getPlaylistLoading",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getVideoLoading",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getSearching",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "setPlayback",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "setPlaylistLoading",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "setVideoLoading",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "setSearching",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "copy",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientOptions;"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "DEFAULT",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientOptions;"
+          },
+          {
+            "acc": 2,
+            "nme": "playback",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "playlistLoading",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "videoLoading",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "searching",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/polyfill/DetailMessageBuilder.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/polyfill/DetailMessageBuilder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "appendHeader",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "appendField",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)V"
+          },
+          {
+            "nme": "appendField",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;I)V"
+          },
+          {
+            "nme": "appendArray",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Z[Ljava/lang/Object;Ljava/util/function/IntPredicate;)V",
+            "sig": "<T:Ljava/lang/Object;>(Ljava/lang/String;Z[TT;Ljava/util/function/IntPredicate;)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "builder",
+            "dsc": "Ljava/lang/StringBuilder;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/Android.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/Android",
+        "super": "dev/lavalink/youtube/clients/skeleton/StreamingNonMusicClient",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;Z)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getPlayerParams",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getOptions",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientOptions;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 9,
+            "nme": "CLIENT_VERSION",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 9,
+            "nme": "ANDROID_VERSION",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig$AndroidVersion;"
+          },
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "acc": 4,
+            "nme": "options",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientOptions;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/format/FormatInfo.class": {
+        "ver": 52,
+        "acc": 16433,
+        "nme": "dev/lavalink/youtube/track/format/FormatInfo",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V",
+            "sig": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "get",
+            "acc": 9,
+            "dsc": "(Lorg/apache/http/entity/ContentType;)Ldev/lavalink/youtube/track/format/FormatInfo;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "WEBM_OPUS",
+            "dsc": "Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "acc": 16409,
+            "nme": "WEBM_VORBIS",
+            "dsc": "Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "acc": 16409,
+            "nme": "MP4_AAC_LC",
+            "dsc": "Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "acc": 16409,
+            "nme": "WEBM_VIDEO_VORBIS",
+            "dsc": "Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "acc": 16409,
+            "nme": "MP4_VIDEO_AAC_LC",
+            "dsc": "Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "acc": 17,
+            "nme": "mimeType",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 17,
+            "nme": "codec",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/lavalink/youtube/track/format/FormatInfo;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/TvHtml5Embedded.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/TvHtml5Embedded",
+        "super": "dev/lavalink/youtube/clients/skeleton/StreamingNonMusicClient",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistVideoList",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistTracks",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ljava/util/List;Ldev/lavalink/youtube/YoutubeAudioSourceManager;)V",
+            "sig": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ljava/util/List<Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;>;Ldev/lavalink/youtube/YoutubeAudioSourceManager;)V"
+          },
+          {
+            "nme": "getPlayerParams",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getOptions",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientOptions;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "acc": 4,
+            "nme": "options",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientOptions;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack",
+        "super": "com/sedmelluq/discord/lavaplayer/container/mpeg/MpegAudioTrack",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/AudioTrackInfo;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/net/URI;)V"
+          },
+          {
+            "nme": "process",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;)V"
+          },
+          {
+            "nme": "setPosition",
+            "acc": 1,
+            "dsc": "(J)V"
+          },
+          {
+            "nme": "getDuration",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "getPosition",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "updateGlobalSequence",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "execute",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;)V",
+            "exs": [
+              "java/lang/InterruptedException"
+            ]
+          },
+          {
+            "nme": "seek",
+            "acc": 2,
+            "dsc": "(J)V"
+          },
+          {
+            "nme": "processNextSegmentWithRetry",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;)V",
+            "exs": [
+              "java/lang/InterruptedException"
+            ]
+          },
+          {
+            "nme": "processNextSegment",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;)Z",
+            "exs": [
+              "java/lang/InterruptedException"
+            ]
+          },
+          {
+            "nme": "processSegmentStream",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/SeekableInputStream;Lcom/sedmelluq/discord/lavaplayer/track/playback/AudioProcessingContext;Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)V",
+            "exs": [
+              "java/lang/InterruptedException",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "getNextSegmentUrl",
+            "acc": 2,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)Ljava/net/URI;"
+          },
+          {
+            "nme": "extractAbsoluteSequenceFromEvent",
+            "acc": 2,
+            "dsc": "([B)Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$SequenceInfo;"
+          },
+          {
+            "nme": "lambda$process$0",
+            "acc": 4098,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;)V",
+            "exs": [
+              "java/lang/Exception"
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "streamingRequestConfig",
+            "dsc": "Lorg/apache/http/client/config/RequestConfig;"
+          },
+          {
+            "acc": 26,
+            "nme": "EMPTY_RETRY_THRESHOLD_MS",
+            "dsc": "J",
+            "val": 400
+          },
+          {
+            "acc": 26,
+            "nme": "EMPTY_RETRY_INTERVAL_MS",
+            "dsc": "J",
+            "val": 50
+          },
+          {
+            "acc": 26,
+            "nme": "MAX_REWIND_TIME",
+            "dsc": "J",
+            "val": 43200
+          },
+          {
+            "acc": 18,
+            "nme": "httpInterface",
+            "dsc": "Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;"
+          },
+          {
+            "acc": 18,
+            "nme": "state",
+            "dsc": "Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/AndroidLite.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/AndroidLite",
+        "super": "dev/lavalink/youtube/clients/Android",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "loadMix",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$SequenceInfo.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "dev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$SequenceInfo",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(JJ)V"
+          },
+          {
+            "nme": "access$500",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$SequenceInfo;)J"
+          },
+          {
+            "nme": "access$600",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$SequenceInfo;)J"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "sequence",
+            "dsc": "J"
+          },
+          {
+            "acc": 18,
+            "nme": "duration",
+            "dsc": "J"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/Web.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/Web",
+        "super": "dev/lavalink/youtube/clients/skeleton/StreamingNonMusicClient",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "setPoTokenAndVisitorData",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "fetchClientConfig",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "transformPlaybackUri",
+            "acc": 1,
+            "dsc": "(Ljava/net/URI;Ljava/net/URI;)Ljava/net/URI;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractSearchResults",
+            "acc": 4,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/List;",
+            "sig": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/List<Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractMixPlaylistData",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistName",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;"
+          },
+          {
+            "nme": "extractPlaylistVideoList",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistContinuationToken",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistContinuationVideos",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getPlayerParams",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getOptions",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientOptions;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "lambda$extractPlaylistContinuationToken$3",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$extractPlaylistContinuationToken$2",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Z"
+          },
+          {
+            "nme": "lambda$extractSearchResults$1",
+            "acc": 4098,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;"
+          },
+          {
+            "nme": "lambda$extractSearchResults$0",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/stream/Stream;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 12,
+            "nme": "CONFIG_REGEX",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "acc": 9,
+            "nme": "poToken",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 68,
+            "nme": "lastConfigUpdate",
+            "dsc": "J"
+          },
+          {
+            "acc": 4,
+            "nme": "options",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientOptions;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/YoutubeAudioTrack.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/track/YoutubeAudioTrack",
+        "super": "com/sedmelluq/discord/lavaplayer/track/DelegatedAudioTrack",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/AudioTrackInfo;Ldev/lavalink/youtube/YoutubeAudioSourceManager;)V"
+          },
+          {
+            "nme": "process",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;)V",
+            "exs": [
+              "java/lang/Exception"
+            ]
+          },
+          {
+            "nme": "processWithClient",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ldev/lavalink/youtube/clients/skeleton/Client;J)V",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/lang/Exception"
+            ]
+          },
+          {
+            "nme": "processStatic",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ldev/lavalink/youtube/track/YoutubeAudioTrack$FormatWithUrl;J)V",
+            "exs": [
+              "java/lang/Exception"
+            ]
+          },
+          {
+            "nme": "processStream",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/playback/LocalAudioTrackExecutor;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ldev/lavalink/youtube/track/YoutubeAudioTrack$FormatWithUrl;)V",
+            "exs": [
+              "java/lang/Exception"
+            ]
+          },
+          {
+            "nme": "loadBestFormatWithUrl",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ldev/lavalink/youtube/clients/skeleton/Client;)Ldev/lavalink/youtube/track/YoutubeAudioTrack$FormatWithUrl;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/lang/Exception"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "makeShallowClone",
+            "acc": 4,
+            "dsc": "()Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;"
+          },
+          {
+            "nme": "getSourceManager",
+            "acc": 1,
+            "dsc": "()Lcom/sedmelluq/discord/lavaplayer/source/AudioSourceManager;"
+          },
+          {
+            "nme": "isSeekable",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "access$500",
+            "acc": 4104,
+            "dsc": "()Lorg/slf4j/Logger;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 18,
+            "nme": "sourceManager",
+            "dsc": "Ldev/lavalink/youtube/YoutubeAudioSourceManager;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/UrlTools$UrlInfo.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/UrlTools$UrlInfo",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;)V",
+            "sig": "(Ljava/lang/String;Ljava/util/Map<Ljava/lang/String;Ljava/lang/String;>;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4096,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;Ldev/lavalink/youtube/UrlTools$1;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "path",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 17,
+            "nme": "parameters",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/lang/String;Ljava/lang/String;>;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/cipher/SignatureCipher.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/cipher/SignatureCipher",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "apply",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "transform",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljavax/script/ScriptEngine;)Ljava/lang/String;",
+            "exs": [
+              "javax/script/ScriptException",
+              "java/lang/NoSuchMethodException"
+            ]
+          },
+          {
+            "nme": "addOperation",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/cipher/CipherOperation;)V"
+          },
+          {
+            "nme": "isEmpty",
+            "acc": 1,
+            "dsc": "()Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "operations",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ldev/lavalink/youtube/cipher/CipherOperation;>;"
+          },
+          {
+            "acc": 17,
+            "nme": "nFunction",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 17,
+            "nme": "scriptTimestamp",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 17,
+            "nme": "rawScript",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/CannotBeLoaded.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/CannotBeLoaded",
+        "super": "java/lang/Throwable",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Throwable;)V"
+          }
+        ],
+        "flds": []
+      },
+      "dev/lavalink/youtube/ClientInformation.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/ClientInformation",
+        "super": "java/lang/Exception",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "create",
+            "acc": 9,
+            "dsc": "(Ldev/lavalink/youtube/clients/skeleton/Client;)Ldev/lavalink/youtube/ClientInformation;"
+          }
+        ],
+        "flds": []
+      },
+      "dev/lavalink/youtube/http/YoutubeOauth2Handler.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/http/YoutubeOauth2Handler",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterfaceManager;)V"
+          },
+          {
+            "nme": "setRefreshToken",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Z)V"
+          },
+          {
+            "nme": "shouldRefreshAccessToken",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getRefreshToken",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "isOauthFetchContext",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;)Z"
+          },
+          {
+            "nme": "initializeAccessToken",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "fetchDeviceCode",
+            "acc": 2,
+            "dsc": "()Lcom/grack/nanojson/JsonObject;"
+          },
+          {
+            "nme": "pollForToken",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;J)V"
+          },
+          {
+            "nme": "refreshAccessToken",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "updateTokens",
+            "acc": 2,
+            "dsc": "(Lcom/grack/nanojson/JsonObject;)V"
+          },
+          {
+            "nme": "applyToken",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/methods/HttpUriRequest;)V"
+          },
+          {
+            "nme": "getHttpInterface",
+            "acc": 2,
+            "dsc": "()Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;"
+          },
+          {
+            "nme": "lambda$initializeAccessToken$0",
+            "acc": 4098,
+            "dsc": "(Ljava/lang/String;J)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 10,
+            "nme": "fetchErrorLogCount",
+            "dsc": "I"
+          },
+          {
+            "acc": 26,
+            "nme": "CLIENT_ID",
+            "dsc": "Ljava/lang/String;",
+            "val": "861556708454-d6dlm3lh05idd8npek18k6be8ba3oc68.apps.googleusercontent.com"
+          },
+          {
+            "acc": 26,
+            "nme": "CLIENT_SECRET",
+            "dsc": "Ljava/lang/String;",
+            "val": "SboVhoG9s0rNafixCSGGKXAT"
+          },
+          {
+            "acc": 26,
+            "nme": "SCOPES",
+            "dsc": "Ljava/lang/String;",
+            "val": "http://gdata.youtube.com https://www.googleapis.com/auth/youtube"
+          },
+          {
+            "acc": 26,
+            "nme": "OAUTH_FETCH_CONTEXT_ATTRIBUTE",
+            "dsc": "Ljava/lang/String;",
+            "val": "yt-oauth"
+          },
+          {
+            "acc": 18,
+            "nme": "httpInterfaceManager",
+            "dsc": "Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterfaceManager;"
+          },
+          {
+            "acc": 2,
+            "nme": "enabled",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "refreshToken",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "tokenType",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "accessToken",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "tokenExpires",
+            "dsc": "J"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/MediaConnect.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/MediaConnect",
+        "super": "dev/lavalink/youtube/clients/skeleton/StreamingNonMusicClient",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getPlayerParams",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getOptions",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientOptions;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "loadSearch",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadMix",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "acc": 4,
+            "nme": "options",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientOptions;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/YoutubeAudioTrack$1.class": {
+        "ver": 52,
+        "acc": 4128,
+        "nme": "dev/lavalink/youtube/track/YoutubeAudioTrack$1",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "dev/lavalink/youtube/track/format/StreamFormat.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/track/format/StreamFormat",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/entity/ContentType;IJJJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V"
+          },
+          {
+            "nme": "getInfo",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/track/format/FormatInfo;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getType",
+            "acc": 1,
+            "dsc": "()Lorg/apache/http/entity/ContentType;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getItag",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getBitrate",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "getAudioChannels",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "getUrl",
+            "acc": 1,
+            "dsc": "()Ljava/net/URI;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getContentLength",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "getNParameter",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getSignature",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getSignatureKey",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "isDefaultAudioTrack",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "isDrc",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "info",
+            "dsc": "Ldev/lavalink/youtube/track/format/FormatInfo;"
+          },
+          {
+            "acc": 18,
+            "nme": "type",
+            "dsc": "Lorg/apache/http/entity/ContentType;"
+          },
+          {
+            "acc": 18,
+            "nme": "itag",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "bitrate",
+            "dsc": "J"
+          },
+          {
+            "acc": 18,
+            "nme": "contentLength",
+            "dsc": "J"
+          },
+          {
+            "acc": 18,
+            "nme": "audioChannels",
+            "dsc": "J"
+          },
+          {
+            "acc": 18,
+            "nme": "url",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "nParameter",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "signature",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "signatureKey",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "defaultAudioTrack",
+            "dsc": "Z"
+          },
+          {
+            "acc": 18,
+            "nme": "isDrc",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/cipher/SignatureCipherManager.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/cipher/SignatureCipherManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "resolveFormatUrl",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ldev/lavalink/youtube/track/format/StreamFormat;)Ljava/net/URI;",
+            "exs": [
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getPlayerScript",
+            "acc": 2,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/cipher/SignatureCipherManager$CachedPlayerScript;"
+          },
+          {
+            "nme": "getCachedPlayerScript",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/cipher/SignatureCipherManager$CachedPlayerScript;"
+          },
+          {
+            "nme": "getCipherScript",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Ldev/lavalink/youtube/cipher/SignatureCipher;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "getQuotedFunctions",
+            "acc": 130,
+            "dsc": "([Ljava/lang/String;)Ljava/util/List;",
+            "sig": "([Ljava/lang/String;)Ljava/util/List<Ljava/lang/String;>;"
+          },
+          {
+            "nme": "dumpProblematicScript",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "extractFromScript",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Ldev/lavalink/youtube/cipher/SignatureCipher;"
+          },
+          {
+            "nme": "extractDollarEscapedFirstGroup",
+            "acc": 10,
+            "dsc": "(Ljava/util/regex/Pattern;Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "parseTokenScriptUrl",
+            "acc": 10,
+            "dsc": "(Ljava/lang/String;)Ljava/net/URI;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "VARIABLE_PART",
+            "dsc": "Ljava/lang/String;",
+            "val": "[a-zA-Z_\\$][a-zA-Z_0-9]*"
+          },
+          {
+            "acc": 26,
+            "nme": "VARIABLE_PART_DEFINE",
+            "dsc": "Ljava/lang/String;",
+            "val": "\\\"?[a-zA-Z_\\$][a-zA-Z_0-9]*\\\"?"
+          },
+          {
+            "acc": 26,
+            "nme": "BEFORE_ACCESS",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:\\[\\\"|\\.)"
+          },
+          {
+            "acc": 26,
+            "nme": "AFTER_ACCESS",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:\\\"\\]|)"
+          },
+          {
+            "acc": 26,
+            "nme": "VARIABLE_PART_ACCESS",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:\\[\\\"|\\.)[a-zA-Z_\\$][a-zA-Z_0-9]*(?:\\\"\\]|)"
+          },
+          {
+            "acc": 26,
+            "nme": "REVERSE_PART",
+            "dsc": "Ljava/lang/String;",
+            "val": ":function\\(a\\)\\{(?:return )?a\\.reverse\\(\\)\\}"
+          },
+          {
+            "acc": 26,
+            "nme": "SLICE_PART",
+            "dsc": "Ljava/lang/String;",
+            "val": ":function\\(a,b\\)\\{return a\\.slice\\(b\\)\\}"
+          },
+          {
+            "acc": 26,
+            "nme": "SPLICE_PART",
+            "dsc": "Ljava/lang/String;",
+            "val": ":function\\(a,b\\)\\{a\\.splice\\(0,b\\)\\}"
+          },
+          {
+            "acc": 26,
+            "nme": "SWAP_PART",
+            "dsc": "Ljava/lang/String;",
+            "val": ":function\\(a,b\\)\\{var c=a\\[0\\];a\\[0\\]=a\\[b%a\\.length\\];a\\[b(?:%a.length|)\\]=c(?:;return a)?\\}"
+          },
+          {
+            "acc": 26,
+            "nme": "functionPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "actionsPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "PATTERN_PREFIX",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:^|,)\\\"?([a-zA-Z_\\$][a-zA-Z_0-9]*)\\\"?"
+          },
+          {
+            "acc": 26,
+            "nme": "reversePattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "slicePattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "splicePattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "swapPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "timestampPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "nFunctionPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 18,
+            "nme": "cipherCache",
+            "dsc": "Ljava/util/concurrent/ConcurrentMap;",
+            "sig": "Ljava/util/concurrent/ConcurrentMap<Ljava/lang/String;Ldev/lavalink/youtube/cipher/SignatureCipher;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "dumpedScriptUrls",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Ljava/lang/String;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "scriptEngine",
+            "dsc": "Ljavax/script/ScriptEngine;"
+          },
+          {
+            "acc": 18,
+            "nme": "cipherLoadLock",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 68,
+            "nme": "cachedPlayerScript",
+            "dsc": "Ldev/lavalink/youtube/cipher/SignatureCipherManager$CachedPlayerScript;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/cipher/SignatureCipher$1.class": {
+        "ver": 52,
+        "acc": 4128,
+        "nme": "dev/lavalink/youtube/cipher/SignatureCipher$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4120,
+            "nme": "$SwitchMap$dev$lavalink$youtube$cipher$CipherOperationType",
+            "dsc": "[I"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/http/YoutubeAccessTokenTracker.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/http/YoutubeAccessTokenTracker",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterfaceManager;)V"
+          },
+          {
+            "nme": "getVisitorId",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "isTokenFetchContext",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;)Z"
+          },
+          {
+            "nme": "fetchVisitorId",
+            "acc": 2,
+            "dsc": "()Ljava/lang/String;",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 26,
+            "nme": "TOKEN_FETCH_CONTEXT_ATTRIBUTE",
+            "dsc": "Ljava/lang/String;",
+            "val": "yt-raw"
+          },
+          {
+            "acc": 26,
+            "nme": "VISITOR_ID_REFRESH_INTERVAL",
+            "dsc": "J"
+          },
+          {
+            "acc": 18,
+            "nme": "tokenLock",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 18,
+            "nme": "httpInterfaceManager",
+            "dsc": "Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterfaceManager;"
+          },
+          {
+            "acc": 2,
+            "nme": "visitorId",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "lastVisitorIdUpdate",
+            "dsc": "J"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/skeleton/Client.class": {
+        "ver": 52,
+        "acc": 1537,
+        "nme": "dev/lavalink/youtube/clients/skeleton/Client",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getPlayabilityStatus",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Z)Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getUnplayableReason",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "findSelectedTrack",
+            "acc": 1,
+            "dsc": "(Ljava/util/List;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;",
+            "sig": "(Ljava/util/List<Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;>;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "transformPlaybackUri",
+            "acc": 1,
+            "dsc": "(Ljava/net/URI;Ljava/net/URI;)Ljava/net/URI;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "buildAudioTrack",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Z)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getPlayerParams",
+            "acc": 1025,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getOptions",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientOptions;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "supportsFormatLoading",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "setPlaylistPageCount",
+            "acc": 1025,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "loadFormats",
+            "acc": 1025,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Ldev/lavalink/youtube/track/format/TrackFormats;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "loadVideo",
+            "acc": 1025,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "loadSearch",
+            "acc": 1025,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "loadSearchMusic",
+            "acc": 1025,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "loadMix",
+            "acc": 1025,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1025,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "lambda$findSelectedTrack$1",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;)Z"
+          },
+          {
+            "nme": "lambda$getUnplayableReason$0",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "WATCH_URL",
+            "dsc": "Ljava/lang/String;",
+            "val": "https://www.youtube.com/watch?v="
+          },
+          {
+            "acc": 25,
+            "nme": "API_BASE_URL",
+            "dsc": "Ljava/lang/String;",
+            "val": "https://youtubei.googleapis.com/youtubei/v1"
+          },
+          {
+            "acc": 25,
+            "nme": "PLAYER_URL",
+            "dsc": "Ljava/lang/String;",
+            "val": "https://youtubei.googleapis.com/youtubei/v1/player"
+          },
+          {
+            "acc": 25,
+            "nme": "SEARCH_URL",
+            "dsc": "Ljava/lang/String;",
+            "val": "https://youtubei.googleapis.com/youtubei/v1/search"
+          },
+          {
+            "acc": 25,
+            "nme": "NEXT_URL",
+            "dsc": "Ljava/lang/String;",
+            "val": "https://youtubei.googleapis.com/youtubei/v1/next"
+          },
+          {
+            "acc": 25,
+            "nme": "BROWSE_URL",
+            "dsc": "Ljava/lang/String;",
+            "val": "https://youtubei.googleapis.com/youtubei/v1/browse"
+          },
+          {
+            "acc": 25,
+            "nme": "MUSIC_API_BASE_URL",
+            "dsc": "Ljava/lang/String;",
+            "val": "https://music.youtube.com/youtubei/v1"
+          },
+          {
+            "acc": 25,
+            "nme": "MUSIC_SEARCH_URL",
+            "dsc": "Ljava/lang/String;",
+            "val": "https://music.youtube.com/youtubei/v1/search"
+          },
+          {
+            "acc": 25,
+            "nme": "SEARCH_PARAMS",
+            "dsc": "Ljava/lang/String;",
+            "val": "EgIQAfABAQ=="
+          },
+          {
+            "acc": 25,
+            "nme": "MUSIC_SEARCH_PARAMS",
+            "dsc": "Ljava/lang/String;",
+            "val": "Eg-KAQwIARAAGAAgACgAMABqChADEAQQCRAFEAo="
+          }
+        ]
+      },
+      "dev/lavalink/youtube/YoutubeAudioSourceManager.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/YoutubeAudioSourceManager",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Z)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(ZZZ)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 129,
+            "dsc": "([Ldev/lavalink/youtube/clients/skeleton/Client;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 129,
+            "dsc": "(Z[Ldev/lavalink/youtube/clients/skeleton/Client;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 129,
+            "dsc": "(ZZZ[Ldev/lavalink/youtube/clients/skeleton/Client;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 129,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeSourceOptions;[Ldev/lavalink/youtube/clients/skeleton/Client;)V"
+          },
+          {
+            "nme": "getSourceName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "setPlaylistPageCount",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "useOauth2",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Z)V"
+          },
+          {
+            "nme": "getOauth2RefreshToken",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "loadItem",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/player/AudioPlayerManager;Lcom/sedmelluq/discord/lavaplayer/track/AudioReference;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "loadItemOnce",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/AudioReference;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getRouter",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Ldev/lavalink/youtube/YoutubeAudioSourceManager$Router;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "routeFromVideoId",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ldev/lavalink/youtube/UrlTools$UrlInfo;)Ldev/lavalink/youtube/YoutubeAudioSourceManager$Router;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "buildAudioTrack",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/AudioTrackInfo;)Ldev/lavalink/youtube/track/YoutubeAudioTrack;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getCipherManager",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/cipher/SignatureCipherManager;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getClient",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Class;)Ldev/lavalink/youtube/clients/skeleton/Client;",
+            "sig": "<T::Ldev/lavalink/youtube/clients/skeleton/Client;>(Ljava/lang/Class<TT;>;)TT;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "getClients",
+            "acc": 1,
+            "dsc": "()[Ldev/lavalink/youtube/clients/skeleton/Client;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getContextFilter",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/http/YoutubeHttpContextFilter;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getOauth2Handler",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/http/YoutubeOauth2Handler;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getHttpInterfaceManager",
+            "acc": 1,
+            "dsc": "()Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterfaceManager;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getInterface",
+            "acc": 1,
+            "dsc": "()Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "isTrackEncodable",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;)Z"
+          },
+          {
+            "nme": "encodeTrack",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;Ljava/io/DataOutput;)V"
+          },
+          {
+            "nme": "decodeTrack",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/track/AudioTrackInfo;Ljava/io/DataInput;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "shutdown",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "lambda$routeFromVideoId$6",
+            "acc": 4098,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "lambda$routeFromVideoId$5",
+            "acc": 4098,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "lambda$routeFromVideoId$4",
+            "acc": 4098,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "lambda$getRouter$3",
+            "acc": 4098,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "lambda$getRouter$2",
+            "acc": 4098,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "lambda$getRouter$1",
+            "acc": 4098,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "lambda$getRouter$0",
+            "acc": 4098,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 25,
+            "nme": "SEARCH_PREFIX",
+            "dsc": "Ljava/lang/String;",
+            "val": "ytsearch:"
+          },
+          {
+            "acc": 25,
+            "nme": "MUSIC_SEARCH_PREFIX",
+            "dsc": "Ljava/lang/String;",
+            "val": "ytmsearch:"
+          },
+          {
+            "acc": 26,
+            "nme": "PROTOCOL_REGEX",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:http://|https://|)"
+          },
+          {
+            "acc": 26,
+            "nme": "DOMAIN_REGEX",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:www\\.|m\\.|music\\.|)youtube\\.com"
+          },
+          {
+            "acc": 26,
+            "nme": "SHORT_DOMAIN_REGEX",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?:www\\.|)youtu\\.be"
+          },
+          {
+            "acc": 26,
+            "nme": "VIDEO_ID_REGEX",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?<v>[a-zA-Z0-9_-]{11})"
+          },
+          {
+            "acc": 26,
+            "nme": "PLAYLIST_ID_REGEX",
+            "dsc": "Ljava/lang/String;",
+            "val": "(?<list>(PL|UU)[a-zA-Z0-9_-]+)"
+          },
+          {
+            "acc": 26,
+            "nme": "directVideoIdPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "directPlaylistIdPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "mainDomainPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 26,
+            "nme": "shortHandPattern",
+            "dsc": "Ljava/util/regex/Pattern;"
+          },
+          {
+            "acc": 20,
+            "nme": "httpInterfaceManager",
+            "dsc": "Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterfaceManager;"
+          },
+          {
+            "acc": 20,
+            "nme": "allowSearch",
+            "dsc": "Z"
+          },
+          {
+            "acc": 20,
+            "nme": "allowDirectVideoIds",
+            "dsc": "Z"
+          },
+          {
+            "acc": 20,
+            "nme": "allowDirectPlaylistIds",
+            "dsc": "Z"
+          },
+          {
+            "acc": 20,
+            "nme": "clients",
+            "dsc": "[Ldev/lavalink/youtube/clients/skeleton/Client;"
+          },
+          {
+            "acc": 4,
+            "nme": "contextFilter",
+            "dsc": "Ldev/lavalink/youtube/http/YoutubeHttpContextFilter;"
+          },
+          {
+            "acc": 4,
+            "nme": "oauth2Handler",
+            "dsc": "Ldev/lavalink/youtube/http/YoutubeOauth2Handler;"
+          },
+          {
+            "acc": 4,
+            "nme": "cipherManager",
+            "dsc": "Ldev/lavalink/youtube/cipher/SignatureCipherManager;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/format/TrackFormats.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/track/format/TrackFormats",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/util/List;Ljava/lang/String;)V",
+            "sig": "(Ljava/util/List<Ldev/lavalink/youtube/track/format/StreamFormat;>;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getFormats",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Ldev/lavalink/youtube/track/format/StreamFormat;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getPlayerScriptUrl",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getBestFormat",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/track/format/StreamFormat;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "isBetterFormat",
+            "acc": 10,
+            "dsc": "(Ldev/lavalink/youtube/track/format/StreamFormat;Ldev/lavalink/youtube/track/format/StreamFormat;)Z"
+          },
+          {
+            "nme": "lambda$getBestFormat$0",
+            "acc": 4106,
+            "dsc": "(Ljava/util/StringJoiner;Ldev/lavalink/youtube/track/format/StreamFormat;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "formats",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Ldev/lavalink/youtube/track/format/StreamFormat;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "playerScriptUrl",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/skeleton/StreamingNonMusicClient.class": {
+        "ver": 52,
+        "acc": 1057,
+        "nme": "dev/lavalink/youtube/clients/skeleton/StreamingNonMusicClient",
+        "super": "dev/lavalink/youtube/clients/skeleton/NonMusicClient",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "loadFormats",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Ldev/lavalink/youtube/track/format/TrackFormats;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "extractFormat",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ljava/util/List;Z)Z",
+            "sig": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ljava/util/List<Ldev/lavalink/youtube/track/format/StreamFormat;>;Z)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 12,
+            "nme": "DEFAULT_SIGNATURE_KEY",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/ClientConfig$AndroidVersion.class": {
+        "ver": 52,
+        "acc": 16433,
+        "nme": "dev/lavalink/youtube/clients/ClientConfig$AndroidVersion",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Ldev/lavalink/youtube/clients/ClientConfig$AndroidVersion;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/clients/ClientConfig$AndroidVersion;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;ILjava/lang/String;I)V",
+            "sig": "(Ljava/lang/String;I)V"
+          },
+          {
+            "nme": "getOsVersion",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getSdkVersion",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Ldev/lavalink/youtube/clients/ClientConfig$AndroidVersion;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "ANDROID_13",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig$AndroidVersion;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ANDROID_12",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig$AndroidVersion;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ANDROID_11",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig$AndroidVersion;"
+          },
+          {
+            "acc": 18,
+            "nme": "osVersion",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "sdkVersion",
+            "dsc": "I"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Ldev/lavalink/youtube/clients/ClientConfig$AndroidVersion;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/ClientWithOptions.class": {
+        "ver": 52,
+        "acc": 1537,
+        "nme": "dev/lavalink/youtube/clients/ClientWithOptions",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "create",
+            "acc": 1025,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)Ldev/lavalink/youtube/clients/skeleton/Client;",
+            "sig": "(Ldev/lavalink/youtube/clients/ClientOptions;)TT;"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/http/BaseYoutubeHttpContextFilter.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/http/BaseYoutubeHttpContextFilter",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onContextOpen",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;)V"
+          },
+          {
+            "nme": "onContextClose",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;)V"
+          },
+          {
+            "nme": "onRequest",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;Lorg/apache/http/client/methods/HttpUriRequest;Z)V"
+          },
+          {
+            "nme": "onRequestResponse",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;Lorg/apache/http/client/methods/HttpUriRequest;Lorg/apache/http/HttpResponse;)Z"
+          },
+          {
+            "nme": "onRequestException",
+            "acc": 1,
+            "dsc": "(Lorg/apache/http/client/protocol/HttpClientContext;Lorg/apache/http/client/methods/HttpUriRequest;Ljava/lang/Throwable;)Z"
+          }
+        ],
+        "flds": []
+      },
+      "dev/lavalink/youtube/UrlTools.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/UrlTools",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getUrlInfo",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;Z)Ldev/lavalink/youtube/UrlTools$UrlInfo;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "lambda$getUrlInfo$1",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$getUrlInfo$0",
+            "acc": 4106,
+            "dsc": "(Lorg/apache/http/NameValuePair;)Z"
+          }
+        ],
+        "flds": []
+      },
+      "dev/lavalink/youtube/clients/AndroidMusic.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/AndroidMusic",
+        "super": "dev/lavalink/youtube/clients/Android",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractMixPlaylistData",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractSearchResults",
+            "acc": 4,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/List;",
+            "sig": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/List<Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractAudioTrack",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ldev/lavalink/youtube/YoutubeAudioSourceManager;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "lambda$extractSearchResults$2",
+            "acc": 4098,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;"
+          },
+          {
+            "nme": "lambda$extractSearchResults$1",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/stream/Stream;"
+          },
+          {
+            "nme": "lambda$extractMixPlaylistData$0",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Z"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 9,
+            "nme": "CLIENT_VERSION",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/Music.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/Music",
+        "super": "dev/lavalink/youtube/clients/skeleton/MusicClient",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getPlayerParams",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getOptions",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientOptions;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "acc": 4,
+            "nme": "options",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientOptions;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/YoutubeAudioSourceManager$Router.class": {
+        "ver": 52,
+        "acc": 1537,
+        "nme": "dev/lavalink/youtube/YoutubeAudioSourceManager$Router",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "route",
+            "acc": 1025,
+            "dsc": "(Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "(Ldev/lavalink/youtube/clients/skeleton/Client;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "none",
+            "dsc": "Ldev/lavalink/youtube/YoutubeAudioSourceManager$Router;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/WebEmbedded.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/WebEmbedded",
+        "super": "dev/lavalink/youtube/clients/Web",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/clients/ClientOptions;)V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getIdentifier",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "loadSearch",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadMix",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 9,
+            "nme": "BASE_CONFIG",
+            "dsc": "Ldev/lavalink/youtube/clients/ClientConfig;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "dev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/net/URI;)V"
+          },
+          {
+            "nme": "access$002",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;Z)Z"
+          },
+          {
+            "nme": "access$100",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)J"
+          },
+          {
+            "nme": "access$200",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)J"
+          },
+          {
+            "nme": "access$300",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)Ljava/lang/Long;"
+          },
+          {
+            "nme": "access$400",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)Ljava/net/URI;"
+          },
+          {
+            "nme": "access$102",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;J)J"
+          },
+          {
+            "nme": "access$202",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;J)J"
+          },
+          {
+            "nme": "access$302",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;Ljava/lang/Long;)Ljava/lang/Long;"
+          },
+          {
+            "nme": "access$700",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)Z"
+          },
+          {
+            "nme": "access$808",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)J"
+          },
+          {
+            "nme": "access$108",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)J"
+          },
+          {
+            "nme": "access$900",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)Lcom/sedmelluq/discord/lavaplayer/container/mpeg/MpegTrackConsumer;"
+          },
+          {
+            "nme": "access$000",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)Z"
+          },
+          {
+            "nme": "access$702",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;Z)Z"
+          },
+          {
+            "nme": "access$1002",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;Ljava/net/URI;)Ljava/net/URI;"
+          },
+          {
+            "nme": "access$902",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;Lcom/sedmelluq/discord/lavaplayer/container/mpeg/MpegTrackConsumer;)Lcom/sedmelluq/discord/lavaplayer/container/mpeg/MpegTrackConsumer;"
+          },
+          {
+            "nme": "access$800",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)J"
+          },
+          {
+            "nme": "access$1000",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeMpegStreamAudioTrack$TrackState;)Ljava/net/URI;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "globalSequenceDuration",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "globalSequence",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "relativeSequence",
+            "dsc": "J"
+          },
+          {
+            "acc": 2,
+            "nme": "absoluteSequence",
+            "dsc": "Ljava/lang/Long;"
+          },
+          {
+            "acc": 2,
+            "nme": "trackConsumer",
+            "dsc": "Lcom/sedmelluq/discord/lavaplayer/container/mpeg/MpegTrackConsumer;"
+          },
+          {
+            "acc": 2,
+            "nme": "finished",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "seeking",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "redirectUrl",
+            "dsc": "Ljava/net/URI;"
+          },
+          {
+            "acc": 18,
+            "nme": "initialUrl",
+            "dsc": "Ljava/net/URI;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/skeleton/NonMusicClient.class": {
+        "ver": 52,
+        "acc": 1057,
+        "nme": "dev/lavalink/youtube/clients/skeleton/NonMusicClient",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 1028,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "loadJsonResponse",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Lorg/apache/http/client/methods/HttpPost;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "exs": [
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "loadTrackInfoFromInnertube",
+            "acc": 4,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ldev/lavalink/youtube/clients/skeleton/Client$PlayabilityStatus;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ],
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "loadSearchResults",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractSearchResults",
+            "acc": 4,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/List;",
+            "sig": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/List<Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "loadMixResult",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractMixPlaylistData",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "loadPlaylistResult",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistError",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistName",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistVideoList",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistContinuationToken",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistContinuationVideos",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "extractPlaylistTracks",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ljava/util/List;Ldev/lavalink/youtube/YoutubeAudioSourceManager;)V",
+            "sig": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ljava/util/List<Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;>;Ldev/lavalink/youtube/YoutubeAudioSourceManager;)V"
+          },
+          {
+            "nme": "extractAudioTrack",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Ldev/lavalink/youtube/YoutubeAudioSourceManager;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "setPlaylistPageCount",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "loadVideo",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;",
+            "exs": [
+              "dev/lavalink/youtube/CannotBeLoaded",
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "loadSearch",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadMix",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadSearchMusic",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "lambda$loadMix$3",
+            "acc": 4098,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;"
+          },
+          {
+            "nme": "lambda$extractPlaylistError$2",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$extractSearchResults$1",
+            "acc": 4098,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;"
+          },
+          {
+            "nme": "lambda$extractSearchResults$0",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/stream/Stream;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "log",
+            "dsc": "Lorg/slf4j/Logger;"
+          },
+          {
+            "acc": 12,
+            "nme": "WEB_PLAYER_PARAMS",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 12,
+            "nme": "MOBILE_PLAYER_PARAMS",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 4,
+            "nme": "playlistPageCount",
+            "dsc": "I"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/YoutubeAudioTrack$FormatWithUrl.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "dev/lavalink/youtube/track/YoutubeAudioTrack$FormatWithUrl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ldev/lavalink/youtube/track/format/StreamFormat;Ljava/net/URI;)V"
+          },
+          {
+            "nme": "isExpired",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getFallback",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/track/YoutubeAudioTrack$FormatWithUrl;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "access$000",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeAudioTrack$FormatWithUrl;)Ljava/net/URI;"
+          },
+          {
+            "nme": "access$100",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeAudioTrack$FormatWithUrl;)Ldev/lavalink/youtube/track/format/StreamFormat;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4096,
+            "dsc": "(Ldev/lavalink/youtube/track/format/StreamFormat;Ljava/net/URI;Ldev/lavalink/youtube/track/YoutubeAudioTrack$1;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "format",
+            "dsc": "Ldev/lavalink/youtube/track/format/StreamFormat;"
+          },
+          {
+            "acc": 18,
+            "nme": "signedUrl",
+            "dsc": "Ljava/net/URI;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/UrlTools$1.class": {
+        "ver": 52,
+        "acc": 4128,
+        "nme": "dev/lavalink/youtube/UrlTools$1",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "dev/lavalink/youtube/clients/skeleton/MusicClient.class": {
+        "ver": 52,
+        "acc": 1057,
+        "nme": "dev/lavalink/youtube/clients/skeleton/MusicClient",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getBaseClientConfig",
+            "acc": 1028,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "getMusicSearchResult",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;"
+          },
+          {
+            "nme": "extractSearchResultTrackJson",
+            "acc": 4,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;"
+          },
+          {
+            "nme": "extractSearchResultTracks",
+            "acc": 4,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/List;",
+            "sig": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Ljava/util/List<Lcom/sedmelluq/discord/lavaplayer/track/AudioTrack;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          },
+          {
+            "nme": "canHandleRequest",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "setPlaylistPageCount",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "supportsFormatLoading",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "loadSearchMusic",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadFormats",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Ldev/lavalink/youtube/track/format/TrackFormats;"
+          },
+          {
+            "nme": "loadVideo",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadSearch",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadMix",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "loadPlaylist",
+            "acc": 1,
+            "dsc": "(Ldev/lavalink/youtube/YoutubeAudioSourceManager;Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;Ljava/lang/String;Ljava/lang/String;)Lcom/sedmelluq/discord/lavaplayer/track/AudioItem;"
+          },
+          {
+            "nme": "lambda$extractSearchResultTrackJson$1",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;"
+          },
+          {
+            "nme": "lambda$extractSearchResultTrackJson$0",
+            "acc": 4106,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;)Z"
+          }
+        ],
+        "flds": []
+      },
+      "dev/lavalink/youtube/track/TemporalInfo.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/track/TemporalInfo",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(ZJ)V"
+          },
+          {
+            "nme": "fromRawData",
+            "acc": 9,
+            "dsc": "(ZLcom/sedmelluq/discord/lavaplayer/tools/JsonBrowser;Z)Ldev/lavalink/youtube/track/TemporalInfo;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/NotNull;"
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 17,
+            "nme": "isActiveStream",
+            "dsc": "Z"
+          },
+          {
+            "acc": 17,
+            "nme": "durationMillis",
+            "dsc": "J"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/clients/ClientConfig.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "dev/lavalink/youtube/clients/ClientConfig",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+            "sig": "(Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "getName",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getUserAgent",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getVisitorData",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getApiKey",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "getRoot",
+            "acc": 1,
+            "dsc": "()Ljava/util/Map;",
+            "sig": "()Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;"
+          },
+          {
+            "nme": "copy",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withClientName",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withUserAgent",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withVisitorData",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withApiKey",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "putOnceAndJoin",
+            "acc": 1,
+            "dsc": "(Ljava/util/Map;Ljava/lang/String;)Ljava/util/Map;",
+            "sig": "(Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;Ljava/lang/String;)Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;"
+          },
+          {
+            "nme": "withClientDefaultScreenParameters",
+            "acc": 1,
+            "dsc": "()Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withThirdPartyEmbedUrl",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withPlaybackSignatureTimestamp",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withRootField",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withClientField",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "withUserField",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "setAttributes",
+            "acc": 1,
+            "dsc": "(Lcom/sedmelluq/discord/lavaplayer/tools/io/HttpInterface;)Ldev/lavalink/youtube/clients/ClientConfig;"
+          },
+          {
+            "nme": "toJsonString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "lambda$putOnceAndJoin$0",
+            "acc": 4106,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/Object;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "name",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "userAgent",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "visitorData",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "apiKey",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 18,
+            "nme": "root",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;"
+          }
+        ]
+      },
+      "dev/lavalink/youtube/track/YoutubeAudioTrack$StreamExpiredException.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "dev/lavalink/youtube/track/YoutubeAudioTrack$StreamExpiredException",
+        "super": "java/lang/RuntimeException",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(JLjava/lang/Exception;)V"
+          },
+          {
+            "nme": "access$200",
+            "acc": 4104,
+            "dsc": "(Ldev/lavalink/youtube/track/YoutubeAudioTrack$StreamExpiredException;)J"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4096,
+            "dsc": "(JLjava/lang/Exception;Ldev/lavalink/youtube/track/YoutubeAudioTrack$1;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "lastStreamPosition",
+            "dsc": "J"
+          }
+        ]
+      }
+    }
+  }
+}

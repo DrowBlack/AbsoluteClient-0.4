@@ -1,0 +1,87 @@
+{
+  "md5": "9a0c96a79a63b70a84a648ff855ef253",
+  "sha2": "887ed49aac64925e1e3cc2d2138ac4f0d35ebb28",
+  "sha256": "142f34e91e03a37dfcc6daa673473019e43a3d00a55959715e3907ec8fba6a43",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/impl/screenhandler/client/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/screenhandler/client/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/screenhandler/client/ClientNetworking.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/screenhandler/client/ClientNetworking",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "onInitializeClient",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "openScreen",
+            "acc": 2,
+            "dsc": "(Lnet/fabricmc/fabric/impl/screenhandler/Networking$OpenScreenPayload;)V",
+            "sig": "<D:Ljava/lang/Object;>(Lnet/fabricmc/fabric/impl/screenhandler/Networking$OpenScreenPayload<TD;>;)V"
+          },
+          {
+            "nme": "lambda$onInitializeClient$0",
+            "acc": 4098,
+            "dsc": "(Lnet/fabricmc/fabric/impl/screenhandler/Networking$OpenScreenPayload;Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$Context;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "LOGGER",
+            "dsc": "Lorg/slf4j/Logger;"
+          }
+        ],
+        "vanns": [
+          {
+            "dsc": "Lnet/fabricmc/api/Environment;",
+            "vals": [
+              "value",
+              [
+                "Lnet/fabricmc/api/EnvType;",
+                "CLIENT"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

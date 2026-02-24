@@ -1,0 +1,408 @@
+{
+  "md5": "c63dc67a5971654aec9fd4ed348e2323",
+  "sha2": "60af41cd863c9d0e8fc7a55d010ab1ffa6c60418",
+  "sha256": "6cbda293b584397763d0ce72fcbaf746eef3b16ddc0bcdd11a64ee6c852994a3",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/api/command/v2/ArgumentTypeRegistry.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/command/v2/ArgumentTypeRegistry",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "registerArgumentType",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Ljava/lang/Class;Lnet/minecraft/command/argument/serialize/ArgumentSerializer;)V",
+            "sig": "<A::Lcom/mojang/brigadier/arguments/ArgumentType<*>;T::Lnet/minecraft/command/argument/serialize/ArgumentSerializer$ArgumentTypeProperties<TA;>;>(Lnet/minecraft/util/Identifier;Ljava/lang/Class<+TA;>;Lnet/minecraft/command/argument/serialize/ArgumentSerializer<TA;TT;>;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/api/command/v2/FabricEntitySelectorReader.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/command/v2/FabricEntitySelectorReader",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "setCustomFlag",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/Identifier;Z)V"
+          },
+          {
+            "nme": "getCustomFlag",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Z"
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/mixin/command/HelpCommandAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/command/HelpCommandAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "getFailedException",
+            "acc": 9,
+            "dsc": "()Lcom/mojang/brigadier/exceptions/SimpleCommandExceptionType;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "FAILED_EXCEPTION"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/server/command/HelpCommand"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/command/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/command/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/command/ArgumentTypesAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/command/ArgumentTypesAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_getClassMap",
+            "acc": 9,
+            "dsc": "()Ljava/util/Map;",
+            "sig": "()Ljava/util/Map<Ljava/lang/Class<*>;Lnet/minecraft/command/argument/serialize/ArgumentSerializer<**>;>;",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "CLASS_MAP"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/command/argument/ArgumentTypes"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/command/EntitySelectorReaderMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/command/EntitySelectorReaderMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "setCustomFlag",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/Identifier;Z)V"
+          },
+          {
+            "nme": "getCustomFlag",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/util/Identifier;)Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "flags",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Lnet/minecraft/util/Identifier;>;"
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/command/EntitySelectorReader"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/command/EntitySelectorOptionsAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/command/EntitySelectorOptionsAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "callPutOption",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;Lnet/minecraft/command/EntitySelectorOptions$SelectorHandler;Ljava/util/function/Predicate;Lnet/minecraft/text/Text;)V",
+            "sig": "(Ljava/lang/String;Lnet/minecraft/command/EntitySelectorOptions$SelectorHandler;Ljava/util/function/Predicate<Lnet/minecraft/command/EntitySelectorReader;>;Lnet/minecraft/text/Text;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Invoker;",
+                "vals": [
+                  "value",
+                  "putOption"
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/command/EntitySelectorOptions"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/command/CommandSourceMixin.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/command/CommandSourceMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "cancelNamespaceCheck",
+            "acc": 10,
+            "dsc": "(Z)Z",
+            "vanns": [
+              {
+                "dsc": "Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;",
+                "vals": [
+                  "method",
+                  [
+                    "forEachMatching(Ljava/lang/Iterable;Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Consumer;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Ljava/lang/String;equals(Ljava/lang/Object;)Z",
+                        "ordinal",
+                        0
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/command/CommandSource"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/command/v2/EntitySelectorOptionRegistry.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/command/v2/EntitySelectorOptionRegistry",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "register",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/text/Text;Lnet/minecraft/command/EntitySelectorOptions$SelectorHandler;Ljava/util/function/Predicate;)V",
+            "sig": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/text/Text;Lnet/minecraft/command/EntitySelectorOptions$SelectorHandler;Ljava/util/function/Predicate<Lnet/minecraft/command/EntitySelectorReader;>;)V"
+          },
+          {
+            "nme": "registerNonRepeatable",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/text/Text;Lnet/minecraft/command/EntitySelectorOptions$SelectorHandler;)V"
+          },
+          {
+            "nme": "lambda$registerNonRepeatable$1",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/command/EntitySelectorReader;)Z"
+          },
+          {
+            "nme": "lambda$registerNonRepeatable$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/command/EntitySelectorOptions$SelectorHandler;Lnet/minecraft/util/Identifier;Lnet/minecraft/command/EntitySelectorReader;)V",
+            "exs": [
+              "com/mojang/brigadier/exceptions/CommandSyntaxException"
+            ]
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/api/command/v2/CommandRegistrationCallback.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/command/v2/CommandRegistrationCallback",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "register",
+            "acc": 1025,
+            "dsc": "(Lcom/mojang/brigadier/CommandDispatcher;Lnet/minecraft/command/CommandRegistryAccess;Lnet/minecraft/server/command/CommandManager$RegistrationEnvironment;)V",
+            "sig": "(Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/server/command/ServerCommandSource;>;Lnet/minecraft/command/CommandRegistryAccess;Lnet/minecraft/server/command/CommandManager$RegistrationEnvironment;)V"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/command/v2/CommandRegistrationCallback;)Lnet/fabricmc/fabric/api/command/v2/CommandRegistrationCallback;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/command/v2/CommandRegistrationCallback;Lcom/mojang/brigadier/CommandDispatcher;Lnet/minecraft/command/CommandRegistryAccess;Lnet/minecraft/server/command/CommandManager$RegistrationEnvironment;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "EVENT",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/command/v2/CommandRegistrationCallback;>;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/command/CommandManagerMixin.class": {
+        "ver": 65,
+        "acc": 1057,
+        "nme": "net/fabricmc/fabric/mixin/command/CommandManagerMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "fabric_addCommands",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/server/command/CommandManager$RegistrationEnvironment;Lnet/minecraft/command/CommandRegistryAccess;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "INVOKE",
+                        "target",
+                        "Lcom/mojang/brigadier/CommandDispatcher;setConsumer(Lcom/mojang/brigadier/ResultConsumer;)V",
+                        "remap",
+                        false
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "method",
+                  [
+                    "<init>(Lnet/minecraft/server/command/CommandManager$RegistrationEnvironment;Lnet/minecraft/command/CommandRegistryAccess;)V"
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "dispatcher",
+            "dsc": "Lcom/mojang/brigadier/CommandDispatcher;",
+            "sig": "Lcom/mojang/brigadier/CommandDispatcher<Lnet/minecraft/server/command/ServerCommandSource;>;"
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/server/command/CommandManager"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

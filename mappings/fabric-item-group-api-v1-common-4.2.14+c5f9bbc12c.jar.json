@@ -1,0 +1,836 @@
+{
+  "md5": "6ef56734212fef1473d7c9235e7aed3e",
+  "sha2": "6dc7d22513f38c8f37d160b75a2cf7038c800092",
+  "sha256": "d8e652d95e245723f5f75eadc0272a8870ebeaa9baee194dd26048cf9fb91211",
+  "contents": {
+    "classes": {
+      "net/fabricmc/fabric/api/itemgroup/v1/FabricItemGroupEntries$1.class": {
+        "ver": 65,
+        "acc": 4128,
+        "nme": "net/fabricmc/fabric/api/itemgroup/v1/FabricItemGroupEntries$1",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 4120,
+            "nme": "$SwitchMap$net$minecraft$item$ItemGroup$StackVisibility",
+            "dsc": "[I"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/itemgroup/v1/FabricItemGroup.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/itemgroup/v1/FabricItemGroup",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "builder",
+            "acc": 9,
+            "dsc": "()Lnet/minecraft/item/ItemGroup$Builder;"
+          }
+        ],
+        "flds": []
+      },
+      "net/fabricmc/fabric/mixin/itemgroup/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/mixin/itemgroup/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/itemgroup/package-info.class": {
+        "ver": 65,
+        "acc": 5632,
+        "nme": "net/fabricmc/fabric/impl/itemgroup/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/itemgroup/ItemGroupsMixin.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/mixin/itemgroup/ItemGroupsMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "deferDuplicateCheck",
+            "acc": 10,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "collect()V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "HEAD"
+                      ],
+                      "api": 589824
+                    }
+                  ],
+                  "cancellable",
+                  true
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "paginateGroups",
+            "acc": 10,
+            "dsc": "(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "updateEntries(Lnet/minecraft/item/ItemGroup$DisplayContext;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "TAIL"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "compareNamespaceFirst",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/util/Identifier;Lnet/minecraft/util/Identifier;)I",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Unique;"
+              }
+            ]
+          },
+          {
+            "nme": "lambda$paginateGroups$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/registry/entry/RegistryEntry$Reference;Lnet/minecraft/registry/entry/RegistryEntry$Reference;)I"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "TABS_PER_PAGE",
+            "dsc": "I",
+            "val": 10
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/item/ItemGroups"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/itemgroup/FabricItemGroupBuilderImpl.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/impl/itemgroup/FabricItemGroupBuilderImpl",
+        "super": "net/minecraft/item/ItemGroup$Builder",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "displayName",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/text/Text;)Lnet/minecraft/item/ItemGroup$Builder;"
+          },
+          {
+            "nme": "build",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/item/ItemGroup;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "hasDisplayName",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/itemgroup/ItemGroupEventsImpl.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/impl/itemgroup/ItemGroupEventsImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getOrCreateModifyEntriesEvent",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/registry/RegistryKey;)Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "(Lnet/minecraft/registry/RegistryKey<Lnet/minecraft/item/ItemGroup;>;)Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries;>;"
+          },
+          {
+            "nme": "getModifyEntriesEvent",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/registry/RegistryKey;)Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "(Lnet/minecraft/registry/RegistryKey<Lnet/minecraft/item/ItemGroup;>;)Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries;>;",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/Nullable;"
+              }
+            ]
+          },
+          {
+            "nme": "createModifyEvent",
+            "acc": 10,
+            "dsc": "()Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "()Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries;>;"
+          },
+          {
+            "nme": "lambda$createModifyEvent$2",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries;)Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries;"
+          },
+          {
+            "nme": "lambda$createModifyEvent$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries;Lnet/fabricmc/fabric/api/itemgroup/v1/FabricItemGroupEntries;)V"
+          },
+          {
+            "nme": "lambda$getOrCreateModifyEntriesEvent$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/registry/RegistryKey;)Lnet/fabricmc/fabric/api/event/Event;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "ITEM_GROUP_EVENT_MAP",
+            "dsc": "Ljava/util/Map;",
+            "sig": "Ljava/util/Map<Lnet/minecraft/registry/RegistryKey<Lnet/minecraft/item/ItemGroup;>;Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries;>;>;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntriesAll.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntriesAll",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "modifyEntries",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/item/ItemGroup;Lnet/fabricmc/fabric/api/itemgroup/v1/FabricItemGroupEntries;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/itemgroup/v1/FabricItemGroupEntries.class": {
+        "ver": 65,
+        "acc": 33,
+        "nme": "net/fabricmc/fabric/api/itemgroup/v1/FabricItemGroupEntries",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemGroup$DisplayContext;Ljava/util/List;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/item/ItemGroup$DisplayContext;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;)V",
+            "invanns": [
+              {
+                "dsc": "Lorg/jetbrains/annotations/ApiStatus$Internal;"
+              }
+            ]
+          },
+          {
+            "nme": "getContext",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/item/ItemGroup$DisplayContext;"
+          },
+          {
+            "nme": "getEnabledFeatures",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/resource/featuretoggle/FeatureSet;"
+          },
+          {
+            "nme": "shouldShowOpRestrictedItems",
+            "acc": 1,
+            "dsc": "()Z"
+          },
+          {
+            "nme": "getDisplayStacks",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/minecraft/item/ItemStack;>;"
+          },
+          {
+            "nme": "getSearchTabStacks",
+            "acc": 1,
+            "dsc": "()Ljava/util/List;",
+            "sig": "()Ljava/util/List<Lnet/minecraft/item/ItemStack;>;"
+          },
+          {
+            "nme": "add",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "prepend",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemStack;)V"
+          },
+          {
+            "nme": "prepend",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "prepend",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;)V"
+          },
+          {
+            "nme": "prepend",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 129,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;[Lnet/minecraft/item/ItemStack;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 129,
+            "dsc": "(Lnet/minecraft/item/ItemStack;[Lnet/minecraft/item/ItemStack;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 129,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;[Lnet/minecraft/item/ItemConvertible;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 129,
+            "dsc": "(Lnet/minecraft/item/ItemStack;[Lnet/minecraft/item/ItemConvertible;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection;)V",
+            "sig": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection;)V",
+            "sig": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection;Lnet/minecraft/item/ItemGroup$StackVisibility;)V",
+            "sig": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection;Lnet/minecraft/item/ItemGroup$StackVisibility;)V",
+            "sig": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 1,
+            "dsc": "(Ljava/util/function/Predicate;Ljava/util/Collection;Lnet/minecraft/item/ItemGroup$StackVisibility;)V",
+            "sig": "(Ljava/util/function/Predicate<Lnet/minecraft/item/ItemStack;>;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 129,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;[Lnet/minecraft/item/ItemStack;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 129,
+            "dsc": "(Lnet/minecraft/item/ItemStack;[Lnet/minecraft/item/ItemStack;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 129,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;[Lnet/minecraft/item/ItemConvertible;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 129,
+            "dsc": "(Lnet/minecraft/item/ItemStack;[Lnet/minecraft/item/ItemConvertible;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection;)V",
+            "sig": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection;)V",
+            "sig": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection;Lnet/minecraft/item/ItemGroup$StackVisibility;)V",
+            "sig": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection;Lnet/minecraft/item/ItemGroup$StackVisibility;)V",
+            "sig": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 1,
+            "dsc": "(Ljava/util/function/Predicate;Ljava/util/Collection;Lnet/minecraft/item/ItemGroup$StackVisibility;)V",
+            "sig": "(Ljava/util/function/Predicate<Lnet/minecraft/item/ItemStack;>;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Lnet/minecraft/item/ItemGroup$StackVisibility;)V"
+          },
+          {
+            "nme": "isEnabled",
+            "acc": 2,
+            "dsc": "(Lnet/minecraft/item/ItemStack;)Z"
+          },
+          {
+            "nme": "getEnabledStacks",
+            "acc": 2,
+            "dsc": "(Ljava/util/Collection;)Ljava/util/Collection;",
+            "sig": "(Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;)Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 10,
+            "dsc": "(Ljava/util/function/Predicate;Ljava/util/Collection;Ljava/util/List;)V",
+            "sig": "(Ljava/util/function/Predicate<Lnet/minecraft/item/ItemStack;>;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 10,
+            "dsc": "(Ljava/util/function/Predicate;Ljava/util/Collection;Ljava/util/List;)V",
+            "sig": "(Ljava/util/function/Predicate<Lnet/minecraft/item/ItemStack;>;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/item/ItemStack;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addBefore",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "addAfter",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection;Ljava/util/List;)V",
+            "sig": "(Lnet/minecraft/item/ItemConvertible;Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;Ljava/util/List<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "checkStacks",
+            "acc": 10,
+            "dsc": "(Ljava/util/Collection;)V",
+            "sig": "(Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;)V"
+          },
+          {
+            "nme": "checkStack",
+            "acc": 10,
+            "dsc": "(Lnet/minecraft/item/ItemStack;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "context",
+            "dsc": "Lnet/minecraft/item/ItemGroup$DisplayContext;"
+          },
+          {
+            "acc": 18,
+            "nme": "displayStacks",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/minecraft/item/ItemStack;>;"
+          },
+          {
+            "acc": 18,
+            "nme": "searchTabStacks",
+            "dsc": "Ljava/util/List;",
+            "sig": "Ljava/util/List<Lnet/minecraft/item/ItemStack;>;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents.class": {
+        "ver": 65,
+        "acc": 49,
+        "nme": "net/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "modifyEntriesEvent",
+            "acc": 9,
+            "dsc": "(Lnet/minecraft/registry/RegistryKey;)Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "(Lnet/minecraft/registry/RegistryKey<Lnet/minecraft/item/ItemGroup;>;)Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries;>;"
+          },
+          {
+            "nme": "lambda$static$1",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntriesAll;)Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntriesAll;"
+          },
+          {
+            "nme": "lambda$static$0",
+            "acc": 4106,
+            "dsc": "([Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntriesAll;Lnet/minecraft/item/ItemGroup;Lnet/fabricmc/fabric/api/itemgroup/v1/FabricItemGroupEntries;)V"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "MODIFY_ENTRIES_ALL",
+            "dsc": "Lnet/fabricmc/fabric/api/event/Event;",
+            "sig": "Lnet/fabricmc/fabric/api/event/Event<Lnet/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntriesAll;>;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/api/itemgroup/v1/ItemGroupEvents$ModifyEntries",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "modifyEntries",
+            "acc": 1025,
+            "dsc": "(Lnet/fabricmc/fabric/api/itemgroup/v1/FabricItemGroupEntries;)V"
+          }
+        ],
+        "flds": [],
+        "vanns": [
+          {
+            "dsc": "Ljava/lang/FunctionalInterface;"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/itemgroup/ItemGroupAccessor.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/mixin/itemgroup/ItemGroupAccessor",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "setRow",
+            "acc": 1025,
+            "dsc": "(Lnet/minecraft/item/ItemGroup$Row;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "row"
+                ]
+              },
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Mutable;"
+              },
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Final;"
+              }
+            ]
+          },
+          {
+            "nme": "setColumn",
+            "acc": 1025,
+            "dsc": "(I)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/gen/Accessor;",
+                "vals": [
+                  "value",
+                  "column"
+                ]
+              },
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Mutable;"
+              },
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/Final;"
+              }
+            ]
+          }
+        ],
+        "flds": [],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/item/ItemGroup"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/itemgroup/ItemGroupsMixin$1ItemGroupPosition.class": {
+        "ver": 65,
+        "acc": 65584,
+        "nme": "net/fabricmc/fabric/mixin/itemgroup/ItemGroupsMixin$1ItemGroupPosition",
+        "super": "java/lang/Record",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lnet/minecraft/item/ItemGroup$Row;II)V"
+          },
+          {
+            "nme": "toString",
+            "acc": 17,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "hashCode",
+            "acc": 17,
+            "dsc": "()I"
+          },
+          {
+            "nme": "equals",
+            "acc": 17,
+            "dsc": "(Ljava/lang/Object;)Z"
+          },
+          {
+            "nme": "row",
+            "acc": 1,
+            "dsc": "()Lnet/minecraft/item/ItemGroup$Row;"
+          },
+          {
+            "nme": "column",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "page",
+            "acc": 1,
+            "dsc": "()I"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "row",
+            "dsc": "Lnet/minecraft/item/ItemGroup$Row;"
+          },
+          {
+            "acc": 18,
+            "nme": "column",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "page",
+            "dsc": "I"
+          }
+        ]
+      },
+      "net/fabricmc/fabric/mixin/itemgroup/ItemGroupMixin.class": {
+        "ver": 65,
+        "acc": 1056,
+        "nme": "net/fabricmc/fabric/mixin/itemgroup/ItemGroupMixin",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "()V"
+          },
+          {
+            "nme": "getStacks",
+            "acc": 1,
+            "dsc": "(Lnet/minecraft/item/ItemGroup$DisplayContext;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+            "vanns": [
+              {
+                "dsc": "Lorg/spongepowered/asm/mixin/injection/Inject;",
+                "vals": [
+                  "method",
+                  [
+                    "updateEntries(Lnet/minecraft/item/ItemGroup$DisplayContext;)V"
+                  ],
+                  "at",
+                  [
+                    {
+                      "desc": "Lorg/spongepowered/asm/mixin/injection/At;",
+                      "values": [
+                        "value",
+                        "TAIL"
+                      ],
+                      "api": 589824
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "nme": "fabric_getPage",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "fabric_setPage",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "lambda$getStacks$0",
+            "acc": 4106,
+            "dsc": "(Lnet/minecraft/item/ItemGroup;)Ljava/lang/IllegalStateException;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "displayStacks",
+            "dsc": "Ljava/util/Collection;",
+            "sig": "Ljava/util/Collection<Lnet/minecraft/item/ItemStack;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "searchTabStacks",
+            "dsc": "Ljava/util/Set;",
+            "sig": "Ljava/util/Set<Lnet/minecraft/item/ItemStack;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "page",
+            "dsc": "I"
+          }
+        ],
+        "invanns": [
+          {
+            "dsc": "Lorg/spongepowered/asm/mixin/Mixin;",
+            "vals": [
+              "value",
+              [
+                {
+                  "itrlNme": "net/minecraft/item/ItemGroup"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "net/fabricmc/fabric/impl/itemgroup/FabricItemGroupImpl.class": {
+        "ver": 65,
+        "acc": 1537,
+        "nme": "net/fabricmc/fabric/impl/itemgroup/FabricItemGroupImpl",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "fabric_getPage",
+            "acc": 1025,
+            "dsc": "()I"
+          },
+          {
+            "nme": "fabric_setPage",
+            "acc": 1025,
+            "dsc": "(I)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 25,
+            "nme": "TABS_PER_PAGE",
+            "dsc": "I",
+            "val": 10
+          }
+        ]
+      }
+    }
+  }
+}

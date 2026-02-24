@@ -1,0 +1,2715 @@
+{
+  "md5": "4283c4c86609e7ef836ade628859eb97",
+  "sha2": "b1754283ea682b74024a8a6addf51e073fb782bb",
+  "sha256": "ab284055933c2d8bea84642b6e65b6687578851ce7fb67e53c257df30022989a",
+  "contents": {
+    "classes": {
+      "com/grack/nanojson/JsonSink.class": {
+        "ver": 52,
+        "acc": 1537,
+        "nme": "com/grack/nanojson/JsonSink",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "array",
+            "acc": 1025,
+            "dsc": "(Ljava/util/Collection;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/util/Collection<*>;)TSELF;"
+          },
+          {
+            "nme": "array",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;Ljava/util/Collection;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;Ljava/util/Collection<*>;)TSELF;"
+          },
+          {
+            "nme": "object",
+            "acc": 1025,
+            "dsc": "(Ljava/util/Map;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/util/Map<**>;)TSELF;"
+          },
+          {
+            "nme": "object",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;Ljava/util/Map<**>;)TSELF;"
+          },
+          {
+            "nme": "nul",
+            "acc": 1025,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;",
+            "sig": "()TSELF;"
+          },
+          {
+            "nme": "nul",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/Object;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/Object;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;Ljava/lang/Object;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(I)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(I)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(J)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(J)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Z)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Z)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(D)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(D)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(F)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(F)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/Number;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/Number;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;I)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;I)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;J)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;J)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;Z)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;Z)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;D)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;D)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;F)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;F)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Number;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;Ljava/lang/Number;)TSELF;"
+          },
+          {
+            "nme": "array",
+            "acc": 1025,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;",
+            "sig": "()TSELF;"
+          },
+          {
+            "nme": "object",
+            "acc": 1025,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;",
+            "sig": "()TSELF;"
+          },
+          {
+            "nme": "array",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "object",
+            "acc": 1025,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;",
+            "sig": "(Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "end",
+            "acc": 1025,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;",
+            "sig": "()TSELF;"
+          }
+        ],
+        "flds": []
+      },
+      "com/grack/nanojson/JsonWriter.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "com/grack/nanojson/JsonWriter",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "indent",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriter$JsonWriterContext;"
+          },
+          {
+            "nme": "string",
+            "acc": 9,
+            "dsc": "()Lcom/grack/nanojson/JsonStringWriter;"
+          },
+          {
+            "nme": "string",
+            "acc": 9,
+            "dsc": "(Ljava/lang/Object;)Ljava/lang/String;"
+          },
+          {
+            "nme": "on",
+            "acc": 9,
+            "dsc": "(Ljava/lang/Appendable;)Lcom/grack/nanojson/JsonAppendableWriter;"
+          },
+          {
+            "nme": "on",
+            "acc": 9,
+            "dsc": "(Ljava/io/PrintStream;)Lcom/grack/nanojson/JsonAppendableWriter;"
+          },
+          {
+            "nme": "on",
+            "acc": 9,
+            "dsc": "(Ljava/io/OutputStream;)Lcom/grack/nanojson/JsonAppendableWriter;"
+          },
+          {
+            "nme": "escape",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          }
+        ],
+        "flds": []
+      },
+      "com/grack/nanojson/JsonTokener$PseudoUtf8Reader.class": {
+        "ver": 52,
+        "acc": 48,
+        "nme": "com/grack/nanojson/JsonTokener$PseudoUtf8Reader",
+        "super": "java/io/Reader",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/io/InputStream;)V"
+          },
+          {
+            "nme": "read",
+            "acc": 1,
+            "dsc": "([CII)I",
+            "exs": [
+              "java/io/IOException"
+            ]
+          },
+          {
+            "nme": "close",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "java/io/IOException"
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "buffered",
+            "dsc": "Ljava/io/InputStream;"
+          },
+          {
+            "acc": 2,
+            "nme": "buf",
+            "dsc": "[B"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonParserException.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "com/grack/nanojson/JsonParserException",
+        "super": "java/lang/Exception",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/Exception;Ljava/lang/String;III)V"
+          },
+          {
+            "nme": "getLinePosition",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getCharPosition",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "getCharOffset",
+            "acc": 1,
+            "dsc": "()I"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "serialVersionUID",
+            "dsc": "J",
+            "val": 1
+          },
+          {
+            "acc": 18,
+            "nme": "linePos",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "charPos",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "charOffset",
+            "dsc": "I"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonBuilder.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "com/grack/nanojson/JsonBuilder",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/Object;)V",
+            "sig": "(TT;)V"
+          },
+          {
+            "nme": "done",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Object;",
+            "sig": "()TT;"
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "(Ljava/util/Collection;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/util/Collection<*>;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/util/Collection;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;Ljava/util/Collection<*>;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "(Ljava/util/Map;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/util/Map<**>;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;Ljava/util/Map<**>;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "nul",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "()Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "nul",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Object;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/Object;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(I)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(I)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(J)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(J)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Z)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Z)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(D)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(D)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(F)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(F)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Number;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/Number;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;I)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;I)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;J)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;J)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Z)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;Z)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;D)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;D)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;F)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;F)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Number;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;Ljava/lang/Number;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "()Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "()Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "end",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "()Lcom/grack/nanojson/JsonBuilder<TT;>;"
+          },
+          {
+            "nme": "obj",
+            "acc": 2,
+            "dsc": "()Lcom/grack/nanojson/JsonObject;"
+          },
+          {
+            "nme": "arr",
+            "acc": 2,
+            "dsc": "()Lcom/grack/nanojson/JsonArray;"
+          },
+          {
+            "nme": "end",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Number;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;F)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;D)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Z)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;J)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;I)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Number;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(F)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(D)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Z)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(J)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(I)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Object;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "nul",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "nul",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/util/Map;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/util/Collection;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/util/Collection;)Lcom/grack/nanojson/JsonSink;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "json",
+            "dsc": "Ljava/util/Stack;",
+            "sig": "Ljava/util/Stack<Ljava/lang/Object;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "root",
+            "dsc": "Ljava/lang/Object;",
+            "sig": "TT;"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonParser$JsonParserContext.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "com/grack/nanojson/JsonParser$JsonParserContext",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/Class;)V",
+            "sig": "(Ljava/lang/Class<TT;>;)V"
+          },
+          {
+            "nme": "withLazyNumbers",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonParser$JsonParserContext;",
+            "sig": "()Lcom/grack/nanojson/JsonParser$JsonParserContext<TT;>;"
+          },
+          {
+            "nme": "from",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/Object;",
+            "sig": "(Ljava/lang/String;)TT;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "from",
+            "acc": 1,
+            "dsc": "(Ljava/io/Reader;)Ljava/lang/Object;",
+            "sig": "(Ljava/io/Reader;)TT;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "from",
+            "acc": 1,
+            "dsc": "(Ljava/net/URL;)Ljava/lang/Object;",
+            "sig": "(Ljava/net/URL;)TT;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "from",
+            "acc": 1,
+            "dsc": "(Ljava/io/InputStream;)Ljava/lang/Object;",
+            "sig": "(Ljava/io/InputStream;)TT;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "clazz",
+            "dsc": "Ljava/lang/Class;",
+            "sig": "Ljava/lang/Class<TT;>;"
+          },
+          {
+            "acc": 2,
+            "nme": "lazyNumbers",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonStringWriter.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "com/grack/nanojson/JsonStringWriter",
+        "super": "com/grack/nanojson/JsonWriterBase",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "done",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "end",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Number;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;F)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;D)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Z)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;J)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;I)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Number;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(F)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(D)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Z)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(J)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(I)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Object;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "nul",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "nul",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/util/Map;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/util/Collection;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/util/Collection;)Lcom/grack/nanojson/JsonWriterBase;"
+          }
+        ],
+        "flds": []
+      },
+      "com/grack/nanojson/package-info.class": {
+        "ver": 52,
+        "acc": 5632,
+        "nme": "com/grack/nanojson/package-info",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "com/grack/nanojson/JsonAppendableWriter.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "com/grack/nanojson/JsonAppendableWriter",
+        "super": "com/grack/nanojson/JsonWriterBase",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/Appendable;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/io/OutputStream;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "done",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "com/grack/nanojson/JsonWriterException"
+            ]
+          },
+          {
+            "nme": "end",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Number;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;F)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;D)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Z)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;J)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;I)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Number;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(F)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(D)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Z)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(J)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(I)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Object;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "nul",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "nul",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/util/Map;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/util/Collection;)Lcom/grack/nanojson/JsonWriterBase;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/util/Collection;)Lcom/grack/nanojson/JsonWriterBase;"
+          }
+        ],
+        "flds": []
+      },
+      "com/grack/nanojson/JsonWriterException.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "com/grack/nanojson/JsonWriterException",
+        "super": "java/lang/RuntimeException",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/Throwable;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "serialVersionUID",
+            "dsc": "J",
+            "val": 1
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonArray.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "com/grack/nanojson/JsonArray",
+        "super": "java/util/ArrayList",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/util/Collection;)V",
+            "sig": "(Ljava/util/Collection<*>;)V"
+          },
+          {
+            "nme": "from",
+            "acc": 137,
+            "dsc": "([Ljava/lang/Object;)Lcom/grack/nanojson/JsonArray;"
+          },
+          {
+            "nme": "builder",
+            "acc": 9,
+            "dsc": "()Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "()Lcom/grack/nanojson/JsonBuilder<Lcom/grack/nanojson/JsonArray;>;"
+          },
+          {
+            "nme": "get",
+            "acc": 1,
+            "dsc": "(I)Ljava/lang/Object;"
+          },
+          {
+            "nme": "getArray",
+            "acc": 1,
+            "dsc": "(I)Lcom/grack/nanojson/JsonArray;"
+          },
+          {
+            "nme": "getArray",
+            "acc": 1,
+            "dsc": "(ILcom/grack/nanojson/JsonArray;)Lcom/grack/nanojson/JsonArray;"
+          },
+          {
+            "nme": "getBoolean",
+            "acc": 1,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "getBoolean",
+            "acc": 1,
+            "dsc": "(ILjava/lang/Boolean;)Z"
+          },
+          {
+            "nme": "getDouble",
+            "acc": 1,
+            "dsc": "(I)D"
+          },
+          {
+            "nme": "getDouble",
+            "acc": 1,
+            "dsc": "(ID)D"
+          },
+          {
+            "nme": "getFloat",
+            "acc": 1,
+            "dsc": "(I)F"
+          },
+          {
+            "nme": "getFloat",
+            "acc": 1,
+            "dsc": "(IF)F"
+          },
+          {
+            "nme": "getInt",
+            "acc": 1,
+            "dsc": "(I)I"
+          },
+          {
+            "nme": "getInt",
+            "acc": 1,
+            "dsc": "(II)I"
+          },
+          {
+            "nme": "getLong",
+            "acc": 1,
+            "dsc": "(I)J"
+          },
+          {
+            "nme": "getLong",
+            "acc": 1,
+            "dsc": "(IJ)J"
+          },
+          {
+            "nme": "getNumber",
+            "acc": 1,
+            "dsc": "(I)Ljava/lang/Number;"
+          },
+          {
+            "nme": "getNumber",
+            "acc": 1,
+            "dsc": "(ILjava/lang/Number;)Ljava/lang/Number;"
+          },
+          {
+            "nme": "getObject",
+            "acc": 1,
+            "dsc": "(I)Lcom/grack/nanojson/JsonObject;"
+          },
+          {
+            "nme": "getObject",
+            "acc": 1,
+            "dsc": "(ILcom/grack/nanojson/JsonObject;)Lcom/grack/nanojson/JsonObject;"
+          },
+          {
+            "nme": "getString",
+            "acc": 1,
+            "dsc": "(I)Ljava/lang/String;"
+          },
+          {
+            "nme": "getString",
+            "acc": 1,
+            "dsc": "(ILjava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "has",
+            "acc": 1,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "isBoolean",
+            "acc": 1,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "isNull",
+            "acc": 1,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "isNumber",
+            "acc": 1,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "isString",
+            "acc": 1,
+            "dsc": "(I)Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "serialVersionUID",
+            "dsc": "J",
+            "val": 1
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonTokener.class": {
+        "ver": 52,
+        "acc": 48,
+        "nme": "com/grack/nanojson/JsonTokener",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/io/Reader;)V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/io/InputStream;)V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "init",
+            "acc": 2,
+            "dsc": "()V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "consumeKeyword",
+            "acc": 0,
+            "dsc": "(C[C)V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "consumeTokenNumber",
+            "acc": 0,
+            "dsc": "(C)V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "consumeTokenString",
+            "acc": 0,
+            "dsc": "()V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "consumeTokenStringUtf8Char",
+            "acc": 2,
+            "dsc": "(C)V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "stringChar",
+            "acc": 2,
+            "dsc": "()C",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "throwControlCharacterException",
+            "acc": 2,
+            "dsc": "(C)V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "isDigitCharacter",
+            "acc": 2,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "isWhitespace",
+            "acc": 0,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "isAsciiLetter",
+            "acc": 0,
+            "dsc": "(I)Z"
+          },
+          {
+            "nme": "refillBuffer",
+            "acc": 2,
+            "dsc": "()Z",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "peekChar",
+            "acc": 2,
+            "dsc": "()I"
+          },
+          {
+            "nme": "ensureBuffer",
+            "acc": 0,
+            "dsc": "(I)I",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "advanceChar",
+            "acc": 2,
+            "dsc": "()I",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "advanceCharFast",
+            "acc": 0,
+            "dsc": "()I"
+          },
+          {
+            "nme": "consumeWhitespace",
+            "acc": 2,
+            "dsc": "()V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "advanceToToken",
+            "acc": 0,
+            "dsc": "()I",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "tokenChar",
+            "acc": 0,
+            "dsc": "()I",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "fixupAfterRawBufferRead",
+            "acc": 0,
+            "dsc": "()V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "createHelpfulException",
+            "acc": 0,
+            "dsc": "(C[CI)Lcom/grack/nanojson/JsonParserException;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "createParseException",
+            "acc": 0,
+            "dsc": "(Ljava/lang/Exception;Ljava/lang/String;Z)Lcom/grack/nanojson/JsonParserException;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 24,
+            "nme": "BUFFER_SIZE",
+            "dsc": "I",
+            "val": 32768
+          },
+          {
+            "acc": 24,
+            "nme": "BUFFER_ROOM",
+            "dsc": "I",
+            "val": 256
+          },
+          {
+            "acc": 24,
+            "nme": "MAX_ESCAPE",
+            "dsc": "I",
+            "val": 5
+          },
+          {
+            "acc": 2,
+            "nme": "linePos",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "rowPos",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "charOffset",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "utf8adjust",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "tokenCharPos",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "tokenCharOffset",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "eof",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "index",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "reader",
+            "dsc": "Ljava/io/Reader;"
+          },
+          {
+            "acc": 18,
+            "nme": "buffer",
+            "dsc": "[C"
+          },
+          {
+            "acc": 2,
+            "nme": "bufferLength",
+            "dsc": "I"
+          },
+          {
+            "acc": 18,
+            "nme": "utf8",
+            "dsc": "Z"
+          },
+          {
+            "acc": 4,
+            "nme": "reusableBuffer",
+            "dsc": "Ljava/lang/StringBuilder;"
+          },
+          {
+            "acc": 4,
+            "nme": "isDouble",
+            "dsc": "Z"
+          },
+          {
+            "acc": 24,
+            "nme": "TRUE",
+            "dsc": "[C"
+          },
+          {
+            "acc": 24,
+            "nme": "FALSE",
+            "dsc": "[C"
+          },
+          {
+            "acc": 24,
+            "nme": "NULL",
+            "dsc": "[C"
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_EOF",
+            "dsc": "I",
+            "val": 0
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_COMMA",
+            "dsc": "I",
+            "val": 1
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_COLON",
+            "dsc": "I",
+            "val": 2
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_OBJECT_END",
+            "dsc": "I",
+            "val": 3
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_ARRAY_END",
+            "dsc": "I",
+            "val": 4
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_NULL",
+            "dsc": "I",
+            "val": 5
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_TRUE",
+            "dsc": "I",
+            "val": 6
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_FALSE",
+            "dsc": "I",
+            "val": 7
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_STRING",
+            "dsc": "I",
+            "val": 8
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_NUMBER",
+            "dsc": "I",
+            "val": 9
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_OBJECT_START",
+            "dsc": "I",
+            "val": 10
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_ARRAY_START",
+            "dsc": "I",
+            "val": 11
+          },
+          {
+            "acc": 24,
+            "nme": "TOKEN_VALUE_MIN",
+            "dsc": "I",
+            "val": 5
+          },
+          {
+            "acc": 4120,
+            "nme": "$assertionsDisabled",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonObject.class": {
+        "ver": 52,
+        "acc": 33,
+        "nme": "com/grack/nanojson/JsonObject",
+        "super": "java/util/LinkedHashMap",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "()V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(Ljava/util/Map;)V",
+            "sig": "(Ljava/util/Map<+Ljava/lang/String;*>;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(I)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 1,
+            "dsc": "(IF)V"
+          },
+          {
+            "nme": "builder",
+            "acc": 9,
+            "dsc": "()Lcom/grack/nanojson/JsonBuilder;",
+            "sig": "()Lcom/grack/nanojson/JsonBuilder<Lcom/grack/nanojson/JsonObject;>;"
+          },
+          {
+            "nme": "getArray",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonArray;"
+          },
+          {
+            "nme": "getArray",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Lcom/grack/nanojson/JsonArray;)Lcom/grack/nanojson/JsonArray;"
+          },
+          {
+            "nme": "getBoolean",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "getBoolean",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Boolean;)Z"
+          },
+          {
+            "nme": "getDouble",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)D"
+          },
+          {
+            "nme": "getDouble",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;D)D"
+          },
+          {
+            "nme": "getFloat",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)F"
+          },
+          {
+            "nme": "getFloat",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;F)F"
+          },
+          {
+            "nme": "getInt",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)I"
+          },
+          {
+            "nme": "getInt",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;I)I"
+          },
+          {
+            "nme": "getLong",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)J"
+          },
+          {
+            "nme": "getLong",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;J)J"
+          },
+          {
+            "nme": "getNumber",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/Number;"
+          },
+          {
+            "nme": "getNumber",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Number;)Ljava/lang/Number;"
+          },
+          {
+            "nme": "getObject",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonObject;"
+          },
+          {
+            "nme": "getObject",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Lcom/grack/nanojson/JsonObject;)Lcom/grack/nanojson/JsonObject;"
+          },
+          {
+            "nme": "getString",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "getString",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+          },
+          {
+            "nme": "has",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "isBoolean",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "isNull",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "isNumber",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          },
+          {
+            "nme": "isString",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Z"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 26,
+            "nme": "serialVersionUID",
+            "dsc": "J",
+            "val": 1
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonLazyNumber.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "com/grack/nanojson/JsonLazyNumber",
+        "super": "java/lang/Number",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/String;Z)V"
+          },
+          {
+            "nme": "doubleValue",
+            "acc": 1,
+            "dsc": "()D"
+          },
+          {
+            "nme": "floatValue",
+            "acc": 1,
+            "dsc": "()F"
+          },
+          {
+            "nme": "intValue",
+            "acc": 1,
+            "dsc": "()I"
+          },
+          {
+            "nme": "longValue",
+            "acc": 1,
+            "dsc": "()J"
+          },
+          {
+            "nme": "toString",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;"
+          },
+          {
+            "nme": "writeReplace",
+            "acc": 2,
+            "dsc": "()Ljava/lang/Object;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "value",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "isDouble",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonWriter$1.class": {
+        "ver": 52,
+        "acc": 4128,
+        "nme": "com/grack/nanojson/JsonWriter$1",
+        "super": "java/lang/Object",
+        "mthds": [],
+        "flds": []
+      },
+      "com/grack/nanojson/JsonParser.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "com/grack/nanojson/JsonParser",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lcom/grack/nanojson/JsonTokener;Z)V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "object",
+            "acc": 9,
+            "dsc": "()Lcom/grack/nanojson/JsonParser$JsonParserContext;",
+            "sig": "()Lcom/grack/nanojson/JsonParser$JsonParserContext<Lcom/grack/nanojson/JsonObject;>;"
+          },
+          {
+            "nme": "array",
+            "acc": 9,
+            "dsc": "()Lcom/grack/nanojson/JsonParser$JsonParserContext;",
+            "sig": "()Lcom/grack/nanojson/JsonParser$JsonParserContext<Lcom/grack/nanojson/JsonArray;>;"
+          },
+          {
+            "nme": "any",
+            "acc": 9,
+            "dsc": "()Lcom/grack/nanojson/JsonParser$JsonParserContext;",
+            "sig": "()Lcom/grack/nanojson/JsonParser$JsonParserContext<Ljava/lang/Object;>;"
+          },
+          {
+            "nme": "parse",
+            "acc": 0,
+            "dsc": "(Ljava/lang/Class;)Ljava/lang/Object;",
+            "sig": "<T:Ljava/lang/Object;>(Ljava/lang/Class<TT;>;)TT;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "currentValue",
+            "acc": 2,
+            "dsc": "()Ljava/lang/Object;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "advanceToken",
+            "acc": 2,
+            "dsc": "()I",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "parseNumber",
+            "acc": 2,
+            "dsc": "()Ljava/lang/Number;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "value",
+            "dsc": "Ljava/lang/Object;"
+          },
+          {
+            "acc": 2,
+            "nme": "token",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "tokener",
+            "dsc": "Lcom/grack/nanojson/JsonTokener;"
+          },
+          {
+            "acc": 2,
+            "nme": "lazyNumbers",
+            "dsc": "Z"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonReader.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "com/grack/nanojson/JsonReader",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "from",
+            "acc": 9,
+            "dsc": "(Ljava/io/InputStream;)Lcom/grack/nanojson/JsonReader;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "from",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonReader;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Lcom/grack/nanojson/JsonTokener;)V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "pop",
+            "acc": 1,
+            "dsc": "()Z",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "current",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonReader$Type;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "key",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Object;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "nul",
+            "acc": 1,
+            "dsc": "()V",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "string",
+            "acc": 1,
+            "dsc": "()Ljava/lang/String;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "bool",
+            "acc": 1,
+            "dsc": "()Z",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "number",
+            "acc": 1,
+            "dsc": "()Ljava/lang/Number;",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "longVal",
+            "acc": 1,
+            "dsc": "()J",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "intVal",
+            "acc": 1,
+            "dsc": "()I",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "floatVal",
+            "acc": 1,
+            "dsc": "()F",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "doubleVal",
+            "acc": 1,
+            "dsc": "()D",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "next",
+            "acc": 1,
+            "dsc": "()Z",
+            "exs": [
+              "com/grack/nanojson/JsonParserException"
+            ]
+          },
+          {
+            "nme": "createTokenMismatchException",
+            "acc": 130,
+            "dsc": "([I)Lcom/grack/nanojson/JsonParserException;"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 2,
+            "nme": "tokener",
+            "dsc": "Lcom/grack/nanojson/JsonTokener;"
+          },
+          {
+            "acc": 2,
+            "nme": "token",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "states",
+            "dsc": "Ljava/util/BitSet;"
+          },
+          {
+            "acc": 2,
+            "nme": "stateIndex",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "inObject",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "first",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "key",
+            "dsc": "Ljava/lang/StringBuilder;"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonWriter$JsonWriterContext.class": {
+        "ver": 52,
+        "acc": 49,
+        "nme": "com/grack/nanojson/JsonWriter$JsonWriterContext",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "string",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonStringWriter;"
+          },
+          {
+            "nme": "on",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Appendable;)Lcom/grack/nanojson/JsonAppendableWriter;"
+          },
+          {
+            "nme": "on",
+            "acc": 1,
+            "dsc": "(Ljava/io/PrintStream;)Lcom/grack/nanojson/JsonAppendableWriter;"
+          },
+          {
+            "nme": "on",
+            "acc": 1,
+            "dsc": "(Ljava/io/OutputStream;)Lcom/grack/nanojson/JsonAppendableWriter;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 4096,
+            "dsc": "(Ljava/lang/String;Lcom/grack/nanojson/JsonWriter$1;)V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 18,
+            "nme": "indent",
+            "dsc": "Ljava/lang/String;"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonReader$Type.class": {
+        "ver": 52,
+        "acc": 16433,
+        "nme": "com/grack/nanojson/JsonReader$Type",
+        "super": "java/lang/Enum",
+        "mthds": [
+          {
+            "nme": "values",
+            "acc": 9,
+            "dsc": "()[Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "nme": "valueOf",
+            "acc": 9,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "nme": "<init>",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;I)V",
+            "sig": "()V"
+          },
+          {
+            "nme": "$values",
+            "acc": 4106,
+            "dsc": "()[Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 16409,
+            "nme": "OBJECT",
+            "dsc": "Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "ARRAY",
+            "dsc": "Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "STRING",
+            "dsc": "Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NUMBER",
+            "dsc": "Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "BOOLEAN",
+            "dsc": "Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "acc": 16409,
+            "nme": "NULL",
+            "dsc": "Lcom/grack/nanojson/JsonReader$Type;"
+          },
+          {
+            "acc": 4122,
+            "nme": "$VALUES",
+            "dsc": "[Lcom/grack/nanojson/JsonReader$Type;"
+          }
+        ]
+      },
+      "com/grack/nanojson/JsonWriterBase.class": {
+        "ver": 52,
+        "acc": 32,
+        "nme": "com/grack/nanojson/JsonWriterBase",
+        "super": "java/lang/Object",
+        "mthds": [
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/lang/Appendable;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "<init>",
+            "acc": 0,
+            "dsc": "(Ljava/io/OutputStream;Ljava/lang/String;)V"
+          },
+          {
+            "nme": "castThis",
+            "acc": 2,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "()TSELF;"
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "(Ljava/util/Collection;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/util/Collection<*>;)TSELF;"
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/util/Collection;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;Ljava/util/Collection<*>;)TSELF;"
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "(Ljava/util/Map;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/util/Map<**>;)TSELF;"
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;Ljava/util/Map<**>;)TSELF;"
+          },
+          {
+            "nme": "nul",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "()TSELF;"
+          },
+          {
+            "nme": "nul",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Object;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/Object;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;Ljava/lang/Object;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(I)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(I)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(J)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(J)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Z)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Z)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(D)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(D)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(F)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(F)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/Number;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/Number;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;I)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;I)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;J)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;J)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Z)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;Z)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;D)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;D)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;F)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;F)TSELF;"
+          },
+          {
+            "nme": "value",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Number;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;Ljava/lang/Number;)TSELF;"
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "()TSELF;"
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "()TSELF;"
+          },
+          {
+            "nme": "array",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "object",
+            "acc": 1,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "(Ljava/lang/String;)TSELF;"
+          },
+          {
+            "nme": "end",
+            "acc": 1,
+            "dsc": "()Lcom/grack/nanojson/JsonWriterBase;",
+            "sig": "()TSELF;"
+          },
+          {
+            "nme": "doneInternal",
+            "acc": 4,
+            "dsc": "()V"
+          },
+          {
+            "nme": "appendIndent",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "appendNewLine",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "raw",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "raw",
+            "acc": 2,
+            "dsc": "([C)V"
+          },
+          {
+            "nme": "raw",
+            "acc": 2,
+            "dsc": "(C)V"
+          },
+          {
+            "nme": "flush",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "pre",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "preValue",
+            "acc": 2,
+            "dsc": "()V"
+          },
+          {
+            "nme": "preValue",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "emitStringValue",
+            "acc": 2,
+            "dsc": "(Ljava/lang/String;)V"
+          },
+          {
+            "nme": "shouldBeEscaped",
+            "acc": 2,
+            "dsc": "(C)Z"
+          },
+          {
+            "nme": "end",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Number;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;F)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;D)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Z)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;J)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;I)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Number;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(F)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(D)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Z)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(J)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(I)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/lang/Object;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "value",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/Object;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "nul",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "nul",
+            "acc": 4161,
+            "dsc": "()Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/util/Map;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "object",
+            "acc": 4161,
+            "dsc": "(Ljava/util/Map;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/lang/String;Ljava/util/Collection;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "array",
+            "acc": 4161,
+            "dsc": "(Ljava/util/Collection;)Lcom/grack/nanojson/JsonSink;"
+          },
+          {
+            "nme": "<clinit>",
+            "acc": 8,
+            "dsc": "()V"
+          }
+        ],
+        "flds": [
+          {
+            "acc": 24,
+            "nme": "BUFFER_SIZE",
+            "dsc": "I",
+            "val": 10240
+          },
+          {
+            "acc": 26,
+            "nme": "NULL",
+            "dsc": "[C"
+          },
+          {
+            "acc": 26,
+            "nme": "TRUE",
+            "dsc": "[C"
+          },
+          {
+            "acc": 26,
+            "nme": "FALSE",
+            "dsc": "[C"
+          },
+          {
+            "acc": 26,
+            "nme": "HEX",
+            "dsc": "[C"
+          },
+          {
+            "acc": 26,
+            "nme": "UNICODE_SMALL",
+            "dsc": "[C"
+          },
+          {
+            "acc": 26,
+            "nme": "UNICODE_LARGE",
+            "dsc": "[C"
+          },
+          {
+            "acc": 20,
+            "nme": "appendable",
+            "dsc": "Ljava/lang/Appendable;"
+          },
+          {
+            "acc": 20,
+            "nme": "out",
+            "dsc": "Ljava/io/OutputStream;"
+          },
+          {
+            "acc": 20,
+            "nme": "utf8",
+            "dsc": "Z"
+          },
+          {
+            "acc": 18,
+            "nme": "buffer",
+            "dsc": "Ljava/lang/StringBuilder;"
+          },
+          {
+            "acc": 18,
+            "nme": "bb",
+            "dsc": "[B"
+          },
+          {
+            "acc": 2,
+            "nme": "bo",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "states",
+            "dsc": "Ljava/util/BitSet;"
+          },
+          {
+            "acc": 2,
+            "nme": "stateIndex",
+            "dsc": "I"
+          },
+          {
+            "acc": 2,
+            "nme": "first",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "inObject",
+            "dsc": "Z"
+          },
+          {
+            "acc": 2,
+            "nme": "indentString",
+            "dsc": "Ljava/lang/String;"
+          },
+          {
+            "acc": 2,
+            "nme": "indent",
+            "dsc": "I"
+          }
+        ]
+      }
+    }
+  }
+}
