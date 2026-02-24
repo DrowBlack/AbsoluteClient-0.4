@@ -36,17 +36,16 @@ public class ProxyChanger extends Module {
         
         currentProxy = new ProxyConfig(ip, port, Proxy.Type.SOCKS);
         
-        // İstersen buraya bir chat mesajı ekleyebilirsin:
-        // System.out.println("[AbsoluteClient] Proxy Aktif: " + ip + ":" + port);
+        System.out.println("[AbsoluteClient] Proxy Aktif: " + ip + ":" + port);
+        System.out.println("[AbsoluteClient] Sunucuya bağlanmak için Multiplayer menüsünü kullanın.");
     }
 
     @Override
     public void onDisable() {
         isProxyEnabled = false;
         currentProxy = null;
-        // Proxy kapatıldığında sistem değişkenlerini temizle
-        System.clearProperty("socksProxyHost");
-        System.clearProperty("socksProxyPort");
+        
+        System.out.println("[AbsoluteClient] Proxy Kapatıldı. Normal bağlantıya geçildi.");
     }
 
     public static Proxy getSelectedProxy() {

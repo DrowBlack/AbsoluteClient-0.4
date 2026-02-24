@@ -31,6 +31,7 @@ public class Freelook extends Module {
     @Override
     public void onEnable() {
         if (mc.player == null) return;
+        // Modül açıldığında kamerayı oyuncunun o anki bakışına kilitliyoruz
         xRot = mc.player.getYaw();
         yRot = mc.player.getPitch();
         mc.options.setPerspective(Perspective.THIRD_PERSON_BACK);
@@ -44,6 +45,7 @@ public class Freelook extends Module {
     }
 
     public void updateRot(double deltaX, double deltaY) {
+        // Minecraft hassasiyet çarpanlarını simüle et (Daha akıcı olması için)
         float finalSensX = (float) (sensX.getValue() * 0.15f);
         float finalSensY = (float) (sensY.getValue() * 0.15f);
 

@@ -24,10 +24,6 @@ public class ProxyCommand extends Command {
             ProxyChanger.isProxyEnabled = false;
             ProxyChanger.currentProxy = null;
             
-            // Java'nın SOCKS ayarlarını temizle
-            System.clearProperty("socksProxyHost");
-            System.clearProperty("socksProxyPort");
-            
             print("Proxy kapatıldı! Normal bağlantıya (Kendi IP'niz) geçildi.");
             return;
         }
@@ -41,10 +37,6 @@ public class ProxyCommand extends Command {
                 // Proxy bilgilerini modüle kaydet ve aktif et
                 ProxyChanger.currentProxy = new ProxyConfig(ip, port, Proxy.Type.SOCKS);
                 ProxyChanger.isProxyEnabled = true;
-                
-                // Java'nın arka plandaki tüm ağ trafiğini bu proxy'ye yönlendir
-                System.setProperty("socksProxyHost", ip);
-                System.setProperty("socksProxyPort", String.valueOf(port));
                 
                 print("Proxy aktif edildi: " + ip + ":" + port);
                 print("Çok Oyunculu ekranından sunucuya bağlanabilirsiniz.");

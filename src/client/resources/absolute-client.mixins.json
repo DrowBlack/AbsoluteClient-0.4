@@ -12,6 +12,7 @@
     "ClientPlayerEntitySoundsMixin",
     "ClientPlayerEntityActionMixin",
     "ClientConnectionMixin",
+    "ClientConnectionConnectMixin",
     "ClientPlayerInteractionManagerMixin",
     "ClientPlayerInteractionManagerAttackMixin",
     "AbstractBlockStateMixin",
@@ -48,8 +49,8 @@
     "BackgroundRendererMixin",
     "WorldRendererMixin",
     "ClientWorldPropertiesMixin",
-    "IMinecraftClientAccessor",
-    "IClientWorld"
+    "IClientWorld",
+    "IMinecraftClientAccessor"
   ],
   "client": [
     "LightmapTextureManagerMixin",
