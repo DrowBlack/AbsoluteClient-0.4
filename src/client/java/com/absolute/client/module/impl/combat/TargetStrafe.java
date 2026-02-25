@@ -1,131 +1,84 @@
 package com.absolute.client.module.impl.combat;
 
+import com.absolute.client.event.EventTarget;
+import com.absolute.client.event.Player.EventMoveInput;
 import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
-import com.absolute.client.module.impl.movement.Speed;
+import com.absolute.client.module.impl.combat.Aura;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.NumberSetting;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.entity.Entity;
+
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
+import org.lwjgl.glfw.GLFW;
 
 public class TargetStrafe extends Module {
+    public static TargetStrafe INSTANCE;
 
-    private final NumberSetting distance = new NumberSetting("Distance", 3.0, 0.1, 7.0, 0.1);
-    private final BooleanSetting jump = new BooleanSetting("Jump", true);
-    private final BooleanSetting space = new BooleanSetting("Space", false); // Only strafe when space is held
+    private final NumberSetting range = new NumberSetting("Stop Range", 4.0, 1.0, 8.0, 0.1);
+    private final BooleanSetting jump = new BooleanSetting("Auto Jump", true);
+    
+    private final BooleanSetting spiral = new BooleanSetting("Spiral", true);
+    private final NumberSetting spiralRange = new NumberSetting("Spiral Range", 2.5, 0.5, 6.0, 0.1);
 
-    private boolean direction = true;
+    private float direction = 1.0f;
 
     public TargetStrafe() {
-        super("TargetStrafe", "Strafes around your target.", Category.COMBAT, 0);
-        addSetting(distance);
+        super("TargetStrafe", "Automatically strafes around the target safely.", Category.MOVEMENT, GLFW.GLFW_KEY_UNKNOWN);
+        INSTANCE = this;
+
+        addSetting(range);
         addSetting(jump);
-        addSetting(space);
+        addSetting(spiral);
+        addSetting(spiralRange);
     }
-    
-    @Override
-    public void onTick() {
+
+    @EventTarget
+    public void onMoveInput(EventMoveInput event) {
         if (mc.player == null || mc.world == null) return;
-        
-        if (space.getValue() && !mc.options.jumpKey.isPressed()) return;
-        
-        LivingEntity target = getTarget();
-        if (target == null) return;
-        
-        if (mc.player.horizontalCollision) {
-            direction = !direction;
-        }
-        
-        if (mc.player.verticalCollision && jump.getValue() && mc.player.isOnGround()) { // Simplistic auto jump check
-             // But usually you want to jump if moving
-             if (isMoving()) mc.player.jump();
-        }
-        
-        double speed = getSpeed();
-        if (speed == 0) speed = 0.2873; // Base move speed fallback
-        
-        // Calculate strafe
-        float yaw = getRotation(target);
-        setSpeed(speed, yaw, direction ? 1 : -1, 0); // Strafe
-    }
-    
-    private LivingEntity getTarget() {
-        KillAura ka = KillAura.getInstance();
-            
-        if (ka != null && ka.isEnabled()) {
-             Entity t = ka.getTarget();
-             if (t instanceof LivingEntity) return (LivingEntity) t;
-        }
-        return null;
-    }
-    
-    private float getRotation(Entity target) {
-        double x = target.getX() - mc.player.getX();
-        double z = target.getZ() - mc.player.getZ();
-        return (float)Math.toDegrees(Math.atan2(z, x)) - 90F;
-    }
-    
-    private void setSpeed(double speed, float yaw, double strafe, double forward) {
-        if (forward == 0 && strafe == 0) {
-            mc.player.setVelocity(0, mc.player.getVelocity().y, 0);
+
+        if (Aura.INSTANCE == null || !Aura.INSTANCE.isEnabled() || Aura.INSTANCE.getTarget() == null) {
             return;
         }
-        
-        float strafeYaw = yaw;
-        if (forward != 0) {
-            if (strafe > 0) {
-                strafeYaw += (forward > 0 ? -45 : 45);
-            } else if (strafe < 0) {
-                strafeYaw += (forward > 0 ? 45 : -45);
-            }
-            strafe = 0;
-            if (forward > 0) forward = 1;
-            else if (forward < 0) forward = -1;
+
+        LivingEntity target = Aura.INSTANCE.getTarget();
+        double distance = mc.player.distanceTo(target);
+
+        // --- NC+ & MOVE CHECK BYPASS ---
+        // Sadece yerdeyken (veya blok çarptığında) yön değiştir.
+        // Havadayken anlık yön değiştirmek "Unexpected Horizontal" logu düşürür.
+        if (mc.player.horizontalCollision && mc.player.isOnGround()) {
+            direction = -direction;
         }
-        
-        // TargetStrafe specific:
-        // We want to orbit.
-        // Move sideways relative to look at target.
-        // yaw is look at target.
-        // strafe = 1 (right), -1 (left).
-        
-        // Adjust for distance
-        double dist = mc.player.distanceTo(getTarget());
-        if (dist > distance.getValue() + 0.5) {
-             // Move closer (forward + strafe)
-             // But actually we usually just strafe and let player control forward/back or auto approach?
-             // TargetStrafe usually forces maintaining distance.
-             // If too far, move forward towards target.
-             forward = 1;
-        } else if (dist < distance.getValue() - 0.5) {
-             // Move away
-             forward = -1;
+
+        float forward = 0.0f;
+        float strafe = 0.0f;
+
+        if (distance > range.getValue()) {
+            forward = 1.0f;
         } else {
-             forward = 0;
-        }
-        
-        // Recalculate with forward component
-        if (forward != 0) {
-              if (strafe > 0) {
-                strafeYaw += (forward > 0 ? -45 : 45);
-            } else if (strafe < 0) {
-                strafeYaw += (forward > 0 ? 45 : -45);
+            if (spiral.getValue()) {
+                strafe = direction;
+                double sRange = spiralRange.getValue();
+                
+                // Yumuşak mesafe koruma (Ani hız/input değişimlerini önler)
+                if (distance > sRange + 0.4) {
+                    forward = 0.8f; 
+                } else if (distance < sRange - 0.4) {
+                    forward = -0.8f;
+                }
             }
-            strafe = 0;
         }
+
+        boolean isMoving = forward != 0.0f || strafe != 0.0f;
         
-        double rad = Math.toRadians(strafeYaw);
-        mc.player.setVelocity(-Math.sin(rad) * speed, mc.player.getVelocity().y, Math.cos(rad) * speed);
-    }
-    
-    private double getSpeed() {
-        return Math.hypot(mc.player.getVelocity().x, mc.player.getVelocity().z);
-    }
-    
-    private boolean isMoving() {
-        return mc.player.forwardSpeed != 0 || mc.player.sidewaysSpeed != 0;
+        // Zıplama mantığı
+        if (jump.getValue() && isMoving && mc.player.isOnGround()) {
+            mc.player.jump();
+        }
+
+        if (isMoving) {
+            event.setForward(forward);
+            event.setStrafe(strafe);
+        }
     }
 }
