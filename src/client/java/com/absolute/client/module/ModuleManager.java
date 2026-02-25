@@ -94,6 +94,7 @@ public class ModuleManager {
         modules.add(new com.absolute.client.module.impl.combat.AnchorPlacer());
         modules.add(new com.absolute.client.module.impl.combat.AutoTotem());
         modules.add(new com.absolute.client.module.impl.combat.Aura());
+        modules.add(new com.absolute.client.module.impl.combat.AutoCrystal());
 
         // Movement
         modules.add(new com.absolute.client.module.impl.movement.Sprint());
