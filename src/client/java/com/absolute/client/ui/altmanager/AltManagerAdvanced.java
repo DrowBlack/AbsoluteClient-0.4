@@ -8,7 +8,6 @@ import net.minecraft.client.session.Session;
 import net.minecraft.text.Text;
 import com.absolute.client.util.RenderUtil2;
 import com.absolute.client.mixin.MinecraftClientAccessor;
-import com.absolute.client.ui.SnowParticleSystem;
 import java.awt.*;
 import java.awt.datatransfer.StringSelection;
 import java.util.ArrayList;
@@ -30,8 +29,6 @@ public class AltManagerAdvanced extends Screen {
     private ButtonWidget loginButton;
     private ButtonWidget backButton;
     private ButtonWidget copyAuthUrlButton;
-    
-    private SnowParticleSystem snowSystem;
     private String statusMessage = "";
     private int statusColor = Color.WHITE.getRGB();
     private long statusTime = 0;
@@ -56,8 +53,6 @@ public class AltManagerAdvanced extends Screen {
     protected void init() {
         int centerX = this.width / 2;
         int centerY = this.height / 2;
-        
-        snowSystem = new SnowParticleSystem(this.width, this.height);
         
         // Username field for cracked accounts
         usernameField = new TextFieldWidget(this.textRenderer, centerX - PANEL_WIDTH / 2 + 10,
@@ -148,10 +143,6 @@ public class AltManagerAdvanced extends Screen {
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         // Black background
         context.fill(0, 0, this.width, this.height, new Color(0, 0, 0, 255).getRGB());
-        
-        // Snow particles
-        snowSystem.update(this.width, this.height);
-        snowSystem.render(context);
         
         int centerX = this.width / 2;
         int centerY = this.height / 2;

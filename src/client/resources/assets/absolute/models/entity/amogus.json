@@ -1,0 +1,62 @@
+{
+  "textureSize": [64, 64],
+  "bones": {
+    "body": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [0, 0],
+          "offset": [-6, 0, -4],
+          "dimensions": [12, 16, 8]
+        }
+      ]
+    },
+    "visor": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [32, 0],
+          "offset": [-4, 10, -4.1],
+          "dimensions": [8, 6, 0.2]
+        }
+      ]
+    },
+    "backpack": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [0, 24],
+          "offset": [-3, 2, 4],
+          "dimensions": [6, 8, 3]
+        }
+      ]
+    },
+    "legs": {
+      "transform": {
+        "origin": [0, 0, 0],
+        "rotation": [0, 0, 0]
+      },
+      "cuboids": [
+        {
+          "uv": [0, 35],
+          "offset": [-5, 0, -3],
+          "dimensions": [4, 3, 6]
+        },
+        {
+          "uv": [20, 35],
+          "offset": [1, 0, -3],
+          "dimensions": [4, 3, 6]
+        }
+      ]
+    }
+  }
+}

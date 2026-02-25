@@ -8,7 +8,6 @@ import net.minecraft.client.session.Session;
 import net.minecraft.text.Text;
 import com.absolute.client.util.RenderUtil2;
 import com.absolute.client.mixin.MinecraftClientAccessor;
-import com.absolute.client.ui.SnowParticleSystem;
 import java.awt.*;
 import java.io.*;
 import java.nio.file.*;
@@ -28,8 +27,6 @@ public class SimpleAltManager extends Screen {
     private ButtonWidget removeButton;
     private ButtonWidget loginButton;
     private ButtonWidget backButton;
-    
-    private SnowParticleSystem snowSystem;
     
     private static final int ALT_HEIGHT = 45;
     private static final int PANEL_WIDTH = 450;
@@ -89,8 +86,6 @@ public class SimpleAltManager extends Screen {
         int centerX = this.width / 2;
         int centerY = this.height / 2;
         
-        snowSystem = new SnowParticleSystem(this.width, this.height);
-        
         // Username input
         usernameField = new TextFieldWidget(this.textRenderer, 
             centerX - 150, centerY + PANEL_HEIGHT / 2 + 20, 200, 20, Text.literal("Username"));
@@ -139,10 +134,6 @@ public class SimpleAltManager extends Screen {
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         // Black background
         context.fill(0, 0, this.width, this.height, new Color(0, 0, 0, 255).getRGB());
-        
-        // Snow particles
-        snowSystem.update(this.width, this.height);
-        snowSystem.render(context);
         
         int centerX = this.width / 2;
         int centerY = this.height / 2;

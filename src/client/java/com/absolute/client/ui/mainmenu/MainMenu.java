@@ -6,10 +6,8 @@ import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.client.gui.screen.option.OptionsScreen;
 import net.minecraft.client.gui.screen.world.SelectWorldScreen;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
 import com.absolute.client.util.RenderUtil2;
 import com.absolute.client.ui.altmanager.SimpleAltManager;
-import com.absolute.client.ui.SnowParticleSystem;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +37,6 @@ public class MainMenu extends Screen {
     
     private List<Particle> particles = new ArrayList<>();
     private Random random = new Random();
-    private SnowParticleSystem snowSystem;
 
     public MainMenu() {
         super(Text.literal("Custom Main Menu"));
@@ -61,8 +58,6 @@ public class MainMenu extends Screen {
         multiplayerButton = new Button("Multiplayer", 0, 0, buttonWidth, buttonHeight);
         altmanagerButton = new Button("Alt Manager", 0, 0, buttonWidth, buttonHeight);
         optionsQuitButton = new CombinedButton(0, 0, buttonWidth, buttonHeight, "Options", "Quit");
-        
-        snowSystem = new SnowParticleSystem(this.width, this.height);
         
         particles.clear();
         for (int i = 0; i < 50; i++) { // Reduced from 100 to 50

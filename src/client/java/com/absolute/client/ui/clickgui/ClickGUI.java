@@ -550,6 +550,41 @@ public class ClickGUI extends Screen {
                 editingStringSetting = null;
                 stringEditBuffer = "";
                 return true;
+            } else if (keyCode == GLFW.GLFW_KEY_V && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                // Ctrl+V - Paste from clipboard
+                try {
+                    MinecraftClient mc = MinecraftClient.getInstance();
+                    String clipboard = GLFW.glfwGetClipboardString(mc.getWindow().getHandle());
+                    if (clipboard != null && !clipboard.isEmpty()) {
+                        stringEditBuffer += clipboard;
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                return true;
+            } else if (keyCode == GLFW.GLFW_KEY_C && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                // Ctrl+C - Copy to clipboard
+                try {
+                    MinecraftClient mc = MinecraftClient.getInstance();
+                    GLFW.glfwSetClipboardString(mc.getWindow().getHandle(), stringEditBuffer);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                return true;
+            } else if (keyCode == GLFW.GLFW_KEY_X && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                // Ctrl+X - Cut to clipboard
+                try {
+                    MinecraftClient mc = MinecraftClient.getInstance();
+                    GLFW.glfwSetClipboardString(mc.getWindow().getHandle(), stringEditBuffer);
+                    stringEditBuffer = "";
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                return true;
+            } else if (keyCode == GLFW.GLFW_KEY_A && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
+                // Ctrl+A - Select all (clear buffer to allow fresh paste)
+                stringEditBuffer = "";
+                return true;
             }
             return true;
         }
@@ -581,7 +616,9 @@ public class ClickGUI extends Screen {
     @Override
     public boolean charTyped(char chr, int modifiers) {
         if (editingStringSetting != null) {
-            if (Character.isLetterOrDigit(chr) || chr == ' ' || chr == '_' || chr == '-' || chr == '&') {
+            // URL için gerekli karakterler: a-z, A-Z, 0-9, :/.?=&-_
+            if (Character.isLetterOrDigit(chr) || chr == ' ' || chr == '_' || chr == '-' || chr == '&' || 
+                chr == ':' || chr == '/' || chr == '.' || chr == '?' || chr == '=' || chr == '%' || chr == '#') {
                 stringEditBuffer += chr;
                 return true;
             }
