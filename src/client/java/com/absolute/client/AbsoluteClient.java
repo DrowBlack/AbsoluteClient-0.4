@@ -167,6 +167,13 @@ public class AbsoluteClient implements ClientModInitializer {
                 if (paintModule != null && paintModule.isEnabled() && !(mc.currentScreen instanceof com.absolute.client.ui.paint.PaintScreen)) {
                     paintModule.renderOnHud(drawContext, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
                 }
+                
+                // Render Arrows module
+                com.absolute.client.module.impl.render.Arrows arrowsModule = 
+                    (com.absolute.client.module.impl.render.Arrows) ModuleManager.INSTANCE.getModule(com.absolute.client.module.impl.render.Arrows.class);
+                if (arrowsModule != null && arrowsModule.isEnabled()) {
+                    arrowsModule.onRenderHud(drawContext);
+                }
             }
         });
         
