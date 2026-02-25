@@ -8,6 +8,7 @@ import com.absolute.client.module.Category;
 import com.absolute.client.module.Module;
 import com.absolute.client.settings.BooleanSetting;
 import com.absolute.client.settings.ColorSetting;
+import com.absolute.client.settings.ModeSetting;
 import com.absolute.client.settings.NumberSetting;
 import com.absolute.client.util.math.MathUtil;
 import com.absolute.client.util.render.ShaderESPUtil;
@@ -19,6 +20,8 @@ import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.item.AxeItem;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
 import net.minecraft.util.Hand;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
@@ -31,52 +34,43 @@ import java.util.stream.StreamSupport;
 public class Aura extends Module {
     public static Aura INSTANCE;
 
-    // --- TARGETING SETTINGS ---
-    private final NumberSetting range = new NumberSetting("Range", 3.0, 1.0, 6.0, 0.1);
+    private final NumberSetting targetRange = new NumberSetting("Target Range", 8.0, 4.0, 15.0, 0.5);
+    private final NumberSetting attackRange = new NumberSetting("Attack Range", 3.0, 1.0, 6.0, 0.1);
+    
     private final BooleanSetting players = new BooleanSetting("Players", true);
     private final BooleanSetting mobs = new BooleanSetting("Mobs", false);
     private final BooleanSetting animals = new BooleanSetting("Animals", false);
-    private final BooleanSetting ignoreWalls = new BooleanSetting("Ignore Walls", true);
+    private final BooleanSetting ignoreWalls = new BooleanSetting("Ignore Walls", false);
     
-    // --- COMBAT SETTINGS ---
-    private final NumberSetting cooldown = new NumberSetting("Cooldown Progress", 95.0, 0.0, 100.0, 1.0);
-    private final NumberSetting reactionDelay = new NumberSetting("Reaction Delay", 60.0, 0.0, 500.0, 1.0);
     private final BooleanSetting onlyCrit = new BooleanSetting("Only Crits", true);
-    private final BooleanSetting attackWhileUsing = new BooleanSetting("Attack While Using", false);
-    private final BooleanSetting autoAxe = new BooleanSetting("Auto Shield Break", true); // YENİ: Kalkan Kırıcı
+    private final BooleanSetting autoAxe = new BooleanSetting("Auto Shield Break", true);
 
-    // --- ROTATION & MOVEMENT SETTINGS ---
-    private final BooleanSetting rotate = new BooleanSetting("Rotate (Silent)", true);
-    private final BooleanSetting movementFix = new BooleanSetting("Movement Fix", true);
-    private final BooleanSetting ghostMode = new BooleanSetting("Ghost Mode", true); // YENİ: Ghost Mode
-    private final NumberSetting ghostSpeed = new NumberSetting("Aim Speed", 25.0, 5.0, 50.0, 1.0); // YENİ: Yumuşatma Hızı
+    private final ModeSetting rotationMode = new ModeSetting("Rotation", "LockView", "LockView", "Silent");
+    private final BooleanSetting movementFix = new BooleanSetting("Movement Fix (Silent)", false);
+    private final NumberSetting aimSpeed = new NumberSetting("Aim Speed", 45.0, 10.0, 100.0, 1.0); 
     
-    // --- VISUAL SETTINGS ---
     private final BooleanSetting render = new BooleanSetting("Render Glow", true);
     private final ColorSetting glowColor = new ColorSetting("Glow Color", 0xFFFF0000); 
 
     private LivingEntity target = null;
-    private float[] rotations = new float[2]; // 0 = Yaw, 1 = Pitch
-    private long lastAttackTime = 0;
+    private float[] rotations = new float[2];
+    private float[] lastRotations = new float[2];
 
     public Aura() {
-        super("Aura", "Premium KillAura with Ghost Mode & Auto Axe.", Category.COMBAT, GLFW.GLFW_KEY_R);
+        super("Aura", "100% Vanilla Packet Sequence.", Category.COMBAT, GLFW.GLFW_KEY_R);
         INSTANCE = this;
         
-        addSetting(range);
+        addSetting(targetRange);
+        addSetting(attackRange);
         addSetting(players);
         addSetting(mobs);
         addSetting(animals);
         addSetting(ignoreWalls);
-        addSetting(cooldown);
-        addSetting(reactionDelay);
         addSetting(onlyCrit);
-        addSetting(attackWhileUsing);
         addSetting(autoAxe);
-        addSetting(rotate);
+        addSetting(rotationMode);
         addSetting(movementFix);
-        addSetting(ghostMode);
-        addSetting(ghostSpeed);
+        addSetting(aimSpeed);
         addSetting(render);
         addSetting(glowColor);
     }
@@ -86,117 +80,116 @@ public class Aura extends Module {
         if (mc.player != null) {
             rotations[0] = mc.player.getYaw();
             rotations[1] = mc.player.getPitch();
+            lastRotations[0] = mc.player.getYaw();
+            lastRotations[1] = mc.player.getPitch();
         }
     }
 
-    @EventTarget
-    public void onMotion(EventMotion event) {
+    @Override
+    public void onTick() {
         if (mc.player == null || mc.world == null) return;
 
-        if (!event.isPost()) {
-            // PRE-MOTION
-            target = findTarget();
-            if (target != null && rotate.getValue()) {
-                Vec3d targetPos = target.getBoundingBox().getCenter();
-                float[] calcRot = MathUtil.calculateRotations(mc.player.getEyePos(), targetPos);
-                
-                if (ghostMode.getValue()) {
-                    // Randomization (Jitter) ekliyoruz
-                    float randomYaw = (float) ((Math.random() - 0.5) * 4.0);
-                    float randomPitch = (float) ((Math.random() - 0.5) * 4.0);
-                    
-                    float targetYaw = calcRot[0] + randomYaw;
-                    float targetPitch = calcRot[1] + randomPitch;
+        target = findTarget();
 
-                    // Smoothing (Yumuşatma) işlemi
-                    float yawDiff = MathHelper.wrapDegrees(targetYaw - rotations[0]);
-                    float pitchDiff = targetPitch - rotations[1];
-                    
-                    float speed = ghostSpeed.getValue().floatValue();
-                    yawDiff = Math.max(-speed, Math.min(speed, yawDiff));
-                    pitchDiff = Math.max(-speed, Math.min(speed, pitchDiff));
+        if (target != null) {
+            calculateRotations(target);
 
-                    rotations[0] += yawDiff;
-                    rotations[1] = MathHelper.clamp(rotations[1] + pitchDiff, -90f, 90f);
-                } else {
-                    rotations[0] = calcRot[0];
-                    rotations[1] = calcRot[1];
-                }
-
-                event.setYaw(rotations[0]);
-                event.setPitch(rotations[1]);
-            } else if (target == null) {
-                // Hedef yoksa rotasyonları normal kameraya eşitle (ani snapleri önler)
-                rotations[0] = mc.player.getYaw();
-                rotations[1] = mc.player.getPitch();
-            }
-        } else {
-            // POST-MOTION
-            if (target != null && canAttack()) {
-                performAttack(target);
+            // LockView açıksa rotasyonu gerçek kameraya uygula
+            if (rotationMode.getValue().equals("LockView")) {
+                mc.player.setYaw(rotations[0]);
+                mc.player.setPitch(rotations[1]);
             }
         }
     }
 
     @EventTarget
     public void onMoveInput(EventMoveInput event) {
-        if (target == null || !rotate.getValue() || !movementFix.getValue()) return;
+        if (target == null || !rotationMode.getValue().equals("Silent") || !movementFix.getValue()) return;
         MathUtil.fixMovement(event, rotations[0]);
+    }
+
+    // GRIM & VULCAN KESİN ÇÖZÜM: Vuruşu hareket (Move) paketinden tam bir milisaniye ÖNCE yapıyoruz.
+    // Orijinal Minecraft tam olarak böyle çalışır!
+    @EventTarget
+    public void onMotion(EventMotion event) {
+        if (mc.player == null || mc.world == null || target == null) return;
+
+        if (!event.isPost()) {
+            // Silent Mode açıksa pakete sahte açıları yerleştir
+            if (rotationMode.getValue().equals("Silent")) {
+                event.setYaw(rotations[0]);
+                event.setPitch(rotations[1]);
+            }
+
+            // Vuruş işlemini hareket paketinden hemen önce yap!
+            if (canAttack()) {
+                performAttack(target);
+            }
+        }
     }
 
     @EventTarget
     public void onRender3D(EventRender3D event) {
         if (target != null && render.getValue()) {
-            int hexColor = glowColor.getRGB();
-            ShaderESPUtil.renderEntityGlow(event.getMatrix(), target, hexColor, 5.0f);
+            ShaderESPUtil.renderEntityGlow(event.getMatrix(), target, glowColor.getRGB(), 5.0f);
         }
     }
 
-    // --- HELPER METHODS ---
+    private void calculateRotations(LivingEntity target) {
+        Vec3d targetPos = target.getBoundingBox().getCenter();
+        float[] exactRot = MathUtil.calculateRotations(mc.player.getEyePos(), targetPos);
+        
+        float speed = aimSpeed.getValue().floatValue();
+        float yawDiff = MathHelper.wrapDegrees(exactRot[0] - lastRotations[0]);
+        float pitchDiff = exactRot[1] - lastRotations[1];
 
-    private LivingEntity findTarget() {
-        List<LivingEntity> targets = StreamSupport.stream(mc.world.getEntities().spliterator(), false)
-                .filter(entity -> entity instanceof LivingEntity)
-                .map(entity -> (LivingEntity) entity)
-                .filter(this::isValidTarget)
-                .sorted(Comparator.comparingDouble(e -> mc.player.distanceTo(e)))
-                .collect(Collectors.toList());
+        yawDiff = Math.max(-speed, Math.min(speed, yawDiff));
+        pitchDiff = Math.max(-speed, Math.min(speed, pitchDiff));
 
-        if (targets.isEmpty()) return null;
-        return targets.get(0);
-    }
+        float targetYaw = lastRotations[0] + yawDiff;
+        float targetPitch = MathHelper.clamp(lastRotations[1] + pitchDiff, -90f, 90f);
 
-    private boolean isValidTarget(LivingEntity entity) {
-        if (entity == mc.player || !entity.isAlive() || entity.isRemoved()) return false;
-        if (mc.player.distanceTo(entity) > range.getValue()) return false;
-        if (!ignoreWalls.getValue() && !mc.player.canSee(entity)) return false;
+        // Vulcan Type Q Fix: Mouse Yuvarlama
+        float f = (float) (mc.options.getMouseSensitivity().getValue() * 0.6 + 0.2);
+        float gcd = f * f * f * 1.2f;
 
-        if (entity instanceof PlayerEntity) return players.getValue();
-        if (entity instanceof HostileEntity) return mobs.getValue();
-        if (entity instanceof AnimalEntity) return animals.getValue();
+        targetYaw = Math.round(targetYaw / gcd) * gcd;
+        targetPitch = Math.round(targetPitch / gcd) * gcd;
 
-        return false;
+        rotations[0] = targetYaw;
+        rotations[1] = targetPitch;
+
+        lastRotations[0] = targetYaw;
+        lastRotations[1] = targetPitch;
     }
 
     private boolean canAttack() {
-        if (mc.player.isUsingItem() && !attackWhileUsing.getValue()) return false;
-        if (mc.player.getAttackCooldownProgress(0.5f) < (cooldown.getValue().floatValue() / 100f)) return false;
-        if (System.currentTimeMillis() - lastAttackTime < reactionDelay.getValue().longValue()) return false;
+        if (mc.player.distanceTo(target) > attackRange.getValue()) return false;
+        if (mc.player.getAttackCooldownProgress(0.0f) < 1.0f) return false; 
+        if (mc.player.isUsingItem()) return false;
 
         if (onlyCrit.getValue()) {
             boolean isFalling = mc.player.fallDistance > 0.0f && !mc.player.isOnGround();
             if (!isFalling && !mc.player.isInFluid()) return false; 
         }
 
-        // --- GRIM & VULCAN BYPASS (Strict Angle Check) ---
-        if (target != null && ghostMode.getValue()) {
-            float[] exactRot = MathUtil.calculateRotations(mc.player.getEyePos(), target.getBoundingBox().getCenter());
-            float yawDiff = Math.abs(net.minecraft.util.math.MathHelper.wrapDegrees(rotations[0] - exactRot[0]));
-            float pitchDiff = Math.abs(rotations[1] - exactRot[1]);
+        // VULCAN REACH FIX
+        double eyeDist = mc.player.getEyePos().distanceTo(target.getBoundingBox().getCenter());
+        if (eyeDist > attackRange.getValue() + 0.2) return false;
+
+        // GRIM SIMULATION FIX:
+        // Eğer LockView ise Vanilla "RayCast" yap. Senin elinle vurman gibi!
+        if (rotationMode.getValue().equals("LockView")) {
+            HitResult hit = mc.crosshairTarget;
+            if (hit == null || hit.getType() != HitResult.Type.ENTITY) return false;
             
-            if (yawDiff > 15.0f || pitchDiff > 15.0f) {
-                return false;
-            }
+            EntityHitResult entityHit = (EntityHitResult) hit;
+            if (entityHit.getEntity() != target) return false;
+        } else {
+            // Silent Mode için matematiksel kontrol
+            float[] exactRot = MathUtil.calculateRotations(mc.player.getEyePos(), target.getBoundingBox().getCenter());
+            float yawDiff = Math.abs(MathHelper.wrapDegrees(rotations[0] - exactRot[0]));
+            if (yawDiff > 10.0f) return false; 
         }
 
         return true;
@@ -208,34 +201,53 @@ public class Aura extends Module {
         int previousSlot = mc.player.getInventory().selectedSlot;
         boolean switchedToAxe = false;
 
-        // Auto Axe (Shield Break) Mantığı
         if (autoAxe.getValue() && target instanceof PlayerEntity playerTarget && playerTarget.isBlocking()) {
             int axeSlot = findAxeInHotbar();
             if (axeSlot != -1 && axeSlot != previousSlot) {
-                // Sunucuya ve client'a slotu değiştiğimizi söylüyoruz
                 mc.player.getInventory().selectedSlot = axeSlot;
                 mc.getNetworkHandler().sendPacket(new UpdateSelectedSlotC2SPacket(axeSlot));
                 switchedToAxe = true;
             }
         }
 
-        // Saldırı İşlemi
+        // BÜTÜN SAHTE SPRINT VE VELOCITY HACKLERİ SİLİNDİ!
+        // Sadece orijinal Interaction Manager kullanıyoruz. Minecraft koşmayı kendisi durduracak!
         mc.interactionManager.attackEntity(mc.player, target);
         mc.player.swingHand(Hand.MAIN_HAND);
-        lastAttackTime = System.currentTimeMillis();
 
-        // Baltayla kalkan kırdıktan sonra eski silaha (kılıca vs.) anında geri dön
         if (switchedToAxe) {
             mc.player.getInventory().selectedSlot = previousSlot;
             mc.getNetworkHandler().sendPacket(new UpdateSelectedSlotC2SPacket(previousSlot));
         }
     }
 
+    private LivingEntity findTarget() {
+        List<LivingEntity> targets = StreamSupport.stream(mc.world.getEntities().spliterator(), false)
+                .filter(entity -> entity instanceof LivingEntity)
+                .map(entity -> (LivingEntity) entity)
+                .filter(this::isValidTarget)
+                .sorted(Comparator.comparingDouble(e -> mc.player.distanceTo(e)))
+                .collect(Collectors.toList());
+
+        return targets.isEmpty() ? null : targets.get(0);
+    }
+
+    private boolean isValidTarget(LivingEntity entity) {
+        if (entity == mc.player || !entity.isAlive() || entity.isRemoved()) return false;
+        
+        if (mc.player.distanceTo(entity) > targetRange.getValue()) return false;
+        if (!ignoreWalls.getValue() && !mc.player.canSee(entity)) return false;
+
+        if (entity instanceof PlayerEntity) return players.getValue();
+        if (entity instanceof HostileEntity) return mobs.getValue();
+        if (entity instanceof AnimalEntity) return animals.getValue();
+
+        return false;
+    }
+
     private int findAxeInHotbar() {
         for (int i = 0; i < 9; i++) {
-            if (mc.player.getInventory().getStack(i).getItem() instanceof AxeItem) {
-                return i;
-            }
+            if (mc.player.getInventory().getStack(i).getItem() instanceof AxeItem) return i;
         }
         return -1;
     }
