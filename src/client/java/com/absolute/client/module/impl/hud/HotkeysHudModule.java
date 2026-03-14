@@ -16,24 +16,24 @@ import java.util.stream.Collectors;
 public class HotkeysHudModule extends Module {
     private int x = 50;
     private int y = 50;
-    private int width = 100;
-    private int height = 20;
+    private int width = 92;
+    private int height = 18;
 
     private float alphaAnim = 0;
     private boolean isVisible = false;
-    
+
     // Her modül için animasyon değeri
     private final Map<String, Float> moduleAnimations = new HashMap<>();
 
     public HotkeysHudModule() {
-        super("KeyBinds", "Shows keybinds", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
+        super("KeyBinds", "Rockstar style keybinds HUD", Category.HUD, GLFW.GLFW_KEY_UNKNOWN);
     }
 
     private List<Module> getToggledModules() {
         return ModuleManager.INSTANCE.getModules().stream()
                 .filter(Module::isEnabled)
                 .filter(module -> module.getKey() != GLFW.GLFW_KEY_UNKNOWN)
-                .filter(module -> module.getCategory() != Category.HUD) // HUD modüllerini filtrele
+                .filter(module -> module.getCategory() != Category.HUD)
                 .sorted(Comparator.comparing(Module::getName))
                 .collect(Collectors.toList());
     }
@@ -67,39 +67,20 @@ public class HotkeysHudModule extends Module {
         if (alpha == 0 && !isVisible) return;
 
         context.getMatrices().push();
+        float currentY = y;
+        float maxWidth = 92;
 
-        float padding = 3f;
-        int fontHeight = RenderUtil2.getFontHeight();
-        float headerHeight = fontHeight + padding * 2;
-        int headerBgColor = new Color(0, 0, 0, (int) (170 * (alpha / 255f))).hashCode();
-        int bodyBgColor = new Color(0, 0, 0, (int) (170 * (alpha / 255f))).hashCode();
-        int textColor = new Color(255, 255, 255, alpha).hashCode();
-        int bindColor = new Color(235, 85, 105, alpha).hashCode();
-
-        RenderUtil2.drawRoundedRect(context, x, y, width, headerHeight, 5, headerBgColor);
-
-        String headerText = "KeyBinds";
-        float headerTextWidth = RenderUtil2.getTextWidth(headerText);
-        RenderUtil2.drawText(context, "C", x + 5, y + padding - 0.5f, textColor, false);
-        RenderUtil2.drawText(context, headerText, x + padding + 15, y + padding - 0.2f, textColor, false);
-
-        float currentY = y + headerHeight + padding + 0.1f;
-        float maxWidth = headerTextWidth + padding * 2;
-
-        // Animasyonları güncelle
         Set<String> currentModuleNames = new HashSet<>();
         for (Module module : toggledModules) {
             currentModuleNames.add(module.getName());
         }
         
-        // Yeni modüller için animasyon başlat
         for (String moduleName : currentModuleNames) {
             if (!moduleAnimations.containsKey(moduleName)) {
                 moduleAnimations.put(moduleName, 0.0f);
             }
         }
         
-        // Animasyonları güncelle
         Iterator<Map.Entry<String, Float>> iterator = moduleAnimations.entrySet().iterator();
         while (iterator.hasNext()) {
             Map.Entry<String, Float> entry = iterator.next();
@@ -107,15 +88,11 @@ public class HotkeysHudModule extends Module {
             float currentAnim = entry.getValue();
             
             if (currentModuleNames.contains(moduleName)) {
-                // Modül aktif - animasyonu artır
                 float newAnim = currentAnim + (1.0f - currentAnim) * 0.15f;
                 entry.setValue(newAnim);
             } else {
-                // Modül inaktif - animasyonu azalt
                 float newAnim = currentAnim + (0.0f - currentAnim) * 0.15f;
                 entry.setValue(newAnim);
-                
-                // Animasyon bittiyse kaldır
                 if (newAnim < 0.01f) {
                     iterator.remove();
                 }
@@ -125,21 +102,16 @@ public class HotkeysHudModule extends Module {
         if (toggledModules.isEmpty() && (isInChatScreen || isInHudEditor)) {
             String moduleName = "AttackAura";
             String bind = getKeyName(GLFW.GLFW_KEY_R);
-            float rowHeight = fontHeight + padding * 2 - 1;
+            int textColor = new Color(255, 255, 255, alpha).hashCode();
 
-            RenderUtil2.drawRoundedRect(context, x, currentY - padding, width, rowHeight, 5, bodyBgColor);
-            RenderUtil2.drawText(context, moduleName, x + padding + 2, currentY - 0.3f, textColor, false);
-
+            RenderUtil2.drawText(context, moduleName, x + 7, currentY + 5, textColor, true);
             float bindWidth = RenderUtil2.getTextWidth(bind);
-            float bindX = x + width - bindWidth - padding;
-            RenderUtil2.drawRoundedRect(context, bindX - 4, currentY - padding + 1.5f, 1, 11, 1, -1);
-            RenderUtil2.drawText(context, bind, bindX, currentY - 0.7f, bindColor, false);
+            RenderUtil2.drawText(context, bind, x + width - 7 - bindWidth, currentY + 5, textColor, true);
 
-            currentY += fontHeight + 4;
-            float lineWidth = RenderUtil2.getTextWidth(moduleName) + bindWidth + padding * 10;
+            float lineWidth = RenderUtil2.getTextWidth(moduleName) + bindWidth + 20;
             maxWidth = Math.max(maxWidth, lineWidth);
+            currentY += 18;
         } else {
-            // Tüm animasyonlu modülleri render et (aktif ve çıkış animasyonundakiler)
             List<Map.Entry<String, Float>> sortedEntries = new ArrayList<>(moduleAnimations.entrySet());
             sortedEntries.sort(Map.Entry.comparingByKey());
             
@@ -147,9 +119,8 @@ public class HotkeysHudModule extends Module {
                 String moduleName = entry.getKey();
                 float anim = entry.getValue();
                 
-                if (anim < 0.01f) continue; // Çok küçük animasyonları atla
+                if (anim < 0.01f) continue;
                 
-                // Modül bilgilerini al - isimle ara
                 Module module = null;
                 for (Module m : ModuleManager.INSTANCE.getModules()) {
                     if (m.getName().equals(moduleName)) {
@@ -160,36 +131,27 @@ public class HotkeysHudModule extends Module {
                 if (module == null) continue;
                 
                 String bind = getKeyName(module.getKey());
-                float rowHeight = fontHeight + padding * 2 - 1;
-                
-                // Animasyonlu alpha
                 int moduleAlpha = (int)(alpha * anim);
-                int animTextColor = new Color(255, 255, 255, moduleAlpha).hashCode();
-                int animBindColor = new Color(235, 85, 105, moduleAlpha).hashCode();
-                int animBodyBg = new Color(0, 0, 0, (int)(170 * (moduleAlpha / 255f))).hashCode();
+                int textColor = new Color(255, 255, 255, moduleAlpha).hashCode();
                 
-                // Animasyonlu offset (yukarıdan aşağı kayma)
-                float yOffset = (1.0f - anim) * -10;
+                if (sortedEntries.indexOf(entry) > 0) {
+                     RenderUtil2.drawRoundedRect(context, x, currentY, width, 0.5f, 0, new Color(255, 255, 255, Math.min(20, moduleAlpha)).hashCode());
+                }
 
-                RenderUtil2.drawRoundedRect(context, x, currentY - padding + yOffset, width, rowHeight, 5, animBodyBg);
-                
-                RenderUtil2.drawText(context, moduleName, x + padding + 2, currentY - 0.3f + yOffset, animTextColor, false);
-
+                RenderUtil2.drawText(context, moduleName, x + 7, currentY + 5, textColor, true);
                 float bindWidth = RenderUtil2.getTextWidth(bind);
-                float bindX = x + width - bindWidth - padding;
-                RenderUtil2.drawRoundedRect(context, bindX - 4, currentY - padding + 1.5f + yOffset, 1, 11, 1, 
-                    new Color(255, 255, 255, moduleAlpha).hashCode());
-                RenderUtil2.drawText(context, bind, bindX, currentY - 0.7f + yOffset, animBindColor, false);
-
-                currentY += (fontHeight + 5) * anim; // Animasyonlu yükseklik
-                float lineWidth = RenderUtil2.getTextWidth(moduleName) + bindWidth + padding * 10;
+                
+                float lineWidth = RenderUtil2.getTextWidth(moduleName) + bindWidth + 20;
                 maxWidth = Math.max(maxWidth, lineWidth);
+                
+                RenderUtil2.drawText(context, bind, x + width - 7 - bindWidth, currentY + 5, textColor, true);
+                currentY += 18 * anim;
             }
         }
 
         if (isVisible || alpha > 0) {
-            width = (int) (maxWidth + padding * 2) + 15;
-            height = (int) (currentY - y + padding);
+            width = (int) maxWidth;
+            height = (int) (currentY - y);
         }
 
         context.getMatrices().pop();
